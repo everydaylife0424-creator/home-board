@@ -102,10 +102,10 @@ def write(mon, path):
 
 # ---- TOEIC: keep these tables in step with tc_t in index.html (zh) ----
 TC_T = dict(
-    base=["單字 30＋Part 5 二十題", "聽力：YouTube Part 3 兩組＋錯句跟讀｜Part 5 十題｜單字 10", "單字 30＋Part 6 兩篇", "聽力：YouTube Part 4 兩組＋錯句跟讀｜Part 5 十題｜單字 10", "單字 30＋Part 7 單篇 5 篇", "官方題本半份（聽力、閱讀輪流）＋檢討", "本週單字複習"],
-    strat=["Part 7 多篇 3 組（計時）", "聽力：YouTube Part 3、4 先看選項練 3 組｜Part 5 十題｜單字 10", "Part 5 難題 30 題（限時 9 分鐘）", "聽力：YouTube Part 2 二十五題＋跟讀｜Part 6 一篇｜單字 10", "單字 30＋Part 7 單篇計時 8 篇", "官方題本半份＋整理錯題", "本週單字複習"],
-    mock=["錯題本重做＋Part 5 二十題", "官方題本整份模考（計時 2 小時）", "單字 30＋Part 7 計時 5 篇", "聽力：YouTube 最弱的 Part 兩組｜Part 5 十題｜單字 10", "錯題本重做＋Part 6 兩篇", "官方題本整份模考（計時 2 小時）", None],
-    diag="官方題本整份模考（起點，計時 2 小時）＋把分數記下來", eve="只複習錯題本和單字，早點睡", exam="多益考試 💪")
+    base=['🎧 Part 2 二十題（注意同音陷阱、間接回答）｜✏️ 單字 20｜🌙 Part 3 聽寫一段：寫下→對稿→再聽→跟讀', '🎧 Part 3 兩組｜✏️ Part 5 十題（詞性、文法題看空格前後就選）｜🌙 Part 4 聽寫一段＋跟讀', '🎧 Part 4 兩組｜✏️ 單字 20｜🌙 Part 3 聽寫一段＋跟讀（換英、澳口音）', '🎧 Part 2 二十題｜✏️ Part 5 十題｜🌙 Part 6 一篇＋Part 7 單篇 2 篇', '🎧 Part 3、4 各一組｜✏️ 單字 20｜🌙 錯題本＋本週最弱的 Part 一組', 'YouTube 完整聽力測驗一回（計時 45 分鐘）＋下午檢討錯題', '本週單字複習（30 分鐘）'],
+    strat=['🎧 Part 2 二十題｜✏️ 單字 20｜🌙 Part 5 三十題限時 10 分鐘（單字題不確定就選，不要卡）', '🎧 Part 3 兩組＋錯句跟讀｜✏️ Part 5 十題｜🌙 Part 6 兩篇＋Part 7 單篇 2 篇（先看題目劃關鍵字）', '🎧 Part 4 兩組＋錯句跟讀｜✏️ 單字 20｜🌙 Part 7 雙篇、三篇各一組（計時）', '🎧 Part 3 兩組｜✏️ Part 5 十題｜🌙 Part 7 單篇 4 篇計時（「何者為非」留最後）', '🎧 Part 4 兩組｜✏️ 單字 20｜🌙 錯題本＋本週最弱的 Part 一組', '官方題本閱讀半份（計時 75 分鐘）＋下午檢討錯題', '本週單字複習（30 分鐘）'],
+    mock=['🎧 Part 2 二十題｜✏️ 單字 20｜🌙 Part 5 三十題＋Part 6 兩篇，限時 20 分鐘', '🎧 Part 3 兩組｜✏️ Part 5 十題｜🌙 Part 7 單篇 3 篇＋多篇 1 組（計時）', '🎧 Part 4 兩組｜✏️ 單字 20｜🌙 上次模考錯最多的聽力 Part 聽寫一段＋跟讀', '🎧 Part 3 兩組｜✏️ Part 5 十題｜🌙 Part 7 多篇 2 組（計時）', '🎧 Part 2 二十題｜✏️ 單字 20｜🌙 錯題本重做，早點睡', '官方題本整份模考（早上計時 2 小時）＋下午檢討錯題', '錯題本重做＋本週單字複習（30 分鐘）'],
+    diag='官方題本整份模考（起點，早上計時 2 小時）＋下午檢討錯題、記下分數', eve='只複習錯題本和單字，早點睡', exam='多益考試 💪')
 WHYS = ["單字", "文法", "沒聽懂", "換句話說沒對到", "時間不夠", "粗心"]
 
 def tc_task(c, d):
@@ -115,7 +115,7 @@ def tc_task(c, d):
     if d == date - dt.timedelta(days=1): return TC_T["eve"]
     first_sat = start + dt.timedelta(days=(5 - start.weekday()) % 7)
     if d == first_sat: return TC_T["diag"]
-    W = max(1, -(-(date - start).days // 7)); w = (d - start).days // 7; mock_w = 2 if W >= 6 else 1; base_w = max(1, round((W - mock_w) * 0.57))
+    W = max(1, -(-(date - start).days // 7)); w = (d - start).days // 7; mock_w = min(4, W // 2) if W >= 6 else 1; base_w = max(1, (W - mock_w + 1) // 2)
     ph = "mock" if w >= W - mock_w else "base" if w < base_w else "strat"
     return TC_T[ph][d.weekday()]
 
@@ -131,7 +131,7 @@ def toeic_dump(arg=None):
     week = []
     for i in range(7):
         d = mon + dt.timedelta(days=i); t = tc_task(c, d)
-        week.append(dict(date=d.isoformat(), task=t, needsSet=bool(t) and "官方題本" not in t and "複習" not in t and "考試" not in t and "睡" not in t,
+        week.append(dict(date=d.isoformat(), task=t, needsSet=bool(t) and (d.weekday() < 5 or "YouTube" in t) and "官方題本" not in t and t not in (TC_T["eve"], TC_T["exam"]),
                          hasSet=d.isoformat() in sets, answered=bool(sets.get(d.isoformat(), {}).get("done"))))
     errs = sorted([x for x in docs if x.get("type") == "err"], key=lambda x: x.get("at") or 0)
     since = (mon - dt.timedelta(days=14)).isoformat()
