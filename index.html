@@ -903,7 +903,7 @@ const I18N = {
     cls_title:"課表", cls_hint:"上課時間會出現在每日小卡上，並從當天的可用時間扣掉。Google 日曆裡有時間的行程也會一起扣。", cls_name_ph:"課名", cls_add:"新增一堂課", cls_win:"每天可安排的時段", cls_none:"還沒有課。",
     free_left:h=>`今天還剩 ${h}`, free_day:h=>`可用 ${h}`, free_tip:"可用時間 = 每天可安排的時段，扣掉上課和 Google 日曆裡有時間的行程",
     tip_tight:(d,h,n)=>`${d}扣掉上課和行程只剩 ${h}，卻排了 ${n} 件事。下次這天少排一點，或把幾件挪到空堂多的日子。`,
-    gc_curve:"重量變化", gc_pr:"破紀錄", gc_sum:(a,b,c,n)=>`起點 ${a} → 最新 ${b}（${c}）・破紀錄 ${n} 次`, gc_need:"記錄兩次以上就會畫出曲線。",
+    gc_curve:"訓練量變化", gc_pr:"破紀錄", gc_reps:"下", gc_sum_r:(a,b,c,n)=>`自重動作看總次數（組數×次數）起點 ${a} → 最新 ${b}（${c}）・破紀錄 ${n} 次`, gc_sum:(a,b,c,n)=>`訓練量（組數×次數×重量）起點 ${a} → 最新 ${b}（${c}）・破紀錄 ${n} 次`, gc_need:"記錄兩次以上就會畫出曲線。",
     nav_home:"待辦", nav_review:"每週回顧", nav_money:"記帳",
     grp_pages:"頁面", grp_sections:"本頁段落", grp_switch:"切換",
     sec_overview:"總覽", top_title:"今日三件事", top_sub:"先做完這三件，其他的晚點再說", top_empty:"在下面的待辦或任務板按 ☆，挑出今天最重要的三件。", top_full:"今天已經挑滿三件了，先取消一件再加", top_pin:"加到今日三件事", top_unpin:"從今日三件事移除", top_done:"三件都完成了 🎉",
@@ -1037,7 +1037,7 @@ const I18N = {
     cls_title:"Class schedule", cls_hint:"Classes show on the day cards and come off that day's free time. Timed Google Calendar events count too.", cls_name_ph:"Class", cls_add:"Add a class", cls_win:"Hours you plan within each day", cls_none:"No classes yet.",
     free_left:h=>`${h} left today`, free_day:h=>`${h} free`, free_tip:"Free time = your daily planning hours minus classes and timed Google Calendar events",
     tip_tight:(d,h,n)=>`${d} had only ${h} free after classes and events, but ${n} items. Plan less that day, or move some to a day with more free time.`,
-    gc_curve:"Weight over time", gc_pr:"PR", gc_sum:(a,b,c,n)=>`Start ${a} → latest ${b} (${c}) · ${n} PRs`, gc_need:"Log it twice and a curve appears.",
+    gc_curve:"Volume over time", gc_pr:"PR", gc_reps:"reps", gc_sum_r:(a,b,c,n)=>`Bodyweight, so total reps (sets × reps) start ${a} → latest ${b} (${c}) · ${n} PRs`, gc_sum:(a,b,c,n)=>`Volume (sets × reps × weight) start ${a} → latest ${b} (${c}) · ${n} PRs`, gc_need:"Log it twice and a curve appears.",
     nav_home:"To-dos", nav_review:"Weekly review", nav_money:"Expenses",
     grp_pages:"PAGES", grp_sections:"ON THIS PAGE", grp_switch:"SWITCHES",
     sec_overview:"Overview", top_title:"Today's top 3", top_sub:"Finish these first, everything else can wait", top_empty:"Tap ☆ on a to-do or task below to pick today's three most important things.", top_full:"Already three picked today. Remove one first", top_pin:"Add to today's top 3", top_unpin:"Remove from today's top 3", top_done:"All three done 🎉",
@@ -2551,26 +2551,31 @@ function gymEntries(){ const ks=new Set(Object.keys(S.gymlog)); for (const p of 
 function savePlan(pl){ save("gym/plan", pl, 300); }
 
 /* weight per training day for one exercise: heaviest set that day, in the unit used most recently */
-function exSeries(h){ const by={}; let unit="kg";
-  [...h].sort((a,b)=>a.date<b.date?-1:a.date>b.date?1:(a.ts||0)-(b.ts||0)).forEach(e=>{ const w=parseW(e.weight); if (!w || w.bad || !w.kg) return; if (w.unit) unit=w.unit; by[e.date]=Math.max(by[e.date]||0, w.kg); });
-  const pts=Object.keys(by).sort().map(d=>({d, kg:by[d]})); let best=0; pts.forEach((p,i)=>{ p.pr = i>0 && p.kg>best+1e-6; best=Math.max(best,p.kg); });
-  const f=kg=>unit==="lb"?kg/0.4536:kg; pts.forEach(p=>p.v=Math.round(f(p.kg)*10)/10); return {pts, unit:unit==="lb"?"lb":"kg"}; }
+/* per-exercise curve = training volume per day (sets × reps × weight, same maths as the muscle-group volume curves); bodyweight-only moves fall back to total reps */
+function exSeries(h){ const by={}, rp={}, how={}; let unit="kg";
+  [...h].sort((a,b)=>a.date<b.date?-1:a.date>b.date?1:(a.ts||0)-(b.ts||0)).forEach(e=>{ const sr=parseSR(e.sets), w=parseW(e.weight); if (!sr) return;
+    rp[e.date]=(rp[e.date]||0)+sr.sets*sr.reps; const v=entryVol(e); if (!v) return; if (w.unit) unit=w.unit;
+    by[e.date]=(by[e.date]||0)+v; (how[e.date]=how[e.date]||[]).push(`${sr.sets}×${sr.reps}×${w.raw}`); });
+  const lb=unit==="lb", useReps=!Object.keys(by).length, src=useReps?rp:by;
+  const pts=Object.keys(src).sort().map(d=>({d, v:useReps?src[d]:Math.round(lb?src[d]/0.4536:src[d]), how:useReps?"":(how[d]||[]).join(" + ")}));
+  let best=0; pts.forEach((p,i)=>{ p.pr = i>0 && p.v>best; best=Math.max(best,p.v); });
+  return {pts, reps:useReps, unit:useReps?T("gc_reps"):lb?"lb":"kg"}; }
 function exSpark(h){ const {pts}=exSeries(h); if (pts.length<2) return ""; const W=56,H=16, mn=Math.min(...pts.map(p=>p.v)), mx=Math.max(...pts.map(p=>p.v)), r=mx-mn||1;
   const xy=pts.map((p,i)=>[i/(pts.length-1)*(W-4)+2, H-2-(p.v-mn)/r*(H-4)]);
   return `<svg class="ex-spark" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" aria-hidden="true"><polyline points="${xy.map(a=>a.join(",")).join(" ")}"/>${pts.map((p,i)=>p.pr?`<circle cx="${xy[i][0]}" cy="${xy[i][1]}" r="1.8"/>`:"").join("")}</svg>`; }
-function exCurve(h){ const {pts,unit}=exSeries(h); if (pts.length<2) return `<p class="empty mini">${T("gc_need")}</p>`;
-  const W=520,H=150,L=40,R=12,Tp=14,B=24, vs=pts.map(p=>p.v), mn0=Math.min(...vs), mx0=Math.max(...vs), pad=Math.max(1,(mx0-mn0)*0.15), mn=mn0-pad, mx=mx0+pad;
+function exCurve(h){ const {pts,unit,reps}=exSeries(h); if (pts.length<2) return `<p class="empty mini">${T("gc_need")}</p>`;
+  const W=520,H=150,L=58,R=12,Tp=14,B=24, vs=pts.map(p=>p.v), mn0=Math.min(...vs), mx0=Math.max(...vs), pad=Math.max(1,(mx0-mn0)*0.15,mx0*0.04), mn=Math.max(0,mn0-pad), mx=mx0+pad;
   const d0=parse(pts[0].d).getTime(), d1=parse(pts[pts.length-1].d).getTime(), span=Math.max(1,d1-d0);
   const X=d=>L+(parse(d).getTime()-d0)/span*(W-L-R), Y=v=>Tp+(1-(v-mn)/(mx-mn))*(H-Tp-B);
   const ticks=[mn0, (mn0+mx0)/2, mx0].filter((v,i,a)=>a.indexOf(v)===i);
-  const prs=pts.filter(p=>p.pr).length, first=pts[0].v, last=pts[pts.length-1].v, ch=last-first, chS=(ch>=0?"+":"")+(Math.round(ch*10)/10)+" "+unit;
+  const nf=v=>Math.round(v).toLocaleString(), prs=pts.filter(p=>p.pr).length, first=pts[0].v, last=pts[pts.length-1].v, ch=last-first, chP=first?Math.round(ch/first*100):0, chS=(ch>=0?"+":"−")+nf(Math.abs(ch))+" "+unit+(first?` · ${ch>=0?"+":"−"}${Math.abs(chP)}%`:"");
   const xl=[pts[0], pts[Math.floor((pts.length-1)/2)], pts[pts.length-1]].filter((p,i,a)=>a.indexOf(p)===i);
-  return `<div class="ex-curve"><div class="eh-h"><h4>${T("gc_curve")}</h4><span class="sub">${T("gc_sum", first+" "+unit, last+" "+unit, chS, prs)}</span></div>
+  return `<div class="ex-curve"><div class="eh-h"><h4>${T("gc_curve")}</h4><span class="sub">${T(reps?"gc_sum_r":"gc_sum", nf(first)+" "+unit, nf(last)+" "+unit, chS, prs)}</span></div>
     <svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${T("gc_curve")}">
-      ${ticks.map(v=>`<line class="gl" x1="${L}" x2="${W-R}" y1="${Y(v)}" y2="${Y(v)}"/><text class="ax" x="${L-6}" y="${Y(v)+4}" text-anchor="end">${Math.round(v*10)/10}</text>`).join("")}
+      ${ticks.map(v=>`<line class="gl" x1="${L}" x2="${W-R}" y1="${Y(v)}" y2="${Y(v)}"/><text class="ax" x="${L-6}" y="${Y(v)+4}" text-anchor="end">${v>=10000?(Math.round(v/100)/10)+"k":nf(v)}</text>`).join("")}
       ${xl.map(p=>`<text class="ax" x="${X(p.d)}" y="${H-6}" text-anchor="${p===pts[0]?"start":p===pts[pts.length-1]?"end":"middle"}">${md(p.d)}</text>`).join("")}
       <polyline class="ln" points="${pts.map(p=>X(p.d)+","+Y(p.v)).join(" ")}"/>
-      ${pts.map(p=>`<circle class="${p.pr?"pr":"pt"}" cx="${X(p.d)}" cy="${Y(p.v)}" r="${p.pr?4.5:3}"><title>${md(p.d)} ${p.v} ${unit}${p.pr?" · "+T("gc_pr"):""}</title></circle>${p.pr?`<text class="prl" x="${Math.min(X(p.d), W-R-14)}" y="${Y(p.v)-8}" text-anchor="middle">${T("gc_pr")}</text>`:""}`).join("")}
+      ${pts.map(p=>`<circle class="${p.pr?"pr":"pt"}" cx="${X(p.d)}" cy="${Y(p.v)}" r="${p.pr?4.5:3}"><title>${md(p.d)} ${nf(p.v)} ${unit}${p.how?" = "+p.how:""}${p.pr?" · "+T("gc_pr"):""}</title></circle>${p.pr?`<text class="prl" x="${Math.min(X(p.d), W-R-14)}" y="${Y(p.v)-8}" text-anchor="middle">${T("gc_pr")}</text>`:""}`).join("")}
     </svg></div>`; }
 function viewGym(){
   const pl=gymPlan(), rs=pl.routines;
