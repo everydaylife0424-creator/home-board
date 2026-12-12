@@ -39,21 +39,19 @@ tasks_sub:"依急迫程度分類 · 可拖曳換欄",
 | `gymlog/<YYYY-MM>` | 每月健身紀錄：日期、動作、組×次、重量、RPE |
 | `settings/main` | 專案清單、每天自動出現的專案、記帳分類、在網頁上改過的文字 `texts` |
 
-## 後端（Google 日曆不用一直重連）
+## Google 日曆不用一直重連
 
-`functions/` 是放在 Firebase Cloud Functions（asia-east1）的小後端，只做一件事：保管 Google 日曆的 refresh token（存在 Firestore `gcPriv/<uid>`，瀏覽器讀不到），App 需要時再換一張 1 小時的 access token 給它。所以連接一次後，所有裝置都不用再重連。
+網頁只拿得到 1 小時的 Google 日曆通行證。`gas/Code.gs` 是放在 Adam 自己 Google 帳號裡的 Google Apps Script（免費、不用綁卡、不用升級 Firebase）：允許一次之後，它會一直幫 HOME 換新的通行證。它只發給「登入 HOME 的帳號 = Apps Script 擁有者」的人。網址存在 Firestore `users/<uid>/private/gc`，一台裝置貼一次，所有裝置都能用。
 
-- `gcStart`：產生 Google 同意畫面的網址（calendar.events、offline）
-- `gcCallback`：Google 同意後回到這裡，換到 token 存起來
-- `gcToken`：給 App 一張新的 access token；refresh token 失效時回 `{need:true}`
-- `gcDisconnect`：刪除並撤銷 refresh token
+設定一次（約 10 分鐘，電腦上做比較方便）：
 
-用的是 Firebase 登入本來就有的 OAuth 用戶端，ID 和密鑰執行時從 Firebase Auth 設定讀取，repo 裡沒有任何密鑰。後端還沒部署時，App 會退回舊的 1 小時連線方式。
+1. 打開 https://script.google.com ，確認右上角是登入 HOME 的同一個 Google 帳號，按左上「新專案」。
+2. 左上角「未命名的專案」改成 `HOME 日曆橋接`。
+3. 把編輯器裡原本的 `function myFunction() {}` 全部刪掉，貼上 [`gas/Code.gs`](gas/Code.gs) 的全部內容，按 ⌘S 儲存。
+4. 左邊「服務」旁邊的「＋」→ 找到「Google Calendar API」→「新增」。
+5. 上方函式選單選 `setup`，按「執行」→「審查權限」→ 選你的帳號 →（出現「Google 尚未驗證這個應用程式」就按「進階」→「前往 HOME 日曆橋接（不安全）」）→「允許」。下方執行記錄出現「可以讀到日曆…」就成功了。
+6. 右上「部署」→「新增部署作業」→ 齒輪選「網頁應用程式」→「執行身分」選「我」、「誰可以存取」選「所有人」→「部署」。
+7. 複製「網頁應用程式」的網址（`https://script.google.com/macros/s/…/exec`）。
+8. 回到 HOME，左側目錄點「Google 日曆」，把網址貼上，按「儲存並連接」。
 
-部署（Google Cloud Shell）：
-
-```
-git clone https://github.com/everydaylife0424-creator/home-board.git && cd home-board/functions && npm install && cd .. && npx -y firebase-tools@latest deploy --only functions --project home-board-bd604
-```
-
-需要：Firebase 專案是 Blaze 方案；OAuth 用戶端「Web client (auto created by Google Service)」的已授權重新導向 URI 加上 `https://asia-east1-home-board-bd604.cloudfunctions.net/gcCallback`；OAuth 應用程式已「發布」（測試中的 refresh token 7 天就失效）。
+沒設定的話，HOME 照舊用 1 小時的連線（「先用舊方式連接」）。
