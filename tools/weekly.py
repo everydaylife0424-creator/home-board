@@ -125,12 +125,17 @@ def tc_task(c, d):
     if d < start or d > date: return None
     if d == date: return TC_T["exam"]
     if d == date - dt.timedelta(days=1): return TC_T["eve"]
-    if tc_off(c, d): return None
+    mv = (c.get("moves") or {}).get(d.isoformat())
+    if mv: d = dt.date.fromisoformat(mv)
+    elif tc_off(c, d): return None
     first_sat = start + dt.timedelta(days=(5 - start.weekday()) % 7)
     while tc_off(c, first_sat): first_sat += dt.timedelta(days=7)
     if d == first_sat: return TC_T["diag"]
     W = max(1, -(-(date - start).days // 7) - tc_off_n(c, date) // 7); w = (d - start).days // 7 - tc_off_n(c, d) // 7; mock_w = min(4, W // 2) if W >= 6 else 1; base_w = max(1, (W - mock_w + 1) // 2)
     ph = "mock" if w >= W - mock_w else "base" if w < base_w else "strat"
+    pf = c.get("phaseFrom") or {}
+    if pf.get("strat") and pf.get("mock"):
+        ph = "mock" if d.isoformat() >= pf["mock"] else "strat" if d.isoformat() >= pf["strat"] else "base"
     return TC_T[ph][d.weekday()]
 
 def toeic_dump(arg=None):
@@ -190,14 +195,16 @@ def speak_dump(arg=None):
     mon = dt.date.fromisoformat(arg) if arg else monday(dt.datetime.now(TZ).date())
     docs = {x.id: x.to_dict() for x in u.collection("speak").stream()}
     stage = int(c.get("stage") or 1)
-    week = [dict(date=(mon + dt.timedelta(days=i)).isoformat(), hasScript=(mon + dt.timedelta(days=i)).isoformat() in docs) for i in range(5)]
+    # only days inside the plan: from start, up to end (if set), outside settings.speak.off pauses
+    on = lambda d: d >= c["start"] and (not c.get("end") or d <= c["end"]) and not any(o and o["from"] <= d <= o["to"] for o in c.get("off") or [])
+    week = [dict(date=d, hasScript=d in docs) for d in ((mon + dt.timedelta(days=i)).isoformat() for i in range(5)) if on(d)]
     since = (mon - dt.timedelta(days=21)).isoformat()
     past = []
     for d, x in sorted(docs.items()):
         if d < since or d >= mon.isoformat(): continue
         past.append(dict(date=d, mode=x.get("mode"), kind=x.get("kind"), title=x.get("title"), hasFeedback=bool(x.get("fb")),
                          tries=[{k: t.get(k) for k in ("acc", "wpm", "n", "sec", "miss", "said")} for t in (x.get("tries") or [])][-3:]))
-    print(json.dumps(dict(plan=dict(start=c["start"], stage=stage, since=c.get("since")), modeForStage={1: "read", 2: "retell", 3: "answer (job) / talk (conversation)"}[stage],
+    print(json.dumps(dict(plan=dict(start=c["start"], end=c.get("end"), off=c.get("off") or [], stage=stage, since=c.get("since")), modeForStage={1: "read", 2: "retell", 3: "answer (job) / talk (conversation)"}[stage],
                           week=week, past=past, titlesUsed=sorted({x.get("title") for x in docs.values() if x.get("title")})), ensure_ascii=False, indent=1))
 
 def speak_write(path):

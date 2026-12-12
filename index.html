@@ -1631,15 +1631,16 @@ function ppSave(id, fn){ const x=paper(id); if (!x) return; const c=clone(x); fn
    a day's task becomes a real item {tc:date} on that day's card only when it is ticked ---------- */
 function tcCfg(){ const c=settings().toeic; return c && c.date ? c : null; }
 function tcDocs(type){ const ids=new Set(Object.keys(S.toeic)); for (const p of pending.keys()) if (p.startsWith("toeic/")) ids.add(p.slice(6)); return [...ids].map(id=>pending.get("toeic/"+id)||S.toeic[id]).filter(x=>x && x.type===type); }
-/* settings.toeic.off = [{from,to,why}]: paused days (e.g. a competition) get no task; each full 7 paused days shift later phases by one week */
+/* settings.toeic.phaseFrom {strat,mock} (optional) fixes phase start dates; settings.toeic.moves {toDate: fromDate}; settings.toeic.off = [{from,to,why}]: paused days (e.g. a competition) get no task; each full 7 paused days shift later phases by one week */
 function tcOff(c, ds){ return (c.off||[]).find(o=>o && ds>=o.from && ds<=o.to) || null; }
 function tcOffN(c, ds){ let n=0; for (const o of c.off||[]){ if (!o) continue; const a=o.from>c.start?o.from:c.start, b=o.to<addDays(ds,-1)?o.to:addDays(ds,-1); if (b>=a) n+=daysBetween(a,b)+1; } return n; }
 function tcWeeks(c){ return Math.max(1, Math.ceil(daysBetween(c.start, c.date)/7)-Math.floor(tcOffN(c, c.date)/7)); }
-function tcPhase(c, ds){ const W=tcWeeks(c), w=Math.floor(daysBetween(c.start, ds)/7)-Math.floor(tcOffN(c, ds)/7), mockW=W>=6?Math.min(4,Math.floor(W/2)):1, baseW=Math.max(1,Math.floor((W-mockW+1)/2));
+function tcPhase(c, ds){ const pf=c.phaseFrom; if (pf && pf.strat && pf.mock) return ds>=pf.mock ? "mock" : ds>=pf.strat ? "strat" : "base";
+  const W=tcWeeks(c), w=Math.floor(daysBetween(c.start, ds)/7)-Math.floor(tcOffN(c, ds)/7), mockW=W>=6?Math.min(4,Math.floor(W/2)):1, baseW=Math.max(1,Math.floor((W-mockW+1)/2));
   return w>=W-mockW ? "mock" : w<baseW ? "base" : "strat"; }
 function tcTask(ds){ const c=tcCfg(); if (!c || ds<c.start || ds>c.date) return null; const t=T("tc_t");
   if (ds===c.date) return t.exam; if (ds===addDays(c.date,-1)) return t.eve;
-  if (tcOff(c,ds)) return null;
+  const mv=(c.moves||{})[ds]; if (mv) ds=mv; else if (tcOff(c,ds)) return null;  // moves {to: from}: a paused day's task done on another day
   const wd=(parse(ds).getDay()+6)%7, firstSat=(()=>{ let d=c.start; while (parse(d).getDay()!==6 || tcOff(c,d)) d=addDays(d,1); return d; })();
   if (ds===firstSat) return t.diag;
   return t[tcPhase(c,ds)][wd]; }
@@ -1661,7 +1662,9 @@ function tcDoneCount(c, to){ let a=0,b=0; for (let d=c.start; d<=to && d<c.date;
 const SP={rec:null};
 function spCfg(){ const c=settings().speak; return c && c.start ? c : null; }
 function spDoc(ds){ return pending.get("speak/"+ds) || S.speak[ds] || null; }
-function spSrcDate(ds){ const c=spCfg(); if (!c || ds<c.start) return null; const wd=parse(ds).getDay(); if (wd===0) return null;
+/* settings.speak.off = [{from,to,why}] pauses practice; settings.speak.end (optional) is the last practice day */
+function spOff(c, ds){ return (c.off||[]).find(o=>o && ds>=o.from && ds<=o.to) || null; }
+function spSrcDate(ds){ const c=spCfg(); if (!c || ds<c.start || (c.end && ds>c.end) || spOff(c,ds)) return null; const wd=parse(ds).getDay(); if (wd===0) return null;
   if (wd!==6) return spDoc(ds) ? ds : null;
   const mon=addDays(ds,-5); let best=null, bv=2; for (let d=mon; d<ds; d=addDays(d,1)){ const x=spDoc(d); if (!x) continue; const v=spScore(x); if (v<bv){ bv=v; best=d; } } return best; }
 function spScore(x){ const t=(x.tries||[]).filter(r=>r.acc!=null); if (t.length) return Math.max(...t.map(r=>r.acc))/100; return (x.tries||[]).length ? 0.9 : 0; }
@@ -1737,7 +1740,7 @@ function viewSpeak(){ const c=spCfg(), t=today();
   const tr=spAllTries(), wk=tr.filter(r=>r.date>=mondayOf(new Date())), a7=tr.filter(r=>r.acc!=null).slice(0,7), w7=tr.slice(0,7);
   const avg=(arr,k)=>arr.length?Math.round(arr.reduce((s,r)=>s+(+r[k]||0),0)/arr.length):"—";
   const mon=mondayOf(new Date()), week=Array.from({length:7},(_,i)=>addDays(mon,i));
-  const row=ds=>{ const tk=spTask(ds), it=spItem(ds); if (!tk) return `<li class="tc-day rest ${ds===t?"today":""}"><span class="tc-dd">${md(ds)} ${dow(ds)}</span><span class="sub">${parse(ds).getDay()===0?T("sk_rest"):"—"}</span></li>`;
+  const row=ds=>{ const tk=spTask(ds), it=spItem(ds); if (!tk) return `<li class="tc-day rest ${ds===t?"today":""}"><span class="tc-dd">${md(ds)} ${dow(ds)}</span><span class="sub">${parse(ds).getDay()===0?T("sk_rest"):esc((spOff(c,ds)||{}).why||"—")}</span></li>`;
     return `<li class="tc-day ${ds===t?"today":""} ${it&&it.d?"done":ds<t?"miss":""} ${(S.spDay||t)===ds?"sel":""}"><button class="linkish tc-dd" data-act="sk-day" data-date="${ds}">${md(ds)} ${dow(ds)}</button><label><input type="checkbox" data-act="sk-toggle" data-date="${ds}" ${it&&it.d?"checked":""}> <span>${esc(tk)}</span></label></li>`; };
   const can=spCanNext(c);
   return `<section class="block speak">
