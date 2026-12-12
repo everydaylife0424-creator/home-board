@@ -108,14 +108,28 @@ TC_T = dict(
     diag='官方題本整份模考（起點，早上計時 2 小時）＋下午檢討錯題、記下分數', eve='只複習錯題本和單字，早點睡', exam='多益考試 💪')
 WHYS = ["單字", "文法", "沒聽懂", "換句話說沒對到", "時間不夠", "粗心"]
 
+def tc_off(c, d):
+    # settings.toeic.off = [{from,to,why}]: paused days get no task; each full 7 paused days shift later phases by one week
+    return next((o for o in c.get("off") or [] if o and o["from"] <= d.isoformat() <= o["to"]), None)
+
+def tc_off_n(c, d):
+    n, start = 0, dt.date.fromisoformat(c["start"])
+    for o in c.get("off") or []:
+        if not o: continue
+        a, b = max(dt.date.fromisoformat(o["from"]), start), min(dt.date.fromisoformat(o["to"]), d - dt.timedelta(days=1))
+        if b >= a: n += (b - a).days + 1
+    return n
+
 def tc_task(c, d):
     start, date = dt.date.fromisoformat(c["start"]), dt.date.fromisoformat(c["date"])
     if d < start or d > date: return None
     if d == date: return TC_T["exam"]
     if d == date - dt.timedelta(days=1): return TC_T["eve"]
+    if tc_off(c, d): return None
     first_sat = start + dt.timedelta(days=(5 - start.weekday()) % 7)
+    while tc_off(c, first_sat): first_sat += dt.timedelta(days=7)
     if d == first_sat: return TC_T["diag"]
-    W = max(1, -(-(date - start).days // 7)); w = (d - start).days // 7; mock_w = min(4, W // 2) if W >= 6 else 1; base_w = max(1, (W - mock_w + 1) // 2)
+    W = max(1, -(-(date - start).days // 7) - tc_off_n(c, date) // 7); w = (d - start).days // 7 - tc_off_n(c, d) // 7; mock_w = min(4, W // 2) if W >= 6 else 1; base_w = max(1, (W - mock_w + 1) // 2)
     ph = "mock" if w >= W - mock_w else "base" if w < base_w else "strat"
     return TC_T[ph][d.weekday()]
 
@@ -137,7 +151,7 @@ def toeic_dump(arg=None):
     since = (mon - dt.timedelta(days=14)).isoformat()
     recent = [x for x in errs if (x.get("date") or "") >= since]
     count = lambda xs, f: {k: sum(1 for x in xs if f(x) == k) for k in sorted({f(x) for x in xs})}
-    out = dict(plan=dict(date=c["date"], start=c["start"], base=c.get("base"), target=c.get("target")), week=week,
+    out = dict(plan=dict(date=c["date"], start=c["start"], base=c.get("base"), target=c.get("target"), off=c.get("off") or []), week=week,
                errors=dict(total=len(errs), last14ByPart=count(recent, lambda x: f"Part {x.get('part')}"), last14ByWhy=count(recent, lambda x: WHYS[int(x.get("why") or 0)]),
                            recent=[dict(date=x.get("date"), part=x.get("part"), why=WHYS[int(x.get("why") or 0)], note=x.get("note")) for x in errs[-25:]]),
                mocks=sorted([dict(date=x.get("date"), L=x.get("L"), R=x.get("R")) for x in docs if x.get("type") == "mock"], key=lambda x: x["date"]),

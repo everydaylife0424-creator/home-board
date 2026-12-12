@@ -1631,12 +1631,16 @@ function ppSave(id, fn){ const x=paper(id); if (!x) return; const c=clone(x); fn
    a day's task becomes a real item {tc:date} on that day's card only when it is ticked ---------- */
 function tcCfg(){ const c=settings().toeic; return c && c.date ? c : null; }
 function tcDocs(type){ const ids=new Set(Object.keys(S.toeic)); for (const p of pending.keys()) if (p.startsWith("toeic/")) ids.add(p.slice(6)); return [...ids].map(id=>pending.get("toeic/"+id)||S.toeic[id]).filter(x=>x && x.type===type); }
-function tcWeeks(c){ return Math.max(1, Math.ceil(daysBetween(c.start, c.date)/7)); }
-function tcPhase(c, ds){ const W=tcWeeks(c), w=Math.floor(daysBetween(c.start, ds)/7), mockW=W>=6?Math.min(4,Math.floor(W/2)):1, baseW=Math.max(1,Math.floor((W-mockW+1)/2));
+/* settings.toeic.off = [{from,to,why}]: paused days (e.g. a competition) get no task; each full 7 paused days shift later phases by one week */
+function tcOff(c, ds){ return (c.off||[]).find(o=>o && ds>=o.from && ds<=o.to) || null; }
+function tcOffN(c, ds){ let n=0; for (const o of c.off||[]){ if (!o) continue; const a=o.from>c.start?o.from:c.start, b=o.to<addDays(ds,-1)?o.to:addDays(ds,-1); if (b>=a) n+=daysBetween(a,b)+1; } return n; }
+function tcWeeks(c){ return Math.max(1, Math.ceil(daysBetween(c.start, c.date)/7)-Math.floor(tcOffN(c, c.date)/7)); }
+function tcPhase(c, ds){ const W=tcWeeks(c), w=Math.floor(daysBetween(c.start, ds)/7)-Math.floor(tcOffN(c, ds)/7), mockW=W>=6?Math.min(4,Math.floor(W/2)):1, baseW=Math.max(1,Math.floor((W-mockW+1)/2));
   return w>=W-mockW ? "mock" : w<baseW ? "base" : "strat"; }
 function tcTask(ds){ const c=tcCfg(); if (!c || ds<c.start || ds>c.date) return null; const t=T("tc_t");
   if (ds===c.date) return t.exam; if (ds===addDays(c.date,-1)) return t.eve;
-  const wd=(parse(ds).getDay()+6)%7, firstSat=(()=>{ let d=c.start; while (parse(d).getDay()!==6) d=addDays(d,1); return d; })();
+  if (tcOff(c,ds)) return null;
+  const wd=(parse(ds).getDay()+6)%7, firstSat=(()=>{ let d=c.start; while (parse(d).getDay()!==6 || tcOff(c,d)) d=addDays(d,1); return d; })();
   if (ds===firstSat) return t.diag;
   return t[tcPhase(c,ds)][wd]; }
 function tcItem(ds){ return (day(ds).items||[]).find(i=>i.tc); }
@@ -1873,12 +1877,12 @@ function viewToeic(){
       <label>${T("tc_reg_from")}<input type="date" id="tc-reg-from" value="${esc(o.regFrom||"")}"></label><label>${T("tc_reg_to")}<input type="date" id="tc-reg-to" value="${esc(o.regTo||"")}"></label>
       <button class="primary" type="submit">${c?T("tc_save"):T("tc_make")}</button>${c?`<button class="ghost" type="button" data-act="tc-edit-cancel">${T("tc_cancel")}</button>`:""}</form></div></section>`; }
   const left=daysBetween(t,c.date), mocks=tcDocs("mock").sort((a,b)=>a.date<b.date?-1:1), best=mocks.reduce((m,x)=>Math.max(m,(+x.L||0)+(+x.R||0)),0);
-  const todayIt=tcItem(t), [da,db0]=tcDoneCount(c, t), db=db0-(tcTask(t)&&!(todayIt&&todayIt.d)?1:0), W=tcWeeks(c), wk=Math.floor(daysBetween(c.start,t)/7)+1;
+  const todayIt=tcItem(t), [da,db0]=tcDoneCount(c, t), db=db0-(tcTask(t)&&!(todayIt&&todayIt.d)?1:0), W=Math.max(1,Math.ceil(daysBetween(c.start,c.date)/7)), wk=Math.floor(daysBetween(c.start,t)/7)+1;
   const mon=mondayOf(parse(t)), week=Array.from({length:7},(_,i)=>addDays(mon,i));
-  const wkRow=ds=>{ const tk=tcTask(ds), it=tcItem(ds), past=ds<t; if (!tk) return `<li class="tc-day rest ${ds===t?"today":""}"><span class="tc-dd">${md(ds)} ${dow(ds)}</span><span class="sub">${ds<c.start||ds>c.date?"":T("tc_rest")}</span></li>`;
+  const wkRow=ds=>{ const tk=tcTask(ds), it=tcItem(ds), past=ds<t; if (!tk) return `<li class="tc-day rest ${ds===t?"today":""}"><span class="tc-dd">${md(ds)} ${dow(ds)}</span><span class="sub">${ds<c.start||ds>c.date?"":esc((tcOff(c,ds)||{}).why||T("tc_rest"))}</span></li>`;
     return `<li class="tc-day ${ds===t?"today":""} ${it&&it.d?"done":past?"miss":""} ${(S.tcDay||t)===ds?"sel":""}"><button class="linkish tc-dd" data-act="tc-day" data-date="${ds}">${md(ds)} ${dow(ds)}</button><label><input type="checkbox" data-act="tc-toggle" data-date="${ds}" ${it&&it.d?"checked":""}> <span>${esc(tk)}</span></label></li>`; };
   const weeks=Array.from({length:W},(_,i)=>{ const a=addDays(c.start,i*7), b=addDays(a,6)<c.date?addDays(a,6):c.date; let n=0,k=0; for (let d=a; d<=b; d=addDays(d,1)){ if (tcTask(d)){ n++; const it=tcItem(d); if (it&&it.d) k++; } }
-    return `<li class="${i+1===wk?"cur":""}"><b>${T("tc_wk",i+1,W)}</b><span class="sub">${md(a)}–${md(b)}</span><span class="tc-ph ${tcPhase(c,a)}">${T("tc_ph_"+tcPhase(c,a))}</span><span class="tc-wn">${k}/${n}</span></li>`; }).join("");
+    return `<li class="${i+1===wk?"cur":""}"><b>${T("tc_wk",i+1,W)}</b><span class="sub">${md(a)}–${md(b)}</span>${n?`<span class="tc-ph ${tcPhase(c,a)}">${T("tc_ph_"+tcPhase(c,a))}</span>`:`<span class="sub">${esc((tcOff(c,a)||tcOff(c,b)||{}).why||T("tc_rest"))}</span>`}<span class="tc-wn">${k}/${n}</span></li>`; }).join("");
   // mock curve
   const curve=(()=>{ if (mocks.length<2) return `<p class="empty mini">${T("tc_mock_need")}</p>`;
     const Wd=520,H=160,L0=40,R0=12,Tp=14,B=24, tot=mocks.map(m=>(+m.L||0)+(+m.R||0)), mn=Math.min(...tot, c.base||990)-20, mx=Math.max(...tot, c.target)+20;
