@@ -9,7 +9,15 @@ const FIREBASE_API_KEY = "AIzaSyCXDKyIVgIHCKCcdGbLQQvcvtdFBQcaKVE"; // HOME 的 
 /* 第一次：選這個函式按「執行」，Google 會問你要不要允許，按允許。 */
 function setup() {
   const cal = Calendar.Calendars.get("primary");
+  Calendar.Events.list("primary", { maxResults: 1 });
   Logger.log("可以讀到日曆「" + cal.summary + "」，接著按右上角「部署」→「新增部署作業」。");
+}
+
+/* 不會被執行：只是讓 Apps Script 知道 HOME 需要「新增、修改、刪除日曆活動」的權限。 */
+function needsEventWriteAccess_() {
+  Calendar.Events.insert({}, "primary");
+  Calendar.Events.patch({}, "primary", "x");
+  Calendar.Events.remove("primary", "x");
 }
 
 function doPost(e) {
