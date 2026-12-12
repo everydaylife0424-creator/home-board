@@ -6,18 +6,13 @@
    設定：見 https://github.com/everydaylife0424-creator/home-board#google-日曆不用一直重連 */
 const FIREBASE_API_KEY = "AIzaSyCXDKyIVgIHCKCcdGbLQQvcvtdFBQcaKVE"; // HOME 的 Firebase 網頁金鑰（公開的，不是密碼）
 
-/* 第一次：選這個函式按「執行」，Google 會問你要不要允許，按允許。 */
+/* 第一次：選這個函式按「執行」，Google 會問你要不要允許，勾「全選」再按「繼續」。
+   要問哪些權限寫在 appsscript.json（oauthScopes），一定要一起貼上。 */
 function setup() {
-  const cal = Calendar.Calendars.get("primary");
-  Calendar.Events.list("primary", { maxResults: 1 });
-  Logger.log("可以讀到日曆「" + cal.summary + "」，接著按右上角「部署」→「新增部署作業」。");
-}
-
-/* 不會被執行：只是讓 Apps Script 知道 HOME 需要「新增、修改、刪除日曆活動」的權限。 */
-function needsEventWriteAccess_() {
-  Calendar.Events.insert({}, "primary");
-  Calendar.Events.patch({}, "primary", "x");
-  Calendar.Events.remove("primary", "x");
+  const r = Calendar.Events.list("primary", { maxResults: 1 });
+  const info = JSON.parse(UrlFetchApp.fetch("https://oauth2.googleapis.com/tokeninfo?access_token=" + ScriptApp.getOAuthToken()).getContentText());
+  if (String(info.scope).indexOf("auth/calendar.events") < 0) throw new Error("還沒有「日曆活動」權限：確認 appsscript.json 已貼上，再執行一次 setup。");
+  Logger.log("成功：可以讀寫日曆（" + (r.summary || "primary") + "）。接著按右上角「部署」→「新增部署作業」。");
 }
 
 function doPost(e) {
