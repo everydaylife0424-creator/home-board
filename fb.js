@@ -3,6 +3,7 @@
    that object, backed by Firestore under users/<uid>/..., once Adam has signed in. */
 import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
 import { getAuth, GoogleAuthProvider, onAuthStateChanged, signInWithPopup, signInWithRedirect, getRedirectResult, signOut, reauthenticateWithPopup, reauthenticateWithRedirect } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
+import { getFunctions, httpsCallable } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-functions.js";
 import { initializeFirestore, persistentLocalCache, persistentMultipleTabManager, collection, doc, onSnapshot, setDoc, deleteDoc, getDoc, writeBatch } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
 
 const firebaseConfig = {
@@ -16,6 +17,8 @@ const firebaseConfig = {
 
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
+const fns = getFunctions(app, "asia-east1");
+const fn = name => httpsCallable(fns, name, { timeout: 20000 });
 let fs;
 try { fs = initializeFirestore(app, { ignoreUndefinedProperties: true, localCache: persistentLocalCache({ tabManager: persistentMultipleTabManager() }) }); }
 catch (e) { fs = initializeFirestore(app, { ignoreUndefinedProperties: true }); }
@@ -124,16 +127,37 @@ getRedirectResult(auth).then(r => { const c = r && GoogleAuthProvider.credential
 
 /* ---------- Google Calendar ----------
    index.html talks to Google Calendar through window.claude.use("mcp") (callTool / watchTool / invalidate),
-   the same shape it used inside claude.ai. Here that object calls the Calendar REST API with an OAuth token
-   from Google sign-in (scope calendar.events). Google hands browser apps a token that lasts about an hour,
-   so after it expires the page shows a "connect" button again; one tap renews it. */
+   the same shape it used inside claude.ai. Here that object calls the Calendar REST API with an OAuth token.
+   A browser only ever gets one-hour tokens, so the long-lived refresh token is kept by the backend
+   (functions/index.js): gcToken hands out a fresh token whenever the cached one runs out, on every device.
+   Until the backend is deployed, connecting falls back to the old one-hour token from Google sign-in. */
 const GC_SCOPE = "https://www.googleapis.com/auth/calendar.events";
 const GC_API = "https://www.googleapis.com/calendar/v3";
-function gcSaveTok(t) { try { localStorage.setItem("home.gcTok", JSON.stringify({ t, exp: Date.now() + 55 * 60e3 })); localStorage.setItem("home.gcEver", "1"); } catch (_) {} gcKick(); }
-function gcTok() { try { const o = JSON.parse(localStorage.getItem("home.gcTok") || "null"); return o && o.exp > Date.now() ? o.t : null; } catch (_) { return null; } }
-function gcDropTok() { try { localStorage.removeItem("home.gcTok"); } catch (_) {} }
+const GC_SRV = "home.gcSrv"; // "1": the backend holds a refresh token for this account
+const lsGet = k => { try { return localStorage.getItem(k); } catch (_) { return null; } };
+const lsSet = (k, v) => { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch (_) {} };
+function gcStore(t, exp) { lsSet("home.gcTok", JSON.stringify({ t, exp: exp ? exp - 60e3 : Date.now() + 55 * 60e3 })); lsSet("home.gcEver", "1"); }
+function gcSaveTok(t) { gcStore(t); gcKick(); }
+function gcTok() { try { const o = JSON.parse(lsGet("home.gcTok") || "null"); return o && o.exp > Date.now() ? o.t : null; } catch (_) { return null; } }
+function gcDropTok() { lsSet("home.gcTok", null); }
 const gcErr = code => Object.assign(new Error(code), { code });
-async function gcConnect() {
+// ask the backend for a fresh token; one request at a time, and wait a while after a failure (e.g. not deployed yet)
+let gcRefP = null, gcRefWait = 0;
+function gcRefresh(force) {
+  if (gcRefP) return gcRefP;
+  if (!auth.currentUser || (!force && Date.now() < gcRefWait)) return Promise.resolve(null);
+  gcRefP = (async () => {
+    try {
+      const r = (await fn("gcToken")({})).data || {};
+      if (r.token) { gcStore(r.token, r.exp); lsSet(GC_SRV, "1"); return r.token; }
+      lsSet(GC_SRV, null); return null;
+    } catch (e) { console.warn("[HOME] gcToken", e && e.code); gcRefWait = Date.now() + 10 * 60e3; return null; }
+    finally { setTimeout(() => { gcRefP = null; }, 0); }
+  })();
+  return gcRefP;
+}
+// old way: a one-hour token straight from Google sign-in (used only if the backend isn't there)
+async function gcConnectOld() {
   const u = auth.currentUser; if (!u) throw gcErr("needs_reauth");
   const p = new GoogleAuthProvider(); p.addScope(GC_SCOPE); p.setCustomParameters({ login_hint: u.email || "" });
   try { const r = await reauthenticateWithPopup(u, p); const c = GoogleAuthProvider.credentialFromResult(r); if (!c || !c.accessToken) throw gcErr("fail"); gcSaveTok(c.accessToken); }
@@ -142,10 +166,28 @@ async function gcConnect() {
     throw e && e.code && e.code.startsWith("auth/popup-closed") ? gcErr("approval_required") : e;
   }
 }
-async function gcFetch(path, opt = {}) {
-  const t = gcTok(); if (!t) throw gcErr("approval_required");
+// new way: Google's consent page in a small window; the backend keeps the key, then we fetch a token from it
+async function gcConnect() {
+  const u = auth.currentUser; if (!u) throw gcErr("needs_reauth");
+  const w = window.open("", "homeGc", "popup,width=520,height=700");
+  let url;
+  try { url = (await fn("gcStart")({ mode: w ? "popup" : "page" })).data.url; }
+  catch (e) { console.warn("[HOME] gcStart", e && e.code); try { w && w.close(); } catch (_) {} return gcConnectOld(); }
+  if (!w) { location.href = url; return new Promise(() => {}); } // comes back to HOME with ?gc=ok
+  w.location.href = url;
+  // the consent page can't tell us when it's done (Google cuts the link to the opener), so ask the backend
+  const until = Date.now() + 4 * 60e3;
+  return new Promise((ok, no) => {
+    let iv;
+    const check = async () => { const t = await gcRefresh(true); if (t) { done(); gcKick(); ok(); } else if (Date.now() > until) { done(); no(gcErr("approval_required")); } };
+    const done = () => { clearInterval(iv); window.removeEventListener("focus", check); };
+    iv = setInterval(check, 3000); window.addEventListener("focus", check);
+  });
+}
+async function gcFetch(path, opt = {}, again) {
+  const t = gcTok() || await gcRefresh(); if (!t) throw gcErr("approval_required");
   const r = await fetch(GC_API + path, { ...opt, headers: { Authorization: "Bearer " + t, "Content-Type": "application/json", ...(opt.headers || {}) } });
-  if (r.status === 401) { gcDropTok(); throw gcErr("approval_required"); }
+  if (r.status === 401) { gcDropTok(); if (!again && lsGet(GC_SRV) === "1") return gcFetch(path, opt, true); throw gcErr("approval_required"); }
   if (r.status === 204) return {};
   if (r.status === 404 || r.status === 410) throw gcErr("gone");
   if (r.status === 409) throw gcErr("exists");
@@ -173,10 +215,11 @@ const TOOLS = {
 };
 const watchers = new Set();
 function gcKick(tool) { watchers.forEach(w => (!tool || w.tool === tool) && w.run()); }
-window.addEventListener("focus", () => gcTok() && gcKick());
+window.addEventListener("focus", () => (gcTok() || lsGet(GC_SRV) === "1") && gcKick());
 const gcMcpObj = {
   connect: gcConnect,
-  ready: () => !!gcTok(),
+  ready: () => !!gcTok() || lsGet(GC_SRV) === "1",
+  disconnect: async () => { try { await fn("gcDisconnect")({}); } catch (_) {} lsSet(GC_SRV, null); gcDropTok(); },
   everConnected: () => { try { return localStorage.getItem("home.gcEver") === "1"; } catch (_) { return false; } },
   async callTool(_server, name, input) { const f = TOOLS[name]; if (!f) throw gcErr("not_in_manifest"); return { payload: await f(input || {}) }; },
   watchTool(_server, name, input, cb, opt = {}) {
@@ -205,4 +248,7 @@ onAuthStateChanged(auth, async user => {
   window.claude = { use: async n => (n === "db" ? db : n === "mcp" ? gcMcpObj : null) };
   window.HOME_ACCOUNT = { email: user.email, signOut: () => signOut(auth) };
   window.HOME_RESOLVE && window.HOME_RESOLVE();
+  // back from Google's consent page (?gc=ok), or another device connected: pick up a token from the backend
+  if (/[?&]gc=ok/.test(location.search)) history.replaceState(null, "", location.pathname + location.hash);
+  if (!gcTok()) gcRefresh(true).then(t => t && gcKick());
 });

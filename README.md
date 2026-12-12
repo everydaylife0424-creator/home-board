@@ -38,3 +38,22 @@ tasks_sub:"依急迫程度分類 · 可拖曳換欄",
 | `gym/plan` | 健身課表：課表 → 分組 → 動作（目標、備註） |
 | `gymlog/<YYYY-MM>` | 每月健身紀錄：日期、動作、組×次、重量、RPE |
 | `settings/main` | 專案清單、每天自動出現的專案、記帳分類、在網頁上改過的文字 `texts` |
+
+## 後端（Google 日曆不用一直重連）
+
+`functions/` 是放在 Firebase Cloud Functions（asia-east1）的小後端，只做一件事：保管 Google 日曆的 refresh token（存在 Firestore `gcPriv/<uid>`，瀏覽器讀不到），App 需要時再換一張 1 小時的 access token 給它。所以連接一次後，所有裝置都不用再重連。
+
+- `gcStart`：產生 Google 同意畫面的網址（calendar.events、offline）
+- `gcCallback`：Google 同意後回到這裡，換到 token 存起來
+- `gcToken`：給 App 一張新的 access token；refresh token 失效時回 `{need:true}`
+- `gcDisconnect`：刪除並撤銷 refresh token
+
+用的是 Firebase 登入本來就有的 OAuth 用戶端，ID 和密鑰執行時從 Firebase Auth 設定讀取，repo 裡沒有任何密鑰。後端還沒部署時，App 會退回舊的 1 小時連線方式。
+
+部署（Google Cloud Shell）：
+
+```
+git clone https://github.com/everydaylife0424-creator/home-board.git && cd home-board/functions && npm install && cd .. && npx -y firebase-tools@latest deploy --only functions --project home-board-bd604
+```
+
+需要：Firebase 專案是 Blaze 方案；OAuth 用戶端「Web client (auto created by Google Service)」的已授權重新導向 URI 加上 `https://asia-east1-home-board-bd604.cloudfunctions.net/gcCallback`；OAuth 應用程式已「發布」（測試中的 refresh token 7 天就失效）。
