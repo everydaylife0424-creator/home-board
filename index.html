@@ -1362,7 +1362,7 @@ function renderSide(){
     <button class="navb" data-act="lang">${svg("lang")}<span class="lbl">${L("lang_btn")}</span></button>
     <button class="navb" data-act="theme">${svg("theme")}<span class="lbl">${L("theme_btn")}</span><span class="val lbl">${themeName}</span></button>
     <button class="navb" data-act="style">${svg("style")}<span class="lbl">${L("style_btn")}</span><span class="val lbl">${T("style_"+S.style)}</span></button>
-    ${G.mcp?`<button class="navb" data-act="gc-allow" ${G.busy?"disabled":""}>${svg("cal")}<span class="lbl">${T("gc_title")}</span><span class="val lbl">${G.mcp.ready&&G.mcp.ready()&&!G.err?T("gc_rail_on"):T("gc_rail_off")}</span></button>`:""}
+    ${G.mcp===undefined&&window.claude&&window.claude.use?(gcMcp().then(m=>{ if(m) render(); }),""):""}${G.mcp?`<button class="navb" data-act="gc-allow" ${G.busy?"disabled":""}>${svg("cal")}<span class="lbl">${T("gc_title")}</span><span class="val lbl">${G.mcp.ready&&G.mcp.ready()&&!G.err?T("gc_rail_on"):T("gc_rail_off")}</span></button>`:""}
     <button class="navb" data-act="toggle-settings" aria-pressed="${S.showSettings}">${svg("gear")}<span class="lbl">${L("proj_settings")}</span></button>
     <button class="navb" data-act="edit" aria-pressed="${S.edit}" ${S.edit?'aria-current="page"':""}>${svg("pen")}<span class="lbl">${T("edit_btn")}</span>${S.edit?`<span class="val lbl">${T("edit_on")}</span>`:""}</button>
     ${window.HOME_ACCOUNT?`<button class="navb" data-act="signout" title="${esc(window.HOME_ACCOUNT.email||"")}">${svg("out")}<span class="lbl">${T("signout")}</span><span class="val lbl">${esc((window.HOME_ACCOUNT.email||"").split("@")[0])}</span></button>`:""}`;
