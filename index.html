@@ -727,8 +727,7 @@ input[type=checkbox]:checked{animation:tick .22s cubic-bezier(.3,.7,.4,1)}
 .item.done .t{transition:color .2s}
 
 /* deadlines card + timeline row */
-.today-row{display:grid;grid-template-columns:minmax(300px,1fr) 2fr;gap:16px;align-items:start}
-@media (max-width:1000px){.today-row{grid-template-columns:1fr}}
+.today-row{display:grid;grid-template-columns:1fr;gap:16px;align-items:start}
 .cd-card h2,.tl-card h2{font-size:17px}
 .cd-add{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:4px 0 2px}.cd-add input[type=text]{flex:1 1 100%;min-width:0}.cd-add input{font:inherit;font-size:14px;border:1px solid var(--line);border-radius:6px;padding:6px 8px;background:var(--surface);color:var(--fg)}
 @media (pointer:coarse){.cd-add input{font-size:16px}}
