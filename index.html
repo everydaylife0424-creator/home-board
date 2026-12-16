@@ -398,21 +398,7 @@ td.up{color:var(--good);font-family:var(--f-mono);text-align:right;white-space:n
 .gcell.drop{outline:2px dashed var(--accent);outline-offset:-2px}
 .cell.gcell.inprog{box-shadow:inset 0 -3px 0 var(--accent-soft)}
 .cell .wk-n{font-style:normal;font-size:10.5px;color:var(--accent);font-weight:600}
-.focus-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px}
-.top3 .sec-h,.inbox .sec-h{margin-bottom:8px}
-.top-list{list-style:none;margin:0;padding:0;counter-reset:top}
-.top-list .item{counter-increment:top}
-.top-list .item::before{content:counter(top);font-family:var(--f-mono);font-weight:600;color:var(--accent);width:16px;text-align:center}
-.top-list .src,.ib-list .src{font-size:12px;color:var(--muted);white-space:nowrap}
-.top-done{margin:8px 0 0;color:var(--good)}
-.icon-btn.pin.on{color:var(--warn);opacity:1}
-.ib-list .ib-acts{display:flex;gap:4px;align-items:center;opacity:.35}.ib-list .item:hover .ib-acts,.ib-list .item:focus-within .ib-acts{opacity:1}
 @media (hover:none){.ib-list .ib-acts{opacity:1}}
-#qc{position:fixed;inset:0;z-index:60;background:var(--shade);display:flex;justify-content:center;align-items:flex-start;padding:18vh 16px 0}
-#qc[hidden]{display:none}
-.qc-box{width:min(520px,100%);background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px 16px;box-shadow:0 16px 40px var(--shade);display:flex;flex-direction:column;gap:8px}
-.qc-box b{font-size:13px;color:var(--muted);font-weight:500}
-.qc-box input{font-size:17px;border:0;border-bottom:1px solid var(--line);padding:8px 2px;background:transparent;color:var(--fg);outline:none}
 .dlg-back{position:fixed;inset:0;z-index:50;background:var(--shade)}
 .dlg{position:fixed;z-index:51;left:50%;top:50%;transform:translate(-50%,-50%);width:min(440px,calc(100vw - 32px));max-height:86vh;overflow:auto;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px;box-shadow:0 16px 40px var(--shade)}
 .dlg h3{margin:0 0 4px;font-size:17px}.dlg .fl{display:flex;flex-direction:column;gap:4px;margin:12px 0;font-size:13px;color:var(--muted)}
@@ -906,8 +892,8 @@ const I18N = {
     gc_curve:"訓練量變化", gc_pr:"破紀錄", gc_reps:"下", gc_sum_r:(a,b,c,n)=>`自重動作看總次數（組數×次數）起點 ${a} → 最新 ${b}（${c}）・破紀錄 ${n} 次`, gc_sum:(a,b,c,n)=>`訓練量（組數×次數×重量）起點 ${a} → 最新 ${b}（${c}）・破紀錄 ${n} 次`, gc_need:"記錄兩次以上就會畫出曲線。",
     nav_home:"待辦", nav_review:"每週回顧", nav_money:"記帳",
     grp_pages:"頁面", grp_sections:"本頁段落", grp_switch:"切換",
-    sec_overview:"總覽", top_title:"今日三件事", top_sub:"先做完這三件，其他的晚點再說", top_empty:"在下面的待辦或任務板按 ☆，挑出今天最重要的三件。", top_full:"今天已經挑滿三件了，先取消一件再加", top_pin:"加到今日三件事", top_unpin:"從今日三件事移除", top_done:"三件都完成了 🎉",
-    ib_title:"想法收集箱", ib_sub:"先記下來，晚點再分類", ib_ph:"想到什麼就打，按 Enter", ib_empty:"目前沒有想法。隨時按 N 或左側「收集想法」都能快速記下。", ib_today:"→ 今天", ib_board:"→ 任務板", ib_today_t:"放進今天的待辦", ib_board_t:"放進任務板第一欄", ib_btn:"收集想法", ib_saved:"已收進想法收集箱", ib_moved:"已移過去",
+    sec_overview:"總覽",
+   
     sp_btn:"倒推拆解", sp_title:t=>`拆解「${t}」`, sp_steps:"步驟（一行一個）", sp_default:"找資料、規劃\n初稿\n修改\n最後檢查", sp_start:"從哪天開始", sp_due:d=>`截止日 ${d}，最後一步會排在前一天`, sp_preview:"會排成：", sp_go:"排進每日清單", sp_cancel:"取消", sp_done:n=>`已排進 ${n} 天的每日清單`, sp_need_due:"這個任務還沒有截止日",
     wk_title:"每週回顧", wk_range:(a,b)=>`${a} ~ ${b}`, wk_done:"完成", wk_rate:"完成率", wk_gym:"健身", wk_mood:"平均心情", wk_days:n=>`${n} 天`, wk_items:n=>`${n} 件`, wk_stuck:"一直被延後的", wk_stuck_age:n=>`拖了 ${n} 天`, wk_none_stuck:"沒有拖延的事項 👍", wk_reviews:"這週的檢討重點", wk_no_review:"這週還沒有寫每日檢討", wk_note:"本週心得與下週調整", wk_note_ph:"這週學到什麼？下週要改什麼？", wk_ready:"本週回顧已經整理好了 →", rc_last:"上週整理", rc_this:"這週整理", rc_acts:"參加的活動與行程", rc_no_acts:"這週沒有標記活動。在月曆的日期上按右鍵，可以加 ★ 重大事件或 ◆ 整天行程。", rc_done:"完成的作業與事項", rc_no_done:"這週沒有完成紀錄", rc_gym:"健身", rc_no_gym:"這週沒有健身紀錄", rc_gym_sum:(d,n)=>`練了 ${d} 天，共 ${n} 個動作`, rc_money:"花費", rc_no_money:"這週沒有支出紀錄", rc_money_sum:(a,n)=>`共 ${a}，${n} 筆`, tip_title:"給下週的建議", tip_title2:"自動檢查", ai_title:"Claude 給這週的建議", wk_this_sub:"本週進度", ai_at:d=>`${d} 整理`, tip_how:"根據這週的待辦、月曆標記、健身和記帳紀錄自動整理，資料只在 HOME 裡計算。", tip_over:(d,n,k,l)=>`${d}排了 ${n} 件只完成 ${k} 件，排得太滿了。下週同一天少排一點，留些彈性時間${l?`，可以把幾件挪到比較空的${l}`:""}。`, tip_uneven:(d,n,l,m)=>`${d}排了 ${n} 件，${l}只有 ${m} 件，工作量不太平均。下週試著把事情分散一些。`, tip_busy:(d,t,nd,r)=>`${d}整天在「${t}」，隔天${nd}的完成率只有 ${r}%。整天活動的隔天少排一點，當作緩衝。`, tip_stuck:(t,n)=>`${t}在 ${n} 天的清單上都沒做完，可能太大或不夠具體。用任務板的 ✂ 倒推拆解成小步驟。`, tip_overdue:(t,d)=>`${t}的截止日 ${d} 已經過了還沒完成，下週一開始先處理，或重新訂一個實際的日期。`, tip_gym:(a,p,m)=>`健身練了 ${a} 天，計劃是 ${p} 天，${m}沒練到。看看那幾天是不是太忙，可以把課表拖到比較空的日子。`, tip_mood:(d,n)=>`心情最低的${d}也是事情最多的一天（${n} 件）。下週避免把重的事全疊在同一天。`, tip_deadline:(t,d)=>`下週 ${d} 有截止日${t}，建議現在就倒推排進每日清單，不要留到最後兩天。`, tip_spend:(a,p)=>`這週花了 ${a}，比前一週多 ${p}%。看看是哪一類多了。`, tip_review:n=>`這週只寫了 ${n} 天每日檢討。每天花兩分鐘寫，週末的整理會更準。`, tip_good:r=>`這週完成率 ${r}%，節奏不錯，下週照這個安排就好。`, tip_empty:"這週的紀錄還不多，多記幾天之後就會出現具體建議。", wk_this:"本週", sec_tasks:"Tasks", sec_week:"每日清單", sec_cal:"完成月曆",
     lang_btn:"切換成 English", theme_btn:"主題", style_btn:"風格", style_default:"預設", style_atelier:"Atelier 紙感", theme_system:"跟隨系統", theme_light:"淺色", theme_dark:"深色",
@@ -1040,8 +1026,8 @@ const I18N = {
     gc_curve:"Volume over time", gc_pr:"PR", gc_reps:"reps", gc_sum_r:(a,b,c,n)=>`Bodyweight, so total reps (sets × reps) start ${a} → latest ${b} (${c}) · ${n} PRs`, gc_sum:(a,b,c,n)=>`Volume (sets × reps × weight) start ${a} → latest ${b} (${c}) · ${n} PRs`, gc_need:"Log it twice and a curve appears.",
     nav_home:"To-dos", nav_review:"Weekly review", nav_money:"Expenses",
     grp_pages:"PAGES", grp_sections:"ON THIS PAGE", grp_switch:"SWITCHES",
-    sec_overview:"Overview", top_title:"Today's top 3", top_sub:"Finish these first, everything else can wait", top_empty:"Tap ☆ on a to-do or task below to pick today's three most important things.", top_full:"Already three picked today. Remove one first", top_pin:"Add to today's top 3", top_unpin:"Remove from today's top 3", top_done:"All three done 🎉",
-    ib_title:"Idea inbox", ib_sub:"Capture now, sort later", ib_ph:"Type anything, press Enter", ib_empty:"No ideas yet. Press N or use “Capture idea” in the sidebar any time.", ib_today:"→ Today", ib_board:"→ Board", ib_today_t:"Move to today's to-dos", ib_board_t:"Move to the first board column", ib_btn:"Capture idea", ib_saved:"Saved to the idea inbox", ib_moved:"Moved",
+    sec_overview:"Overview",
+   
     sp_btn:"Plan backwards", sp_title:t=>`Break down “${t}”`, sp_steps:"Steps (one per line)", sp_default:"Research & plan\nFirst draft\nRevise\nFinal check", sp_start:"Start on", sp_due:d=>`Due ${d}. The last step lands the day before.`, sp_preview:"Schedule:", sp_go:"Add to daily lists", sp_cancel:"Cancel", sp_done:n=>`Added across ${n} days`, sp_need_due:"This task has no due date yet",
     wk_title:"Weekly review", wk_range:(a,b)=>`${a} – ${b}`, wk_done:"Done", wk_rate:"Completion", wk_gym:"Gym", wk_mood:"Avg mood", wk_days:n=>`${n} days`, wk_items:n=>`${n}`, wk_stuck:"Kept getting pushed back", wk_stuck_age:n=>`${n} days`, wk_none_stuck:"Nothing pushed back 👍", wk_reviews:"Review highlights", wk_no_review:"No daily reviews this week yet", wk_note:"Notes for this week & changes for next", wk_note_ph:"What did you learn? What will you change?", wk_ready:"This week's review is ready →", rc_last:"Last week in review", rc_this:"Week in review", rc_acts:"Events attended", rc_no_acts:"No events marked this week. Right-click a date on the calendar to add a ★ key event or ◆ all-day plan.", rc_done:"Assignments & tasks finished", rc_no_done:"Nothing finished this week", rc_gym:"Workouts", rc_no_gym:"No workouts logged this week", rc_gym_sum:(d,n)=>`${d} training days, ${n} exercises`, rc_money:"Spending", rc_no_money:"No spending logged this week", rc_money_sum:(a,n)=>`${a} total, ${n} entries`, tip_title:"Suggestions for next week", tip_title2:"Automatic checks", ai_title:"Claude's suggestions for this week", wk_this_sub:"This week so far", ai_at:d=>`written ${d}`, tip_how:"Built from this week's lists, calendar marks, workouts and spending. Everything is worked out inside HOME.", tip_over:(d,n,k,l)=>`${d} had ${n} items and only ${k} got done, which is too packed. Plan less that day next week and leave some slack${l?`; move a few to ${l}, which was lighter`:""}.`, tip_uneven:(d,n,l,m)=>`${d} had ${n} items while ${l} had ${m}. Spread things out more evenly next week.`, tip_busy:(d,t,nd,r)=>`${d} was taken up by “${t}”, and ${nd} only reached ${r}%. Keep the day after an all-day event light, as a buffer.`, tip_stuck:(t,n)=>`${t} sat unfinished on ${n} days' lists. It may be too big or vague: split it into steps with ✂ on the task board.`, tip_overdue:(t,d)=>`${t} was due ${d} and isn't done. Do it first thing next week, or set a realistic new date.`, tip_gym:(a,p,m)=>`You trained ${a} of ${p} planned days and missed ${m}. If those days were too busy, drag the session to a lighter day.`, tip_mood:(d,n)=>`Your lowest mood was on ${d}, which was also the busiest day (${n} items). Avoid stacking heavy work on one day.`, tip_deadline:(t,d)=>`${t} is due ${d}. Back-plan it into your daily lists now instead of leaving it to the last two days.`, tip_spend:(a,p)=>`You spent ${a} this week, ${p}% more than the week before. Check which category grew.`, tip_review:n=>`Only ${n} daily reviews this week. Two minutes a day makes the weekly recap more accurate.`, tip_good:r=>`${r}% done this week. Good rhythm; keep the same plan next week.`, tip_empty:"Not many records this week yet. Suggestions appear after a few days of logging.", wk_this:"This week", sec_tasks:"Tasks", sec_week:"Daily lists", sec_cal:"Done calendar",
     lang_btn:"切換成中文", theme_btn:"Theme", style_btn:"Style", style_default:"Default", style_atelier:"Atelier", theme_system:"System", theme_light:"Light", theme_dark:"Dark",
@@ -1357,7 +1343,6 @@ function renderSide(){
       ${sec("s-overview","overview",T("sec_overview"))}${sec("s-tasks","tasks",T("sec_tasks"))}${sec("s-week","week",T("sec_week"))}${sec("s-cal","cal",T("sec_cal"))}` : ""}
     <button class="navb" data-act="undo" title="⌘Z">${svg("undo")}<span class="lbl">${T("undo")}</span><span class="val lbl">⌘Z</span></button>
     <button class="navb" data-act="tr-open">${svg("trash")}<span class="lbl">${T("tr_title")}</span><span class="val lbl">${trList().length||""}</span></button>
-    <button class="navb" data-act="qc-open" title="N">${svg("bulb")}<span class="lbl">${T("ib_btn")}</span><span class="val lbl">N</span></button>
     <div class="grp"><span class="lbl">${L("grp_switch")}</span></div>
     <button class="navb" data-act="lang">${svg("lang")}<span class="lbl">${L("lang_btn")}</span></button>
     <button class="navb" data-act="theme">${svg("theme")}<span class="lbl">${L("theme_btn")}</span><span class="val lbl">${themeName}</span></button>
@@ -1430,7 +1415,7 @@ function viewHome(){
     const li = (t,i) => t.k ? blkLi(t,{task:t.id},nums[i],`<span class="acts">${moveBtns(t)}<button class="icon-btn" data-act="task-del" data-id="${t.id}" title="${T("del")}">✕</button></span>`,`draggable="true" data-task="${t.id}"`) : `<li class="item ${t.done?"done":""}" draggable="true" data-task="${t.id}">
         <input type="checkbox" ${t.done?"checked":""} data-act="task-toggle" data-id="${t.id}" aria-label="${T("done")}">
         <span class="t${fmC(t)}">${esc(t.title)}${t.note?`<small class="qk-sub">${esc(t.note)}</small>`:""}</span>${dueBadge(t.due, t.time)}
-        <span class="acts">${t.done?"":pinBtn({task:t.id})}${t.due&&!t.done?`<button class="icon-btn" data-act="split-open" data-id="${t.id}" title="${T("sp_btn")}">✂</button>`:""}
+        <span class="acts">${t.due&&!t.done?`<button class="icon-btn" data-act="split-open" data-id="${t.id}" title="${T("sp_btn")}">✂</button>`:""}
           ${bl.filter(b=>b.id!==bk).map(b=>`<button class="icon-btn" data-act="task-move" data-id="${t.id}" data-to="${b.id}" title="${esc(T("move_to",bName(b)))}">${b.name?esc("→"+b.name.slice(0,2)):T("mv_"+b.id)}</button>`).join("")}
           <button class="icon-btn" data-act="task-del" data-id="${t.id}" title="${T("del")}">✕</button>
         </span></li>`;
@@ -1446,12 +1431,10 @@ function viewHome(){
     </div>`;
   }).join("");
   const dw=new Date().getDay();
-  const ovSec=`<section class="block" id="s-overview">${overview(tasks)}</section>`, focusSec=`<section class="block focus-row" id="s-focus">${viewTop3()}${viewInbox()}</section>`;
-  /* on a phone the cards fill the first screen, so today's three comes first */
-  return `${PHONE.matches?focusSec+ovSec:ovSec}${sweepBar()}
+  const ovSec=`<section class="block" id="s-overview">${overview(tasks)}</section>`;
+  return `${ovSec}${sweepBar()}
     ${dw===0||dw===1?`<button class="wk-ready" data-act="wk-open">${T("wk_ready")}</button>`:""}
     <section class="block today-row" id="s-today">${viewDeadlineCard()}${viewTimeline()}</section>
-    ${PHONE.matches?"":focusSec}
     ${S.showSettings?settingsPanel():""}
     ${S.split?splitDialog():""}
     <section class="block" id="s-tasks">
@@ -1925,42 +1908,6 @@ function viewToeic(){
     </div></section>`;
 }
 
-/* ---------- today's top 3 ---------- */
-function refKey(r){ return r.task ? "t:"+r.task : `d:${r.date}:${r.pi}:${r.id}`; }
-function topList(){ return (day(today()).top||[]); }
-function pinBtn(ref){ const on=topList().some(r=>refKey(r)===refKey(ref));
-  return `<button class="icon-btn pin ${on?"on":""}" data-act="${on?"top-unpin":"top-pin"}" data-ref="${esc(JSON.stringify(ref))}" title="${on?T("top_unpin"):T("top_pin")}">${on?"★":"☆"}</button>`; }
-function resolveRef(r){
-  if (r.task){ const t=task(r.task); return t ? {t:t.title, done:!!t.done, chk:`data-act="task-toggle" data-id="${t.id}"`, src:bName(bucketList().find(b=>b.id===t.bucket)||bucketList()[0]), due:t.due} : null; }
-  const d=day(r.date), l=+r.pi<0 ? (d.items||[]) : ((d.projects||[])[+r.pi]||{}).items||[], it=l.find(i=>i.id===r.id);
-  return it ? {t:it.t, done:!!it.d, chk:`data-act="it-toggle" data-date="${r.date}" data-pi="${r.pi}" data-id="${it.id}"`, src: +r.pi<0 ? md(r.date) : (d.projects[+r.pi]||{}).name} : null; }
-function viewTop3(){
-  const rs=topList().map(r=>({r, x:resolveRef(r)})).filter(o=>o.x), n=rs.filter(o=>o.x.done).length;
-  return `<div class="card top3">
-    <div class="sec-h"><h2>${L("top_title")}</h2><span class="sub">${rs.length?`${n}/${rs.length}`:L("top_sub")}</span></div>
-    ${rs.length?`<ol class="top-list">${rs.map(({r,x})=>`<li class="item ${x.done?"done":""}"><input type="checkbox" ${x.done?"checked":""} ${x.chk} aria-label="${T("done")}"><span class="t">${esc(x.t)}</span>${x.due?dueBadge(x.due):""}<span class="src">${esc(x.src||"")}</span><span class="acts"><button class="icon-btn" data-act="top-unpin" data-ref="${esc(JSON.stringify(r))}" title="${T("top_unpin")}">✕</button></span></li>`).join("")}</ol>
-      ${n===rs.length&&n===3?`<p class="sub top-done">${T("top_done")}</p>`:""}`:`<p class="empty mini">${T("top_empty")}</p>`}
-  </div>`; }
-function setTop(fn){ const d=dayCopy(today()); d.top=fn([...(d.top||[])]); save("days/"+d.date,d,100); render(); }
-
-/* ---------- idea inbox ---------- */
-function inboxList(){ const ids=new Set(Object.keys(S.inbox)); for (const p of pending.keys()) if (p.startsWith("inbox/")) ids.add(p.slice(6)); return [...ids].map(id=>pending.get("inbox/"+id)||S.inbox[id]).filter(Boolean).sort((a,b)=>(b.at||0)-(a.at||0)); }
-function addIdea(t){ const id=uid(); save("inbox/"+id,{id,t,at:Date.now()},50); }
-function viewInbox(){
-  const ls=inboxList();
-  return `<div class="card inbox">
-    <div class="sec-h"><h2>${L("ib_title")}</h2><span class="sub">${ls.length?ls.length:L("ib_sub")}</span></div>
-    <form class="add" data-act="ib-add"><input type="text" id="ib-new" placeholder="${T("ib_ph")}" autocomplete="off"></form>
-    ${ls.length?`<ul class="list ib-list">${ls.map(x=>`<li class="item"><span class="t" data-cmr="${esc(JSON.stringify({k:"ib",id:x.id}))}">${esc(x.t)}</span><span class="src">${md(ymd(new Date(x.at||Date.now())))}</span>
-      <span class="ib-acts"><button class="ghost mini" data-act="ib-today" data-id="${x.id}" title="${T("ib_today_t")}">${T("ib_today")}</button><button class="ghost mini" data-act="ib-board" data-id="${x.id}" title="${T("ib_board_t")}">${T("ib_board")}</button><button class="icon-btn" data-act="ib-del" data-id="${x.id}" title="${T("del")}">✕</button></span></li>`).join("")}</ul>`:`<p class="empty mini">${T("ib_empty")}</p>`}
-  </div>`; }
-const qcEl=document.createElement("div"); qcEl.id="qc"; qcEl.hidden=true; document.body.appendChild(qcEl);
-function openQc(){ qcEl.innerHTML=`<form class="qc-box" data-act="qc-add"><b>${T("ib_title")}</b><input type="text" id="qc-in" placeholder="${T("ib_ph")}" autocomplete="off"></form>`; qcEl.hidden=false; setTimeout(()=>document.getElementById("qc-in")?.focus(),0); }
-function closeQc(){ qcEl.hidden=true; qcEl.innerHTML=""; }
-qcEl.addEventListener("pointerdown", e=>{ if (e.target===qcEl) closeQc(); });
-document.addEventListener("keydown", e=>{
-  if (e.key==="Escape" && !qcEl.hidden){ closeQc(); return; }
-  if ((e.key==="n"||e.key==="N") && !e.metaKey && !e.ctrlKey && !e.altKey && !isTyping() && !(document.activeElement && /INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)) && qcEl.hidden){ e.preventDefault(); openQc(); } });
 
 /* ---------- plan a big task backwards ---------- */
 function splitDates(n, start, due){
@@ -2184,7 +2131,7 @@ function viewWeek(){
       <span class="acts"><button class="icon-btn" data-act="it-del" data-date="${date}" data-pi="${pi}" data-id="${it.id}" title="${T("del")}">✕</button></span></li>` : `<li class="item ${it.d?"done":""}" data-lp="${esc(JSON.stringify({date,pi,id:it.id}))}">
       <input type="checkbox" ${it.d?"checked":""} data-act="it-toggle" data-date="${date}" data-pi="${pi}" data-id="${it.id}" aria-label="${T("done")}">
       <span class="t${fmC(it)}">${it.pp&&paper(it.pp)?esc("📖 "+paper(it.pp).title):esc(it.t)}${ppDay(it)}</span>${tag?`<span class="carry-tag" title="${esc(T("carry_from",date))}">${md(date)}</span>`:""}
-      <span class="acts">${it.d?"":pinBtn({date,pi:String(pi),id:it.id})}<button class="icon-btn" data-act="it-del" data-date="${date}" data-pi="${pi}" data-id="${it.id}" title="${T("del")}">✕</button></span></li>`;
+      <span class="acts"><button class="icon-btn" data-act="it-del" data-date="${date}" data-pi="${pi}" data-id="${it.id}" title="${T("del")}">✕</button></span></li>`;
   const addForm=(date,name)=>`<form class="add" data-act="it-add" data-date="${date}" ${name?`data-proj="${esc(name)}"`:""}><input type="text" id="add-${date}-${name?hash(name):"_"}" placeholder="${T("todo_ph")}" autocomplete="off"></form>`;
   const dayCols=days.map(date=>{
     const d=day(date), td=date===t, myCar=[...(td?car.filter(c=>!c.it.d):[]), ...(date<=t?doneOn(date):[])];
@@ -2413,8 +2360,6 @@ function moveItem(src, dst){
   const [it]=from.splice(i,1); let at=dst.anchor ? to.findIndex(x=>x.id===dst.anchor) : -1;
   if (dst.anchor===src.id){ from.splice(i,0,it); return false; }
   if (at<0) to.push(it); else to.splice(at+(dst.after?1:0),0,it);
-  const t=today(), td=t===a.date?a:t===b.date?b:dayCopy(t), oldK=refKey({date:src.date,pi:String(src.pi),id:src.id});
-  if ((td.top||[]).some(r=>refKey(r)===oldK)){ td.top=td.top.map(r=>refKey(r)===oldK?{date:dst.date,pi:String(npi),id:src.id}:r); if (td!==a && td!==b) save("days/"+t,td,50); }
   save("days/"+a.date,a,50); if (!same) save("days/"+b.date,b,50);
   return true;
 }
@@ -2532,7 +2477,6 @@ const CMR={
   group:{get:a=>gymPlan().routines.find(r=>r.id===S.gymR)?.groups.find(g=>g.id===a.id)?.name, set:(a,v)=>planEdit((pl,r)=>{ const g=r.groups.find(g=>g.id===a.id); if (g) g.name=v; }), del:a=>planEdit((pl,r)=>{ r.groups=r.groups.filter(g=>g.id!==a.id); })},
   ev:{get:a=>ev(a.id)?.title, set:(a,v)=>{ const e=ev(a.id); if (e) save("events/"+e.id,{...e,title:v},50); }, del:a=>remove("events/"+a.id)},
   exp:{get:a=>month(S.month).entries.find(x=>x.id===a.id)?.note||"", set:(a,v)=>{ const m=clone(month(S.month)), x=m.entries.find(x=>x.id===a.id); if (x){ x.note=v; save("expenses/"+S.month,m,50); } }, del:a=>{ const m=clone(month(S.month)); m.entries=m.entries.filter(x=>x.id!==a.id); save("expenses/"+S.month,m,50); }, empty:true},
-  ib:{get:a=>(pending.get("inbox/"+a.id)||S.inbox[a.id])?.t, set:(a,v)=>{ const x=pending.get("inbox/"+a.id)||S.inbox[a.id]; if (x) save("inbox/"+a.id,{...x,t:v},50); }, del:a=>remove("inbox/"+a.id)},
   vol:{get:a=>{ const n=volDay(a).length; return `${md(a.d)} · ${T("vol_n",n)}`; }, del:a=>{ const ids=new Set(volDay(a).map(e=>e.id)), m=clone(gymMonth(a.d.slice(0,7))); m.entries=m.entries.filter(e=>!ids.has(e.id)); save("gymlog/"+a.d.slice(0,7),m,50); if (S.volFix===a.g+"|"+a.d) S.volFix=null; }},
   tcerr:{get:a=>tcDocs("err").find(e=>e.id===a.id)?.note||"", set:(a,v)=>{ const e=tcDocs("err").find(e=>e.id===a.id); if (e) save("toeic/"+e.id,{...e,note:v},50); }, del:a=>remove("toeic/"+a.id), empty:true},
 };
@@ -3097,8 +3041,6 @@ document.addEventListener("submit", e=>{
     const id=uid(), tk={id, title:inp.value.trim()||title, bucket:m.bucket||f.dataset.bucket, done:false, due:due.value||null, createdAt:Date.now()}; if (m.k){ tk.k=m.k; tk.due=null; if (m.k==="tb") tk.rows=newRows(); } const ad=tAdopt(tk); save("tasks/"+id, ad||tk, 50); if (ad) toast(T("td_found", md(ad.due))); clearSlash(f);
     inp.value=""; due.value=""; const bk=f.dataset.bucket, keepK=["ul","ol"].includes(m.k)?m.k:null; render();
     if (keepK && inp.id==="add-task-"+bk) setTimeout(()=>{ const i=document.getElementById("add-task-"+bk); if (!i) return; setSlash(i.form,{k:keepK},keepK==="ol"?"1. "+T("sl_numbered"):"• "+T("sl_bullet")); i.focus(); },0);
-  } else if (act==="ib-add" || act==="qc-add"){
-    const inp=f.querySelector("input"), v=inp.value.trim(); if(!v) return; addIdea(v); inp.value=""; if (act==="qc-add"){ closeQc(); toast(T("ib_saved")); } render();
   } else if (act==="split-go"){
     const sp=S.split, t=sp&&task(sp.id); if(!t) return; const steps=sp.steps.split("\n").map(x=>x.trim()).filter(Boolean); if(!steps.length) return;
     const ds=splitDates(steps.length, sp.start, t.due), byDay={};
@@ -3301,12 +3243,6 @@ document.addEventListener("click", e=>{
   else if (act==="cm-edit"){ const ds=b.dataset, li = ds.task ? document.querySelector(`li[data-task="${ds.task}"]`) : document.querySelector(`[data-act="it-del"][data-date="${ds.date}"][data-pi="${ds.pi}"][data-id="${ds.id}"]`)?.closest("li");
     const el=li && li.querySelector(".t"); if (!el) return;
     setTimeout(()=>startInlineEdit(el, ds.task?{task:ds.task}:{date:ds.date,pi:ds.pi,id:ds.id}),0); }
-  else if (act==="top-pin"){ const r=JSON.parse(b.dataset.ref); if (topList().length>=3){ toast(T("top_full")); return; } setTop(l=>[...l.filter(x=>refKey(x)!==refKey(r)), r]); }
-  else if (act==="top-unpin"){ const r=JSON.parse(b.dataset.ref); setTop(l=>l.filter(x=>refKey(x)!==refKey(r))); }
-  else if (act==="ib-del"){ remove("inbox/"+b.dataset.id); render(); }
-  else if (act==="ib-today"){ const x=inboxList().find(i=>i.id===b.dataset.id); if(!x) return; const d=dayCopy(today()); d.items.push({id:uid(), t:x.t, d:false}); save("days/"+d.date,d,100); remove("inbox/"+x.id); render(); toast(T("ib_moved")); }
-  else if (act==="ib-board"){ const x=inboxList().find(i=>i.id===b.dataset.id); if(!x) return; const id=uid(); save("tasks/"+id,{id,title:x.t,bucket:bucketList()[0].id,done:false,due:null,createdAt:Date.now()},50); remove("inbox/"+x.id); render(); toast(T("ib_moved")); }
-  else if (act==="qc-open"){ openQc(); }
   else if (act==="undo"){ undo(); }
   else if (act==="tr-open"){ trOpen(); }
   else if (act==="pgd-set"){ const pl=clone(gymPlan()); if (pl.program){ if (b.dataset.r) pl.program.days[b.dataset.d]=b.dataset.r; else delete pl.program.days[b.dataset.d]; savePlan(pl); render(); } }
@@ -3875,7 +3811,6 @@ function skItems(q){ q=q.trim().toLowerCase(); const out=[], has=s=>String(s||""
   allDayKeys().sort().reverse().forEach(ds=>{ const d=day(ds); [...(d.items||[]).map(i=>[i,""]), ...(d.projects||[]).flatMap(p=>p.items.map(i=>[i,p.name]))].forEach(([i,p])=>{ if (!i.k && i.t && has(i.t)) out.push({g:T("sk_days"), t:(i.d?"✓ ":"☐ ")+i.t, s:md(ds)+(p?" "+p:""), go:{tab:"home", date:ds}}); }); });
   allPapers().forEach(x=>{ if (has(x.title)||has(x.author)) out.push({g:T("nav_papers"), t:"📄 "+x.title, s:x.author||"", go:{tab:"papers"}}); });
   allEvents().forEach(e=>{ if (has(e.title)) out.push({g:T("sk_cal"), t:(MARK_ICON[e.kind]||"★")+" "+e.title, s:md(e.date), go:{tab:"home", date:e.date}}); });
-  inboxList().forEach(x=>{ if (has(x.t)) out.push({g:T("ib_title"), t:"💡 "+x.t, s:"", go:{tab:"home", el:"s-focus"}}); });
   gymPlan().routines.forEach(r=>r.groups.forEach(g=>g.ex.forEach(x=>{ if (has(x.name)) out.push({g:T("nav_gym"), t:"🏋 "+x.name, s:r.name, go:{tab:"gym", r:r.id, x:x.id}}); })));
   const seen=new Set(); return out.filter(x=>{ const k=x.g+x.t+x.s; if (seen.has(k)) return false; seen.add(k); return true; }).slice(0,40); }
 const SK={el:null, list:[], i:0};
@@ -3911,12 +3846,12 @@ function banner(msg){ const b=document.getElementById("banner"); b.textContent=m
   try { db = window.claude && window.claude.use ? await window.claude.use("db") : null; } catch(e){ db=null; }
   if (!db){ banner(T("offline")); return; }
   for (const p of pending.keys()) flush(p);
-  const waiting=new Set(["tasks","days","expenses","settings","events","gymlog","gym","inbox"]);
+  const waiting=new Set(["tasks","days","expenses","settings","events","gymlog","gym"]);
   const timer=setTimeout(()=>{ if (waiting.size) banner(T("loading")); }, 10000);
   const done=(k,snap)=>{ if (!snap.metadata.fromCache){ waiting.delete(k); if (!waiting.size){ clearTimeout(timer); banner(""); migrateGym(); } } };
   const fail=k=>e=>{ waiting.delete(k); if (e.code!=="revoked") banner(T("disconnected",e.code)); };
   const sub=(name)=>db.collection(name).onSnapshot(snap=>{ const o={}; snap.docs.forEach(d=>o[d.id]=d.data()); S[name]=o; done(name,snap); softRender(); }, fail(name));
-  sub("tasks"); sub("days"); sub("expenses"); sub("events"); sub("gymlog"); sub("inbox");
+  sub("tasks"); sub("days"); sub("expenses"); sub("events"); sub("gymlog");
   db.collection("speak").onSnapshot(snap=>{ const o={}; snap.docs.forEach(d=>o[d.id]=d.data()); S.speak=o; softRender(); }, ()=>{});
   db.collection("toeic").onSnapshot(snap=>{ const o={}; snap.docs.forEach(d=>o[d.id]=d.data()); S.toeic=o; softRender(); }, ()=>{});
   db.collection("papers").onSnapshot(snap=>{ const o={}; snap.docs.forEach(d=>o[d.id]=d.data()); S.papers=o; softRender(); }, ()=>{});
