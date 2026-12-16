@@ -268,6 +268,8 @@ details.proj .inner{padding-left:16px}
 .tc-wks li{display:flex;gap:8px;align-items:center;border:1px solid var(--line);border-radius:8px;padding:6px 10px;font-size:13px}.tc-wks li.cur{border-color:var(--accent);background:var(--accent-soft)}.tc-wn{margin-left:auto;font-family:var(--f-mono)}
 .tc-ph{font-size:11.5px;border-radius:4px;padding:0 5px;background:var(--calm-soft)}.tc-ph.strat{background:var(--warn-soft);color:var(--warn-ink)}.tc-ph.mock{background:var(--hot-soft);color:var(--hot-ink)}
 .item.tc-v .t{color:var(--fg)}
+.jp-phs li{display:grid;grid-template-columns:auto auto 1fr;gap:4px 10px;align-items:baseline;padding:6px 0;border-bottom:1px solid var(--line);font-size:14px}.jp-phs li:last-child{border:0}.jp-phs li.cur{background:var(--accent-soft);border-radius:6px;padding-left:6px}.jp-phs .sub{font-family:var(--f-mono);font-size:12.5px}
+@media (max-width:700px){.jp-phs li{grid-template-columns:auto 1fr}.jp-phs li .t{grid-column:1/-1}}
 .item.tc-v .acts{display:flex}
 .fm-b{font-weight:700}.fm-i{font-style:italic}.fm-u{text-decoration:underline;text-underline-offset:3px}.item.done .t.fm-u{text-decoration:line-through underline}
 :root{--fc-gray:#787774;--fc-brown:#9f6b53;--fc-orange:#d9730d;--fc-yellow:#b58a00;--fc-green:#448361;--fc-blue:#337ea9;--fc-purple:#9065b0;--fc-pink:#c14c8a;--fc-red:#d44c47}
@@ -844,6 +846,21 @@ const I18N = {
     tq_ans:"正解", tq_why:"解析", tq_zh:"中譯", tq_pzh:"全文中譯", er_title:"錯題複習", er_pass:"看原文", er_due:n=>`今天 ${n} 題`, er_none:"今天沒有要複習的錯題。", er_paused:d=>`多益計畫暫停中，錯題複習從 ${d} 開始。`, er_next:(a,b)=>`明天 ${a} 題，7 天內 ${b} 題`, er_master:n=>`已記熟 ${n} 題`, er_total:n=>`錯題本共 ${n} 題`, er_how:"答錯的題目會照記憶曲線在第 1、3、7、14、30 天再出現；答對就往下一關，答錯就從明天重來，五關都過算記熟。", er_yes:"記得", er_no:"忘了", er_right:"答對了，下次", er_wrong:"答錯了，明天再來一次", er_in:n=>n<=0?"明天":`${n} 天後`, er_done_all:"記熟了，不會再出現", er_li:n=>`錯題複習 ${n} 題`, er_from:(d,p)=>`${d} 的題目 · Part ${p}`, er_lapse:n=>`錯過 ${n} 次`, tq_review:"本週單字複習：選出正確的中文意思", tq_no_voice:"這台裝置沒有英文語音，請到系統設定加一個英文（美國）語音。", tq_listen_hint:"先看題目和選項，再按播放。只能聽一次最接近考試。", tq_part2:"聽完問句和三個回答，選最適合的一個。",
     tq_go:"做題 →", tq_hide_zh:"遮住中文", tq_show_zh:"顯示中文",
     nav_speak:"口說", sk_intro:"每天約 15 分鐘，從對稿唸開始熟悉英語口說，主題輪流是求職和日常對話。稿子由 Claude 每週一寫好，週一到週五各一篇，週六重練本週最弱的一篇，週日休息。", sk_start:"開始練口說",
+    nav_japan:"日文", tr_w_jp:"日文", jp_go:"打開日文頁", jp_mins:m=>`${m} 分｜`, jp_setup:"建立日文計劃", jp_edit:"修改日文計劃", jp_make:"建立計劃", jp_setup_sub:"從零開始，目標 2027 年 7 月 JLPT。預設：寒假到多益考完每天 30 分，之後每天 90 分，週日只做 15 分 Anki。每個日期和分鐘數都可以改。",
+    jp_start:"開始日", jp_date:"考試日期", jp_target:"目標級數", jp_target_sub:"報名時再決定", jp_light_to:"這天以前少量", jp_min_l:"少量期每天（分）", jp_min_f:"之後每天（分）", jp_ph_from:n=>`${n} 開始`, jp_now:"目前階段", jp_not_yet:d=>`${d} 開始`, jp_hours:"累積／預估總時數", jp_h:(a,b)=>`${a} / ${b} 小時`, jp_tbd:"（待公告）",
+    jp_exam_on:d=>`JLPT ${d}（待公告）`, jp_exam_lbl:"考試", jp_exam_note:"2026 年是 7/5（週日），2027 年還沒公布，先排 7 月第一個週日。", jp_reg_opens:d=>`日檢今天開放報名（${d} 截止）：決定報 N3 或 N4`, jp_reg_closing:d=>`日檢報名 ${d} 截止，還沒報名`,
+    jp_ph_kana:"假名", jp_ph_n5:"初級 I（N5）", jp_ph_n4:"初級 II（N4）", jp_ph_n3:"N3 文法單字", jp_ph_mock:"模考", jp_phases:"階段",
+    jp_ph_what:{kana:"平假名、片假名各 6 天，用記憶圖像＋Anki", n5:"大家的日本語 第 1–25 課，週六小考", n4:"大家的日本語 第 26–50 課，週六小考", n3:"日本語総まとめ N3：文法、語彙・漢字，週六讀解＋聽解", mock:"公式問題集每週六完整模考，平日補弱項"},
+    jp_day_how:"每天的任務也會出現在首頁的每日小卡，打勾就算完成。分鐘數是建議值，按 ✎ 改。",
+    jp_dec:"報名時怎麼選 N3 或 N4", jp_dec_txt:"報名約在 3 月中到 3/31（2026 年是 3/16–3/31）。到時看這三件事：", jp_dec_rate:"近 4 週", jp_dec_rate_sub:(a,b)=>`完成 ${a} / ${b} 天，80% 以上算跟得上`, jp_dec_pos:"進度", jp_dec_pos_txt:"報名截止時應該讀到初級 I 最後幾課（第 20–25 課），落後很多就報 N4。", jp_dec_mock:"試做", jp_dec_mock_txt:"公式問題集 N4 做一回，過合格線就可以挑戰 N3。",
+    jp_dec_n3:"照目前的完成率，可以報 N3。", jp_dec_n4:"完成率不到 80%，建議報 N4，先把基礎打穩。", jp_dec_wait:"還沒開始，累積幾週後這裡會自動算。", jp_dec_change:"決定後按 ✎ 改目標級數。改成 N4 會拿掉 N3 階段，初級 II 拉長到模考前。",
+    jp_mock:"模考成績", jp_mock_none:"做完公式問題集的模考，把三科分數記在這裡。", jp_secs:{N3:["言語知識","讀解","聽解"], N4:["言語知識・讀解","聽解"]}, jp_pass_N3:"N3 合格：總分 95／180，三科各 19 分以上（官方規定）", jp_pass_N4:"N4 合格：總分 90／180，言語知識・讀解 38 分、聽解 19 分以上（官方規定）",
+    jp_books:"要準備的教材", jp_books_l:["大家的日本語 初級 I、II（第二版，附音檔，台灣有中文版）：第 1–25 課約 N5，第 26–50 課約 N4。","日本語総まとめ N3（文法、語彙、漢字、讀解、聽解）：每本 6 週、每天一頁，N3 階段用。","JLPT 日本語能力試驗 公式問題集（N4、N3）：官方出的，模考和報名前試做用。","Anki：假名和單字都放這裡，每天先做複習。Mac 和網頁版免費，iPhone 版要付費，也可以用網頁版。","NHK NEWS WEB EASY：免費的簡單日文新聞，N3 階段練讀解。"],
+    jp_basis:["每天短時間、隔幾天再碰同樣內容，比一次念很久記得牢（Cepeda 等人 2006 年的間隔練習統合分析）。所以每天都排一點，週日只留 15 分 Anki。","假名用形狀聯想圖像記：把字形和讀音綁成一個畫面，做法來自 Quackenbush & Ohso（1983）《Hiragana in 48 Minutes》；用關鍵字圖像記外語單字也有實驗支持（Atkinson & Raugh 1975）。","Anki 是自己先回想、答錯就早點再出現的複習。自己回想比重讀有效（Roediger & Karpicke 2006），再加上間隔效應。單字先聽音檔再背，讀音和意思一起記。","你會中文，讀日文漢字詞時能直接用字形抓意思（Chikamatsu 1996 比較中文和英語母語的日文學習者）。漢字主要記日文讀音，另外留意中日意思不同的詞，例如「勉強」「手紙」。","課文聽 3 遍再跟讀，把聲音和字連起來（Hamada 2016；這篇研究的是英語學習者，做法相同）。","每週六小考，模考當天訂正：考試本身會讓記憶更牢（Roediger & Karpicke 2006），馬上看答案能改掉錯誤（Butler & Roediger 2008）。","時數：網路常見的估計（Coto Academy，沒有引用正式調查）是從零累積 N4 約 360–420 小時、N3 約 660–770 小時。會漢字的人通常快一些，但差距還是大，所以上面列了預估總時數，報名時看實際進度再決定 N3 或 N4。","合格線是 JLPT 官方規定：N3 總分 95／180、三科各 19 分以上；N4 總分 90／180、言語知識・讀解 38 分、聽解 19 分以上。","階段順序（假名 → 初級 I → 初級 II → N3 文法單字 → 模考）照一般教材的難度排，各階段日期是估計值，按 ✎ 可以改。"],
+    jp_t:{kana:["平假名 あ行–さ行：看記憶圖像、寫 3 遍、加進 Anki","平假名 た行–は行：先複習昨天，再學新的 15 字","平假名 ま行–ん：學完 46 個清音","平假名 濁音・半濁音（が ざ だ ば ぱ）","平假名 拗音・促音・長音（きゃ、っ、おかあさん）","平假名總測驗：看字念＋聽寫，錯的重寫","片假名 ア行–サ行（對照平假名哪裡像）","片假名 タ行–ハ行","片假名 マ行–ン（小心 シ／ツ、ソ／ン）","片假名 濁音・半濁音","片假名 拗音・長音（ー）＋外來語 10 個","片假名總測驗＋外來語 20 個（コーヒー、テスト…）"], kanaRev:"假名複習：Anki 全部過一次，念一段平假名短文",
+      lesA:l=>`大家的日本語 第 ${l} 課：Anki 複習 → 聽音檔背新單字 → 文法例句跟讀`, lesB:l=>`第 ${l} 課：練習 A／B，課文聽 3 遍、跟讀，自己造 3 句`, sat:"本週小考：自測本週單字和文法（錯的加回 Anki），再聽一次本週課文", sun:"15 分｜只做 Anki 複習，其餘休息",
+      n3:x=>`総まとめ N3：文法＋語彙・漢字 第 ${x} 天（先做 Anki）`, n3sat:w=>`総まとめ N3 讀解＋聽解 第 ${w} 週（計時）`, mockSat:"公式問題集完整模考（照考試時間計時），下午訂正，分數記在日文頁", mockWd:"補弱項（最近模考最低的一科）＋聽解 15 分＋Anki", eve:"考前一天：只複習 Anki 和錯題，早點睡", exam:"JLPT 考試日 💪"},
+    tip_jp:(a,b)=>`日文這週完成 ${a} / ${b} 天。${a<b?"課多的日子可以只做 Anki，至少不斷。":"節奏很穩，照這樣繼續。"}`, nf_jp_reg:(d,m)=>`日檢報名 ${d} 天後截止（${m}）`,
     sk_stage:n=>["","第一階段：對稿唸","第二階段：用自己的話講","第三階段：面試與對話"][n]||"", sk_stage_how:n=>["","照稿聽、跟著唸、不看稿跟讀，最後錄音比對。","先唸熟稿子，再不看稿重講：4 分鐘、3 分鐘、2 分鐘各一次。","面試題用 STAR 講 2 分鐘；日常對話和對方一來一回。"][n]||"",
     sk_next:n=>n===1?"最近 5 次錄音平均正確率 ≥ 95%，就可以進入第二階段":n===2?"最近 5 次 2 分鐘重講都講到 220 字以上（約每分鐘 110 字），就可以進入第三階段":"", sk_go_next:"進入下一階段", sk_go_prev:"回上一階段",
     sk_streak:"連續練習", sk_days:n=>`${n} 天`, sk_week:"本週", sk_acc:"平均正確率", sk_wpm:"平均語速", sk_wpm_u:"字／分",
@@ -988,6 +1005,21 @@ const I18N = {
     tq_ans:"Answer", tq_why:"Why", tq_zh:"Chinese", tq_pzh:"Full translation", er_title:"Error review", er_pass:"Show passage", er_due:n=>`${n} due today`, er_none:"Nothing to review today.", er_paused:d=>`The TOEIC plan is paused; error review resumes on ${d}.`, er_next:(a,b)=>`${a} tomorrow, ${b} within 7 days`, er_master:n=>`${n} mastered`, er_total:n=>`${n} in the log`, er_how:"Missed questions come back on day 1, 3, 7, 14 and 30. Right moves it up a step; wrong sends it back to tomorrow. Pass all five to master it.", er_yes:"Got it", er_no:"Forgot", er_right:"Right. Next time", er_wrong:"Wrong. Again tomorrow", er_in:n=>n<=0?"tomorrow":`in ${n} days`, er_done_all:"Mastered, it won't come back", er_li:n=>`Review ${n} missed questions`, er_from:(d,p)=>`From ${d} · Part ${p}`, er_lapse:n=>`missed ${n}×`, tq_review:"Week review: pick the right meaning", tq_no_voice:"No English voice on this device. Add an English (US) voice in system settings.", tq_listen_hint:"Read the questions and options first, then press play. Listening once is closest to the real test.", tq_part2:"Listen to the question and three responses, then pick the best one.",
     tq_go:"Questions →", tq_hide_zh:"Hide meanings", tq_show_zh:"Show meanings",
     nav_speak:"Speaking", sk_intro:"About 15 minutes a day, starting with reading a script aloud. Claude writes the scripts every Monday: one for each weekday, Saturday redoes the week's weakest one, Sunday is off.", sk_start:"Start speaking practice",
+    nav_japan:"Japanese", tr_w_jp:"Japanese", jp_go:"Open Japanese", jp_mins:m=>`${m} min · `, jp_setup:"Set up a Japanese plan", jp_edit:"Edit Japanese plan", jp_make:"Create plan", jp_setup_sub:"From zero to the July 2027 JLPT. Default: 30 min a day until the TOEIC test, then 90 min a day; Sundays are 15 min of Anki only. Every date and number can be changed.",
+    jp_start:"Start", jp_date:"Test date", jp_target:"Level", jp_target_sub:"Decide at registration", jp_light_to:"Light until", jp_min_l:"Light days (min)", jp_min_f:"After that (min)", jp_ph_from:n=>`${n} starts`, jp_now:"Current phase", jp_not_yet:d=>`Starts ${d}`, jp_hours:"Hours done / planned", jp_h:(a,b)=>`${a} / ${b} h`, jp_tbd:"(TBA)",
+    jp_exam_on:d=>`JLPT ${d} (TBA)`, jp_exam_lbl:"Test", jp_exam_note:"2026 was Sun 7/5. 2027 isn't announced yet, so this uses the first Sunday of July.", jp_reg_opens:d=>`JLPT registration opens today (closes ${d}): pick N3 or N4`, jp_reg_closing:d=>`JLPT registration closes ${d}`,
+    jp_ph_kana:"Kana", jp_ph_n5:"Beginner I (N5)", jp_ph_n4:"Beginner II (N4)", jp_ph_n3:"N3 grammar & words", jp_ph_mock:"Mocks", jp_phases:"Phases",
+    jp_ph_what:{kana:"Hiragana and katakana, 6 days each, with picture mnemonics and Anki", n5:"Minna no Nihongo lessons 1–25, quiz on Saturdays", n4:"Minna no Nihongo lessons 26–50, quiz on Saturdays", n3:"Sou Matome N3 grammar, vocabulary and kanji; reading and listening on Saturdays", mock:"Official practice test every Saturday, weak sections on weekdays"},
+    jp_day_how:"Each day's task also shows on the day cards; tick it there or here. Minutes are suggestions; change them with ✎.",
+    jp_dec:"Choosing N3 or N4 at registration", jp_dec_txt:"Registration is around mid-March to 3/31 (3/16–3/31 in 2026). Check three things then:", jp_dec_rate:"Last 4 weeks", jp_dec_rate_sub:(a,b)=>`${a} of ${b} days done; 80%+ means on track`, jp_dec_pos:"Progress", jp_dec_pos_txt:"By the deadline you should be near the end of Beginner I (lessons 20–25). Far behind means N4.", jp_dec_mock:"Try", jp_dec_mock_txt:"Do one N4 official practice test. If it passes, try N3.",
+    jp_dec_n3:"At this completion rate, N3 is realistic.", jp_dec_n4:"Under 80% done: N4 is the safer pick.", jp_dec_wait:"Not started yet; this fills in after a few weeks.", jp_dec_change:"Change the level with ✎. N4 drops the N3 phase and stretches Beginner II up to the mocks.",
+    jp_mock:"Practice test scores", jp_mock_none:"Log each official practice test here.", jp_secs:{N3:["Language knowledge","Reading","Listening"], N4:["Language & reading","Listening"]}, jp_pass_N3:"N3 pass: 95/180 total and at least 19 in each section (official)", jp_pass_N4:"N4 pass: 90/180 total, 38 in language & reading and 19 in listening (official)",
+    jp_books:"Materials", jp_books_l:["Minna no Nihongo Beginner I and II (2nd ed., with audio): lessons 1–25 ≈ N5, 26–50 ≈ N4.","Nihongo Sou Matome N3 (grammar, vocabulary, kanji, reading, listening): 6 weeks per book, one page a day.","JLPT Official Practice Workbook (N4, N3): for mocks and the pre-registration check.","Anki for kana and words; reviews first every day. Free on Mac and the web; the iPhone app is paid.","NHK NEWS WEB EASY: free easy-Japanese news for reading practice in the N3 phase."],
+    jp_basis:["Short daily sessions that revisit material after a gap beat long single sessions (Cepeda et al. 2006 meta-analysis). So every day has a little, and Sunday is 15 min of Anki.","Kana are learned with picture mnemonics that tie shape to sound, the method of Quackenbush & Ohso (1983), Hiragana in 48 Minutes; keyword images also help foreign-word learning (Atkinson & Raugh 1975).","Anki makes you recall first and brings misses back sooner: recall beats rereading (Roediger & Karpicke 2006), plus the spacing effect. Hear the audio before learning a word.","As a Chinese reader you can get meaning straight from kanji shapes (Chikamatsu 1996, Chinese vs English learners of Japanese). Focus on Japanese readings and on false friends such as 勉強 and 手紙.","Listen to each dialogue three times, then shadow it to link sound and text (Hamada 2016, with English learners; same method).","Weekly quiz and same-day review of mocks: testing strengthens memory (Roediger & Karpicke 2006) and immediate feedback fixes errors (Butler & Roediger 2008).","Hours: a common online estimate (Coto Academy, no formal survey cited) is 360–420 cumulative hours for N4 and 660–770 for N3. Kanji readers are usually faster, but the gap is large, so the header shows planned hours to compare at registration.","Pass marks are official JLPT rules: N3 95/180 with 19 per section; N4 90/180 with 38 in language & reading and 19 in listening.","Phase order follows typical textbook difficulty; the dates are estimates and can be changed with ✎."],
+    jp_t:{kana:["Hiragana a–so: picture mnemonics, write 3×, add to Anki","Hiragana ta–ho: review yesterday, then 15 new","Hiragana ma–n: finish the 46 basic kana","Hiragana voiced marks (ga za da ba pa)","Hiragana combos, small tsu, long vowels","Hiragana test: read and dictate, rewrite misses","Katakana a–so (compare with hiragana)","Katakana ta–ho","Katakana ma–n (watch shi/tsu, so/n)","Katakana voiced marks","Katakana combos, long ー + 10 loanwords","Katakana test + 20 loanwords"], kanaRev:"Kana review: full Anki pass, read a short hiragana text",
+      lesA:l=>`Minna no Nihongo lesson ${l}: Anki → new words with audio → shadow grammar examples`, lesB:l=>`Lesson ${l}: drills A/B, dialogue 3× and shadow, write 3 sentences`, sat:"Weekly quiz on this week's words and grammar (misses back into Anki), relisten to the dialogues", sun:"15 min · Anki reviews only, rest",
+      n3:x=>`Sou Matome N3: grammar + vocab/kanji day ${x} (Anki first)`, n3sat:w=>`Sou Matome N3 reading + listening week ${w} (timed)`, mockSat:"Full official practice test (timed), review in the afternoon, log the score", mockWd:"Weakest section from the last mock + 15 min listening + Anki", eve:"Day before: Anki and mistakes only, sleep early", exam:"JLPT test day 💪"},
+    tip_jp:(a,b)=>`Japanese: ${a} of ${b} days done this week. ${a<b?"On busy days do just the Anki reviews so the chain doesn't break.":"Steady pace, keep it up."}`, nf_jp_reg:(d,m)=>`JLPT registration closes in ${d} days (${m})`,
     sk_stage:n=>["","Stage 1: read the script","Stage 2: say it your way","Stage 3: interviews & conversation"][n]||"", sk_stage_how:n=>["","Listen with the script, read along, shadow without it, then record and compare.","Learn the script, then retell it without looking: 4, 3 and 2 minutes.","Interview answers with STAR; real back-and-forth conversations."][n]||"",
     sk_next:n=>n===1?"When your last 5 recordings average 95%+ accuracy, move to stage 2":n===2?"When your last 5 two-minute retells reach 220+ words (about 110 wpm), move to stage 3":"", sk_go_next:"Next stage", sk_go_prev:"Previous stage",
     sk_streak:"Streak", sk_days:n=>`${n} days`, sk_week:"This week", sk_acc:"Avg accuracy", sk_wpm:"Avg pace", sk_wpm_u:"wpm",
@@ -1124,6 +1156,7 @@ const ICON = {
   style:'<path d="M4 20h16"/><path d="M6 16l6-12 6 12"/><path d="M8.5 11h7"/>',
   theme:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"/>',
   pen:'<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13 7l4 4"/>',
+  japan:'<path d="M3 5c6 1.6 12 1.6 18 0M5 9h14M7 6.5V21M17 6.5V21M12 9v4"/>',
   speak:'<path d="M12 3a3 3 0 0 1 3 3v6a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3z"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M9 21h6"/>',
   toeic:'<path d="M4 5h9a3 3 0 0 1 3 3v11H7a3 3 0 0 1-3-3z"/><path d="M16 8h4v11h-4"/><path d="M8 10h4M8 13h4"/>',
   papers:'<path d="M5 4h6a2 2 0 0 1 2 2v14a2 2 0 0 0-2-2H5z"/><path d="M19 4h-6a2 2 0 0 0-2 2v14a2 2 0 0 1 2-2h6z"/>',
@@ -1341,7 +1374,7 @@ function render(){
   const eb=document.getElementById("editBar"); eb.hidden=!S.edit; eb.textContent=T("edit_hint");
   document.getElementById("pageTitle").innerHTML = S.tab==="home" ? L("app_title") : L("nav_"+S.tab);
   const n=new Date(); document.getElementById("todayLabel").textContent = T("today_label", n.getFullYear(), n.getMonth()+1, n.getDate(), T("wd")[n.getDay()]);
-  v.innerHTML = S.tab==="home" ? viewHome() : S.tab==="review" ? viewReview() : S.tab==="gym" ? viewGym() : S.tab==="papers" ? viewPapers() : S.tab==="toeic" ? viewToeic() : S.tab==="speak" ? viewSpeak() : viewMoney();
+  v.innerHTML = S.tab==="home" ? viewHome() : S.tab==="review" ? viewReview() : S.tab==="gym" ? viewGym() : S.tab==="papers" ? viewPapers() : S.tab==="toeic" ? viewToeic() : S.tab==="speak" ? viewSpeak() : S.tab==="japan" ? viewJapan() : viewMoney();
   injectNotes(v);
   renderHero(); renderHdr();
   if (S.tab==="home") positionPop();
@@ -1363,7 +1396,7 @@ function renderSide(){
   document.getElementById("sideInner").innerHTML = `
     <div class="brand"><span class="mark">H</span><span class="lbl">${L("app_title")}</span></div>
     <div class="grp"><span class="lbl">${L("grp_pages")}</span></div>
-    ${page("home")}${page("gym")}${page("review")}${page("papers")}${page("toeic")}${page("speak")}${page("money")}
+    ${page("home")}${page("gym")}${page("review")}${page("papers")}${page("toeic")}${page("speak")}${page("japan")}${page("money")}
     ${S.tab==="home" ? `<div class="grp"><span class="lbl">${L("grp_sections")}</span></div>
       ${sec("s-overview","overview",T("sec_overview"))}${sec("s-tasks","tasks",T("sec_tasks"))}${sec("s-week","week",T("sec_week"))}${sec("s-cal","cal",T("sec_cal"))}` : ""}
     <button class="navb" data-act="undo" title="⌘Z">${svg("undo")}<span class="lbl">${T("undo")}</span><span class="val lbl">⌘Z</span></button>
@@ -1898,6 +1931,90 @@ const CN_CASES=[
   data:["Smartphone users: about 20 million","Assume half use an iPhone","People replace their phone about every 3 years"],
   tips:["Say the number first.","iPhone users = 20M × 50%. Yearly sales = users ÷ 3.","Add a small extra for new users or second phones if you like.","Sanity-check per day."],
   sample:"My estimate is about 3.5 million iPhones a year. First, about 20 million people in Taiwan use a smartphone. Second, if half use an iPhone, that's 10 million users. Third, if they replace it every three years, about 3.3 million phones are sold a year; adding a few new users brings it to about 3.5 million. That's roughly 10,000 a day, which fits the number of phone stores in Taiwan."}];
+/* ---------- Japanese (JLPT): settings.jp {start,date,target:"N3"|"N4",regFrom,regTo,regDone,lightTo,minL,minF,ph:{n5,n4,n3,mock},off:[{from,to,why}],mocks:[{id,date,lv,s:[..]}]}
+   phases: kana (from start) → n5 (大家的日本語 1–25) → n4 (26–50) → n3 (総まとめ N3, skipped when target is N4) → mock; weekdays Mon–Sat study, Sun Anki only.
+   a day's task becomes a real item {jp:date} on that day's card only when it is ticked ---------- */
+const JP_DEF={start:"2026-12-28", date:"2027-07-04", target:"N3", regFrom:"2027-03-15", regTo:"2027-03-31", lightTo:"2027-02-21", minL:30, minF:90,
+  ph:{n5:"2027-01-21", n4:"2027-03-22", n3:"2027-05-17", mock:"2027-06-20"}, off:[], mocks:[]};
+const JP_PASS={N3:{max:[60,60,60], min:[19,19,19], tot:95}, N4:{max:[120,60], min:[38,19], tot:90}};
+function jpCfg(){ const c=settings().jp; return c && c.start && c.date ? c : null; }
+function jpOff(c, ds){ return (c.off||[]).find(o=>o && ds>=o.from && ds<=o.to) || null; }
+function jpPhases(c){ const p=c.ph||{}, L=[["kana",c.start],["n5",p.n5],["n4",p.n4]]; if (c.target!=="N4") L.push(["n3",p.n3]); L.push(["mock",p.mock]); return L.filter(x=>x[1]).sort((a,b)=>a[1]<b[1]?-1:1); }
+function jpPhase(c, ds){ let k=null; for (const [n,f] of jpPhases(c)) if (ds>=f) k=n; return k; }
+function jpPhRange(c, n){ const L=jpPhases(c), i=L.findIndex(x=>x[0]===n); if (i<0) return null; return [L[i][1], i<L.length-1 ? addDays(L[i+1][1],-1) : addDays(c.date,-2)]; }
+const JP_MEMO=new Map();
+function jpDays(c, n, wds){ const r=jpPhRange(c,n); if (!r) return []; const key=JSON.stringify([c.start,c.date,c.ph,c.off,c.target,n,wds]); if (JP_MEMO.has(key)) return JP_MEMO.get(key);
+  const out=[]; for (let d=r[0]; d<=r[1]; d=addDays(d,1)){ if (wds.includes(parse(d).getDay()) && !jpOff(c,d)) out.push(d); } JP_MEMO.set(key,out); return out; }
+function jpMins(c, ds){ return parse(ds).getDay()===0 ? 15 : (c.lightTo && ds<=c.lightTo ? (+c.minL||30) : (+c.minF||60)); }
+function jpRange(i, n, total){ const a=1+Math.floor(i*total/n), b=Math.max(a, Math.floor((i+1)*total/n)); return [a,b]; }
+function jpTask(ds){ const c=jpCfg(); if (!c || ds<c.start || ds>c.date) return null; const t=T("jp_t");
+  if (ds===c.date) return t.exam; if (ds===addDays(c.date,-1)) return t.eve; if (jpOff(c,ds)) return null;
+  const w=parse(ds).getDay(), ph=jpPhase(c,ds); if (!ph) return null; if (w===0) return t.sun;
+  const pre=T("jp_mins", jpMins(c,ds));
+  if (ph==="kana"){ const i=jpDays(c,"kana",[1,2,3,4,5,6]).indexOf(ds); return pre+(i>=0 && i<t.kana.length ? t.kana[i] : t.kanaRev); }
+  if (ph==="n5" || ph==="n4"){ if (w===6) return pre+t.sat; const L=jpDays(c,ph,[1,2,3,4,5]), i=L.indexOf(ds); if (i<0) return null;
+    const l0=ph==="n5"?0:25, [a,b]=jpRange(i, L.length, 25), [pa,pb]=i>0?jpRange(i-1, L.length, 25):[0,0];
+    return pre+(a>pb ? t.lesA(a===b ? l0+a : (l0+a)+"–"+(l0+b)) : t.lesB(l0+b)); }
+  if (ph==="n3"){ if (w===6){ const S6=jpDays(c,"n3",[6]), j=S6.indexOf(ds); return pre+t.n3sat(jpRange(Math.max(0,j), S6.length||1, 6)[0]); }
+    const L=jpDays(c,"n3",[1,2,3,4,5]), i=L.indexOf(ds); if (i<0) return null; const [a,b]=jpRange(i, L.length, 42); return pre+t.n3(a===b?a:a+"–"+b); }
+  return pre+(w===6 ? t.mockSat : t.mockWd); }
+function jpItem(ds){ return (day(ds).items||[]).find(i=>i.jp); }
+function jpSet(ds, on){ const d=dayCopy(ds), i=d.items.findIndex(x=>x.jp);
+  if (on){ if (i<0) d.items.push({id:uid(), t:"🇯🇵 "+jpTask(ds), d:true, jp:ds, dn:today()<ds?ds:today(), dc:ds}); else { d.items[i].d=true; d.items[i].dn=today(); d.items[i].dc=ds; } }
+  else if (i>=0) d.items.splice(i,1);
+  save("days/"+ds,d,200); }
+function jpRegLi(ds){ const c=jpCfg(); if (!c || !c.regTo || c.regDone) return ""; const f=c.regFrom||c.regTo;
+  const msg = ds===f ? T("jp_reg_opens", md(c.regTo)) : (ds>=addDays(c.regTo,-3) && ds<=c.regTo && ds>=f) ? T("jp_reg_closing", md(c.regTo)) : ""; if (!msg) return "";
+  return `<li class="item tc-v"><input type="checkbox" data-act="jp-reg-done" aria-label="${T("tc_reg_mark")}"><span class="t">📝 ${esc(msg)}</span><span class="acts"><button class="ghost mini" data-act="jp-go">${T("jp_go")}</button></span></li>`; }
+function jpVirtualLi(ds){ const tk=jpTask(ds), reg=jpRegLi(ds); if (!tk || jpItem(ds)) return reg;
+  return `<li class="item tc-v"><input type="checkbox" data-act="jp-toggle" data-date="${ds}" aria-label="${T("done")}"><span class="t">🇯🇵 ${esc(tk)}</span><span class="acts"><button class="ghost mini" data-act="jp-go">${T("jp_go")}</button></span></li>`+reg; }
+function jpCount(c, from, to){ let a=0,b=0,ma=0,mb=0; for (let d=from<c.start?c.start:from; d<=to && d<=c.date; d=addDays(d,1)){ if (!jpTask(d)) continue; const m=jpMins(c,d); b++; mb+=m; const it=jpItem(d); if (it&&it.d){ a++; ma+=m; } } return {a,b,ma,mb}; }
+function jpPass(m){ const P=JP_PASS[m.lv]; if (!P) return null; const s=m.s.map(Number), tot=s.reduce((x,y)=>x+y,0); return {tot, ok: tot>=P.tot && s.every((v,i)=>v>=P.min[i])}; }
+function jpForm(c){ const o={...JP_DEF, ...(settings().jp||{})}, p={...JP_DEF.ph, ...(o.ph||{})}, f=(id,lab,v,ty="date",ex="")=>`<label>${lab}<input type="${ty}" id="${id}" value="${esc(String(v??""))}" ${ex}></label>`;
+  return `<section class="block japan"><div class="card tc-setup"><h3>${c?T("jp_edit"):T("jp_setup")}</h3><p class="sub">${T("jp_setup_sub")}</p>
+    <form class="tc-form" data-act="jp-setup">${f("jp-start",T("jp_start"),o.start)}${f("jp-date",T("jp_date"),o.date)}
+      <label>${T("jp_target")}<select id="jp-target">${["N3","N4"].map(x=>`<option ${o.target===x?"selected":""}>${x}</option>`).join("")}</select></label>
+      ${f("jp-reg-from",T("tc_reg_from"),o.regFrom)}${f("jp-reg-to",T("tc_reg_to"),o.regTo)}
+      ${f("jp-light-to",T("jp_light_to"),o.lightTo)}${f("jp-min-l",T("jp_min_l"),o.minL,"number",'inputmode="numeric" min="10" max="240" step="5"')}${f("jp-min-f",T("jp_min_f"),o.minF,"number",'inputmode="numeric" min="10" max="240" step="5"')}
+      ${["n5","n4","n3","mock"].map(k=>f("jp-ph-"+k,T("jp_ph_from",T("jp_ph_"+k)),p[k])).join("")}
+      <button class="primary" type="submit">${c?T("tc_save"):T("jp_make")}</button>${c?`<button class="ghost" type="button" data-act="jp-edit-cancel">${T("tc_cancel")}</button>`:""}</form></div></section>`; }
+function viewJapan(){ const c=jpCfg(), t=today(); if (!c || S.jpEdit) return jpForm(c);
+  const left=daysBetween(t,c.date), ph=jpPhase(c,t), y=addDays(t,-1), all=jpCount(c,c.start,c.date), sofar=jpCount(c,c.start,t), rec=jpCount(c,addDays(t,-28),y);
+  const mon=mondayOf(parse(t)), week=Array.from({length:7},(_,i)=>addDays(mon,i)), wk=jpCount(c,mon,addDays(mon,6));
+  const row=ds=>{ const tk=jpTask(ds), it=jpItem(ds); if (!tk) return `<li class="tc-day rest ${ds===t?"today":""}"><span class="tc-dd">${md(ds)} ${dow(ds)}</span><span class="sub">${ds<c.start||ds>c.date?"":esc((jpOff(c,ds)||{}).why||T("tc_rest"))}</span></li>`;
+    return `<li class="tc-day ${ds===t?"today":""} ${it&&it.d?"done":ds<t?"miss":""}"><span class="tc-dd">${md(ds)} ${dow(ds)}</span><label><input type="checkbox" data-act="jp-toggle" data-date="${ds}" ${it&&it.d?"checked":""}> <span>${esc(tk)}</span></label></li>`; };
+  const phs=jpPhases(c).map(([n])=>{ const [a,b]=jpPhRange(c,n); return `<li class="${n===ph?"cur":""}"><span class="tc-ph">${T("jp_ph_"+n)}</span><span class="sub">${md(a)}–${md(b)}</span><span class="t">${esc(T("jp_ph_what")[n])}</span></li>`; }).join("")+`<li class="${t===c.date?"cur":""}"><span class="tc-ph mock">${T("jp_exam_lbl")}</span><span class="sub">${md(c.date)} ${dow(c.date)}</span><span class="t">${esc(T("jp_exam_note"))}</span></li>`;
+  const W=Math.max(1,Math.ceil((daysBetween(mondayOf(parse(c.start)),c.date)+1)/7)), w0=mondayOf(parse(c.start));
+  const weeks=Array.from({length:W},(_,i)=>{ const a=addDays(w0,i*7), b=addDays(a,6), k=jpCount(c,a,b), p=jpPhase(c,a<c.start?c.start:a);
+    return `<li class="${t>=a&&t<=b?"cur":""}"><b>${md(a<c.start?c.start:a)}–${md(b>c.date?c.date:b)}</b>${k.b?`<span class="tc-ph">${p?T("jp_ph_"+p):""}</span>`:`<span class="sub">${esc((jpOff(c,a)||jpOff(c,addDays(a,1))||{}).why||T("tc_rest"))}</span>`}<span class="tc-wn">${k.a}/${k.b}</span></li>`; }).join("");
+  const pct=rec.b?Math.round(rec.a/rec.b*100):null, h=m=>Math.round(m/60);
+  const verdict = pct==null ? T("jp_dec_wait") : pct>=80 ? T("jp_dec_n3") : T("jp_dec_n4");
+  const lv=S.jpLv||c.target||"N3", P=JP_PASS[lv], secs=T("jp_secs")[lv], mocks=[...(c.mocks||[])].sort((a,b)=>a.date<b.date?1:-1);
+  return `<section class="block japan">
+    <div class="tc-head card"><div class="tc-big"><b>${T("tc_d",left)}</b><span class="sub">${T("jp_exam_on",md(c.date)+" "+dow(c.date))}</span></div>
+      <div class="tc-st"><span class="sub">${T("jp_target")}</span><b>${esc(c.target||"N3")}</b><span class="sub">${T("jp_target_sub")}</span></div>
+      <div class="tc-st"><span class="sub">${T("jp_now")}</span><b>${ph?T("jp_ph_"+ph):t<c.start?T("jp_not_yet",md(c.start)):"—"}</b></div>
+      <div class="tc-st"><span class="sub">${T("tc_week")}</span><b>${T("tc_done",wk.a,wk.b)}</b></div>
+      <div class="tc-st"><span class="sub">${T("jp_hours")}</span><b>${T("jp_h",h(sofar.ma),h(all.mb))}</b></div>
+      ${c.regTo?`<div class="tc-st"><span class="sub">${T("tc_reg")} ${md(c.regFrom||t)}–${md(c.regTo)} ${T("jp_tbd")}</span><b class="${!c.regDone&&t>=(c.regFrom||t)&&t<=c.regTo?"tc-reg-open":""}">${c.regDone?T("tc_reg_done"):t<(c.regFrom||t)?T("tc_reg_soon",daysBetween(t,c.regFrom||t)):t<=c.regTo?T("tc_reg_left",daysBetween(t,c.regTo)):T("tc_reg_closed")}</b><label class="sub"><input type="checkbox" data-act="jp-reg-done" ${c.regDone?"checked":""}> ${T("tc_reg_mark")}</label></div>`:""}
+      <button class="icon-btn tc-edit" data-act="jp-edit" title="${T("jp_edit")}">✎</button></div>
+    <div class="tc-grid">
+      <div class="card"><h3>${T("tc_week")}</h3><ul class="tc-week">${week.map(row).join("")}</ul><p class="sub">${T("jp_day_how")}</p></div>
+      <div class="card"><h3>${T("jp_phases")}</h3><ul class="tc-week jp-phs">${phs}</ul></div>
+      <div class="card"><h3>${T("jp_dec")}</h3><p>${T("jp_dec_txt")}</p>
+        <ul class="tc-week"><li class="tc-day"><span class="tc-dd">${T("jp_dec_rate")}</span><span><b>${pct==null?"—":pct+"%"}</b> <span class="sub">${T("jp_dec_rate_sub",rec.a,rec.b)}</span></span></li>
+          <li class="tc-day"><span class="tc-dd">${T("jp_dec_pos")}</span><span>${T("jp_dec_pos_txt")}</span></li>
+          <li class="tc-day"><span class="tc-dd">${T("jp_dec_mock")}</span><span>${T("jp_dec_mock_txt")}</span></li></ul>
+        <p><b>${verdict}</b></p><p class="sub">${T("jp_dec_change")}</p></div>
+      <div class="card"><h3>${T("jp_mock")}</h3>
+        <form class="tc-form" data-act="jp-mock"><select id="jpm-lv" data-act="jp-lv" aria-label="${T("jp_target")}">${["N3","N4"].map(x=>`<option ${lv===x?"selected":""}>${x}</option>`).join("")}</select><input type="date" id="jpm-date" value="${t}" aria-label="${T("tc_date")}">
+          ${secs.map((s,i)=>`<input type="number" inputmode="numeric" id="jpm-s${i}" min="0" max="${P.max[i]}" placeholder="${esc(s)}" aria-label="${esc(s)}">`).join("")}<button class="primary" type="submit">${T("tc_mock_add")}</button></form>
+        <p class="sub">${T("jp_pass_"+lv)}</p>
+        ${mocks.length?`<table class="tc-mt"><tbody>${mocks.map(m=>{ const r=jpPass(m)||{}; return `<tr><td>${md(m.date)}</td><td>${esc(m.lv)}</td><td>${m.s.join(" / ")}</td><td><b>${r.tot??""}</b> ${r.ok?"✓":"✗"}</td><td><button class="icon-btn" data-act="jp-mock-del" data-id="${m.id}" title="${T("del")}">✕</button></td></tr>`; }).join("")}</tbody></table>`:`<p class="empty mini">${T("jp_mock_none")}</p>`}</div>
+      <div class="card"><h3>${T("jp_books")}</h3><ul class="tc-basis-l">${T("jp_books_l").map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>
+      <details class="card tc-plan"><summary><h3>${T("tc_plan")}</h3></summary><ul class="tc-wks">${weeks}</ul></details>
+      <details class="card tc-plan tc-basis"><summary><h3>${T("tc_basis")}</h3></summary><ul>${T("jp_basis").map(x=>`<li>${esc(x)}</li>`).join("")}</ul></details>
+    </div></section>`; }
 
 /* ---------- daily questions: toeic/set_<date> {type:"set",date,vocab:[{w,pos,zh,ex}],blocks:[{part,passage?,script?:[[spk,line]],qs:[{q,opts,a,why,tag}]}],ans:{"b-i":n},done,score}
    written by the Monday run; Sunday's word review is built here from the week's words ---------- */
@@ -2174,6 +2291,7 @@ function weekTips(mon){
     if (tight) tips.push(T("tip_tight", W(tight.d), hrs(tight.free), tight.n)); }
   // 7c. TOEIC plan days done this week
   if (tcCfg()){ let a=0,b=0; days7.forEach(d=>{ if (d>=today() || !tcTask(d)) return; b++; const it=tcItem(d); if (it&&it.d) a++; }); if (b) tips.push(T("tip_toeic",a,b)); }
+  if (jpCfg()){ let a=0,b=0; days7.forEach(d=>{ if (d>=today() || !jpTask(d)) return; b++; const it=jpItem(d); if (it&&it.d) a++; }); if (b) tips.push(T("tip_jp",a,b)); }
   // 8. few daily reviews
   const rv=days7.filter(d=>hasDay(d)&&((day(d).review||{}).done||(day(d).review||{}).improve)).length; if (tot && rv<3) tips.push(T("tip_review", rv));
   if (!tips.length) tips.push(tot ? T("tip_good", Math.round(wr*100)) : T("tip_empty"));
@@ -2274,7 +2392,7 @@ function viewWeek(){
     const topCar=myCar.filter(c=>!c.proj);
     return `<div class="day ${td?"today":""}" data-day="${date}">
       <div class="day-h"><b>${md(date)}</b><span>${dow(date)}</span>${td?`<span class="badge">${L("today_badge")}</span>`:""}${dayFreeBadge(date)}</div>
-      ${dayClassChips(date)}<div class="day-body" data-keep-y="${date}"><ul class="list">${topCar.map(c=>itemLi(c.it,c.date,-1,true)).join("")}${(d.items||[]).filter(i=>i.tc||i.sp).map(it=>itemLi(it,date,-1,false)).join("")}${tcVirtualLi(date)}${spVirtualLi(date)}${cnVirtualLi(date)}${(own=>(nn=>own.map((it,i)=>itemLi(it,date,-1,false,nn[i])).join(""))(olNums(own)))((d.items||[]).filter(i=>!i.tc&&!i.sp))}</ul>${addForm(date)}
+      ${dayClassChips(date)}<div class="day-body" data-keep-y="${date}"><ul class="list">${topCar.map(c=>itemLi(c.it,c.date,-1,true)).join("")}${(d.items||[]).filter(i=>i.tc||i.sp||i.jp).map(it=>itemLi(it,date,-1,false)).join("")}${tcVirtualLi(date)}${spVirtualLi(date)}${cnVirtualLi(date)}${jpVirtualLi(date)}${(own=>(nn=>own.map((it,i)=>itemLi(it,date,-1,false,nn[i])).join(""))(olNums(own)))((d.items||[]).filter(i=>!i.tc&&!i.sp&&!i.jp))}</ul>${addForm(date)}
       ${projs}</div>
       <div class="day-foot">
         <select data-act="proj-add" data-date="${date}" aria-label="${T("add_proj")}"><option value="">${T("add_proj")}</option>${projOpts.filter(p=>!names.has(p)).map(p=>`<option>${esc(p)}</option>`).join("")}<option value="__new">${T("new_proj")}</option></select>
@@ -3187,6 +3305,13 @@ document.addEventListener("submit", e=>{
   } else if (act==="tc-setup"){
     const date=document.getElementById("tc-date").value; if (!date) return; const st=clone(settings()), o=st.toeic||{};
     st.toeic={...o, date, base:+document.getElementById("tc-base").value||null, target:+document.getElementById("tc-target").value||950, regFrom:document.getElementById("tc-reg-from").value||null, regTo:document.getElementById("tc-reg-to").value||null, start:o.start||today()}; S.tcEdit=false; save("settings/main",st,50); render();
+  } else if (act==="jp-setup"){
+    const g=id=>document.getElementById(id).value, start=g("jp-start"), date=g("jp-date"); if (!start || !date || date<=start) return; const st=clone(settings()), o=st.jp||{};
+    st.jp={...JP_DEF, ...o, start, date, target:g("jp-target"), regFrom:g("jp-reg-from")||null, regTo:g("jp-reg-to")||null, lightTo:g("jp-light-to")||null, minL:+g("jp-min-l")||30, minF:+g("jp-min-f")||60,
+      ph:{n5:g("jp-ph-n5"), n4:g("jp-ph-n4"), n3:g("jp-ph-n3"), mock:g("jp-ph-mock")}, off:o.off||[], mocks:o.mocks||[]}; S.jpEdit=false; save("settings/main",st,50); render();
+  } else if (act==="jp-mock"){
+    const lv=document.getElementById("jpm-lv").value, P=JP_PASS[lv], sc=P.max.map((_,i)=>document.getElementById("jpm-s"+i).value); if (sc.some(v=>v==="")) return;
+    const st=clone(settings()), date=document.getElementById("jpm-date").value||today(); st.jp={...st.jp, mocks:[...((st.jp||{}).mocks||[]), {id:uid(), date, lv, s:sc.map(v=>Math.max(0,+v||0))}]}; save("settings/main",st,50); render();
   } else if (act==="tc-mock"){
     const L=+document.getElementById("tcm-l").value, R=+document.getElementById("tcm-r").value, date=document.getElementById("tcm-date").value||today(); if (!L||!R) return;
     const id=uid(); save("toeic/"+id,{id,type:"mock",date,L,R,at:Date.now()},50); render();
@@ -3293,6 +3418,10 @@ document.addEventListener("click", e=>{
   else if (act==="cn-day"){ S.cnDay=b.dataset.date; render(); }
   else if (act==="cm-check"){ cmCheck(b.dataset.date); }
   else if (act==="cm-redo"){ const x=cnSaved("cm_"+b.dataset.date); if (x){ save("speak/cm_"+b.dataset.date, {...x, ans:null}, 200); delete CN.t0[b.dataset.date]; render(); } }
+  else if (act==="jp-go"){ setTab("japan"); }
+  else if (act==="jp-edit"){ S.jpEdit=true; render(); }
+  else if (act==="jp-edit-cancel"){ S.jpEdit=false; render(); }
+  else if (act==="jp-mock-del"){ const k="jpm:"+b.dataset.id; if (S.confirmDel===k){ S.confirmDel=null; const st=clone(settings()); st.jp={...st.jp, mocks:(st.jp.mocks||[]).filter(m=>m.id!==b.dataset.id)}; save("settings/main",st,50); } else { S.confirmDel=k; toast(T("confirm_del")); setTimeout(()=>{ if (S.confirmDel===k) S.confirmDel=null; },3000); } render(); }
   else if (act==="sk-day"){ S.spDay=b.dataset.date; render(); document.getElementById("spc")?.scrollIntoView({block:"start"}); }
   else if (act==="sk-start"){ const st=clone(settings()); st.speak={start:today(), stage:1}; save("settings/main",st,50); render(); }
   else if (act==="sk-stage"){ const st=clone(settings()); st.speak={...st.speak, stage:Math.min(3,Math.max(1,(st.speak.stage||1)+(+b.dataset.d))), since:today()}; save("settings/main",st,50); render(); }
@@ -3436,6 +3565,10 @@ document.addEventListener("change", e=>{
   else if (act==="sk-toggle"){ spSet(el.dataset.date, el.checked); render(); }
   else if (act==="cn-toggle"){ cnSetDone(el.dataset.date, el.checked); render(); }
   else if (act==="cn-check"){ const x=cnCaseDoc(el.dataset.date); if (!x) return; x.checks={...(x.checks||{}), [el.dataset.i]:el.checked}; spSave(x); render(); }
+  else if (act==="jp-toggle"){ jpSet(el.dataset.date, el.checked); render(); }
+  else if (act==="jp-reg-done"){ const st=clone(settings()); st.jp={...st.jp, regDone:el.checked}; save("settings/main",st,50); render(); }
+  else if (act==="jp-lv"){ S.jpLv=el.value; render(); }
+  else if (act==="it-toggle" && !el.checked && (listOf(dayCopy(el.dataset.date),+el.dataset.pi).find(i=>i.id===el.dataset.id)||{}).jp){ jpSet(el.dataset.date, false); render(); }
   else if (act==="sk-step"){ const x=clone(spDoc(el.dataset.date)); if (!x) return; x.steps={...(x.steps||{}), [el.dataset.i]:el.checked}; spSave(x); if ([0,1,2,3].every(i=>x.steps[i]) && spTask(el.dataset.day)) spSet(el.dataset.day,true); render(); }
   else if (act==="er-pick"){ const e=tcDocs("err").find(x=>x.id===el.dataset.id); if (!e||!e.qd||(S.erRes||{})[e.id]) return; const my=+el.value; erGrade(e.id, my===e.qd.a, my); render(); }
   else if (act==="tq-pick"){ const set=clone(tqSet(el.dataset.date)); if (!set || set.done) return; set.ans={...(set.ans||{}), [el.dataset.k]:+el.value}; tqSave(set); const f=document.querySelector(".tq-foot .sub"), n=tqCount(set)-Object.keys(set.ans).length; if (f) f.textContent=n?T("tq_left",n):""; }
@@ -3920,6 +4053,7 @@ function notifs(){ const t=today(), out=[], dl=deadlines(), over=dl.filter(x=>x.
   td.forEach(x=>out.push({k:"td:"+(x.task||x.ev), ic:"⏰", t:T("nf_today",x.t), go:"cd"}));
   tm.forEach(x=>out.push({k:"tm:"+(x.task||x.ev), ic:"📌", t:T("nf_tmr",x.t), go:"cd"}));
   const c=tcCfg(); if (c && c.regTo && !c.regDone){ const d=daysBetween(t,c.regTo); if (d>=0 && d<=7) out.push({k:"reg:"+t, ic:"📝", t:T("nf_reg",d,md(c.regTo)), go:"toeic"}); }
+  const jc=jpCfg(); if (jc && jc.regTo && !jc.regDone){ const d=daysBetween(t,jc.regTo), f=jc.regFrom||jc.regTo; if (d>=0 && d<=7 && t>=f) out.push({k:"jreg:"+t, ic:"📝", t:T("nf_jp_reg",d,md(jc.regTo)), go:"japan"}); }
   try{ const n=erDue(t).length; if (n) out.push({k:"er:"+t, ic:"🔁", t:T("nf_err",n), go:"toeic"}); }catch(_){}
   const mon=mondayOf(new Date()), ai=(S.weekly||{})[mon]; if (ai && ai.tips && ai.tips.length) out.push({k:"ai:"+mon, ic:"✦", t:T("nf_ai"), go:"review"});
   return out; }
@@ -3934,7 +4068,7 @@ function navBadge(){ const t=today(); return deadlines().filter(x=>x.task && x.d
 
 /* ---------- ⌘K search ---------- */
 function skItems(q){ q=q.trim().toLowerCase(); const out=[], has=s=>String(s||"").toLowerCase().includes(q); if (!q) return out;
-  ["home","gym","review","papers","toeic","speak","money"].forEach(k=>{ const n=T("nav_"+k); if (has(n)||has(k)) out.push({g:T("sk_pages"), t:"↪ "+n, s:"", go:{tab:k}}); });
+  ["home","gym","review","papers","toeic","speak","japan","money"].forEach(k=>{ const n=T("nav_"+k); if (has(n)||has(k)) out.push({g:T("sk_pages"), t:"↪ "+n, s:"", go:{tab:k}}); });
   allTasks().forEach(x=>{ if (!x.k && has(x.title)) out.push({g:T("sk_tasks"), t:(x.done?"✓ ":"☐ ")+x.title, s:x.due?md(x.due):"", go:{tab:"home", task:x.id}}); });
   allDayKeys().sort().reverse().forEach(ds=>{ const d=day(ds); [...(d.items||[]).map(i=>[i,""]), ...(d.projects||[]).flatMap(p=>p.items.map(i=>[i,p.name]))].forEach(([i,p])=>{ if (!i.k && i.t && has(i.t)) out.push({g:T("sk_days"), t:(i.d?"✓ ":"☐ ")+i.t, s:md(ds)+(p?" "+p:""), go:{tab:"home", date:ds}}); }); });
   allPapers().forEach(x=>{ if (has(x.title)||has(x.author)) out.push({g:T("nav_papers"), t:"📄 "+x.title, s:x.author||"", go:{tab:"papers"}}); });
