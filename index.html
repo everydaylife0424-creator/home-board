@@ -165,6 +165,8 @@ ul.list{list-style:none;margin:0;padding:0}
 .item .due.soon{background:var(--hot-soft);color:var(--hot-ink)}
 .item .acts{display:none;gap:2px}
 .item:hover .acts,.item:focus-within .acts{display:flex}
+/* hover buttons float over the row instead of squeezing the text */
+@media (hover:hover){.list>.item{position:relative}.list>.item>.acts{position:absolute;top:2px;right:2px;z-index:2;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:1px 2px;box-shadow:0 2px 8px rgb(0 0 0/.08)}}
 @media (hover:none){.item .acts{display:flex}}
 /* touch: the bigger buttons drop to their own line when the title would get squeezed */
 @media (pointer:coarse){.item{flex-wrap:wrap}.item .t{flex:1 1 150px}.item .acts{margin-left:auto}}
@@ -735,6 +737,9 @@ input[type=checkbox]:checked{animation:tick .22s cubic-bezier(.3,.7,.4,1)}
 .cd-rem{display:inline-flex;align-items:center;gap:5px;font-size:12.5px;color:var(--muted);white-space:nowrap;cursor:pointer}.cd-rem input{margin:0}
 .qk-bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:var(--calm-soft);border-radius:8px;padding:6px 8px 6px 12px;margin:-4px 0 12px;font-size:13px}.qk-bar span{flex:1 1 140px;min-width:0}.qk-bar a.primary{text-decoration:none;display:inline-flex;align-items:center}
 .qk-sub{display:block;font-size:11.5px;color:var(--muted);line-height:1.35;margin-top:1px}
+/* long task notes: one line until clicked; URLs become short 🔗 links */
+.qk-sub.nt{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:1;overflow:hidden;cursor:pointer;overflow-wrap:anywhere}.qk-sub.nt.open{-webkit-line-clamp:unset;display:block}
+.qk-sub.nt:not(.open)::after{content:""}.qk-sub .nlink{color:var(--muted);text-decoration:underline;text-underline-offset:2px;white-space:nowrap}.qk-sub .nlink:hover{color:var(--fg)}
 @media (pointer:coarse){.cd-rem{min-height:44px}.cd-rem input{width:20px;height:20px}}
 .cd-next{background:var(--fg);color:var(--bg);border-radius:10px;padding:14px 16px;margin:0 0 12px}.cd-next .sub{color:color-mix(in srgb,var(--bg) 65%,transparent);font-size:12.5px}
 .cd-next.over{background:var(--hot)}.cd-big{font:500 22px/1.3 var(--f-mono)}.cd-tt{display:flex;gap:8px;align-items:center;margin:6px 0 2px;font-size:15px}.cd-tt input{width:18px;height:18px;accent-color:var(--bg)}
@@ -930,7 +935,7 @@ const I18N = {
     lang_btn:"切換成 English", theme_btn:"主題", style_btn:"風格", style_default:"預設", style_atelier:"Atelier 紙感", theme_system:"跟隨系統", theme_light:"淺色", theme_dark:"深色",
     proj_settings:"專案設定", menu:"目錄",
     b_urgent:"超級逼人", b_nagging:"如鯁在喉", b_later:"目前不重要也不在乎",
-    mv_urgent:"↑急", mv_nagging:"→卡", mv_later:"↓緩",
+    mv_urgent:"↑急", mv_nagging:"→卡", mv_later:"↓緩", note_tog:"點一下展開／收起備註",
     wd:["日","一","二","三","四","五","六"], dow:w=>"週"+w, wd_mon_first:["一","二","三","四","五","六","日"],
     today_label:(y,m,d,w)=>`${y}/${m}/${d} 週${w}`,
     tasks_sub:"依急迫程度分類 · 可拖曳換欄",
@@ -1089,7 +1094,7 @@ const I18N = {
     lang_btn:"切換成中文", theme_btn:"Theme", style_btn:"Style", style_default:"Default", style_atelier:"Atelier", theme_system:"System", theme_light:"Light", theme_dark:"Dark",
     proj_settings:"Projects", menu:"Menu",
     b_urgent:"Super urgent", b_nagging:"Nagging", b_later:"Not important now",
-    mv_urgent:"↑Urgent", mv_nagging:"→Nag", mv_later:"↓Later",
+    mv_urgent:"↑Urgent", mv_nagging:"→Nag", mv_later:"↓Later", note_tog:"Click to show or hide the note",
     wd:["Sun","Mon","Tue","Wed","Thu","Fri","Sat"], dow:w=>w, wd_mon_first:["Mon","Tue","Wed","Thu","Fri","Sat","Sun"],
     today_label:(y,m,d,w)=>`${w}, ${m}/${d}/${y}`,
     tasks_sub:"Sorted by urgency · drag to move",
@@ -1462,6 +1467,12 @@ function viewDailyCol(){ const L_=dlList(); let n=0;
       return `<li class="item blk k-${k==="td"?"td":k} ${k==="td"&&x.c?"done":""}" draggable="true" data-dl="${x.id}">${mk}<span class="t${fmC(x)}">${esc(x.t)}</span>
       <span class="acts"><button class="icon-btn" data-act="dl-del" data-id="${x.id}" title="${T("del")}">✕</button></span></li>`; }).join("")||`<li class="empty mini">${T("dl_empty")}</li>`}</ul>
     <form class="add" data-act="dl-add"><input type="text" id="add-dl" placeholder="${T("add_enter")}" autocomplete="off"></form></div>`; }
+function noteHtml(id, txt){ if (!txt) return ""; const parts=String(txt).split(/(https?:\/\/[^\s，。、）)]+)/);
+  const h=parts.map((x,i)=>{ if (i%2===0) return esc(x); let d=x; try{ d=new URL(x).hostname.replace(/^www\./,""); }catch(_){}
+    return `<a class="nlink" href="${esc(x)}" target="_blank" rel="noopener" title="${esc(x)}">🔗 ${esc(d)}</a>`; }).join("");
+  return `<small class="qk-sub nt${(S.noteOpen||new Set()).has(id)?" open":""}" data-note="${esc(id)}" title="${esc(T("note_tog"))}">${h}</small>`; }
+document.addEventListener("click", e=>{ const n=e.target.closest?.("[data-note]"); if (!n || e.target.closest("a")) return;
+  e.stopPropagation(); S.noteOpen=S.noteOpen||new Set(); const id=n.dataset.note; n.classList.toggle("open") ? S.noteOpen.add(id) : S.noteOpen.delete(id); }, true);
 function viewHome(){
   const every = allTasks().sort((a,b)=>(a.done-b.done)||((a.due||"9999")<(b.due||"9999")?-1:(a.due||"9999")>(b.due||"9999")?1:0)||(a.createdAt||0)-(b.createdAt||0));
   const tasks = every.filter(t=>!t.k);
@@ -1471,7 +1482,7 @@ function viewHome(){
     const nums=olNums(open), moveBtns=t=>bl.filter(b=>b.id!==bk).map(b=>`<button class="icon-btn" data-act="task-move" data-id="${t.id}" data-to="${b.id}" title="${esc(T("move_to",bName(b)))}">${b.name?esc("→"+b.name.slice(0,2)):T("mv_"+b.id)}</button>`).join("");
     const li = (t,i) => t.k ? blkLi(t,{task:t.id},nums[i],`<span class="acts">${moveBtns(t)}<button class="icon-btn" data-act="task-del" data-id="${t.id}" title="${T("del")}">✕</button></span>`,`draggable="true" data-task="${t.id}"`) : `<li class="item ${t.done?"done":""}" draggable="true" data-task="${t.id}">
         <input type="checkbox" ${t.done?"checked":""} data-act="task-toggle" data-id="${t.id}" aria-label="${T("done")}">
-        <span class="t${fmC(t)}">${esc(t.title)}${t.note?`<small class="qk-sub">${esc(t.note)}</small>`:""}</span>${dueBadge(t.due, t.time)}
+        <span class="t${fmC(t)}">${esc(t.title)}${noteHtml(t.id, t.note)}</span>${dueBadge(t.due, t.time)}
         <span class="acts">${t.due&&!t.done?`<button class="icon-btn" data-act="split-open" data-id="${t.id}" title="${T("sp_btn")}">✂</button>`:""}
           ${bl.filter(b=>b.id!==bk).map(b=>`<button class="icon-btn" data-act="task-move" data-id="${t.id}" data-to="${b.id}" title="${esc(T("move_to",bName(b)))}">${b.name?esc("→"+b.name.slice(0,2)):T("mv_"+b.id)}</button>`).join("")}
           <button class="icon-btn" data-act="task-del" data-id="${t.id}" title="${T("del")}">✕</button>
@@ -3990,7 +4001,7 @@ function cdText(ds){ const end=parse(addDays(ds,1)), ms=end-new Date(); if (ms<=
   if (ds===today()) return T("cd_today", h); const d=daysBetween(today(),ds); return d<=2 ? T("cd_dh", d, h-d*24) : T("cd_d", d); }
 function viewDeadlineCard(){ const list=deadlines(), t=today(), over=list.filter(x=>x.date<t), up=list.filter(x=>x.date>=t);
   const cmr=x=>x.task?` data-cmr="${esc(JSON.stringify({k:"task",id:x.task}))}"`:x.ev?` data-cmr="${esc(JSON.stringify({k:"ev",id:x.ev}))}"`:"";
-  const tk=x=>x.task&&task(x.task), sub=x=>{ const k=tk(x); return k&&(k.time||k.note) ? `<small class="qk-sub">${esc([qkWhen(k), k.note||""].filter(Boolean).join(" · "))}</small>` : ""; };
+  const tk=x=>x.task&&task(x.task), sub=x=>{ const k=tk(x); if (!k||!(k.time||k.note)) return ""; const w=qkWhen(k); return k.note ? noteHtml("cd"+k.id,(w?w+" · ":"")+k.note) : `<small class="qk-sub">${esc(w)}</small>`; };
   const row=x=>`<li class="item">${x.task?`<input type="checkbox" data-act="task-toggle" data-id="${x.task}" aria-label="${T("done")}">`:""}<span class="cd-dt">${md(x.date)} ${dow(x.date)}</span><span class="t"${cmr(x)}>${esc(x.t)}${sub(x)}</span><span class="cd-n ${x.date<t?"over":""}" data-cd="${x.date}">${cdText(x.date)}</span></li>`;
   return `<div class="card cd-card">
     <div class="sec-h"><h2>${L("cd_title")}</h2><span class="sub">${list.length?T("cd_n",list.length):""}</span></div>
