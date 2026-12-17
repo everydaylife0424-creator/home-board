@@ -270,6 +270,11 @@ details.proj .inner{padding-left:16px}
 .tc-wks li{display:flex;gap:8px;align-items:center;border:1px solid var(--line);border-radius:8px;padding:6px 10px;font-size:13px}.tc-wks li.cur{border-color:var(--accent);background:var(--accent-soft)}.tc-wn{margin-left:auto;font-family:var(--f-mono)}
 .tc-ph{font-size:11.5px;border-radius:4px;padding:0 5px;background:var(--calm-soft)}.tc-ph.strat{background:var(--warn-soft);color:var(--warn-ink)}.tc-ph.mock{background:var(--hot-soft);color:var(--hot-ink)}
 .item.tc-v .t{color:var(--fg)}
+.cf-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,420px),1fr));gap:16px;margin-top:16px}
+.cf-card .cf-h{display:flex;gap:12px;align-items:flex-start}.cf-card .cf-h>div:first-child{flex:1;min-width:0}.cf-card h3{margin:0}.cf-card h4{margin:14px 0 4px;font-size:14px}
+.cf-big{text-align:right;display:flex;flex-direction:column}.cf-big b{font-size:20px}.cf-meta{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;margin:10px 0 4px}
+.cf-chip{font-size:13px;padding:2px 8px;border-radius:999px;background:var(--surface-2,var(--accent-soft));border:1px solid var(--line)}.cf-ck{display:inline-flex;gap:4px;align-items:center}
+.cf-note{font-size:13.5px;line-height:1.6;color:var(--muted);margin:8px 0 0}.cf-card.later{opacity:.92}.cf-card.passed .cf-big b{color:var(--accent)}.cf-later-h{margin:28px 0 0}.certs>.tc-basis{margin-top:16px}.cf-form label.cf-ck{flex-direction:row;align-self:center}@media (max-width:700px){.cf-card .cf-h{flex-wrap:wrap}.cf-card .cf-h>div:first-child{flex-basis:calc(100% - 68px)}.cf-big{text-align:left;order:3;flex-basis:100%}}.cf-form{margin:10px 0;gap:10px;align-items:flex-end}
 .jp-phs li{display:grid;grid-template-columns:auto auto 1fr;gap:4px 10px;align-items:baseline;padding:6px 0;border-bottom:1px solid var(--line);font-size:14px}.jp-phs li:last-child{border:0}.jp-phs li.cur{background:var(--accent-soft);border-radius:6px;padding-left:6px}.jp-phs .sub{font-family:var(--f-mono);font-size:12.5px}
 @media (max-width:700px){.jp-phs li{grid-template-columns:auto 1fr}.jp-phs li .t{grid-column:1/-1}}
 .item.tc-v .acts{display:flex}
@@ -850,6 +855,11 @@ const I18N = {
     tq_ans:"正解", tq_why:"解析", tq_zh:"中譯", tq_pzh:"全文中譯", er_title:"錯題複習", er_pass:"看原文", er_due:n=>`今天 ${n} 題`, er_none:"今天沒有要複習的錯題。", er_paused:d=>`多益計畫暫停中，錯題複習從 ${d} 開始。`, er_next:(a,b)=>`明天 ${a} 題，7 天內 ${b} 題`, er_master:n=>`已記熟 ${n} 題`, er_total:n=>`錯題本共 ${n} 題`, er_how:"答錯的題目會照記憶曲線在第 1、3、7、14、30 天再出現；答對就往下一關，答錯就從明天重來，五關都過算記熟。", er_yes:"記得", er_no:"忘了", er_right:"答對了，下次", er_wrong:"答錯了，明天再來一次", er_in:n=>n<=0?"明天":`${n} 天後`, er_done_all:"記熟了，不會再出現", er_li:n=>`錯題複習 ${n} 題`, er_from:(d,p)=>`${d} 的題目 · Part ${p}`, er_lapse:n=>`錯過 ${n} 次`, tq_review:"本週單字複習：選出正確的中文意思", tq_no_voice:"這台裝置沒有英文語音，請到系統設定加一個英文（美國）語音。", tq_listen_hint:"先看題目和選項，再按播放。只能聽一次最接近考試。", tq_part2:"聽完問句和三個回答，選最適合的一個。",
     tq_go:"做題 →", tq_hide_zh:"遮住中文", tq_show_zh:"顯示中文",
     nav_speak:"口說", sk_intro:"每天約 15 分鐘，從對稿唸開始熟悉英語口說，主題輪流是求職和日常對話。稿子由 Claude 每週一寫好，週一到週五各一篇，週六重練本週最弱的一篇，週日休息。", sk_start:"開始練口說",
+    nav_certs:"證照", tr_w_cf:"證照", cf_go:"打開證照頁", cf_mins:m=>`${m} 分｜`, cf_edit:"修改這張證照", cf_date:"考試日", cf_tbd:"待公告", cf_start:"開始讀", cf_mins_l:"每天分鐘", cf_plan_on:"排進每日", cf_passed:"已考過", cf_passed_b:"已考過 ✓",
+    cf_exam_on:d=>`${d} 考試`, cf_daily:m=>`每天 ${m} 分（週日休）`, cf_prog:(a,b)=>`完成 ${a} / ${b} 天`, cf_not_planned:"還沒排進每日", cf_src:"官方時程", cf_src_all:"台灣金融研訓院 116 年度筆試時程", cf_later:"之後再考", cf_starts:d=>`${d} 開始，到時候每天會出現在首頁的日卡片。`,
+    cf_goal:"目標", cf_goal_v:"銀行 MA", cf_order:"順序", cf_reg_opens:(n,d)=>`${n}今天開放報名（${d} 截止）`, cf_reg_closing:(n,d)=>`${n}報名 ${d} 截止，還沒報名`, nf_cf_reg:(n,d,dd)=>`${n}報名剩 ${d} 天（${dd} 截止）`,
+    cf_t:{q:(n,r)=>`${n} 第 ${r} 題`, sec:(n,r,c)=>`${n} 第 ${r} / ${c} 段：講義＋該段題目`, cont:(n,a,c)=>`${n} 第 ${a} / ${c} 段（續）＋錯題重做`, rev:(i,n)=>`總複習 ${i}/${n}：歷屆試題一回（計時）＋錯題`, last:"考前一天：只看錯題和易混淆的數字、期限", exam:"考試日：帶身分證和准考證"},
+    cf_basis:["優先順序照銀行 MA 常見的要求：金常道幾乎每家都要，所以寒假先考；信託和洗防是銀行最常列的加分證照；理財規劃、初階授信看分到哪個部門再考。","寒假已經排了多益、口說、管顧和日文，所以多益考完前只放每天 20 分的金常道題庫，信託等多益考完（2/22）才開始。","每天一點、分散在很多天，比考前幾天集中讀記得久（分散練習效果，Cepeda 等 2006）。","最後幾天做計時的歷屆試題，而不是重讀講義：用考的方式複習比重讀記得更牢（測驗效果，Roediger & Karpicke 2006）。","日期來源：台灣金融研訓院 116 年度筆試預定時程（2026/12/17 查）。金常道每月的筆試場次約前一個月才公告，所以標「待公告」。"],
     nav_japan:"日文", tr_w_jp:"日文", jp_go:"打開日文頁", jp_mins:m=>`${m} 分｜`, jp_setup:"建立日文計劃", jp_edit:"修改日文計劃", jp_make:"建立計劃", jp_setup_sub:"從零開始，目標 2027 年 7 月 JLPT。預設：寒假到多益考完每天 30 分，之後每天 90 分，週日只做 15 分 Anki。每個日期和分鐘數都可以改。",
     jp_start:"開始日", jp_date:"考試日期", jp_target:"目標級數", jp_target_sub:"報名時再決定", jp_light_to:"這天以前少量", jp_min_l:"少量期每天（分）", jp_min_f:"之後每天（分）", jp_ph_from:n=>`${n} 開始`, jp_now:"目前階段", jp_not_yet:d=>`${d} 開始`, jp_hours:"累積／預估總時數", jp_h:(a,b)=>`${a} / ${b} 小時`, jp_tbd:"（待公告）",
     jp_exam_on:d=>`JLPT ${d}（待公告）`, jp_exam_lbl:"考試", jp_exam_note:"2026 年是 7/5（週日），2027 年還沒公布，先排 7 月第一個週日。", jp_reg_opens:d=>`日檢今天開放報名（${d} 截止）：決定報 N3 或 N4`, jp_reg_closing:d=>`日檢報名 ${d} 截止，還沒報名`,
@@ -1009,6 +1019,11 @@ const I18N = {
     tq_ans:"Answer", tq_why:"Why", tq_zh:"Chinese", tq_pzh:"Full translation", er_title:"Error review", er_pass:"Show passage", er_due:n=>`${n} due today`, er_none:"Nothing to review today.", er_paused:d=>`The TOEIC plan is paused; error review resumes on ${d}.`, er_next:(a,b)=>`${a} tomorrow, ${b} within 7 days`, er_master:n=>`${n} mastered`, er_total:n=>`${n} in the log`, er_how:"Missed questions come back on day 1, 3, 7, 14 and 30. Right moves it up a step; wrong sends it back to tomorrow. Pass all five to master it.", er_yes:"Got it", er_no:"Forgot", er_right:"Right. Next time", er_wrong:"Wrong. Again tomorrow", er_in:n=>n<=0?"tomorrow":`in ${n} days`, er_done_all:"Mastered, it won't come back", er_li:n=>`Review ${n} missed questions`, er_from:(d,p)=>`From ${d} · Part ${p}`, er_lapse:n=>`missed ${n}×`, tq_review:"Week review: pick the right meaning", tq_no_voice:"No English voice on this device. Add an English (US) voice in system settings.", tq_listen_hint:"Read the questions and options first, then press play. Listening once is closest to the real test.", tq_part2:"Listen to the question and three responses, then pick the best one.",
     tq_go:"Questions →", tq_hide_zh:"Hide meanings", tq_show_zh:"Show meanings",
     nav_speak:"Speaking", sk_intro:"About 15 minutes a day, starting with reading a script aloud. Claude writes the scripts every Monday: one for each weekday, Saturday redoes the week's weakest one, Sunday is off.", sk_start:"Start speaking practice",
+    nav_certs:"Certificates", tr_w_cf:"Certificates", cf_go:"Open Certificates", cf_mins:m=>`${m} min · `, cf_edit:"Edit this certificate", cf_date:"Test date", cf_tbd:"TBA", cf_start:"Start studying", cf_mins_l:"Minutes a day", cf_plan_on:"Add to daily plan", cf_passed:"Passed", cf_passed_b:"Passed ✓",
+    cf_exam_on:d=>`Test ${d}`, cf_daily:m=>`${m} min a day (Sundays off)`, cf_prog:(a,b)=>`${a} of ${b} days done`, cf_not_planned:"Not in the daily plan yet", cf_src:"Official schedule", cf_src_all:"TABF 2027 test schedule", cf_later:"Later", cf_starts:d=>`Starts ${d}; daily tasks then show on the home day cards.`,
+    cf_goal:"Goal", cf_goal_v:"Bank MA", cf_order:"Order", cf_reg_opens:(n,d)=>`${n} registration opens today (closes ${d})`, cf_reg_closing:(n,d)=>`${n} registration closes ${d}`, nf_cf_reg:(n,d,dd)=>`${n} registration: ${d} days left (closes ${dd})`,
+    cf_t:{q:(n,r)=>`${n} questions ${r}`, sec:(n,r,c)=>`${n} part ${r} of ${c}: guide + questions`, cont:(n,a,c)=>`${n} part ${a} of ${c} (cont.) + redo misses`, rev:(i,n)=>`Review ${i}/${n}: one timed past paper + misses`, last:"Day before: only misses and easily confused numbers and deadlines", exam:"Test day: bring ID and admission ticket"},
+    cf_basis:["Order follows what banks ask MA hires for: the ethics test is nearly universal, so it goes first; Trust and AML are the most listed extras; Planning and Credit depend on the department.","Winter break already holds TOEIC, speaking, consulting and Japanese, so before the TOEIC test only 20 min a day of ethics questions; Trust starts after TOEIC (2/22).","A little every day over many days beats cramming (spacing effect, Cepeda et al. 2006).","The last days are timed past papers rather than rereading: testing yourself beats rereading (testing effect, Roediger & Karpicke 2006).","Dates: TABF 2027 schedule (checked 2026-12-17). Monthly ethics test dates are announced about a month ahead, so they are marked TBA."],
     nav_japan:"Japanese", tr_w_jp:"Japanese", jp_go:"Open Japanese", jp_mins:m=>`${m} min · `, jp_setup:"Set up a Japanese plan", jp_edit:"Edit Japanese plan", jp_make:"Create plan", jp_setup_sub:"From zero to the July 2027 JLPT. Default: 30 min a day until the TOEIC test, then 90 min a day; Sundays are 15 min of Anki only. Every date and number can be changed.",
     jp_start:"Start", jp_date:"Test date", jp_target:"Level", jp_target_sub:"Decide at registration", jp_light_to:"Light until", jp_min_l:"Light days (min)", jp_min_f:"After that (min)", jp_ph_from:n=>`${n} starts`, jp_now:"Current phase", jp_not_yet:d=>`Starts ${d}`, jp_hours:"Hours done / planned", jp_h:(a,b)=>`${a} / ${b} h`, jp_tbd:"(TBA)",
     jp_exam_on:d=>`JLPT ${d} (TBA)`, jp_exam_lbl:"Test", jp_exam_note:"2026 was Sun 7/5. 2027 isn't announced yet, so this uses the first Sunday of July.", jp_reg_opens:d=>`JLPT registration opens today (closes ${d}): pick N3 or N4`, jp_reg_closing:d=>`JLPT registration closes ${d}`,
@@ -1160,6 +1175,7 @@ const ICON = {
   style:'<path d="M4 20h16"/><path d="M6 16l6-12 6 12"/><path d="M8.5 11h7"/>',
   theme:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"/>',
   pen:'<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13 7l4 4"/>',
+  certs:'<path d="M4 4h16v12H4z"/><path d="M8 8h8M8 11h5"/><circle cx="16" cy="17" r="2.5"/><path d="M14.5 19l-1 3 2.5-1 2.5 1-1-3"/>',
   japan:'<path d="M3 5c6 1.6 12 1.6 18 0M5 9h14M7 6.5V21M17 6.5V21M12 9v4"/>',
   speak:'<path d="M12 3a3 3 0 0 1 3 3v6a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3z"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M9 21h6"/>',
   toeic:'<path d="M4 5h9a3 3 0 0 1 3 3v11H7a3 3 0 0 1-3-3z"/><path d="M16 8h4v11h-4"/><path d="M8 10h4M8 13h4"/>',
@@ -1378,7 +1394,7 @@ function render(){
   const eb=document.getElementById("editBar"); eb.hidden=!S.edit; eb.textContent=T("edit_hint");
   document.getElementById("pageTitle").innerHTML = S.tab==="home" ? L("app_title") : L("nav_"+S.tab);
   const n=new Date(); document.getElementById("todayLabel").textContent = T("today_label", n.getFullYear(), n.getMonth()+1, n.getDate(), T("wd")[n.getDay()]);
-  v.innerHTML = S.tab==="home" ? viewHome() : S.tab==="review" ? viewReview() : S.tab==="gym" ? viewGym() : S.tab==="papers" ? viewPapers() : S.tab==="toeic" ? viewToeic() : S.tab==="speak" ? viewSpeak() : S.tab==="japan" ? viewJapan() : viewMoney();
+  v.innerHTML = S.tab==="home" ? viewHome() : S.tab==="review" ? viewReview() : S.tab==="gym" ? viewGym() : S.tab==="papers" ? viewPapers() : S.tab==="toeic" ? viewToeic() : S.tab==="speak" ? viewSpeak() : S.tab==="japan" ? viewJapan() : S.tab==="certs" ? viewCerts() : viewMoney();
   injectNotes(v);
   renderHero(); renderHdr();
   if (S.tab==="home") positionPop();
@@ -1400,7 +1416,7 @@ function renderSide(){
   document.getElementById("sideInner").innerHTML = `
     <div class="brand"><span class="mark">H</span><span class="lbl">${L("app_title")}</span></div>
     <div class="grp"><span class="lbl">${L("grp_pages")}</span></div>
-    ${page("home")}${page("gym")}${page("review")}${page("papers")}${page("toeic")}${page("speak")}${page("japan")}${page("money")}
+    ${page("home")}${page("gym")}${page("review")}${page("papers")}${page("toeic")}${page("speak")}${page("japan")}${page("certs")}${page("money")}
     ${S.tab==="home" ? `<div class="grp"><span class="lbl">${L("grp_sections")}</span></div>
       ${sec("s-overview","overview",T("sec_overview"))}${sec("s-tasks","tasks",T("sec_tasks"))}${sec("s-week","week",T("sec_week"))}${sec("s-cal","cal",T("sec_cal"))}` : ""}
     <button class="navb" data-act="undo" title="⌘Z">${svg("undo")}<span class="lbl">${T("undo")}</span><span class="val lbl">⌘Z</span></button>
@@ -2026,6 +2042,98 @@ function viewJapan(){ const c=jpCfg(), t=today(); if (!c || S.jpEdit) return jpF
       <details class="card tc-plan tc-basis"><summary><h3>${T("tc_basis")}</h3></summary><ul>${T("jp_basis").map(x=>`<li>${esc(x)}</li>`).join("")}</ul></details>
     </div></section>`; }
 
+/* ---------- finance certificates (bank MA): settings.certs {list:[{id,name,nameEn,short,shortEn,org,orgEn,date,tbd,regFrom,regTo,regDone,start,mins,plan,parts:[{n,nEn,c,u}],rev,note,noteEn,src,done}], off:[{from,to,why}]}
+   defaults in CF_DEF until Adam edits one; a day's task becomes a real item {cf:id, dc:date} on the day card only when ticked (like Japanese) ---------- */
+const CF_SRC="https://www.tabf.org.tw/StaticPage.aspx?id=18";
+const CF_DEF={off:[{from:"2027-01-06",to:"2027-01-15",why:"清大管顧競賽"},{from:"2027-02-05",to:"2027-02-06",why:"過年"},{from:"2027-02-20",to:"2027-02-21",why:"多益"}], list:[
+  {id:"fmk", name:"金融市場常識與職業道德", nameEn:"Financial Market Knowledge & Ethics", short:"金常道", shortEn:"Ethics", org:"台灣金融研訓院（每月筆試）", orgEn:"TABF (monthly paper test)",
+    date:"2027-02-27", tbd:true, regFrom:null, regTo:null, start:"2026-12-28", mins:20, plan:true, rev:4,
+    parts:[{n:"常識",nEn:"Knowledge",c:558,u:"題"},{n:"道德",nEn:"Ethics",c:616,u:"題"}],
+    note:"銀行新人幾乎都要（金融從業人員的基本門檻），100 題 60 分鐘、70 分及格，116 年版題庫 1,174 題（常識 558、道德 616），2027 起適用。研訓院每月都有筆試場次，2 月場次 1/22 公告；考試日先填 2/27（待公告），公告後按 ✎ 改。若 2 月場在 2/21 以前，改報 3 月場，避免和多益撞。",
+    noteEn:"Almost every bank asks new hires for it. 100 questions, 60 min, pass at 70; the 2027 bank has 1,174 questions. TABF holds it monthly; the February date is announced 1/22. 2/27 is a placeholder: edit it with ✎ once announced. If February falls before 2/21, take the March one.",
+    src:"https://www.tabf.org.tw/License.aspx"},
+  {id:"trust", name:"信託業業務人員信託業務專業測驗", nameEn:"Trust Business Professional Test", short:"信託", shortEn:"Trust", org:"台灣金融研訓院 第 64 期", orgEn:"TABF, session 64",
+    date:"2027-04-11", tbd:false, regFrom:"2027-02-23", regTo:"2027-03-22", start:"2027-02-22", mins:40, plan:true, rev:6,
+    parts:[{n:"信託法規",nEn:"Trust law",c:8,u:"段"},{n:"信託實務",nEn:"Trust practice",c:12,u:"段"}],
+    note:"銀行理專、財管、MA 輪調常要求。法規 50 題 60 分、實務 80 題 90 分；兩科合計 140 分且每科 60 分以上才及格。多益考完才開始，開學後每天 40 分：每「段」= 讀講義一小節＋做那節題目，最後 6 天做歷屆試題。下一場 10/16（報名 8/24–9/20）。",
+    noteEn:"Often required for wealth management and MA rotations. Law 50 Qs / 60 min, practice 80 Qs / 90 min; pass = 140 total and 60+ each. Starts after the TOEIC test, 40 min a day: one part = one study-guide section plus its questions; last 6 days are past papers. Next sitting 10/16.",
+    src:CF_SRC},
+  {id:"aml", name:"防制洗錢與打擊資恐專業人員測驗", nameEn:"AML/CFT Professional Test", short:"洗防", shortEn:"AML", org:"台灣金融研訓院等", orgEn:"TABF and others",
+    date:null, tbd:true, regFrom:null, regTo:null, start:null, mins:30, plan:false, rev:5, parts:[{n:"法規與實務",nEn:"Rules & practice",c:10,u:"段"}],
+    note:"銀行很看重，櫃檯、法遵、MA 都用得到。研訓院 2027 只排 4/11 一場（報名 2/23–3/22），和信託同一天；證基會、保發中心的場次待公告。建議信託考完再排，日期定了按 ✎ 填上並勾「排進每日」。",
+    noteEn:"Banks value it (branch, compliance, MA). TABF has only 4/11 in 2027, the same day as Trust; other organizers' dates are not out yet. Plan it after Trust: fill in the date with ✎.",
+    src:CF_SRC},
+  {id:"fp", name:"理財規劃人員專業能力測驗", nameEn:"Financial Planning Test", short:"理財", shortEn:"Planning", org:"台灣金融研訓院 第 51 屆", orgEn:"TABF, session 51",
+    date:"2027-11-20", tbd:false, regFrom:"2027-10-05", regTo:"2027-11-01", start:null, mins:40, plan:false, rev:6, parts:[{n:"理財工具",nEn:"Tools",c:10,u:"段"},{n:"理財規劃實務",nEn:"Practice",c:10,u:"段"}],
+    note:"財富管理方向加分。3/14 那場（報名 1/19–2/22）和多益、開學撞，所以排 11/20。下學期再按 ✎ 設開始日。",
+    noteEn:"A plus for wealth management. The 3/14 sitting clashes with TOEIC, so 11/20; set a start date with ✎ next semester.", src:CF_SRC},
+  {id:"credit", name:"初階授信人員專業能力測驗", nameEn:"Basic Credit Officer Test", short:"授信", shortEn:"Credit", org:"台灣金融研訓院 第 50 屆", orgEn:"TABF, session 50",
+    date:"2027-10-16", tbd:false, regFrom:"2027-08-24", regTo:"2027-09-20", start:null, mins:40, plan:false, rev:6, parts:[{n:"授信實務",nEn:"Credit practice",c:20,u:"段"}],
+    note:"偏法金（企業放款），MA 分到法金才急。2027 另有 3/14 一場（報名 1/19–2/22）。之後再決定要不要考。",
+    noteEn:"For corporate banking; only urgent if you land there. Also 3/14 in 2027. Decide later.", src:CF_SRC}]};
+function cfAll(){ const s=settings().certs; return s && Array.isArray(s.list) ? s : CF_DEF; }
+function cfTx(x,k){ return S.lang==="en" && x[k+"En"] ? x[k+"En"] : x[k]; }
+function cfOff(ds){ return (cfAll().off||[]).find(o=>o && ds>=o.from && ds<=o.to) || null; }
+function cfOn(x){ return x && x.plan && x.start && x.date && x.date>x.start && !x.done; }
+const CF_MEMO=new Map();
+function cfDays(x){ const key=JSON.stringify([x.start,x.date,cfAll().off]); if (CF_MEMO.has(key)) return CF_MEMO.get(key);
+  const out=[]; for (let d=x.start; d<x.date; d=addDays(d,1)){ if (parse(d).getDay()!==0 && !cfOff(d)) out.push(d); } CF_MEMO.set(key,out); return out; }
+/* split the study days: parts in order (by size), then the last rev days are past papers / mock + misses */
+function cfTask(x, ds){ if (!cfOn(x) || ds<x.start || ds>x.date) return null; const t=T("cf_t");
+  if (ds===x.date) return t.exam; const L=cfDays(x), i=L.indexOf(ds); if (i<0) return null;
+  const rev=Math.min(+x.rev||0, Math.floor(L.length/4)), n=L.length-rev, pre=T("cf_mins", +x.mins||30);
+  if (i>=n) return pre+(i===L.length-1 ? t.last : t.rev(i-n+1, rev));
+  const parts=x.parts||[], tot=parts.reduce((s,p)=>s+(+p.c||0),0)||1, a=Math.floor(i*tot/n)+1, b=Math.max(a, Math.floor((i+1)*tot/n)), pb=i>0?Math.max(Math.floor((i-1)*tot/n)+1, Math.floor(i*tot/n)):0;
+  const seg=[]; let off=0; for (const p of parts){ const c=+p.c||0, lo=Math.max(a,off+1)-off, hi=Math.min(b,off+c)-off; off+=c; if (lo>hi) continue; const nm=cfTx(p,"n"), r=lo===hi?lo:lo+"–"+hi;
+    seg.push(p.u==="題" ? t.q(nm, r) : (a<=pb && !seg.length ? t.cont(nm, lo, c) : t.sec(nm, r, c))); }
+  if (seg.length) return pre+seg.join("、");
+  return pre+t.rev(1,1); }
+function cfItem(ds, id){ return (day(ds).items||[]).find(i=>i.cf===id); }
+function cfSet(ds, id, on){ const x=cfAll().list.find(c=>c.id===id); if (!x) return; const d=dayCopy(ds), i=d.items.findIndex(it=>it.cf===id);
+  if (on){ if (i<0) d.items.push({id:uid(), t:"🏦 "+cfTx(x,"short")+"｜"+cfTask(x,ds), d:true, cf:id, dc:ds, dn:today()<ds?ds:today()}); else { d.items[i].d=true; d.items[i].dn=today(); } }
+  else if (i>=0) d.items.splice(i,1);
+  save("days/"+ds,d,200); }
+function cfRegMsg(x, ds){ if (!x.regTo || x.regDone || x.done) return ""; const f=x.regFrom||x.regTo, nm=cfTx(x,"short");
+  return ds===f ? T("cf_reg_opens", nm, md(x.regTo)) : (ds>=addDays(x.regTo,-3) && ds<=x.regTo && ds>=f) ? T("cf_reg_closing", nm, md(x.regTo)) : ""; }
+function cfVirtualLi(ds){ return cfAll().list.map(x=>{ let h=""; const tk=cfTask(x,ds);
+    if (tk && !cfItem(ds,x.id)) h+=`<li class="item tc-v"><input type="checkbox" data-act="cf-toggle" data-id="${x.id}" data-date="${ds}" aria-label="${T("done")}"><span class="t">🏦 ${esc(cfTx(x,"short"))}｜${esc(tk)}</span><span class="acts"><button class="ghost mini" data-act="cf-go">${T("cf_go")}</button></span></li>`;
+    const r=cfRegMsg(x,ds); if (r) h+=`<li class="item tc-v"><input type="checkbox" data-act="cf-reg-done" data-id="${x.id}" aria-label="${T("tc_reg_mark")}"><span class="t">📝 ${esc(r)}</span><span class="acts"><button class="ghost mini" data-act="cf-go">${T("cf_go")}</button></span></li>`;
+    return h; }).join(""); }
+function cfCount(x, from, to){ let a=0,b=0,m=0; if (!cfOn(x)) return {a,b,m}; for (let d=from<x.start?x.start:from; d<=to && d<x.date; d=addDays(d,1)){ if (!cfTask(x,d)) continue; b++; const it=cfItem(d,x.id); if (it&&it.d){ a++; m+=(+x.mins||30); } } return {a,b,m}; }
+function cfSave(fn){ const st=clone(settings()), o=clone(cfAll()); fn(o); st.certs=o; CF_MEMO.clear(); save("settings/main",st,50); render(); }
+function cfForm(x){ const f=(k,lab,v,ty="date",ex="")=>`<label>${lab}<input type="${ty}" data-k="${k}" value="${esc(String(v??""))}" ${ex}></label>`;
+  return `<form class="tc-form cf-form" data-act="cf-save" data-id="${x.id}">${f("date",T("cf_date"),x.date)}<label class="cf-ck"><input type="checkbox" data-k="tbd" ${x.tbd?"checked":""}> ${T("cf_tbd")}</label>
+    ${f("regFrom",T("tc_reg_from"),x.regFrom)}${f("regTo",T("tc_reg_to"),x.regTo)}${f("start",T("cf_start"),x.start)}${f("mins",T("cf_mins_l"),x.mins,"number",'inputmode="numeric" min="5" max="240" step="5"')}
+    <label class="cf-ck"><input type="checkbox" data-k="plan" ${x.plan?"checked":""}> ${T("cf_plan_on")}</label><label class="cf-ck"><input type="checkbox" data-k="done" ${x.done?"checked":""}> ${T("cf_passed")}</label>
+    <button class="primary" type="submit">${T("tc_save")}</button><button class="ghost" type="button" data-act="cf-edit" data-id="">${T("tc_cancel")}</button></form>`; }
+function cfCard(x, t){ const on=cfOn(x), left=x.date?daysBetween(t,x.date):null, all=cfCount(x,x.start||t,x.date||t), sofar=cfCount(x,x.start||t,t);
+  const mon=mondayOf(parse(t)), week=Array.from({length:7},(_,i)=>addDays(mon,i));
+  const row=ds=>{ const tk=cfTask(x,ds), it=cfItem(ds,x.id); if (!tk) return `<li class="tc-day rest ${ds===t?"today":""}"><span class="tc-dd">${md(ds)} ${dow(ds)}</span><span class="sub">${x.start&&ds>=x.start&&ds<x.date?esc((cfOff(ds)||{}).why||T("tc_rest")):""}</span></li>`;
+    return `<li class="tc-day ${ds===t?"today":""} ${it&&it.d?"done":ds<t?"miss":""}"><span class="tc-dd">${md(ds)} ${dow(ds)}</span><label><input type="checkbox" data-act="cf-toggle" data-id="${x.id}" data-date="${ds}" ${it&&it.d?"checked":""}> <span>${esc(tk)}</span></label></li>`; };
+  const reg = x.regTo ? `<span class="cf-chip ${!x.regDone&&t>=(x.regFrom||t)&&t<=x.regTo?"tc-reg-open":""}">${T("tc_reg")} ${md(x.regFrom||x.regTo)}–${md(x.regTo)}｜${x.regDone?T("tc_reg_done"):t<(x.regFrom||t)?T("tc_reg_soon",daysBetween(t,x.regFrom||t)):t<=x.regTo?T("tc_reg_left",daysBetween(t,x.regTo)):T("tc_reg_closed")}</span><label class="sub cf-ck"><input type="checkbox" data-act="cf-reg-done" data-id="${x.id}" ${x.regDone?"checked":""}> ${T("tc_reg_mark")}</label>` : `<span class="cf-chip">${T("tc_reg")}｜${T("cf_tbd")}</span>`;
+  const weeks = on ? (()=>{ const w0=mondayOf(parse(x.start)), W=Math.max(1,Math.ceil((daysBetween(w0,x.date)+1)/7));
+    return Array.from({length:W},(_,i)=>{ const a=addDays(w0,i*7), b=addDays(a,6), k=cfCount(x,a,b), first=cfDays(x).find(d=>d>=a&&d<=b);
+      return `<li class="${t>=a&&t<=b?"cur":""}"><b>${md(a<x.start?x.start:a)}–${md(b>x.date?x.date:b)}</b><span class="t">${first?esc(cfTask(x,first).replace(T("cf_mins",+x.mins||30),"")):esc((cfOff(a)||cfOff(addDays(a,2))||{}).why||(b>=x.date?T("cf_t").exam:T("tc_rest")))}</span><span class="tc-wn">${k.a}/${k.b}</span></li>`; }).join(""); })() : "";
+  return `<div class="card cf-card ${on?"":"later"} ${x.done?"passed":""}" id="cf-${x.id}">
+    <div class="cf-h"><div><h3>${esc(cfTx(x,"name"))}</h3><p class="sub">${esc(cfTx(x,"org"))}</p></div>
+      <div class="cf-big"><b>${x.done?T("cf_passed_b"):x.date?T("tc_d",left):T("cf_tbd")}</b><span class="sub">${x.date?T("cf_exam_on",md(x.date)+" "+dow(x.date)):""}${x.tbd&&x.date?" · "+T("cf_tbd"):""}</span></div>
+      <button class="icon-btn" data-act="cf-edit" data-id="${x.id}" title="${T("cf_edit")}">✎</button></div>
+    <div class="cf-meta">${reg}${on?`<span class="cf-chip">${T("cf_daily",+x.mins||30)}</span><span class="cf-chip">${T("cf_prog",sofar.a,all.b)}</span>`:`<span class="cf-chip">${x.done?T("cf_passed_b"):T("cf_not_planned")}</span>`}</div>
+    ${S.cfEdit===x.id?cfForm(x):""}
+    <p class="cf-note">${esc(cfTx(x,"note")||"")} ${x.src?`<a href="${esc(x.src)}" target="_blank" rel="noopener">${T("cf_src")}</a>`:""}</p>
+    ${on?`<h4>${T("tc_week")}</h4>${week[6]<x.start?`<p class="sub">${T("cf_starts",md(x.start)+" "+dow(x.start))}</p>`:`<ul class="tc-week">${week.map(row).join("")}</ul>`}<details class="tc-plan"><summary><h4>${T("tc_plan")}</h4></summary><ul class="tc-wks">${weeks}</ul></details>`:""}</div>`; }
+function viewCerts(){ const c=cfAll(), t=today(), L=c.list, on=L.filter(cfOn), later=L.filter(x=>!cfOn(x));
+  const mon=mondayOf(parse(t)), wk=on.reduce((s,x)=>{ const k=cfCount(x,mon,addDays(mon,6)); return {a:s.a+k.a,b:s.b+k.b}; },{a:0,b:0}), next=on.filter(x=>x.date>=t).sort((a,b)=>a.date<b.date?-1:1)[0];
+  return `<section class="block certs">
+    <div class="tc-head card"><div class="tc-big"><b>${next?T("tc_d",daysBetween(t,next.date)):"—"}</b><span class="sub">${next?esc(cfTx(next,"short"))+" "+T("cf_exam_on",md(next.date)):""}</span></div>
+      <div class="tc-st"><span class="sub">${T("cf_goal")}</span><b>${T("cf_goal_v")}</b></div>
+      <div class="tc-st"><span class="sub">${T("tc_week")}</span><b>${T("tc_done",wk.a,wk.b)}</b></div>
+      <div class="tc-st"><span class="sub">${T("cf_order")}</span><b>${on.map(x=>esc(cfTx(x,"short"))).join(" → ")||"—"}</b></div></div>
+    <div class="cf-grid">${on.map(x=>cfCard(x,t)).join("")}</div>
+    <h3 class="cf-later-h">${T("cf_later")}</h3><div class="cf-grid">${later.map(x=>cfCard(x,t)).join("")}</div>
+    <details class="card tc-plan tc-basis"><summary><h3>${T("tc_basis")}</h3></summary><ul>${T("cf_basis").map(x=>`<li>${esc(x)}</li>`).join("")}</ul><p class="sub"><a href="${CF_SRC}" target="_blank" rel="noopener">${T("cf_src_all")}</a></p></details>
+  </section>`; }
+
 /* ---------- daily questions: toeic/set_<date> {type:"set",date,vocab:[{w,pos,zh,ex}],blocks:[{part,passage?,script?:[[spk,line]],qs:[{q,opts,a,why,tag}]}],ans:{"b-i":n},done,score}
    written by the Monday run; Sunday's word review is built here from the week's words ---------- */
 const TQ_WHY={vocab:0,grammar:1,listen:2,paraphrase:3,time:4,careless:5};
@@ -2402,7 +2510,7 @@ function viewWeek(){
     const topCar=myCar.filter(c=>!c.proj);
     return `<div class="day ${td?"today":""}" data-day="${date}">
       <div class="day-h"><b>${md(date)}</b><span>${dow(date)}</span>${td?`<span class="badge">${L("today_badge")}</span>`:""}${dayFreeBadge(date)}</div>
-      ${dayClassChips(date)}<div class="day-body" data-keep-y="${date}"><ul class="list">${topCar.map(c=>itemLi(c.it,c.date,-1,true)).join("")}${(d.items||[]).filter(i=>i.tc||i.sp||i.jp).map(it=>itemLi(it,date,-1,false)).join("")}${tcVirtualLi(date)}${spVirtualLi(date)}${cnVirtualLi(date)}${jpVirtualLi(date)}${(own=>(nn=>own.map((it,i)=>itemLi(it,date,-1,false,nn[i])).join(""))(olNums(own)))((d.items||[]).filter(i=>!i.tc&&!i.sp&&!i.jp))}</ul>${addForm(date)}
+      ${dayClassChips(date)}<div class="day-body" data-keep-y="${date}"><ul class="list">${topCar.map(c=>itemLi(c.it,c.date,-1,true)).join("")}${(d.items||[]).filter(i=>i.tc||i.sp||i.jp||i.cf).map(it=>itemLi(it,date,-1,false)).join("")}${tcVirtualLi(date)}${spVirtualLi(date)}${cnVirtualLi(date)}${jpVirtualLi(date)}${cfVirtualLi(date)}${(own=>(nn=>own.map((it,i)=>itemLi(it,date,-1,false,nn[i])).join(""))(olNums(own)))((d.items||[]).filter(i=>!i.tc&&!i.sp&&!i.jp&&!i.cf))}</ul>${addForm(date)}
       ${projs}</div>
       <div class="day-foot">
         <select data-act="proj-add" data-date="${date}" aria-label="${T("add_proj")}"><option value="">${T("add_proj")}</option>${projOpts.filter(p=>!names.has(p)).map(p=>`<option>${esc(p)}</option>`).join("")}<option value="__new">${T("new_proj")}</option></select>
@@ -3319,6 +3427,9 @@ document.addEventListener("submit", e=>{
     const g=id=>document.getElementById(id).value, start=g("jp-start"), date=g("jp-date"); if (!start || !date || date<=start) return; const st=clone(settings()), o=st.jp||{};
     st.jp={...JP_DEF, ...o, start, date, target:g("jp-target"), regFrom:g("jp-reg-from")||null, regTo:g("jp-reg-to")||null, lightTo:g("jp-light-to")||null, minL:+g("jp-min-l")||30, minF:+g("jp-min-f")||60,
       ph:{n5:g("jp-ph-n5"), n4:g("jp-ph-n4"), n3:g("jp-ph-n3"), mock:g("jp-ph-mock")}, off:o.off||[], mocks:o.mocks||[]}; S.jpEdit=false; save("settings/main",st,50); render();
+  } else if (act==="cf-save"){
+    const id=f.dataset.id, g=k=>f.querySelector(`[data-k="${k}"]`); cfSave(o=>{ const x=o.list.find(c=>c.id===id); if (!x) return;
+      x.date=g("date").value||null; x.tbd=g("tbd").checked; x.regFrom=g("regFrom").value||null; x.regTo=g("regTo").value||null; x.start=g("start").value||null; x.mins=+g("mins").value||30; x.plan=g("plan").checked; x.done=g("done").checked; }); S.cfEdit=null; render();
   } else if (act==="jp-mock"){
     const lv=document.getElementById("jpm-lv").value, P=JP_PASS[lv], sc=P.max.map((_,i)=>document.getElementById("jpm-s"+i).value); if (sc.some(v=>v==="")) return;
     const st=clone(settings()), date=document.getElementById("jpm-date").value||today(); st.jp={...st.jp, mocks:[...((st.jp||{}).mocks||[]), {id:uid(), date, lv, s:sc.map(v=>Math.max(0,+v||0))}]}; save("settings/main",st,50); render();
@@ -3429,6 +3540,8 @@ document.addEventListener("click", e=>{
   else if (act==="cm-check"){ cmCheck(b.dataset.date); }
   else if (act==="cm-redo"){ const x=cnSaved("cm_"+b.dataset.date); if (x){ save("speak/cm_"+b.dataset.date, {...x, ans:null}, 200); delete CN.t0[b.dataset.date]; render(); } }
   else if (act==="jp-go"){ setTab("japan"); }
+  else if (act==="cf-go"){ setTab("certs"); }
+  else if (act==="cf-edit"){ const id=b.dataset.id||null; S.cfEdit=S.cfEdit===id?null:id; render(); }
   else if (act==="jp-edit"){ S.jpEdit=true; render(); }
   else if (act==="jp-edit-cancel"){ S.jpEdit=false; render(); }
   else if (act==="jp-mock-del"){ const k="jpm:"+b.dataset.id; if (S.confirmDel===k){ S.confirmDel=null; const st=clone(settings()); st.jp={...st.jp, mocks:(st.jp.mocks||[]).filter(m=>m.id!==b.dataset.id)}; save("settings/main",st,50); } else { S.confirmDel=k; toast(T("confirm_del")); setTimeout(()=>{ if (S.confirmDel===k) S.confirmDel=null; },3000); } render(); }
@@ -3576,9 +3689,12 @@ document.addEventListener("change", e=>{
   else if (act==="cn-toggle"){ cnSetDone(el.dataset.date, el.checked); render(); }
   else if (act==="cn-check"){ const x=cnCaseDoc(el.dataset.date); if (!x) return; x.checks={...(x.checks||{}), [el.dataset.i]:el.checked}; spSave(x); render(); }
   else if (act==="jp-toggle"){ jpSet(el.dataset.date, el.checked); render(); }
+  else if (act==="cf-toggle"){ cfSet(el.dataset.date, el.dataset.id, el.checked); render(); }
+  else if (act==="cf-reg-done"){ const id=el.dataset.id, v=el.checked; cfSave(o=>{ const x=o.list.find(c=>c.id===id); if (x) x.regDone=v; }); }
   else if (act==="jp-reg-done"){ const st=clone(settings()); st.jp={...st.jp, regDone:el.checked}; save("settings/main",st,50); render(); }
   else if (act==="jp-lv"){ S.jpLv=el.value; render(); }
   else if (act==="it-toggle" && !el.checked && (listOf(dayCopy(el.dataset.date),+el.dataset.pi).find(i=>i.id===el.dataset.id)||{}).jp){ jpSet(el.dataset.date, false); render(); }
+  else if (act==="it-toggle" && !el.checked && (listOf(dayCopy(el.dataset.date),+el.dataset.pi).find(i=>i.id===el.dataset.id)||{}).cf){ const it=listOf(dayCopy(el.dataset.date),+el.dataset.pi).find(i=>i.id===el.dataset.id); cfSet(el.dataset.date, it.cf, false); render(); }
   else if (act==="sk-step"){ const x=clone(spDoc(el.dataset.date)); if (!x) return; x.steps={...(x.steps||{}), [el.dataset.i]:el.checked}; spSave(x); if ([0,1,2,3].every(i=>x.steps[i]) && spTask(el.dataset.day)) spSet(el.dataset.day,true); render(); }
   else if (act==="er-pick"){ const e=tcDocs("err").find(x=>x.id===el.dataset.id); if (!e||!e.qd||(S.erRes||{})[e.id]) return; const my=+el.value; erGrade(e.id, my===e.qd.a, my); render(); }
   else if (act==="tq-pick"){ const set=clone(tqSet(el.dataset.date)); if (!set || set.done) return; set.ans={...(set.ans||{}), [el.dataset.k]:+el.value}; tqSave(set); const f=document.querySelector(".tq-foot .sub"), n=tqCount(set)-Object.keys(set.ans).length; if (f) f.textContent=n?T("tq_left",n):""; }
@@ -4063,6 +4179,7 @@ function notifs(){ const t=today(), out=[], dl=deadlines(), over=dl.filter(x=>x.
   td.forEach(x=>out.push({k:"td:"+(x.task||x.ev), ic:"⏰", t:T("nf_today",x.t), go:"cd"}));
   tm.forEach(x=>out.push({k:"tm:"+(x.task||x.ev), ic:"📌", t:T("nf_tmr",x.t), go:"cd"}));
   const c=tcCfg(); if (c && c.regTo && !c.regDone){ const d=daysBetween(t,c.regTo); if (d>=0 && d<=7) out.push({k:"reg:"+t, ic:"📝", t:T("nf_reg",d,md(c.regTo)), go:"toeic"}); }
+  cfAll().list.forEach(x=>{ if (!x.regTo || x.regDone || x.done) return; const d=daysBetween(t,x.regTo), f=x.regFrom||x.regTo; if (d>=0 && d<=7 && t>=f) out.push({k:"cfreg:"+x.id+":"+t, ic:"📝", t:T("nf_cf_reg",cfTx(x,"short"),d,md(x.regTo)), go:"certs"}); });
   const jc=jpCfg(); if (jc && jc.regTo && !jc.regDone){ const d=daysBetween(t,jc.regTo), f=jc.regFrom||jc.regTo; if (d>=0 && d<=7 && t>=f) out.push({k:"jreg:"+t, ic:"📝", t:T("nf_jp_reg",d,md(jc.regTo)), go:"japan"}); }
   try{ const n=erDue(t).length; if (n) out.push({k:"er:"+t, ic:"🔁", t:T("nf_err",n), go:"toeic"}); }catch(_){}
   const mon=mondayOf(new Date()), ai=(S.weekly||{})[mon]; if (ai && ai.tips && ai.tips.length) out.push({k:"ai:"+mon, ic:"✦", t:T("nf_ai"), go:"review"});
@@ -4078,7 +4195,7 @@ function navBadge(){ const t=today(); return deadlines().filter(x=>x.task && x.d
 
 /* ---------- ⌘K search ---------- */
 function skItems(q){ q=q.trim().toLowerCase(); const out=[], has=s=>String(s||"").toLowerCase().includes(q); if (!q) return out;
-  ["home","gym","review","papers","toeic","speak","japan","money"].forEach(k=>{ const n=T("nav_"+k); if (has(n)||has(k)) out.push({g:T("sk_pages"), t:"↪ "+n, s:"", go:{tab:k}}); });
+  ["home","gym","review","papers","toeic","speak","japan","certs","money"].forEach(k=>{ const n=T("nav_"+k); if (has(n)||has(k)) out.push({g:T("sk_pages"), t:"↪ "+n, s:"", go:{tab:k}}); });
   allTasks().forEach(x=>{ if (!x.k && has(x.title)) out.push({g:T("sk_tasks"), t:(x.done?"✓ ":"☐ ")+x.title, s:x.due?md(x.due):"", go:{tab:"home", task:x.id}}); });
   allDayKeys().sort().reverse().forEach(ds=>{ const d=day(ds); [...(d.items||[]).map(i=>[i,""]), ...(d.projects||[]).flatMap(p=>p.items.map(i=>[i,p.name]))].forEach(([i,p])=>{ if (!i.k && i.t && has(i.t)) out.push({g:T("sk_days"), t:(i.d?"✓ ":"☐ ")+i.t, s:md(ds)+(p?" "+p:""), go:{tab:"home", date:ds}}); }); });
   allPapers().forEach(x=>{ if (has(x.title)||has(x.author)) out.push({g:T("nav_papers"), t:"📄 "+x.title, s:x.author||"", go:{tab:"papers"}}); });
