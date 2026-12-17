@@ -9,6 +9,8 @@
   python3 tools/weekly.py speak-audio-todo [--all] > todo.json   # scripts that still need natural-voice audio (sentences split like the app)
   python3 tools/weekly.py speak-audio-write audio.json          # save tools/tts.py output to speakaudio/<date>
   python3 tools/weekly.py speak-write scripts.json  # save speak/<date> scripts, or {"date","fb"} feedback on past ones (practice records are kept)
+  python3 tools/weekly.py write-dump              # writing page: submitted drafts (speak/wr_<date>) that still need Claude's feedback + past error tags
+  python3 tools/weekly.py write-fb fb.json        # save [{"date","fb":{sum,score,fix,better,tags}}] onto speak/wr_<date> (draft kept)
 
 Needs the env var FIREBASE_SA: the Firebase service-account key JSON (raw or base64).
 Optional HOME_UID to pick the user when the project has more than one.
@@ -255,6 +257,26 @@ def speak_audio_write(path):
         print(f"saved speakaudio/{it['date']}: {len(body.get('sens', []))} sentences, {len(body.get('turns', []))} turns, {size // 1024} KB")
     print(f"{n} audio docs written")
 
+def write_dump():
+    u = connect(); since = (dt.datetime.now(TZ).date() - dt.timedelta(days=14)).isoformat()
+    docs = {x.id: x.to_dict() for x in u.collection("speak").stream() if x.id.startswith("wr_")}
+    todo, tags = [], {}
+    for i, x in sorted(docs.items()):
+        for t in (x.get("fb") or {}).get("tags") or []: tags[t] = tags.get(t, 0) + 1
+        if x.get("sub") and (x.get("draft") or "").strip() and not x.get("fb") and x.get("date", "") >= since:
+            todo.append(dict(date=x["date"], session=(x.get("k") or 0) + 1, draft=x.get("draft"), rewrite=x.get("rw"), words=x.get("words"), minutes=round((x.get("sec") or 0) / 60)))
+    print(json.dumps(dict(todo=todo, pastTags=tags, note="session N = WR_TASKS[N-1] in index.html (brief zh/src/model). Keep tags short and reuse pastTags names."), ensure_ascii=False, indent=1))
+
+def write_fb(path):
+    u = connect(); n = 0
+    for it in json.load(open(path, encoding="utf-8")):
+        d = dt.date.fromisoformat(it["date"]).isoformat(); ref = u.collection("speak").document("wr_" + d); old = ref.get()
+        if not old.exists or not it.get("fb"): print(f"skip {d}"); continue
+        fb = {k: it["fb"][k] for k in ("sum", "score", "fix", "better", "tags") if it["fb"].get(k) is not None}
+        fb["fix"] = (fb.get("fix") or [])[:3]; fb["at"] = int(dt.datetime.now().timestamp() * 1000)
+        ref.set({**old.to_dict(), "fb": fb}); n += 1; print(f"feedback wr_{d}: {len(fb['fix'])} fixes")
+    print(f"{n} feedback notes written")
+
 if __name__ == "__main__":
     a = sys.argv[1:]
     if a[:1] == ["dump"]:
@@ -273,5 +295,9 @@ if __name__ == "__main__":
         speak_dump(a[1] if len(a) > 1 else None)
     elif a[:1] == ["speak-write"] and len(a) == 2:
         speak_write(a[1])
+    elif a[:1] == ["write-dump"]:
+        write_dump()
+    elif a[:1] == ["write-fb"] and len(a) == 2:
+        write_fb(a[1])
     else:
         sys.exit(__doc__)
