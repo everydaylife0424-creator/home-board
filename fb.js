@@ -72,88 +72,107 @@ const SCENE = { img: "bg/18.jpg", thumb: "bg/t/18.jpg", w: 6240, h: 4160, posY: 
   // outline of the sea in the photo (0..1 of the image) and the pier inside it; glints only appear on the water
   water: [[0, .427], [1, .427], [1, .45], [.85, .47], [.7, .5], [.62, .53], [.58, .6], [.5, .635], [.2, .635], [.1, .585], [0, .585]],
   pier: [.455, .515, .61, .565], horizon: .424, near: .635,
-  glow: [.36, .52] }; // centre of the brightest stretch of water, where most glints gather
+  glow: [.36, .52],
+  wBox: [0, .42, 1, .64], keep: [.47, .455, .615, .555], // keep: the lighthouse and pier stay still on top of the moving sea
+  // trees and bushes that sway a little (not the house roof bottom-left)
+  leaves: [{ box: [.55, .26, 1, .82], poly: [[.56, .26], [1, .26], [1, .82], [.6, .82], [.56, .6]] }, { box: [0, .5, .23, .74], poly: [[0, .52], [.2, .5], [.23, .74], [0, .74]] }, { box: [.44, .7, 1, 1], poly: [[.44, .72], [1, .7], [1, 1], [.44, 1]] }] }; // centre of the brightest stretch of water, where most glints gather
 const scss = document.createElement("style");
-scss.textContent = `#fbScene{position:fixed;inset:0;z-index:101;background:#05080c;color:#f3f5f7;overflow:hidden;font-family:inherit;-webkit-font-smoothing:antialiased}
-#fbScene .ph{position:absolute;inset:0;background:#0b1016 center/cover no-repeat;transform-origin:50% 42%;filter:brightness(.78) saturate(.86) contrast(1.04)}
-#fbScene .ph.full{opacity:0;transition:opacity 1.2s ease}#fbScene .ph.full.ok{opacity:1}
+scss.textContent = `#fbScene *{box-sizing:border-box}#fbScene div,#fbScene p,#fbScene h1,#fbScene h2{background:none;border:0;box-shadow:none}
+#fbScene{position:fixed;inset:0;z-index:101;background:#05080c;color:#f3f5f7;overflow:hidden;font-family:inherit;-webkit-font-smoothing:antialiased}
+#fbScene .fbs-pic{position:absolute;transform-origin:50% 50%;filter:brightness(.78) saturate(.86) contrast(1.04)}
+#fbScene .fbs-ph{position:absolute;inset:0;background:#0b1016 center/100% 100% no-repeat}
+#fbScene .fbs-lay{position:absolute;overflow:hidden;opacity:0;transition:opacity 1.5s}#fbScene.fbs-live .fbs-lay{opacity:1}
+#fbScene .fbs-lay i{position:absolute;background:center/100% 100% no-repeat}
+#fbScene .fbs-wat{filter:url(#fbsWater)}#fbScene .fbs-leaf{filter:url(#fbsLeaf)}
+#fbScene .fbs-ph.fbs-full{opacity:0;transition:opacity 1.2s ease}#fbScene .fbs-ph.fbs-full.fbs-ok{opacity:1}
 #fbScene canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;mix-blend-mode:screen}
-#fbScene .shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(4,7,11,.55) 0%,rgba(4,7,11,.12) 22%,rgba(4,7,11,0) 42%,rgba(4,7,11,.35) 62%,rgba(4,7,11,.86) 100%),radial-gradient(120% 90% at 50% 45%,rgba(0,0,0,0) 55%,rgba(0,0,0,.45) 100%)}
-#fbScene .stage{position:absolute;inset:0}
-#fbScene .top{position:absolute;left:0;right:0;top:0;display:flex;justify-content:space-between;align-items:flex-start;padding:max(28px,env(safe-area-inset-top)) clamp(20px,4vw,48px) 0}
-#fbScene .brand b{display:block;font-weight:600;font-size:19px;letter-spacing:.02em}
-#fbScene .brand small{display:block;margin-top:7px;font-size:10.5px;letter-spacing:.42em;color:rgba(243,245,247,.62);white-space:pre}
-#fbScene .lng{display:flex;align-items:center;gap:2px;font-size:13px}
-#fbScene .lng button{background:none;border:0;color:rgba(243,245,247,.45);font:inherit;cursor:pointer;min-width:44px;min-height:44px;padding:0 6px;margin:-12px 0}
-#fbScene .lng button.on{color:#f3f5f7;font-weight:600}#fbScene .lng i{width:1px;height:12px;background:rgba(243,245,247,.3)}
-#fbScene .hero{position:absolute;left:clamp(20px,4vw,48px);bottom:max(40px,calc(env(safe-area-inset-bottom) + 28px));width:min(520px,calc(100% - 40px))}
-#fbScene .eb{font-size:11px;letter-spacing:.42em;color:rgba(243,245,247,.7);margin:0 0 16px;white-space:pre}
-#fbScene h1{font-weight:400;font-size:clamp(30px,4.2vw,46px);line-height:1.32;letter-spacing:.03em;margin:0 0 18px;color:#fff;text-shadow:0 2px 24px rgba(0,0,0,.35)}
-#fbScene .lead{font-size:14px;line-height:1.85;color:rgba(243,245,247,.78);margin:0 0 26px}
-#fbScene .act button,#fbScene .act label.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:46px;padding:0 22px;border-radius:999px;border:1px solid rgba(255,255,255,.34);background:rgba(255,255,255,.1);-webkit-backdrop-filter:blur(14px) saturate(1.2);backdrop-filter:blur(14px) saturate(1.2);color:#fff;font:500 15px/1 inherit;cursor:pointer;margin:0 10px 10px 0;transition:background .25s,border-color .25s}
-#fbScene .act button:hover,#fbScene .act label.btn:hover{background:rgba(255,255,255,.2);border-color:rgba(255,255,255,.6)}
-#fbScene .act button:disabled{opacity:.6;cursor:default}
-#fbScene .act .primary{background:#fff;color:#0d1318;border-color:#fff}#fbScene .act .primary:hover{background:#e9edf0}
-#fbScene .act .g{width:18px;height:18px;flex:none}
-#fbScene .act p{font-size:14px;line-height:1.7;color:rgba(243,245,247,.82);margin:0 0 14px}
-#fbScene .act h2{font-weight:500;font-size:18px;margin:0 0 6px}
+#fbScene .fbs-shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(4,7,11,.55) 0%,rgba(4,7,11,.12) 22%,rgba(4,7,11,0) 42%,rgba(4,7,11,.35) 62%,rgba(4,7,11,.86) 100%),radial-gradient(120% 90% at 50% 45%,rgba(0,0,0,0) 55%,rgba(0,0,0,.45) 100%)}
+#fbScene .fbs-stage{position:absolute;inset:0}
+#fbScene .fbs-top{position:absolute;left:0;right:0;top:0;display:flex;justify-content:space-between;align-items:flex-start;padding:max(28px,env(safe-area-inset-top)) clamp(20px,4vw,48px) 0}
+#fbScene .fbs-brand b{display:block;font-weight:600;font-size:19px;letter-spacing:.02em}
+#fbScene .fbs-brand small{display:block;margin-top:7px;font-size:10.5px;letter-spacing:.42em;color:rgba(243,245,247,.62);white-space:pre}
+#fbScene .fbs-lng{display:flex;align-items:center;gap:2px;font-size:13px}
+#fbScene .fbs-lng button{background:none;border:0;color:rgba(243,245,247,.45);font:inherit;cursor:pointer;min-width:44px;min-height:44px;padding:0 6px;margin:-12px 0}
+#fbScene .fbs-lng button.on{color:#f3f5f7;font-weight:600}#fbScene .fbs-lng i{width:1px;height:12px;background:rgba(243,245,247,.3)}
+#fbScene .fbs-hero{position:absolute;left:clamp(20px,4vw,48px);bottom:max(40px,calc(env(safe-area-inset-bottom) + 28px));width:min(520px,calc(100% - 40px))}
+#fbScene .fbs-eb{font-size:11px;letter-spacing:.42em;color:rgba(243,245,247,.7);margin:0 0 16px;white-space:pre}
+#fbScene h1{font-family:inherit;font-weight:400;font-size:clamp(30px,4.2vw,46px);line-height:1.32;letter-spacing:.03em;margin:0 0 18px;color:#fff;text-shadow:0 2px 24px rgba(0,0,0,.35)}
+#fbScene .fbs-lead{font-size:14px;line-height:1.85;color:rgba(243,245,247,.78);margin:0 0 26px}
+#fbScene .fbs-act button,#fbScene .fbs-act label.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:46px;padding:0 22px;border-radius:999px;border:1px solid rgba(255,255,255,.34);background:rgba(255,255,255,.1);-webkit-backdrop-filter:blur(14px) saturate(1.2);backdrop-filter:blur(14px) saturate(1.2);color:#fff;font:500 15px/1 inherit;cursor:pointer;margin:0 10px 10px 0;transition:background .25s,border-color .25s}
+#fbScene .fbs-act button:hover,#fbScene .fbs-act label.btn:hover{background:rgba(255,255,255,.2);border-color:rgba(255,255,255,.6)}
+#fbScene .fbs-act button:disabled{opacity:.6;cursor:default}
+#fbScene .fbs-act .primary{background:#fff;color:#0d1318;border-color:#fff}#fbScene .fbs-act .primary:hover{background:#e9edf0}
+#fbScene .fbs-act .g{width:18px;height:18px;flex:none}
+#fbScene .fbs-act p{font-size:14px;line-height:1.7;color:rgba(243,245,247,.82);margin:0 0 14px}
+#fbScene .fbs-act h2{font-weight:500;font-size:18px;margin:0 0 6px}
 #fbScene .err{color:#ffb4a2;font-size:13px;min-height:1em;margin-top:4px}
 #fbScene input[type=file]{display:none}
-#fbScene .tags{position:absolute;right:clamp(20px,4vw,48px);bottom:max(44px,calc(env(safe-area-inset-bottom) + 32px));text-align:right;font-size:12px;line-height:2;letter-spacing:.14em;color:rgba(243,245,247,.72)}
-#fbScene .line{position:absolute;left:0;right:0;top:50%;margin:0 auto;width:min(160px,30vw);height:1px;background:linear-gradient(90deg,transparent,#fff,transparent);box-shadow:0 0 18px 2px rgba(255,255,255,.55);opacity:0;pointer-events:none}
-#fbScene.intro .line{animation:fbLine 1.7s cubic-bezier(.6,0,.2,1) forwards}
-#fbScene.intro .ph{animation:fbOpen 1.9s .75s cubic-bezier(.5,0,.15,1) both}
-#fbScene.intro canvas{animation:fbFade 1.6s 1.5s both}
-#fbScene.intro .shade{animation:fbFade 1.2s .9s both}
-#fbScene.intro .top{animation:fbUp 1s 1.7s both}
-#fbScene.intro .hero>*,#fbScene.intro .tags{animation:fbUp 1s both}
-#fbScene.intro .hero>:nth-child(1){animation-delay:1.85s}#fbScene.intro .hero>:nth-child(2){animation-delay:1.97s}#fbScene.intro .hero>:nth-child(3){animation-delay:2.09s}#fbScene.intro .hero>:nth-child(4){animation-delay:2.21s}#fbScene.intro .tags{animation-delay:2.2s}
-#fbScene .ph.drift{animation:fbDrift 40s ease-in-out infinite alternate}
-#fbScene.out{transition:opacity .7s ease;opacity:0;pointer-events:none}
+#fbScene .fbs-tags{position:absolute;right:clamp(20px,4vw,48px);bottom:max(44px,calc(env(safe-area-inset-bottom) + 32px));text-align:right;font-size:12px;line-height:2;letter-spacing:.14em;color:rgba(243,245,247,.72)}
+#fbScene .fbs-line{position:absolute;left:0;right:0;top:50%;margin:0 auto;width:min(160px,30vw);height:1px;background:linear-gradient(90deg,transparent,#fff,transparent);box-shadow:0 0 18px 2px rgba(255,255,255,.55);opacity:0;pointer-events:none}
+#fbScene.fbs-intro .fbs-line{animation:fbLine 1.7s cubic-bezier(.6,0,.2,1) forwards}
+#fbScene.fbs-intro .fbs-pic{animation:fbOpen 1.9s .75s cubic-bezier(.5,0,.15,1) both}
+#fbScene.fbs-intro canvas{animation:fbFade 1.6s 1.5s both}
+#fbScene.fbs-intro .fbs-shade{animation:fbFade 1.2s .9s both}
+#fbScene.fbs-intro .fbs-top{animation:fbUp 1s 1.7s both}
+#fbScene.fbs-intro .fbs-hero>*,#fbScene.fbs-intro .fbs-tags{animation:fbUp 1s both}
+#fbScene.fbs-intro .fbs-hero>:nth-child(1){animation-delay:1.85s}#fbScene.fbs-intro .fbs-hero>:nth-child(2){animation-delay:1.97s}#fbScene.fbs-intro .fbs-hero>:nth-child(3){animation-delay:2.09s}#fbScene.fbs-intro .fbs-hero>:nth-child(4){animation-delay:2.21s}#fbScene.fbs-intro .fbs-tags{animation-delay:2.2s}
+#fbScene .fbs-pic.fbs-drift{animation:fbDrift 40s ease-in-out infinite alternate}
+#fbScene.fbs-out{transition:opacity .7s ease;opacity:0;pointer-events:none}
 @keyframes fbLine{0%{opacity:0;transform:scaleX(.1)}30%{opacity:1;transform:scaleX(1)}70%{opacity:1;transform:scaleX(1.4)}100%{opacity:0;transform:scaleX(9)}}
 @keyframes fbOpen{0%{clip-path:inset(50% 0 50% 0);transform:scale(1.12);opacity:.4}100%{clip-path:inset(0 0 0 0);transform:scale(1.04);opacity:1}}
 @keyframes fbDrift{0%{transform:scale(1.04)}100%{transform:scale(1.09) translate(-1%,-.6%)}}
 @keyframes fbFade{from{opacity:0}to{opacity:1}}
 @keyframes fbUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
-@media (max-width:640px){#fbScene .tags{display:none}#fbScene .hero{bottom:max(34px,calc(env(safe-area-inset-bottom) + 22px))}#fbScene .act button,#fbScene .act label.btn{width:100%;margin-right:0}}
-@media (prefers-reduced-motion:reduce){#fbScene *{animation:none!important;transition:none!important}}`;
+@media (max-width:640px){#fbScene .fbs-tags{display:none}#fbScene .fbs-hero{bottom:max(34px,calc(env(safe-area-inset-bottom) + 22px))}#fbScene .fbs-act button,#fbScene .fbs-act label.btn{width:100%;margin-right:0}}
+@media (prefers-reduced-motion:reduce){#fbScene *{animation:none!important}#fbScene .fbs-pic{transform:scale(1.04)}}`;
 document.head.appendChild(scss);
 const GLOGO = `<svg class="g" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.6 5.4 2.6 13.2l7.9 6.2C12.4 13.7 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.1 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.4c-.5 2.9-2.2 5.3-4.6 6.9l7.4 5.8c4.3-4 6.9-9.9 6.9-17.2z"/><path fill="#FBBC05" d="M10.5 28.6c-.5-1.4-.8-3-.8-4.6s.3-3.2.8-4.6l-7.9-6.2C.9 16.6 0 20.2 0 24s.9 7.4 2.6 10.8l7.9-6.2z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.4-5.8c-2.1 1.4-4.8 2.3-8.5 2.3-6.3 0-11.6-4.2-13.5-10l-7.9 6.2C6.6 42.6 14.6 48 24 48z"/></svg>`;
 let sceneRedraw = null; // re-renders the current card after a language switch
 function scene(body, redraw) {
   let s = document.getElementById("fbScene");
-  if (!body) { if (s) { s.classList.add("out"); setTimeout(() => { s.remove(); glintStop(); }, 720); } sceneRedraw = null; return null; }
+  if (!body) { if (s) { s.classList.add("fbs-out"); setTimeout(() => { s.remove(); waveStop(); }, 720); } sceneRedraw = null; return null; }
   sceneRedraw = redraw || null;
   if (!s) {
-    s = document.createElement("div"); s.id = "fbScene"; s.className = "intro";
-    s.innerHTML = `<div class="ph lo" style="background-image:url(${SCENE.thumb});background-position:50% ${SCENE.posY * 100}%"></div><div class="ph full" style="background-position:50% ${SCENE.posY * 100}%"></div>
-      <canvas></canvas><div class="shade"></div><div class="line"></div><div class="stage"></div>`;
+    s = document.createElement("div"); s.id = "fbScene"; s.className = "fbs-intro";
+    const lay = (cls, [x0, y0, x1, y1], poly) => { const w = x1 - x0, h = y1 - y0;
+      const cp = poly.map(([x, y]) => `${((x - x0) / w * 100).toFixed(2)}% ${((y - y0) / h * 100).toFixed(2)}%`).join(",");
+      return `<div class="fbs-lay ${cls}" style="left:${x0 * 100}%;top:${y0 * 100}%;width:${w * 100}%;height:${h * 100}%;clip-path:polygon(${cp})"><i style="width:${100 / w}%;height:${100 / h}%;left:${-x0 / w * 100}%;top:${-y0 / h * 100}%"></i></div>`; };
+    s.innerHTML = `<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="fbsWater" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.006 0.09" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="7" xChannelSelector="R" yChannelSelector="G"/></filter>
+      <filter id="fbsLeaf" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.02 0.025" numOctaves="2" seed="8"/><feDisplacementMap in="SourceGraphic" scale="4" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
+      <div class="fbs-pic"><div class="fbs-ph fbs-lo" style="background-image:url(${SCENE.thumb})"></div><div class="fbs-ph fbs-full"></div>
+      ${lay("fbs-wat", SCENE.wBox, SCENE.water)}${SCENE.leaves.map(l => lay("fbs-leaf", l.box, l.poly)).join("")}${lay("fbs-keep", SCENE.keep, [[SCENE.keep[0], SCENE.keep[1]], [SCENE.keep[2], SCENE.keep[1]], [SCENE.keep[2], SCENE.keep[3]], [SCENE.keep[0], SCENE.keep[3]]])}</div>
+      <canvas></canvas><div class="fbs-shade"></div><div class="fbs-line"></div><div class="fbs-stage"></div>`;
     document.body.appendChild(s);
-    const full = s.querySelector(".ph.full"), im = new Image();
-    im.onload = () => { full.style.backgroundImage = `url(${SCENE.img})`; full.classList.add("ok"); }; im.src = SCENE.img;
-    setTimeout(() => { s.classList.remove("intro"); s.querySelectorAll(".ph").forEach(p => p.classList.add("drift")); }, 3400);
+    const pic = s.querySelector(".fbs-pic"), full = s.querySelector(".fbs-ph.fbs-full"), im = new Image();
+    // the picture keeps the photo's own shape and covers the screen, so layers and glints can use photo coordinates
+    const fitPic = () => { const W = innerWidth, H = innerHeight, k = Math.max(W / SCENE.w, H / SCENE.h), iw = SCENE.w * k, ih = SCENE.h * k;
+      Object.assign(pic.style, { width: iw + "px", height: ih + "px", left: (W - iw) / 2 + "px", top: (H - ih) * SCENE.posY + "px" }); };
+    fitPic(); addEventListener("resize", fitPic);
+    im.onload = () => { full.style.backgroundImage = `url(${SCENE.img})`; s.querySelectorAll(".fbs-lay i").forEach(i => i.style.backgroundImage = `url(${SCENE.img})`); full.classList.add("fbs-ok"); s.classList.add("fbs-live"); }; im.src = SCENE.img;
+    setTimeout(() => { s.classList.remove("fbs-intro"); pic.classList.add("fbs-drift"); }, 3400);
     s.addEventListener("click", e => { const b = e.target.closest("[data-lng]"); if (!b || b.dataset.lng === lang()) return; lsSet("home.lang", b.dataset.lng); sceneRedraw && sceneRedraw(); });
-    glintStart(s.querySelector("canvas"));
+    waveStart(s);
   }
   const L = lang();
-  s.querySelector(".stage").innerHTML = `<div class="top"><div class="brand"><b>HOME</b><small>${TX.brandSub}</small></div>
-    <div class="lng"><button data-lng="zh" class="${L === "zh" ? "on" : ""}">中</button><i></i><button data-lng="en" class="${L === "en" ? "on" : ""}">EN</button></div></div>
-    <div class="hero"><p class="eb">${TX.eyebrow}</p><h1>${TX.h1}</h1><p class="lead">${TX.lead}</p><div class="act">${body}</div></div>
-    <div class="tags">${TX.tags}</div>`;
+  s.querySelector(".fbs-stage").innerHTML = `<div class="fbs-top"><div class="fbs-brand"><b>HOME</b><small>${TX.brandSub}</small></div>
+    <div class="fbs-lng"><button data-lng="zh" class="${L === "zh" ? "on" : ""}">中</button><i></i><button data-lng="en" class="${L === "en" ? "on" : ""}">EN</button></div></div>
+    <div class="fbs-hero"><p class="fbs-eb">${TX.eyebrow}</p><h1>${TX.h1}</h1><p class="fbs-lead">${TX.lead}</p><div class="fbs-act">${body}</div></div>
+    <div class="fbs-tags">${TX.tags}</div>`;
   document.documentElement.lang = L === "en" ? "en" : "zh-Hant";
   return s;
 }
 // sparkling water: short-lived glints drawn only on the sea part of the photo, smaller and denser near the horizon
+// plus moving ripples on the sea and swaying leaves (SVG displacement whose noise drifts over time).
+// Kept on with reduced motion too: Adam asked for moving water; only the intro and the zoom stop.
 let glintRaf = 0;
-function glintStop() { cancelAnimationFrame(glintRaf); glintRaf = 0; }
-function glintStart(cv) {
-  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+function waveStop() { cancelAnimationFrame(glintRaf); glintRaf = 0; }
+function waveStart(sc) {
+  const cv = sc.querySelector("canvas"), pic = sc.querySelector(".fbs-pic");
+  const [tw, tl] = sc.querySelectorAll("feTurbulence"); let fT = 0;
   const ctx = cv.getContext("2d"), dpr = Math.min(2, devicePixelRatio || 1);
   let W = 0, H = 0, R = null, pts = [];
   const fit = () => {
     W = cv.clientWidth; H = cv.clientHeight; cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    const k = Math.max(W / SCENE.w, H / SCENE.h), iw = SCENE.w * k, ih = SCENE.h * k;
-    R = { x: (W - iw) / 2, y: (H - ih) * SCENE.posY, w: iw, h: ih };
     pts = []; const n = Math.round(Math.min(380, W * H / 3600));
     for (let i = 0; i < n; i++) pts.push(spawn(Math.random()));
   };
@@ -165,19 +184,19 @@ function glintStart(cv) {
     const depth = (fy - SCENE.horizon) / (SCENE.near - SCENE.horizon); // 0 at the horizon, 1 near the shore
     return { fx, fy, len: 1.2 + depth * 7 + Math.random() * 2.5, life: 0.5 + Math.random() * 1.3, t: age * 1.5, a: (0.4 + Math.random() * 0.6) * (0.55 + depth * 0.45) * (Math.abs(fx - SCENE.glow[0]) < .14 ? 1.25 : .8), sp: 0.7 + Math.random() * 0.7 };
   }
-  const ph = cv.parentNode.querySelector(".ph.full");
-  let M = [1, 0, 0], mT = 0; // current zoom/shift of the photo, read from its CSS animation
-  const readM = () => { const m = getComputedStyle(ph).transform; const v = m && m !== "none" ? m.slice(7, -1).split(",").map(Number) : [1, 0, 0, 1, 0, 0]; M = [v[0], v[4], v[5]]; };
+  let mT = 0; const readR = () => { const b = pic.getBoundingClientRect(); R = { x: b.left, y: b.top, w: b.width, h: b.height }; }; readR();
   addEventListener("resize", fit); fit();
   let last = performance.now();
   const frame = now => {
     if (!cv.isConnected) return;
     const dt = Math.min(0.05, (now - last) / 1000); last = now;
-    if (now - mT > 120) { readM(); mT = now; }
-    const ox = W * .5, oy = H * SCENE.posY;
+    if (now - mT > 120) { readR(); mT = now; }
+    if (now - fT > 40) { fT = now; const t = now / 1000; // ~25 fps is enough for the slow ripples
+      tw.setAttribute("baseFrequency", `${(.006 + .0012 * Math.sin(t * .7)).toFixed(5)} ${(.09 + .012 * Math.sin(t * 1.3)).toFixed(5)}`);
+      tl.setAttribute("baseFrequency", `${(.02 + .002 * Math.sin(t * .9)).toFixed(5)} ${(.025 + .003 * Math.cos(t * .6)).toFixed(5)}`); }
     ctx.clearRect(0, 0, W, H);
     { // soft sheen under the glints
-      const gx = ox + (R.x + SCENE.glow[0] * R.w - ox) * M[0] + M[1], gy = oy + (R.y + SCENE.glow[1] * R.h - oy) * M[0] + M[2], rw = R.w * .22 * M[0];
+      const gx = R.x + SCENE.glow[0] * R.w, gy = R.y + SCENE.glow[1] * R.h, rw = R.w * .22;
       const pulse = .1 + .03 * Math.sin(now / 1900);
       ctx.save(); ctx.translate(gx, gy); ctx.scale(1, .28);
       const rg = ctx.createRadialGradient(0, 0, 0, 0, 0, rw); rg.addColorStop(0, `rgba(255,246,225,${pulse})`); rg.addColorStop(1, "rgba(255,246,225,0)");
@@ -187,11 +206,11 @@ function glintStart(cv) {
       const p = pts[i]; p.t += dt * p.sp;
       if (p.t > p.life) { pts[i] = spawn(0); continue; }
       const f = Math.sin(Math.PI * p.t / p.life), al = p.a * f * f;
-      const x = ox + (R.x + p.fx * R.w - ox) * M[0] + M[1], y = oy + (R.y + p.fy * R.h - oy) * M[0] + M[2]; if (y > H || x < -20 || x > W + 20) continue;
-      const len = p.len * M[0], g = ctx.createLinearGradient(x - len, y, x + len, y);
+      const x = R.x + p.fx * R.w, y = R.y + p.fy * R.h; if (y > H || x < -20 || x > W + 20) continue;
+      const len = p.len * R.w / 1440, g = ctx.createLinearGradient(x - len, y, x + len, y);
       g.addColorStop(0, "rgba(255,250,235,0)"); g.addColorStop(.5, `rgba(255,250,235,${al})`); g.addColorStop(1, "rgba(255,250,235,0)");
-      ctx.fillStyle = g; ctx.fillRect(x - len, y - .5, len * 2, .9 + len * .06);
-      if (al > .55 && p.len > 6) { ctx.fillStyle = `rgba(255,255,255,${(al - .55) * 1.6})`; ctx.beginPath(); ctx.arc(x, y, .9 * M[0], 0, 7); ctx.fill(); }
+      ctx.fillStyle = g; ctx.fillRect(x - len, y - .7, len * 2, 1.4 + len * .08);
+      if (al > .55 && p.len > 6) { ctx.fillStyle = `rgba(255,255,255,${(al - .55) * 1.6})`; ctx.beginPath(); ctx.arc(x, y, 1.2, 0, 7); ctx.fill(); }
     }
     glintRaf = requestAnimationFrame(frame);
   };
