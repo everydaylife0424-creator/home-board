@@ -304,6 +304,11 @@ details.proj .inner{padding-left:16px}
 .sp-s{cursor:pointer;border-radius:4px}.sp-s:hover{background:rgba(127,127,127,.15)}.sp-s.on{background:var(--warn-soft)}
 .sp-w.miss{color:var(--hot-ink);background:var(--hot-soft);border-radius:3px;text-decoration:underline wavy}
 .sp-live{font-size:14px;color:var(--muted);min-height:20px;margin:6px 0}.sp-res{font-size:15px;margin:8px 0}.sp-res b{color:var(--accent)}
+.wr-step{margin:14px 0;padding-top:10px;border-top:1px solid var(--line)}.wr-step>p{margin:6px 0}.wr-pre{white-space:pre-wrap;font-size:15.5px;line-height:1.65}
+.wr-keys{margin:8px 0 4px 20px;display:grid;gap:10px}.wr-keys input{width:100%;box-sizing:border-box;font:inherit;font-size:15px;border:1px solid var(--line);border-radius:8px;padding:6px 9px;background:transparent;color:var(--fg);margin-top:4px}
+.wr-ans{font-size:14.5px;color:var(--accent);margin-top:4px}.wr-fix{margin:6px 0 6px 20px;display:grid;gap:6px;font-size:14.5px}.wr-fix s{color:var(--muted)}.wr-fb p{margin:6px 0}
+.wr-done{display:flex;gap:8px;align-items:center;margin-top:12px;min-height:36px;font-weight:600}.wr-stop{flex-direction:row!important;align-items:center;gap:6px}
+@media (pointer:coarse){.wr-keys input,.wr-ta{font-size:16px}.wr-keys input{min-height:44px}.wr-done{min-height:44px}}
 .cn-week{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.cn-week .done{color:var(--accent)}
 .cm-qs{margin:8px 0;padding-left:22px;display:grid;gap:10px}.cm-q>span{display:block;margin-bottom:4px}.cm-q .cm-in{width:9em;max-width:100%;font:inherit;padding:4px 8px;border:1px solid var(--line);border-radius:6px;background:var(--surface);color:var(--fg)}
 .cm-q.ok .cm-in{border-color:var(--accent)}.cm-q.bad .cm-in{border-color:#c0392b}.cm-q .cn-note{margin-top:4px}.cn-note{color:var(--muted);font-size:13.5px;margin:4px 0 8px}
@@ -864,6 +869,22 @@ const I18N = {
     tq_ans:"正解", tq_why:"解析", tq_zh:"中譯", tq_pzh:"全文中譯", er_title:"錯題複習", er_pass:"看原文", er_due:n=>`今天 ${n} 題`, er_none:"今天沒有要複習的錯題。", er_paused:d=>`多益計畫暫停中，錯題複習從 ${d} 開始。`, er_next:(a,b)=>`明天 ${a} 題，7 天內 ${b} 題`, er_master:n=>`已記熟 ${n} 題`, er_total:n=>`錯題本共 ${n} 題`, er_how:"答錯的題目會照記憶曲線在第 1、3、7、14、30 天再出現；答對就往下一關，答錯就從明天重來，五關都過算記熟。", er_yes:"記得", er_no:"忘了", er_right:"答對了，下次", er_wrong:"答錯了，明天再來一次", er_in:n=>n<=0?"明天":`${n} 天後`, er_done_all:"記熟了，不會再出現", er_li:n=>`錯題複習 ${n} 題`, er_from:(d,p)=>`${d} 的題目 · Part ${p}`, er_lapse:n=>`錯過 ${n} 次`, tq_review:"本週單字複習：選出正確的中文意思", tq_no_voice:"這台裝置沒有英文語音，請到系統設定加一個英文（美國）語音。", tq_listen_hint:"先看題目和選項，再按播放。只能聽一次最接近考試。", tq_part2:"聽完問句和三個回答，選最適合的一個。",
     tq_go:"做題 →", tq_hide_zh:"遮住中文", tq_show_zh:"顯示中文",
     nav_speak:"口說", sk_intro:"每天約 15 分鐘，從對稿唸開始熟悉英語口說，主題輪流是求職和日常對話。稿子由 Claude 每週一寫好，週一到週五各一篇，週六重練本週最弱的一篇，週日休息。", sk_start:"開始練口說",
+    nav_write:"寫作", wr_task_new:(n,t,m)=>`寫作 S${n}：${t}（${m} 分）`, wr_task_redo:(n,m)=>`寫作重寫：不看筆記把 S${n} 的 3 句中翻英（${m} 分）`,
+    wr_intro:"對準外商行銷實習會用到的寫作：英文 email、行銷文案中翻英、市場／競品分析摘要、英文履歷和求職信。一三五寫新題：先自己寫、再看範文對照、最後改寫；二四花 10 分鐘不看筆記重寫上一份的 3 句。當天晚上 Claude 會批改，只挑最重要的 3 個錯。",
+    wr_g:{mail:"Email",copy:"文案翻譯",ana:"分析摘要",job:"求職",mix:"計時綜合"}, wr_len:(w,m)=>`${w} 字 · ${m} 分`,
+    wr_s1:"① 先暖身：不看筆記中翻英", wr_s1_sub:"1 週前、約 1 個月前那份的重點句（5 分）", wr_s2:"② 寫（15 分，不查範文）", wr_s2_first:"① 寫（15–20 分，不查範文）",
+    wr_ph:"直接用英文寫。卡住的地方先用中文括號標起來，寫完再補。", wr_words:n=>`${n} 字`, wr_submit:"寫完了，看範文", wr_sent:(w,m)=>`已交：${w} 字、約 ${m} 分鐘`, wr_edit_again:"再改一下", wr_empty:"還沒寫內容",
+    wr_s3:"③ 對照範文（5 分）：找出 3 個你想偷的說法", wr_job_note:"範文裡的經歷只是示意，請一定換成你自己的真實經歷。", wr_s4:"④ 改寫（5 分）", wr_s4_sub:"不要抄，用剛學到的說法重寫你自己的版本",
+    wr_rw_ph:"改寫你的版本。", wr_fb_h:"Claude 批改", wr_fb_wait:"今晚 22:17 左右會批改好，明天打開就看得到。", wr_fb_better:"Claude 改過的版本", wr_sc:{task:"任務",clear:"清楚",tone:"語氣",acc:"文法"},
+    wr_keys_show:"對答案", wr_keys_cmp:"逐句對照：意思對就算對，記下寫錯的那個字或句型。", wr_keys_again:"再寫一次",
+    wr_redo_h:(n,t)=>`重寫 S${n}：${t}`, wr_redo_intro:"不看筆記、不看範文，把下面 3 句翻成英文，寫完再對答案。想不起來就照你會的寫，提取本身就是練習。", wr_redo_fix:"Claude 上次挑出的錯（寫完再看）",
+    wr_mark:"今天的寫作做完了", wr_not_today:d=>`今天沒有寫作，先看下一次：${d}`, wr_prog:(a,b)=>`寫作 ${a}/${b} 份`, wr_next:d=>`下一次：${d}`, wr_over:"寒假寫作計畫已經做完。", wr_stopped:"寫作計畫已暫停（✎ 可以打開）。",
+    wr_load:"每次時間", wr_load_v:(a,b)=>`一三五 ${a} 分｜二四 ${b} 分`, wr_fbn:"已批改", wr_tags:"你最常錯的",
+    wr_all:"整個計畫（18 份）", wr_after:"開學後（2/22 起）先停。要投履歷前，可以把 S10、S14、S18 再寫一次當定稿。想繼續練就按 ✎ 改結束日期。",
+    wr_f_start:"開始", wr_f_end:"結束", wr_f_mins:"新題分鐘", wr_f_rmins:"重寫分鐘", wr_f_stop:"暫停寫作計畫", wr_f_save:"儲存",
+    wr_chk:{mail:["主旨一看就知道要幹嘛","第一段就講目的","要對方做的事＋期限寫清楚","語氣客氣但不繞圈","一段只講一件事"],copy:["沒有逐字翻，英文讀起來自然","句子短、多用主動語態","寫具體好處，不只寫形容詞","數字和事實跟中文一致","沒有誇大療效的字"],ana:["第一句就是結論或建議","每個重點都有一個數字","有說「這對我們代表什麼」","最後有具體建議","沒有把所有數字都列出來"],job:["每條／每段都有具體經歷","強動詞開頭，沒有 responsible for","有數字或結果","跟職缺內容對得上","全部是我自己的真實經歷"],mix:["25 分內寫完","延後原因、新時程、要對方做的事都有","替換文案翻得自然","語氣有道歉也有解決方法","沒有看筆記"]},
+    wr_basis:["一三五寫新題、二四不看筆記重寫，每份新題開頭再重寫 1 週前和約 1 個月前的重點句。寫作要大量練、每次都有回饋才會進步（Kellogg & Whiteford 2009，刻意練習）；隔 1 天、1 週、1 個月不看筆記再寫一次，比同一天重複記得久（Cepeda et al. 2006；Roediger & Karpicke 2006）。","先自己寫，再看範文，再改寫：Hanaoka（2007）的四階段寫作研究發現，先寫過才會知道自己卡在哪，看範文時會主動找到要用的說法，改寫時真的用上。所以範文要寫完才打開。","題型照職缺：email、文案中翻英、市場／競品分析、履歷與求職信。依文體練（genre-based）：每種文體有固定的結構和用語，先看清楚結構再寫，比只練文法有用（Hyland 2007）。","Claude 每晚只挑最多 3 個重點錯：集中在少數錯誤類型的書面回饋，比每個錯都改更能減少同類錯誤，效果在 10 個月的追蹤裡還在（Bitchener & Knoch 2010）；統合分析也發現書面糾正回饋對正確度有中到大的效果（Kang & Han 2015）。","中翻英：先比較中英文說法差在哪再翻，比只讀英文更記得住（Laufer & Girsai 2008）。行銷文案是 transcreation，要讓英文讀者買單，不是逐字翻。","時數：寒假平日已經約 5 小時，所以寫作放在 14:20 原本空的時段，一三五 30 分、二四 10 分，一週約 1 小時 50 分，週六日不加。清大管顧競賽（1/6–1/15）、過年和多益前兩天都停。"],
+    wb_wr:"英文寫作（一三五 30 分新題，二四 10 分重寫）",
     nav_break:"寒假課表", cr_go:"打開", cr_edit:"改日期", cr_starts:d=>`${d} 開始`, wb_hm:(h,m)=>`${h} 小時 ${m} 分`, wb_h:h=>`${h} 小時`, wb_m:m=>`${m} 分`, wb_min:" 分",
     wb_today_is:k=>`今天是「${k}」`, wb_preview:d=>`寒假還沒開始，下面先看 ${d} 那天`, wb_today:"今天照這個順序做", wb_first:d=>`寒假第一天（${d}）照這個順序做`, wb_today_sub:"時間是建議，順序照著做就好。每一項都會出現在首頁的日卡片，做完在那裡打勾。",
     wb_over:"寒假結束了", wb_over_sub:"下面是今天的求職準備；寒假時段留著參考", wb_today_job:"今天的求職準備", wb_none:"今天沒有排。", wb_week:"每週課表", wb_week_sub:"每天屬於哪一種，HOME 會自己判斷。點開看每一種的時段。",
@@ -1073,6 +1094,22 @@ const I18N = {
     tq_ans:"Answer", tq_why:"Why", tq_zh:"Chinese", tq_pzh:"Full translation", er_title:"Error review", er_pass:"Show passage", er_due:n=>`${n} due today`, er_none:"Nothing to review today.", er_paused:d=>`The TOEIC plan is paused; error review resumes on ${d}.`, er_next:(a,b)=>`${a} tomorrow, ${b} within 7 days`, er_master:n=>`${n} mastered`, er_total:n=>`${n} in the log`, er_how:"Missed questions come back on day 1, 3, 7, 14 and 30. Right moves it up a step; wrong sends it back to tomorrow. Pass all five to master it.", er_yes:"Got it", er_no:"Forgot", er_right:"Right. Next time", er_wrong:"Wrong. Again tomorrow", er_in:n=>n<=0?"tomorrow":`in ${n} days`, er_done_all:"Mastered, it won't come back", er_li:n=>`Review ${n} missed questions`, er_from:(d,p)=>`From ${d} · Part ${p}`, er_lapse:n=>`missed ${n}×`, tq_review:"Week review: pick the right meaning", tq_no_voice:"No English voice on this device. Add an English (US) voice in system settings.", tq_listen_hint:"Read the questions and options first, then press play. Listening once is closest to the real test.", tq_part2:"Listen to the question and three responses, then pick the best one.",
     tq_go:"Questions →", tq_hide_zh:"Hide meanings", tq_show_zh:"Show meanings",
     nav_speak:"Speaking", sk_intro:"About 15 minutes a day, starting with reading a script aloud. Claude writes the scripts every Monday: one for each weekday, Saturday redoes the week's weakest one, Sunday is off.", sk_start:"Start speaking practice",
+    nav_write:"Writing", wr_task_new:(n,t,m)=>`Writing S${n}: ${t} (${m} min)`, wr_task_redo:(n,m)=>`Writing redo: S${n}'s 3 sentences, no notes (${m} min)`,
+    wr_intro:"Writing for an international marketing internship: emails, Chinese-to-English marketing copy, market and competitor summaries, résumé and cover letter. Mon/Wed/Fri: write first, then compare with the model, then rewrite. Tue/Thu: 10 minutes redoing the last task's 3 key sentences without notes. Claude marks it the same night and picks only the 3 most important errors.",
+    wr_g:{mail:"Email",copy:"Copy & translation",ana:"Analysis",job:"Job",mix:"Timed mix"}, wr_len:(w,m)=>`${w} words · ${m} min`,
+    wr_s1:"① Warm-up: translate without notes", wr_s1_sub:"key sentences from 1 week and ~1 month ago (5 min)", wr_s2:"② Write (15 min, no model)", wr_s2_first:"① Write (15–20 min, no model)",
+    wr_ph:"Write in English. If you get stuck, put the Chinese in brackets and come back to it.", wr_words:n=>`${n} words`, wr_submit:"Done, show the model", wr_sent:(w,m)=>`Sent: ${w} words, about ${m} min`, wr_edit_again:"Edit again", wr_empty:"Nothing written yet",
+    wr_s3:"③ Compare with the model (5 min): find 3 phrases to steal", wr_job_note:"The experience in the model is made up; use your own real experience.", wr_s4:"④ Rewrite (5 min)", wr_s4_sub:"don't copy: rewrite your own version with what you just learned",
+    wr_rw_ph:"Rewrite your version.", wr_fb_h:"Claude's feedback", wr_fb_wait:"Feedback arrives around 22:17 tonight.", wr_fb_better:"Claude's improved version", wr_sc:{task:"Task",clear:"Clarity",tone:"Tone",acc:"Grammar"},
+    wr_keys_show:"Check answers", wr_keys_cmp:"Compare line by line: right meaning counts; note the word or pattern you missed.", wr_keys_again:"Try again",
+    wr_redo_h:(n,t)=>`Redo S${n}: ${t}`, wr_redo_intro:"No notes, no model: translate the 3 sentences, then check. If you can't remember, write what you can; recalling is the practice.", wr_redo_fix:"Claude's last corrections (look after writing)",
+    wr_mark:"Today's writing is done", wr_not_today:d=>`No writing today; next: ${d}`, wr_prog:(a,b)=>`Writing ${a}/${b}`, wr_next:d=>`Next: ${d}`, wr_over:"The winter writing plan is finished.", wr_stopped:"Writing plan paused (✎ to turn it back on).",
+    wr_load:"Time per session", wr_load_v:(a,b)=>`Mon/Wed/Fri ${a} min | Tue/Thu ${b} min`, wr_fbn:"Marked", wr_tags:"Most common errors",
+    wr_all:"Whole plan (18 tasks)", wr_after:"Paused once classes start (2/22). Before applying, rewrite S10, S14 and S18 as final versions. To keep going, change the end date with ✎.",
+    wr_f_start:"Start", wr_f_end:"End", wr_f_mins:"New-task minutes", wr_f_rmins:"Redo minutes", wr_f_stop:"Pause the writing plan", wr_f_save:"Save",
+    wr_chk:{mail:["Subject line says what it's about","Purpose in the first paragraph","What you need and by when is clear","Polite but direct","One idea per paragraph"],copy:["Not word for word; reads naturally","Short sentences, active voice","Concrete benefits, not just adjectives","Numbers and facts match the Chinese","No exaggerated claims"],ana:["First sentence is the conclusion","Each point has a number","Says what it means for us","Ends with a concrete recommendation","Doesn't list every number"],job:["Each line has a concrete experience","Strong verbs, no 'responsible for'","Numbers or results","Matches the job ad","All of it is my real experience"],mix:["Finished in 25 minutes","Reason, new timeline and the ask are all there","Replacement line reads naturally","Apologises and offers a fix","No notes used"]},
+    wr_basis:["New task Mon/Wed/Fri, no-notes redo Tue/Thu, and each new task starts by redoing key sentences from 1 week and ~1 month ago. Writing improves with lots of practice and feedback every time (Kellogg & Whiteford 2009, deliberate practice); spaced, no-notes retrieval lasts longer than same-day repetition (Cepeda et al. 2006; Roediger & Karpicke 2006).","Write first, then read the model, then rewrite: Hanaoka (2007) found that writing first shows you where you're stuck, so you notice the phrases you need in the model and use them in the rewrite. That's why the model opens only after you finish.","Task types follow the job ad: email, copy translation, market and competitor analysis, résumé and cover letter. Genre-based practice: each genre has a set structure and phrases, and learning them works better than grammar drills alone (Hyland 2007).","Claude picks at most 3 key errors each night: focused written feedback reduces the same errors more than marking everything, and the effect held over 10 months (Bitchener & Knoch 2010); a meta-analysis found moderate-to-large effects on accuracy (Kang & Han 2015).","Chinese to English: comparing how the two languages say it, then translating, is remembered better than reading English alone (Laufer & Girsai 2008). Marketing copy is transcreation, not word-for-word translation.","Time: winter weekdays already hold about 5 hours, so writing sits in the free 14:20 slot: 30 min Mon/Wed/Fri, 10 min Tue/Thu, about 1 h 50 min a week, nothing at weekends. Paused for the competition (1/6–1/15), New Year and the two days before TOEIC."],
+    wb_wr:"English writing (new task 30 min Mon/Wed/Fri, 10-min redo Tue/Thu)",
     nav_break:"Winter plan", cr_go:"Open", cr_edit:"Change dates", cr_starts:d=>`Starts ${d}`, wb_hm:(h,m)=>`${h} h ${m} min`, wb_h:h=>`${h} h`, wb_m:m=>`${m} min`, wb_min:" min",
     wb_today_is:k=>`Today is a "${k}"`, wb_preview:d=>`The break hasn't started; here is ${d}`, wb_today:"Do today in this order", wb_first:d=>`First day of the break (${d}), in this order`, wb_today_sub:"Times are suggestions; keep the order. Every item also shows on the home day card; tick it there.",
     wb_over:"Break is over", wb_over_sub:"Below is today's job prep; the break timetable stays for reference", wb_today_job:"Today's job prep", wb_none:"Nothing today.", wb_week:"Weekly timetable", wb_week_sub:"HOME decides which kind each day is. Open one to see its blocks.",
@@ -1275,6 +1312,7 @@ const ICON = {
   theme:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"/>',
   pen:'<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13 7l4 4"/>',
   break:'<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 9h16M9 3v4M15 3v4M8 13h3M8 16h6"/>',
+  write:'<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13 7l4 4M14 20h6"/>',
   certs:'<path d="M4 4h16v12H4z"/><path d="M8 8h8M8 11h5"/><circle cx="16" cy="17" r="2.5"/><path d="M14.5 19l-1 3 2.5-1 2.5 1-1-3"/>',
   japan:'<path d="M3 5c6 1.6 12 1.6 18 0M5 9h14M7 6.5V21M17 6.5V21M12 9v4"/>',
   speak:'<path d="M12 3a3 3 0 0 1 3 3v6a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3z"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M9 21h6"/>',
@@ -1494,7 +1532,8 @@ function render(){
   const eb=document.getElementById("editBar"); eb.hidden=!S.edit; eb.textContent=T("edit_hint");
   document.getElementById("pageTitle").innerHTML = S.tab==="home" ? L("app_title") : L("nav_"+S.tab);
   const n=new Date(); document.getElementById("todayLabel").textContent = T("today_label", n.getFullYear(), n.getMonth()+1, n.getDate(), T("wd")[n.getDay()]);
-  v.innerHTML = S.tab==="home" ? viewHome() : S.tab==="review" ? viewReview() : S.tab==="gym" ? viewGym() : S.tab==="papers" ? viewPapers() : S.tab==="toeic" ? viewToeic() : S.tab==="speak" ? viewSpeak() : S.tab==="japan" ? viewJapan() : S.tab==="certs" ? viewCerts() : S.tab==="break" ? viewBreak() : viewMoney();
+  v.innerHTML = S.tab==="home" ? viewHome() : S.tab==="review" ? viewReview() : S.tab==="gym" ? viewGym() : S.tab==="papers" ? viewPapers() : S.tab==="toeic" ? viewToeic() : S.tab==="speak" ? viewSpeak() : S.tab==="japan" ? viewJapan() : S.tab==="certs" ? viewCerts() : S.tab==="break" ? viewBreak() : S.tab==="write" ? viewWrite() : viewMoney();
+  if (S.tab==="write") wrRestore();
   injectNotes(v);
   renderHero(); renderHdr();
   if (S.tab==="home") positionPop();
@@ -1516,7 +1555,7 @@ function renderSide(){
   document.getElementById("sideInner").innerHTML = `
     <div class="brand"><span class="mark">H</span><span class="lbl">${L("app_title")}</span></div>
     <div class="grp"><span class="lbl">${L("grp_pages")}</span></div>
-    ${page("home")}${page("gym")}${page("review")}${page("papers")}${page("toeic")}${page("speak")}${page("break")}${page("japan")}${page("certs")}${page("money")}
+    ${page("home")}${page("gym")}${page("review")}${page("papers")}${page("toeic")}${page("speak")}${page("write")}${page("break")}${page("japan")}${page("certs")}${page("money")}
     ${S.tab==="home" ? `<div class="grp"><span class="lbl">${L("grp_sections")}</span></div>
       ${sec("s-overview","overview",T("sec_overview"))}${sec("s-tasks","tasks",T("sec_tasks"))}${sec("s-week","week",T("sec_week"))}${sec("s-cal","cal",T("sec_cal"))}` : ""}
     <button class="navb" data-act="undo" title="⌘Z">${svg("undo")}<span class="lbl">${T("undo")}</span><span class="val lbl">⌘Z</span></button>
@@ -2255,6 +2294,205 @@ function viewCerts(){ const c=cfAll(), t=today(), L=c.list, on=L.filter(cfOn), l
     <details class="card tc-plan tc-basis"><summary><h3>${T("tc_basis")}</h3></summary><ul>${T("cf_basis").map(x=>`<li>${esc(x)}</li>`).join("")}</ul><p class="sub"><a href="${CF_SRC}" target="_blank" rel="noopener">${T("cf_src_all")}</a></p></details>
   </section>`; }
 
+/* writing tasks, in order; g = mail | copy | ana | job. keys = [Chinese, English] sentences from the model, redone without notes later */
+const WR_TASKS=[
+ {g:"mail", title:"Ask an agency for a quote", words:"80–120",
+  zh:"你是外商品牌行銷助理。新品「玻尿酸保濕精華」3 月上市，主管要你寫信給一家設計公司，請他們報價：IG 貼文 6 張＋門市海報 2 款，3 月 1 日前交件。請他們在下週三（1/6）前回覆報價和時程。",
+  en:"You are a brand marketing assistant. Write to a design agency asking for a quote: 6 Instagram posts + 2 in-store posters for a March launch, due by March 1. Ask for a quote and timeline by next Wednesday.",
+  src:["新品：玻尿酸保濕精華（Hydra Boost Serum），3 月上市","要做：IG 貼文 6 張、門市海報 2 款","交件：3/1 前","請對方：下週三前回覆報價與時程"],
+  model:"Subject: Quote request: Hydra Boost Serum launch visuals\n\nHi Ms. Lin,\n\nI'm Adam from the brand marketing team at Lumière Taiwan. We're launching our new Hydra Boost Serum in March and would like your team to create the launch visuals.\n\nThe scope is:\n- 6 Instagram posts\n- 2 in-store posters\n\nAll files would need to be delivered by March 1. Could you send us a quote and a proposed timeline by next Wednesday, January 6? I'm happy to share the product brief and brand guidelines if that helps.\n\nThank you, and I look forward to hearing from you.\n\nBest regards,\nAdam",
+  keys:[["我們 3 月要推出新的保濕精華，想請貴團隊製作上市視覺。","We're launching our new Hydra Boost Serum in March and would like your team to create the launch visuals."],["所有檔案需要在 3 月 1 日前交件。","All files would need to be delivered by March 1."],["能否請您在下週三之前提供報價和預計時程？","Could you send us a quote and a proposed timeline by next Wednesday?"]]},
+ {g:"mail", title:"Chase a colleague, politely", words:"80–120",
+  zh:"產品部的 Kevin 答應上週五給你新品的成分說明，但還沒給，你要靠它寫文案，週四要給主管看初稿。寫一封客氣但清楚的催促信：說明為什麼需要、最晚什麼時候要、可以怎麼幫他省時間。",
+  en:"Kevin in product promised the ingredient notes last Friday but hasn't sent them. You need them for copy due to your manager on Thursday. Write a polite but clear follow-up.",
+  src:["Kevin（產品部）上週五該給成分說明，還沒給","你要用它寫文案，週四給主管看初稿","最晚需要：週二下班前","可以幫忙：只要重點成分 3 個＋功效，不用完整文件"],
+  model:"Subject: Ingredient notes for the serum copy\n\nHi Kevin,\n\nHope your week is going well. I'm following up on the ingredient notes for the Hydra Boost Serum. I'm writing the launch copy and need to show my manager a first draft on Thursday.\n\nCould you send them by the end of Tuesday? To save you time, I only need the three key ingredients and what each one does; the full document can come later.\n\nIf anything is holding this up, let me know and I can help pull the information together.\n\nThanks a lot,\nAdam",
+  keys:[["我想追蹤一下精華液成分說明的進度。","I'm following up on the ingredient notes for the serum."],["能否請你週二下班前給我？","Could you send them by the end of Tuesday?"],["為了幫你省時間，我只需要三個主要成分和它們的功效。","To save you time, I only need the three key ingredients and what each one does."]]},
+ {g:"copy", title:"Translate a product description", words:"60–90",
+  zh:"把下面的中文商品說明翻成英文，給官網商品頁用。不要逐字翻：英文讀者要的是短句、具體好處、主動語氣。",
+  en:"Translate this Chinese product description into English for the product page. Don't translate word for word: short sentences, concrete benefits, active voice.",
+  src:["「水潤一整天，肌膚喝飽水。」","嚴選三重分子玻尿酸，深入肌底鎖水，","質地清爽不黏膩，早晚皆適用，","敏感肌也能安心使用。","經 30 位受試者實測，使用 4 週後肌膚含水量提升 45%。"],
+  model:"Hydration that lasts all day.\n\nThree sizes of hyaluronic acid draw moisture deep into your skin and lock it in. The light, non-sticky texture works morning and night, and it's gentle enough for sensitive skin.\n\nTested on 30 people: skin moisture up 45% after 4 weeks.",
+  keys:[["質地清爽不黏膩，早晚皆適用。","The light, non-sticky texture works morning and night."],["敏感肌也能安心使用。","It's gentle enough for sensitive skin."],["經 30 位受試者實測，使用 4 週後肌膚含水量提升 45%。","Tested on 30 people: skin moisture up 45% after 4 weeks."]]},
+ {g:"copy", title:"Instagram launch post", words:"40–70",
+  zh:"為新品上市寫一則英文 IG 貼文（品牌的國際帳號）：一句抓眼的開頭、2–3 句好處、一個行動呼籲、3–5 個 hashtag。語氣親切、像跟朋友講話。",
+  en:"Write an English Instagram launch post: a hook, 2–3 benefit lines, a call to action, 3–5 hashtags. Friendly, like talking to a friend.",
+  src:["上市日：3/8","上市優惠：官網首購 85 折，送旅行瓶","主打：一整天水潤、清爽不黏","目標族群：25–35 歲上班族"],
+  model:"Dry skin by 3 p.m.? Not anymore. 💧\n\nMeet Hydra Boost Serum: three kinds of hyaluronic acid that keep your skin hydrated from your morning coffee to your evening commute. Light, never sticky, and made for busy days.\n\nLaunching March 8. Get 15% off your first order on our site, plus a free travel-size bottle.\n\n#HydraBoost #SkincareRoutine #HydratedSkin #NewLaunch",
+  keys:[["下午三點皮膚就乾了？以後不會了。","Dry skin by 3 p.m.? Not anymore."],["從早上的咖啡到晚上的通勤，都讓肌膚保持水潤。","It keeps your skin hydrated from your morning coffee to your evening commute."],["官網首購享 85 折，還送旅行瓶。","Get 15% off your first order on our site, plus a free travel-size bottle."]]},
+ {g:"ana", title:"Competitor comparison summary", words:"100–140",
+  zh:"主管要一段英文摘要，比較三個競品精華液，最後給一個建議：我們的定價和主打訴求該怎麼定。先講結論（BLUF），再給理由。數字是假設。",
+  en:"Your manager wants a short English summary comparing three competitor serums, ending with a recommendation on our price and main message. Bottom line first. Numbers are assumed.",
+  src:["A 牌：NT$1,280／30ml，主打「抗老」，IG 粉絲 52 萬","B 牌：NT$890／30ml，主打「平價保濕」，藥妝店通路強","C 牌：NT$1,650／30ml，主打「敏感肌專用」，皮膚科醫師推薦","我們：還沒定價，強項是清爽質地＋敏感肌可用"],
+  model:"Recommendation: price our serum at around NT$1,100 and lead with \"all-day hydration that's gentle on sensitive skin.\"\n\nThe three competitors split the market clearly. Brand A (NT$1,280) owns anti-aging and has the largest social following. Brand B (NT$890) wins on price through drugstores. Brand C (NT$1,650) is the premium choice for sensitive skin, backed by dermatologists.\n\nNo one offers mid-priced hydration for sensitive skin. At NT$1,100 we sit between B and C, and our light texture gives us a clear reason to choose us over B. The main risk is C's medical credibility, so I suggest we get one dermatologist review before launch.",
+  keys:[["建議：精華液定價在 1,100 元左右，主打「溫和不刺激的全天保濕」。","Recommendation: price our serum at around NT$1,100 and lead with all-day hydration that's gentle on sensitive skin."],["目前沒有品牌提供中價位、適合敏感肌的保濕產品。","No one offers mid-priced hydration for sensitive skin."],["主要風險是 C 牌的醫學公信力，所以建議上市前先找一位皮膚科醫師評測。","The main risk is C's medical credibility, so I suggest we get one dermatologist review before launch."]]},
+ {g:"ana", title:"Three insights from market data", words:"90–130",
+  zh:"用下面的市場數字（假設）寫三點英文洞察，給下週的行銷會議用。每點：一句結論＋一個數字＋對我們的意義。",
+  en:"Write three English insights from this market data for next week's marketing meeting. Each: one conclusion + one number + what it means for us.",
+  src:["台灣保養品線上銷售占比：2023 年 32% → 2025 年 41%","25–34 歲女性最常參考的資訊來源：KOL 短影音 58%、親友推薦 21%、門市店員 9%","「敏感肌」關鍵字搜尋量一年成長 37%","男性保養品市場一年成長 11%，但我們目前沒有男性產品"],
+  model:"Three things stand out for our launch.\n\n1. Online is now where growth is. Online sales rose from 32% to 41% of the market in two years, so our launch budget should lean toward e-commerce, not only stores.\n2. Short videos drive decisions. 58% of women aged 25–34 rely on KOL short videos, far more than store staff (9%). We should plan at least three KOL videos for launch week.\n3. \"Sensitive skin\" is a growing search. Searches grew 37% in a year, which supports using it as our main message.\n\nMen's skincare (+11%) is worth watching, but it's outside this launch.",
+  keys:[["線上銷售在兩年內從 32% 成長到 41%。","Online sales rose from 32% to 41% of the market in two years."],["所以上市預算應該偏向電商，而不是只投門市。","So our launch budget should lean toward e-commerce, not only stores."],["這支持我們把「敏感肌」當成主要訴求。","This supports using sensitive skin as our main message."]]},
+ {g:"mail", title:"Weekly update to your manager", words:"100–140",
+  zh:"週五下班前寄給主管的英文週報：本週完成什麼、卡住什麼（需要她決定的事）、下週要做什麼。主管很忙，要一眼看懂，用小標＋條列。",
+  en:"A Friday weekly update to your manager: done this week, blocked (decisions she needs to make), next week. Make it skimmable with headings and bullets.",
+  src:["完成：IG 貼文文案 6 則初稿、競品價格表更新、和設計公司確認報價（NT$68,000）","卡住：報價比預算 NT$60,000 多 8,000，要主管決定是否刪一張海報","下週：KOL 名單（10 位）、門市陳列文案、上市活動頁初稿"],
+  model:"Subject: Weekly update (Jan 22): serum launch\n\nHi Grace,\n\nHere's my update for this week.\n\nDone\n- First drafts of all 6 Instagram captions (shared folder)\n- Competitor price table updated\n- Quote confirmed with the design agency: NT$68,000\n\nNeeds your decision\n- The quote is NT$8,000 over our NT$60,000 budget. Should we drop one poster, or can we approve the extra amount? I'd need your answer by Tuesday to keep the March 1 deadline.\n\nNext week\n- Shortlist of 10 KOLs\n- In-store display copy\n- First draft of the launch landing page\n\nHave a good weekend,\nAdam",
+  keys:[["報價比我們 6 萬元的預算多了 8,000 元。","The quote is NT$8,000 over our NT$60,000 budget."],["要刪掉一張海報，還是可以核准多出來的金額？","Should we drop one poster, or can we approve the extra amount?"],["我需要您週二前回覆，才能趕上 3 月 1 日的期限。","I'd need your answer by Tuesday to keep the March 1 deadline."]]},
+ {g:"copy", title:"Translate an event invitation", words:"80–120",
+  zh:"把這封中文媒體活動邀請翻成英文（給外籍媒體和 KOL）。保留所有資訊，但改成英文邀請函的習慣：先說活動是什麼、再說時間地點、最後請對方回覆。",
+  en:"Translate this Chinese media-event invitation into English for international press and KOLs. Keep every detail, but follow English invitation order: what, when/where, then RSVP.",
+  src:["誠摯邀請您蒞臨「Hydra Boost 新品發表會」","時間：2027 年 3 月 5 日（五）下午 2:00–4:00","地點：台北信義區 W Hotel 3 樓","現場將有皮膚科醫師分享敏感肌保養，並提供新品體驗","敬請於 2 月 26 日前回覆是否出席，聯絡人：Adam"],
+  model:"Subject: Invitation: Hydra Boost Serum launch, March 5\n\nDear [Name],\n\nWe'd be delighted to have you at the launch of our new Hydra Boost Serum.\n\nDate: Friday, March 5, 2027, 2:00–4:00 p.m.\nPlace: W Hotel Taipei, 3F, Xinyi District\n\nA dermatologist will share tips on caring for sensitive skin, and you'll be among the first to try the serum.\n\nPlease let us know by February 26 whether you can join us. Simply reply to this email or contact me directly.\n\nWarm regards,\nAdam\nBrand Marketing, Lumière Taiwan",
+  keys:[["誠摯邀請您出席我們新精華液的上市發表會。","We'd be delighted to have you at the launch of our new serum."],["現場將有皮膚科醫師分享敏感肌保養。","A dermatologist will share tips on caring for sensitive skin."],["敬請於 2 月 26 日前告知是否出席。","Please let us know by February 26 whether you can join us."]]},
+ {g:"ana", title:"Campaign results recap", words:"100–140",
+  zh:"一檔兩週的 IG 廣告跑完了，寫一段英文成效回顧給主管：整體結果一句話、哪個做得好、哪個不好、下次怎麼改。數字是假設。",
+  en:"A two-week Instagram ad campaign has ended. Write an English recap: overall result in one sentence, what worked, what didn't, what to change next time.",
+  src:["預算 NT$50,000，目標：官網訂單 300 筆，實際 342 筆","素材 A（產品特寫）：點擊率 0.8%，每筆訂單成本 NT$190","素材 B（KOL 使用影片）：點擊率 2.1%，每筆訂單成本 NT$110","35 歲以上族群點擊多但幾乎沒有下單"],
+  model:"The campaign beat its target: 342 orders against a goal of 300, on a NT$50,000 budget.\n\nWhat worked: the KOL video (Ad B) clearly outperformed the product close-up (Ad A). Its click-through rate was 2.1% versus 0.8%, and each order cost NT$110 instead of NT$190.\n\nWhat didn't: people over 35 clicked often but almost never bought, so part of the budget was spent without results.\n\nNext time, I suggest we (1) move most of the budget to KOL-style videos and (2) target 25–34 only, unless we create a separate message for older customers.",
+  keys:[["這檔活動超標：預算 5 萬元，目標 300 筆，實際 342 筆訂單。","The campaign beat its target: 342 orders against a goal of 300, on a NT$50,000 budget."],["KOL 影片的表現明顯比產品特寫好。","The KOL video clearly outperformed the product close-up."],["35 歲以上的人常點擊，但幾乎沒有下單。","People over 35 clicked often but almost never bought."]]},
+ {g:"job", title:"Cover letter, first draft", words:"150–200",
+  zh:"用你自己的經歷，寫一封英文求職信，應徵外商零售業 Brand Marketing Assistant 實習（職缺：新品上市、行銷素材與文案翻譯、競品研究、跨部門協調；要求中英文流利、熟 Office）。三段：為什麼是這家／這個職位 → 兩個具體經歷配數字 → 收尾約面試。",
+  en:"Using your own experience, write a cover letter for a Brand Marketing Assistant internship at an international retailer (launches, copy and translation, competitor research, cross-team work). Three paragraphs: why this role → two concrete experiences with numbers → close.",
+  src:["職缺：外商零售業品牌行銷助理（台北信義），每週 3 天、至少 1 年","工作：新品開發與上市追蹤、行銷素材與文案翻譯、數位與線下活動、市場與競品分析、跨部門協調","要求：行銷或商管、中英文聽說讀寫流利、熟悉 Microsoft Office","寫你自己的：商業競賽（例如萊雅 Brandstorm）、計量／資料分析、其他經歷"],
+  model:"Dear Hiring Manager,\n\nI'm applying for the Brand Marketing Assistant internship. I'm a graduate student in business, and I want to learn how a global brand takes a product from idea to shelf, which is exactly what this role supports.\n\nTwo experiences have prepared me. In a national brand-strategy competition, my team of four researched a beauty category, compared five competitors on price and positioning, and proposed a launch plan; we reached the final round. In my coursework, I clean and analyze survey data in Excel and SPSS and turn the results into one-page summaries, the same skills I'd use for market and competitor research. I also write and translate between Chinese and English every week.\n\nI'm available three days a week for a full year. I'd welcome the chance to discuss how I can support your next launch.\n\nSincerely,\nAdam",
+  keys:[["我想學習國際品牌如何把一個產品從構想帶到上架。","I want to learn how a global brand takes a product from idea to shelf."],["我們四人團隊比較了五個競品的價格和定位，並提出上市計畫。","My team of four compared five competitors on price and positioning and proposed a launch plan."],["我可以每週三天、配合一整年。","I'm available three days a week for a full year."]]},
+ {g:"mail", title:"Reply to HQ with questions", words:"90–130",
+  zh:"新加坡區域總部寄信要台灣在下週五前交「上市 KPI 計畫」。你看不懂兩件事：KPI 要用哪個模板？預算數字要含稅嗎？回信：先確認會準時交，再清楚問兩個問題，讓對方好回答。",
+  en:"Regional HQ in Singapore wants Taiwan's launch KPI plan by next Friday. Two things are unclear: which template to use, and whether budget figures include tax. Reply: confirm the deadline, then ask two clear questions.",
+  src:["寄件人：Priya（新加坡區域行銷經理）","要求：下週五（2/12）前交上市 KPI 計畫","不清楚 1：要用去年的模板還是新的？","不清楚 2：預算數字含不含 5% 營業稅？"],
+  model:"Subject: RE: Launch KPI plan for Taiwan\n\nHi Priya,\n\nThanks for the brief. We'll send Taiwan's launch KPI plan by Friday, February 12.\n\nTo make sure we get it right, could you help with two quick questions?\n\n1. Template: should we use last year's KPI template, or is there a new version for 2027?\n2. Budget: should the budget figures include Taiwan's 5% business tax, or be shown before tax?\n\nIf it's easier, I'm happy to set up a 15-minute call this week.\n\nBest,\nAdam",
+  keys:[["我們會在 2 月 12 日星期五前交出台灣的上市 KPI 計畫。","We'll send Taiwan's launch KPI plan by Friday, February 12."],["為了確保做對，能否請您幫忙回答兩個簡單的問題？","To make sure we get it right, could you help with two quick questions?"],["預算數字要含 5% 營業稅，還是用未稅金額？","Should the budget figures include the 5% business tax, or be shown before tax?"]]},
+ {g:"copy", title:"Meeting notes into English minutes", words:"80–120",
+  zh:"下面是中文會議筆記（很亂）。整理成給總部看的英文會議紀錄：決議、待辦（誰、什麼、何時）、未決事項。只寫重點，不要逐句翻。",
+  en:"Turn these messy Chinese meeting notes into English minutes for HQ: decisions, action items (who, what, when), open questions. Key points only.",
+  src:["上市會議 2/2，出席：Grace、Kevin、Adam、設計公司 Amy","大家覺得 KOL 影片效果比較好，所以預算 6 成給 KOL","海報刪一張，省 8,000","Kevin 說成分檢驗報告 2/10 會出來，出來才能寫「敏感肌適用」","Adam 要在 2/5 前整理 10 位 KOL 名單和報價","價格還沒定，1,050 或 1,100，Grace 下週跟總部確認"],
+  model:"Launch meeting minutes, February 2\nAttendees: Grace, Kevin, Adam, Amy (design agency)\n\nDecisions\n- 60% of the media budget goes to KOL videos.\n- One poster is dropped, saving NT$8,000.\n\nAction items\n- Adam: send a shortlist of 10 KOLs with rates by Feb 5.\n- Kevin: share the ingredient test report by Feb 10.\n- Grace: confirm the final price with HQ next week.\n\nOpen questions\n- Price: NT$1,050 or NT$1,100?\n- \"Suitable for sensitive skin\" can only be used once the test report is out.",
+  keys:[["媒體預算的六成給 KOL 影片。","60% of the media budget goes to KOL videos."],["Adam：2 月 5 日前提供 10 位 KOL 名單和報價。","Adam: send a shortlist of 10 KOLs with rates by Feb 5."],["檢驗報告出來之後才能使用「敏感肌適用」。","\"Suitable for sensitive skin\" can only be used once the test report is out."]]},
+ {g:"ana", title:"Executive summary of a survey", words:"100–140",
+  zh:"公司做了 500 人的消費者問卷（假設數字）。寫一段英文 executive summary 給總經理：第一句就是最重要的發現，接著兩個支持數字，最後一句建議。不要列所有數字。",
+  en:"The company surveyed 500 consumers (assumed numbers). Write an English executive summary for the GM: most important finding first, two supporting numbers, one recommendation.",
+  src:["500 位 20–40 歲女性，線上問卷","買精華液最在意：溫和不刺激 46%、保濕效果 31%、價格 15%、品牌 8%","聽過我們品牌：38%；其中願意試用：61%","最常購買通路：官網／電商 44%、藥妝店 39%、百貨專櫃 17%","可接受價格中位數：NT$1,000"],
+  model:"Executive summary\n\nGentleness, not price, is what sells a serum. In our survey of 500 women aged 20 to 40, 46% said \"gentle on skin\" matters most, three times as many as those who chose price (15%).\n\nOur brand has room to grow: only 38% have heard of us, but 61% of those would try our product. Most buy online (44%) or in drugstores (39%), and the typical price they accept is about NT$1,000.\n\nRecommendation: lead the launch with a gentle-on-skin message, sell online and in drugstores first, and keep the price close to NT$1,000.",
+  keys:[["讓人買精華液的是溫和，不是價格。","Gentleness, not price, is what sells a serum."],["只有 38% 聽過我們，但其中 61% 願意試用。","Only 38% have heard of us, but 61% of those would try our product."],["上市主打溫和訴求，先在電商和藥妝店販售。","Lead the launch with a gentle-on-skin message and sell online and in drugstores first."]]},
+ {g:"job", title:"Résumé bullets in English", words:"3 bullets",
+  zh:"選你 3 段真實經歷（比賽、助教、社團、打工、報告都可以），各寫一條英文履歷 bullet：強動詞開頭＋做了什麼、怎麼做＋結果（盡量有數字）。每條 1–2 行。",
+  en:"Pick 3 real experiences and write one English résumé bullet each: strong verb + what and how + result (with a number if you can). 1–2 lines each.",
+  src:["格式：動詞（過去式）＋做了什麼／用什麼方法＋結果或數字","好動詞：Led, Analyzed, Built, Translated, Coordinated, Presented, Reduced, Increased","不要：I / my / responsible for / helped with","範例只是格式，內容要換成你自己的"],
+  model:"- Analyzed 5 competitors' pricing and positioning for a national brand-strategy competition; our launch plan reached the final round of 40+ teams.\n- Built an Excel and SPSS workflow to clean 1,200 survey responses, cutting analysis time from two days to half a day.\n- Translated and edited 20+ Chinese–English marketing and academic documents for classmates and faculty.",
+  keys:[["為全國品牌策略競賽分析 5 個競品的價格和定位。","Analyzed 5 competitors' pricing and positioning for a national brand-strategy competition."],["用 Excel 和 SPSS 建立流程，清理 1,200 份問卷。","Built an Excel and SPSS workflow to clean 1,200 survey responses."],["把分析時間從兩天縮短到半天。","Cut analysis time from two days to half a day."]]},
+ {g:"copy", title:"Adapt a Chinese slogan", words:"3 options",
+  zh:"中文標語是「一抹水潤，整天自信」。寫 3 個英文版本（每個 3–6 個字），各用一句英文說明為什麼這樣寫、適合用在哪裡（IG、海報、官網）。這是 transcreation：保留感覺，不保留字面。",
+  en:"The Chinese slogan means roughly 'one touch of moisture, confident all day'. Write 3 English options (3–6 words each) and one sentence on why and where each fits. Keep the feeling, not the words.",
+  src:["中文：一抹水潤，整天自信","品牌調性：清爽、溫和、上班族","通路：IG、門市海報、官網首頁","避免：太誇大的療效用語（例如 cure、repair damage）"],
+  model:"1. \"Hydrated skin. All-day confidence.\" Closest to the original and easy to read on a poster, where people only glance.\n2. \"One drop. All day.\" Short and rhythmic, which works best as an Instagram hook.\n3. \"Fresh skin from nine to five.\" Speaks directly to office workers, so it fits the website, where we have room to explain.",
+  keys:[["最接近原文，放在海報上也容易讀，因為路人只會瞄一眼。","It's closest to the original and easy to read on a poster, where people only glance."],["簡短又有節奏，最適合當 IG 開頭。","Short and rhythmic, it works best as an Instagram hook."],["直接對上班族說話，適合官網，因為那裡有空間解釋。","It speaks directly to office workers, so it fits the website, where we have room to explain."]]},
+ {g:"ana", title:"Competitor social media audit", words:"110–150",
+  zh:"你看了三個競品一個月的 IG（假設數字）。寫一份英文短備忘錄給主管：我們該學什麼、該避開什麼，最後給 2 個具體建議。",
+  en:"You reviewed three competitors' Instagram for one month (assumed numbers). Write a short English memo: what to copy, what to avoid, then 2 concrete recommendations.",
+  src:["A 牌：每週 5 篇，以精美產品照為主，平均互動率 0.9%","B 牌：每週 3 篇，素人使用前後影片，互動率 3.4%，但留言常抱怨「效果誇大」","C 牌：每週 2 篇，醫師講解短影音，互動率 2.6%，留言多在問問題","我們：還沒有正式經營帳號"],
+  model:"To: Grace\nFrom: Adam\nRe: What we can learn from competitors on Instagram\n\nVideo beats polished photos. Brand B's before-and-after videos (3.4% engagement) and Brand C's expert videos (2.6%) both far outperform Brand A's product photos (0.9%), even though A posts the most.\n\nWhat to avoid: Brand B's comments are full of complaints about exaggerated results. With a gentle-on-skin message, trust matters more to us than reach.\n\nRecommendations\n1. Post three short videos a week: real users and one expert video.\n2. Answer every product question in the comments within 24 hours, as Brand C's audience clearly wants advice.",
+  keys:[["影片勝過精美照片。","Video beats polished photos."],["對主打溫和的我們來說，信任比觸及更重要。","With a gentle-on-skin message, trust matters more to us than reach."],["24 小時內回覆留言裡每一個產品問題。","Answer every product question in the comments within 24 hours."]]},
+ {g:"mix", title:"Timed: delay notice to a KOL agency", words:"100–140", mins:25,
+  zh:"計時 25 分、不看任何範文和筆記。成分檢驗報告延後，「敏感肌適用」這句要等報告出來才能用。寫信給 KOL 經紀公司：說明延後、新的時程、影片腳本要先拿掉哪一句，並把下面那句中文文案翻成英文給他們替換。",
+  en:"Timed, 25 minutes, no notes. The test report is late, so 'suitable for sensitive skin' can't be used yet. Write to the KOL agency: the delay, the new timeline, which line to remove from scripts, and translate the replacement line below.",
+  src:["原本：KOL 影片 2/20 上線","檢驗報告延到 2/24，影片改 3/1 上線","腳本要先拿掉：「敏感肌也能安心用」","替換文案（請翻成英文）：「清爽不黏，忙碌的一天也能保持水潤。」"],
+  model:"Subject: Updated timeline for Hydra Boost KOL videos\n\nHi Jenny,\n\nI'm writing with a change to the KOL video schedule. Our ingredient test report has been delayed to February 24, so we'd like to move the videos from February 20 to March 1.\n\nUntil the report is out, we can't say the serum is suitable for sensitive skin. Please ask the KOLs to remove the line \"It's safe for sensitive skin\" and use this instead:\n\n\"Light and never sticky, it keeps your skin hydrated through even the busiest day.\"\n\nI'm sorry for the short notice. Could you confirm by Friday that the new date works for everyone?\n\nThanks,\nAdam",
+  keys:[["檢驗報告延到 2 月 24 日，所以我們想把影片從 2 月 20 日改到 3 月 1 日上線。","Our test report has been delayed to February 24, so we'd like to move the videos from February 20 to March 1."],["報告出來之前，我們不能說這款精華適合敏感肌。","Until the report is out, we can't say the serum is suitable for sensitive skin."],["清爽不黏，忙碌的一天也能保持水潤。","Light and never sticky, it keeps your skin hydrated through even the busiest day."]]},
+ {g:"job", title:"Final cover letter + thank-you email", words:"150–200 + 60–90",
+  zh:"把第 10 份的求職信拿出來，照 Claude 的批改和這幾週學到的寫法改成定稿（可以直接拿去投）。再寫一封面試後 24 小時內寄的英文感謝信：謝謝、提一件面試中聊到的事、再說一次你能貢獻什麼。",
+  en:"Revise your cover letter from session 10 into a final version you can send, using Claude's feedback. Then write a thank-you email to send within 24 hours of an interview.",
+  src:["定稿：以第 10 份＋Claude 批改為底稿","感謝信：面試官 Ms. Chen，面試中聊到「上市前的競品價格調查」","感謝信長度：60–90 字，三句話也可以"],
+  model:"Subject: Thank you for today's interview\n\nDear Ms. Chen,\n\nThank you for taking the time to meet with me today. I especially enjoyed hearing how your team checks competitor prices before each launch; it's the kind of research I'd be glad to take on.\n\nI'm excited about the chance to support your launches three days a week, and I'm happy to share anything else you need.\n\nBest regards,\nAdam",
+  keys:[["謝謝您今天撥空和我面談。","Thank you for taking the time to meet with me today."],["我特別喜歡聽到貴團隊在每次上市前如何調查競品價格。","I especially enjoyed hearing how your team checks competitor prices before each launch."],["那正是我很樂意接下的研究工作。","It's the kind of research I'd be glad to take on."]]}];
+/* ---------- English writing (寫作), its own page: new task on Mon/Wed/Fri (write → compare with the model → rewrite, Hanaoka 2007), Tue/Thu = 10-minute no-notes redo of
+   the latest task's key sentences; each new task starts with the key sentences from ~1 week (3 sessions) and ~1 month (12 sessions) ago.
+   Docs live in the speak collection: speak/wr_<date> {type:"wr",date,k,draft,rw,redo,words,sec,sub,checks,done,fb} and speak/wrr_<date> {type:"wrr",date,k,ans,shown,done}.
+   fb is written each night by tools/weekly.py write-fb {sum, score:{task,clear,tone,acc}, fix:[{was,now,why}], better, tags:[]}.
+   settings.write overrides WR_DEF; settings.write.stop=true hides the rows. ---------- */
+const WR_DEF={start:"2026-12-28", end:"2027-02-19", wd:[1,3,5], rd:[2,4], mins:30, rmins:10,
+  off:[{from:"2027-01-06",to:"2027-01-15",why:"清大管顧競賽"},{from:"2027-02-05",to:"2027-02-06",why:"過年"},{from:"2027-02-20",to:"2027-02-21",why:"多益"}]};
+const WR={t0:{}, memo:new Map()};
+function wrCfg(){ const s=settings().write||{}; return {...WR_DEF, ...s}; }
+function wrStop(){ return !!(settings().write||{}).stop; }
+function wrOff(ds){ return (wrCfg().off||[]).find(o=>o && ds>=o.from && ds<=o.to) || null; }
+function wrSessions(){ const c=wrCfg(), key=JSON.stringify(c); if (WR.memo.has(key)) return WR.memo.get(key); const out=[];
+  if (c.start) for (let d=c.start, i=0; out.length<WR_TASKS.length && i<500 && (!c.end || d<=c.end); d=addDays(d,1), i++) if ((c.wd||[]).includes(parse(d).getDay()) && !wrOff(d)) out.push(d);
+  WR.memo.set(key,out); return out; }
+/* "new" | "redo" | null; a redo day redoes the latest session before it */
+function wrKind(ds){ if (wrStop()) return null; const c=wrCfg(), L=wrSessions(); if (L.includes(ds)) return "new";
+  if (!L.length || ds<=L[0] || ds>addDays(L[L.length-1],3) || (c.end && ds>c.end) || wrOff(ds) || !(c.rd||[]).includes(parse(ds).getDay())) return null; return "redo"; }
+function wrIdx(ds){ const L=wrSessions(), i=L.indexOf(ds); if (i>=0) return i; let k=-1; L.forEach((d,j)=>{ if (d<ds) k=j; }); return k; }
+function wrDoc(id){ return pending.get("speak/"+id) || S.speak[id] || null; }
+function wrDone(ds){ const k=wrKind(ds); return !!k && !!(wrDoc((k==="new"?"wr_":"wrr_")+ds)||{}).done; }
+function wrSave(x){ save("speak/"+x.id, x, 300); }
+function wrNext(ds){ for (let d=ds, i=0; i<120; d=addDays(d,1), i++) if (wrKind(d)) return d; return null; }
+function wrMins(ds){ const c=wrCfg(), k=wrKind(ds); if (!k) return 0; return k==="redo" ? c.rmins : (WR_TASKS[wrIdx(ds)]||{}).mins || c.mins; }
+function wrTaskText(ds){ const k=wrKind(ds), i=wrIdx(ds), x=WR_TASKS[i]; if (!x) return ""; return k==="new" ? T("wr_task_new", i+1, x.title, wrMins(ds)) : T("wr_task_redo", i+1, wrMins(ds)); }
+function wrVirtualLi(ds){ const k=wrKind(ds); if (!k) return ""; const done=wrDone(ds);
+  return `<li class="item tc-v ${done?"done":""}"><input type="checkbox" data-act="wr-toggle" data-date="${ds}" ${done?"checked":""} aria-label="${T("done")}"><span class="t">✍️ ${esc(wrTaskText(ds))}</span><span class="acts"><button class="ghost mini" data-act="wr-go" data-date="${ds}">${T("sk_go")}</button></span></li>`; }
+function wrSetDone(ds, on){ const k=wrKind(ds); if (!k) return; const id=(k==="new"?"wr_":"wrr_")+ds; wrSave({...(wrDoc(id)||{}), id, type:k==="new"?"wr":"wrr", date:ds, k:wrIdx(ds), done:on}); }
+function wrCount(s){ return (String(s||"").match(/[A-Za-z0-9][A-Za-z0-9'’\-]*/g)||[]).length; }
+function wrL(x, f){ return S.lang==="en" && x[f==="zh"?"en":f] ? x[f==="zh"?"en":f] : x[f]; }
+/* the key sentences to redo: [{n, zh, en, mine}] where mine = Claude's improved version when it exists */
+function wrKeys(i){ const x=WR_TASKS[i]; if (!x) return []; return x.keys.map(([zh,en])=>({n:i+1, zh, en})); }
+function wrKeyList(rows, ds, field){ const doc=wrDoc(field+ds)||{}, ans=doc.ans||[], shown=!!doc.shown;
+  return `<ol class="wr-keys">${rows.map((r,j)=>`<li><div>${esc(r.zh)} <span class="sub">S${r.n}</span></div><input class="wr-key" data-d="${ds}" data-f="${field}" data-j="${j}" value="${esc(ans[j]||"")}" autocomplete="off" spellcheck="true" aria-label="${esc(r.zh)}">${shown?`<div class="wr-ans">${esc(r.en)}</div>`:""}</li>`).join("")}</ol>
+    <div class="sp-tools">${shown?`<span class="sub">${T("wr_keys_cmp")}</span><button class="ghost mini" data-act="wr-keys-hide" data-d="${ds}" data-f="${field}">${T("wr_keys_again")}</button>`:`<button class="${field==="wrr_"?"primary":"ghost"}" data-act="wr-keys-show" data-d="${ds}" data-f="${field}">${T("wr_keys_show")}</button>`}</div>`; }
+function wrFb(fb){ if (!fb) return `<p class="sub">${T("wr_fb_wait")}</p>`; const sc=fb.score||{};
+  return `<div class="wr-fb"><p>${esc(fb.sum||"")}</p>${Object.keys(sc).length?`<p class="cf-meta">${["task","clear","tone","acc"].filter(k=>sc[k]!=null).map(k=>`<span class="cf-chip">${T("wr_sc")[k]} ${sc[k]}/5</span>`).join("")}</p>`:""}
+    ${(fb.fix||[]).length?`<ol class="wr-fix">${fb.fix.map(f=>`<li><s>${esc(f.was||"")}</s> → <b>${esc(f.now||"")}</b>${f.why?`<div class="sub">${esc(f.why)}</div>`:""}</li>`).join("")}</ol>`:""}
+    ${fb.better?`<details><summary>${T("wr_fb_better")}</summary><div class="sp-text wr-pre">${esc(fb.better)}</div></details>`:""}</div>`; }
+function wrNewView(ds){ const i=wrIdx(ds), x=WR_TASKS[i], id="wr_"+ds, doc=wrDoc(id)||{}, sub=!!doc.sub, ch=doc.checks||{};
+  const back=[i-3,i-12].filter(j=>j>=0).flatMap(j=>wrKeys(j));
+  return `<div class="tq-h"><h4>S${i+1} · ${esc(x.title)}</h4><span class="tc-ph">${T("wr_g")[x.g]}</span><span class="sub">${T("wr_len",x.words,wrMins(ds))}</span></div>
+    ${back.length?`<details class="wr-step" ${sub?"":"open"}><summary><b>${T("wr_s1")}</b> <span class="sub">${T("wr_s1_sub")}</span></summary>${wrKeyList(back, ds, "wrb_")}</details>`:""}
+    <div class="wr-step"><b>${back.length?T("wr_s2"):T("wr_s2_first")}</b><p>${esc(wrL(x,"zh"))}</p><ul class="sp-tips">${x.src.map(s=>`<li>${esc(s)}</li>`).join("")}</ul>
+      <textarea class="wb-cheat wr-ta" data-act="wr-draft" data-d="${ds}" data-f="draft" rows="10" spellcheck="true" placeholder="${esc(T("wr_ph"))}" ${sub?"readonly":""}>${esc(doc.draft||"")}</textarea>
+      <div class="sp-tools"><span class="sub wr-wc" data-for="${ds}">${T("wr_words",wrCount(doc.draft))}</span>${sub?`<span class="sub">${T("wr_sent",doc.words||0,Math.round((doc.sec||0)/60))}</span><button class="ghost mini" data-act="wr-unsub" data-d="${ds}">${T("wr_edit_again")}</button>`:`<button class="primary" data-act="wr-sub" data-d="${ds}">${T("wr_submit")}</button>`}</div></div>
+    ${sub?`<div class="wr-step"><b>${T("wr_s3")}</b>${x.g==="job"?`<p class="sub">${T("wr_job_note")}</p>`:""}<div class="sp-text wr-pre">${esc(x.model)}</div>
+      <div class="cn-checks"><b>${T("cn_self")}</b>${T("wr_chk")[x.g].map((c,j)=>`<label><input type="checkbox" data-act="wr-check" data-d="${ds}" data-i="${j}" ${ch[j]?"checked":""}> ${esc(c)}</label>`).join("")}</div></div>
+    <div class="wr-step"><b>${T("wr_s4")}</b> <span class="sub">${T("wr_s4_sub")}</span>
+      <textarea class="wb-cheat wr-ta" data-act="wr-draft" data-d="${ds}" data-f="rw" rows="6" spellcheck="true" placeholder="${esc(T("wr_rw_ph"))}">${esc(doc.rw||"")}</textarea></div>
+    <div class="wr-step"><b>${T("wr_fb_h")}</b>${wrFb(doc.fb)}</div>`:""}`; }
+function wrRedoView(ds){ const i=wrIdx(ds), x=WR_TASKS[i], f=(wrDoc("wr_"+wrSessions()[i])||{}).fb;
+  return `<div class="tq-h"><h4>${T("wr_redo_h", i+1, x.title)}</h4><span class="sub">${T("wr_len","3",wrMins(ds))}</span></div><p class="cn-note">${T("wr_redo_intro")}</p>
+    ${wrKeyList(wrKeys(i), ds, "wrr_")}${f&&f.fix&&f.fix.length?`<details><summary>${T("wr_redo_fix")}</summary><ol class="wr-fix">${f.fix.map(z=>`<li><b>${esc(z.now||"")}</b>${z.why?`<div class="sub">${esc(z.why)}</div>`:""}</li>`).join("")}</ol></details>`:""}`; }
+function wrTags(){ const n={}; Object.values(S.speak).forEach(r=>{ if (r && r.type==="wr" && r.fb) (r.fb.tags||[]).forEach(t=>n[t]=(n[t]||0)+1); }); return Object.entries(n).sort((a,b)=>b[1]-a[1]).slice(0,6); }
+function wrForm(){ const c=wrCfg(), f=(k,lab,v,ty="date")=>`<label>${lab}<input type="${ty}" data-k="${k}" value="${esc(String(v??""))}"></label>`;
+  return `<form class="tc-form cf-form" data-act="wr-save">${f("start",T("wr_f_start"),c.start)}${f("end",T("wr_f_end"),c.end)}${f("mins",T("wr_f_mins"),c.mins,"number")}${f("rmins",T("wr_f_rmins"),c.rmins,"number")}
+    <label class="wr-stop"><input type="checkbox" data-k="stop" ${wrStop()?"checked":""}> ${T("wr_f_stop")}</label><button class="primary" type="submit">${T("wr_f_save")}</button></form>`; }
+function viewWrite(){ const t=today(), c=wrCfg(), L=wrSessions(), sel=S.wrDay||t, ds=wrKind(sel)?sel:wrNext(sel), done=L.filter(d=>(wrDoc("wr_"+d)||{}).done).length, tags=wrTags();
+  const mon=mondayOf(parse(ds||t)), week=Array.from({length:7},(_,i)=>addDays(mon,i)).filter(d=>wrKind(d)); let prev=null; for (let d=addDays(mon,-1), i=0; i<60 && !prev; d=addDays(d,-1), i++) if (wrKind(d)) prev=d; const nxt=wrNext(addDays(mon,7));
+  const nfb=L.filter(d=>(wrDoc("wr_"+d)||{}).fb).length;
+  return `<section class="block write">
+    <div class="tc-head card"><div class="tc-big"><b>${T("wr_prog",done,L.length)}</b><span class="sub">${t<c.start?T("cr_starts",md(c.start)):ds?T("wr_next",md(ds)+" "+dow(ds)):T("wr_over")}</span></div>
+      <div class="tc-st"><span class="sub">${T("wr_load")}</span><b>${T("wr_load_v",c.mins,c.rmins)}</b></div>
+      <div class="tc-st"><span class="sub">${T("wr_fbn")}</span><b>${nfb}</b></div>
+      <div class="tc-st"><span class="sub">${T("wr_tags")}</span><b>${tags.length?tags.map(([k,n])=>esc(k)+" ×"+n).join("、"):"—"}</b></div></div>
+    <div class="card sp-card" id="wrc"><div class="cf-h"><div><h3>${T("nav_write")}</h3><p class="cn-note">${T("wr_intro")}</p></div><button class="icon-btn" data-act="wr-edit" title="${T("cr_edit")}">✎</button></div>
+      ${S.wrEdit?wrForm():""}
+      ${wrStop()?`<p class="sub">${T("wr_stopped")}</p>`:!ds?`<p class="sub">${T("wr_over")}</p>`:`${week.length?`<div class="cn-week">${prev?`<button class="ghost mini" data-act="wr-day" data-date="${prev}" aria-label="${T("cn_prev")}">‹</button>`:""}${week.map(d=>`<button class="ghost mini ${wrDone(d)?"done":""}" data-act="wr-day" data-date="${d}" ${d===ds?'aria-pressed="true"':""}>${md(d)} ${wrKind(d)==="new"?"✍️":"🔁"}${wrDone(d)?" ✓":""}</button>`).join("")}${nxt?`<button class="ghost mini" data-act="wr-day" data-date="${nxt}" aria-label="${T("cn_next_w")}">›</button>`:""}</div>`:""}
+      ${ds!==sel?`<p class="sub">${T("wr_not_today",md(ds)+" "+dow(ds))}</p>`:""}
+      ${wrKind(ds)==="new"?wrNewView(ds):wrRedoView(ds)}
+      <label class="wr-done"><input type="checkbox" data-act="wr-toggle" data-date="${ds}" ${wrDone(ds)?"checked":""}> ${T("wr_mark")}</label>`}</div>
+    <details class="card tc-plan"><summary><h3>${T("wr_all")}</h3></summary><ol class="wb-xs">${L.map((d,i)=>{ const x=WR_TASKS[i], dn=(wrDoc("wr_"+d)||{}).done;
+      return `<li class="${dn?"done":""} ${d===t?"today":""}"><button class="linkish tc-dd" data-act="wr-day" data-date="${d}">S${i+1} · ${md(d)} ${dow(d)}</button> <span class="tc-ph">${T("wr_g")[x.g]}</span> <span>${esc(x.title)}</span>${dn?" ✓":""}</li>`; }).join("")}</ol>
+      <p class="sub">${T("wr_after")}</p></details>
+    <details class="card tc-plan tc-basis"><summary><h3>${T("tc_basis")}</h3></summary><ul>${T("wr_basis").map(x=>`<li>${esc(x)}</li>`).join("")}</ul></details>
+  </section>`; }
+document.addEventListener("focusin", e=>{ const el=e.target; if (el && el.classList && el.classList.contains("wr-ta") && el.dataset.f==="draft" && !el.readOnly) WR.t0[el.dataset.d]=WR.t0[el.dataset.d]||Date.now(); });
+document.addEventListener("input", e=>{ const el=e.target; if (!el || !el.classList) return;
+  if (el.classList.contains("wr-ta")){ lsSet("home.wr."+el.dataset.f+"."+el.dataset.d, el.value); if (el.dataset.f==="draft"){ const w=document.querySelector(`.wr-wc[data-for="${el.dataset.d}"]`); if (w) w.textContent=T("wr_words",wrCount(el.value)); } } });
+function wrDraftSave(ds, f, v){ const id="wr_"+ds, doc=wrDoc(id)||{}; if ((doc[f]||"")===v) return; wrSave({...doc, id, type:"wr", date:ds, k:wrIdx(ds), [f]:v}); }
+function wrKeySave(ds, f, j, v){ const id=f+ds, doc=wrDoc(id)||{}, ans=(doc.ans||[]).slice(); ans[j]=v; wrSave({...doc, id, type:f==="wrr_"?"wrr":"wrb", date:ds, k:wrIdx(ds), ans}); }
+document.addEventListener("change", e=>{ const el=e.target; if (!el || !el.classList) return;
+  if (el.classList.contains("wr-ta")) wrDraftSave(el.dataset.d, el.dataset.f, el.value);
+  else if (el.classList.contains("wr-key")) wrKeySave(el.dataset.d, el.dataset.f, +el.dataset.j, el.value.trim()); });
+/* the textarea keeps a local copy while typing, so a draft is never lost if the app closes before blur */
+function wrRestore(){ document.querySelectorAll(".wr-ta").forEach(el=>{ const v=lsGet("home.wr."+el.dataset.f+"."+el.dataset.d); if (v!=null && !el.value && !el.readOnly) el.value=v; }); }
+function wrSubmit(ds){ const el=document.querySelector(`.wr-ta[data-d="${ds}"][data-f="draft"]`), v=(el?el.value:"").trim(); if (!v){ toast(T("wr_empty")); return; }
+  const id="wr_"+ds, doc=wrDoc(id)||{}, sec=doc.sec || Math.max(60,Math.round((Date.now()-(WR.t0[ds]||Date.now()))/1000));
+  wrSave({...doc, id, type:"wr", date:ds, k:wrIdx(ds), draft:v, words:wrCount(v), sec, sub:true, at:Date.now()}); delete WR.t0[ds]; render(); }
 /* ---------- winter-break plan (寒假課表) + bank-MA job prep: settings.career overrides CR_DEF (shallow per key).
    Day-card rows: résumé days, daily finance news (one-line note), Sunday notes + mixed no-notes redo, SPSS redo, competition retro,
    Excel/SQL project from March (spaced redo next day / 1 week / ~1 month), interview reviews. A ticked row becomes a real item {cr:key, dc:date}. ---------- */
@@ -2335,7 +2573,9 @@ function wbBlocks(type, ds){ const B=T("wb_b"), fe=type==="feb", tm=fe?30:20, ex
     sun:[["10:00",15,"🇯🇵",B.jpSun,"japan"],["10:15",30,"📚",B.tcW,"toeic"],["10:45",15,"💼",B.cs,"speak"],["11:00",45,"🔁",B.rev,"wb-rev"],["11:45",0,"🏃",B.free,""]],
     comp:[["08:00",30,"🇯🇵",B.jpComp,"japan"],["09:00",0,"🏆",B.comp,""],["22:00",15,"📰",B.news,"wb-news"]],
     off:[["",0,"🧧",B.off,""]], eve:[["",30,"📚",B.eve,"toeic"],["",0,"😴",B.sleep,""]], exam:[["",0,"💪",B.exam,"toeic"]]};
-  const L=(R[type]||[]).slice(); if (type==="sun" && ds && !crSunRev(ds)) L.splice(L.findIndex(b=>b[4]==="wb-rev"),1);
+  const L=(R[type]||[]).slice();
+  if ((type==="wk"||type==="feb") && !wrStop()){ const k=ds?wrKind(ds):"new", f=L.findIndex(b=>b[2]==="🏃"); if (k && f>=0) L.splice(f,0,["14:20",ds?wrMins(ds):wrCfg().mins,"✍️",ds?wrTaskText(ds):T("wb_wr"),"write"]); }
+  if (type==="sun" && ds && !crSunRev(ds)) L.splice(L.findIndex(b=>b[4]==="wb-rev"),1);
   if (type==="sun" && ds && !cnKind(ds)) { const k=L.findIndex(b=>b[2]==="💼"); if (k>=0) L.splice(k,1); }
   if (type==="sat" && ds && parse(ds).getDay()===6 && !crNewsOn(ds)) L.pop();
   return L.concat(extra).sort((a,b)=>a[0]<b[0]?-1:a[0]>b[0]?1:0); }
@@ -2777,7 +3017,7 @@ function viewWeek(){
     const topCar=myCar.filter(c=>!c.proj);
     return `<div class="day ${td?"today":""}" data-day="${date}">
       <div class="day-h"><b>${md(date)}</b><span>${dow(date)}</span>${td?`<span class="badge">${L("today_badge")}</span>`:""}${dayFreeBadge(date)}</div>
-      ${dayClassChips(date)}<div class="day-body" data-keep-y="${date}"><ul class="list">${topCar.map(c=>itemLi(c.it,c.date,-1,true)).join("")}${(d.items||[]).filter(i=>i.tc||i.sp||i.jp||i.cf||i.cr).map(it=>itemLi(it,date,-1,false)).join("")}${tcVirtualLi(date)}${spVirtualLi(date)}${cnVirtualLi(date)}${jpVirtualLi(date)}${cfVirtualLi(date)}${crVirtualLi(date)}${(own=>(nn=>own.map((it,i)=>itemLi(it,date,-1,false,nn[i])).join(""))(olNums(own)))((d.items||[]).filter(i=>!i.tc&&!i.sp&&!i.jp&&!i.cf&&!i.cr))}</ul>${addForm(date)}
+      ${dayClassChips(date)}<div class="day-body" data-keep-y="${date}"><ul class="list">${topCar.map(c=>itemLi(c.it,c.date,-1,true)).join("")}${(d.items||[]).filter(i=>i.tc||i.sp||i.jp||i.cf||i.cr).map(it=>itemLi(it,date,-1,false)).join("")}${tcVirtualLi(date)}${spVirtualLi(date)}${cnVirtualLi(date)}${wrVirtualLi(date)}${jpVirtualLi(date)}${cfVirtualLi(date)}${crVirtualLi(date)}${(own=>(nn=>own.map((it,i)=>itemLi(it,date,-1,false,nn[i])).join(""))(olNums(own)))((d.items||[]).filter(i=>!i.tc&&!i.sp&&!i.jp&&!i.cf&&!i.cr))}</ul>${addForm(date)}
       ${projs}</div>
       <div class="day-foot">
         <select data-act="proj-add" data-date="${date}" aria-label="${T("add_proj")}"><option value="">${T("add_proj")}</option>${projOpts.filter(p=>!names.has(p)).map(p=>`<option>${esc(p)}</option>`).join("")}<option value="__new">${T("new_proj")}</option></select>
@@ -3696,6 +3936,8 @@ document.addEventListener("submit", e=>{
       ph:{kanji:g("jp-ph-kanji")||null, n5:g("jp-ph-n5"), n4:g("jp-ph-n4"), n3:g("jp-ph-n3"), mock:g("jp-ph-mock")}, off:o.off||[], anki:o.anki||[], mocks:o.mocks||[]}; S.jpEdit=false; save("settings/main",st,50); render();
   } else if (act==="cr-news"){ const v=(document.getElementById("cr-news-in").value||"").trim(); if (!v) return; crSet(f.dataset.date, "news", true, v); render();
   } else if (act==="cr-iv"){ const d=document.getElementById("cr-iv-d").value, n=(document.getElementById("cr-iv-n").value||"").trim(); if (!d) return; crSave(o=>{ o.iv=[...(o.iv||[]), {id:uid(), date:d, name:n}]; }); render();
+  } else if (act==="wr-save"){ const g=k=>f.querySelector(`[data-k="${k}"]`), st=clone(settings()), o=st.write||{};
+    st.write={...o, start:g("start").value||WR_DEF.start, end:g("end").value||null, mins:+g("mins").value||WR_DEF.mins, rmins:+g("rmins").value||WR_DEF.rmins, stop:g("stop").checked}; WR.memo.clear(); S.wrEdit=false; save("settings/main",st,50); render();
   } else if (act==="cr-save"){ const g=k=>(f.querySelector(`[data-k="${k}"]`)||{}).value||null, c=crCfg();
     crSave(o=>{ o.cv=c.cv.map(v=>({...v, date:g("cv_"+v.id)||v.date})); o.spss=[g("spss0"),g("spss1")].filter(Boolean); o.news={...c.news, start:g("news_start"), end:g("news_end")}; o.xs={...c.xs, start:g("xs_start")}; }); S.crEdit=false; render();
   } else if (act==="cf-save"){
@@ -3808,6 +4050,14 @@ document.addEventListener("click", e=>{
   else if (act==="sk-go"){ S.spDay=b.dataset.date; setTab("speak"); }
   else if (act==="cn-go"){ S.cnDay=b.dataset.date; setTab("speak"); setTimeout(()=>document.getElementById("cnc")?.scrollIntoView({block:"start",behavior:"smooth"}),60); }
   else if (act==="cn-day"){ S.cnDay=b.dataset.date; render(); }
+  else if (act==="wr-day"){ S.wrDay=b.dataset.date; render(); }
+  else if (act==="wr-go"){ S.wrDay=b.dataset.date; setTab("write"); }
+  else if (act==="wr-edit"){ S.wrEdit=!S.wrEdit; render(); }
+  else if (act==="wr-sub"){ wrSubmit(b.dataset.d); }
+  else if (act==="wr-unsub"){ const ds=b.dataset.d, id="wr_"+ds; wrSave({...(wrDoc(id)||{}), id, sub:false}); render(); }
+  else if (act==="wr-keys-show"||act==="wr-keys-hide"){ const ds=b.dataset.d, f=b.dataset.f, id=f+ds, show=act==="wr-keys-show", a=((wrDoc(id)||{}).ans||[]).slice();
+    document.querySelectorAll(`.wr-key[data-d="${ds}"][data-f="${f}"]`).forEach(e=>{ a[+e.dataset.j]=e.value.trim(); });
+    wrSave({...(wrDoc(id)||{}), id, type:f==="wrr_"?"wrr":"wrb", date:ds, k:wrIdx(ds), shown:show, ans:show?a:[], ...(show&&f==="wrr_"?{done:true}:{})}); render(); }
   else if (act==="cm-check"){ cmCheck(b.dataset.date); }
   else if (act==="cm-redo"){ const x=cnSaved("cm_"+b.dataset.date); if (x){ save("speak/cm_"+b.dataset.date, {...x, ans:null}, 200); delete CN.t0[b.dataset.date]; render(); } }
   else if (act==="jp-go"){ setTab("japan"); }
@@ -3961,6 +4211,8 @@ document.addEventListener("change", e=>{
   else if (act==="sk-voice"){ lsSet("home.voice", el.value); ttsPlay([["W","Hi, I'm glad we could meet today."]]); }
   else if (act==="sk-toggle"){ spSet(el.dataset.date, el.checked); render(); }
   else if (act==="cn-toggle"){ cnSetDone(el.dataset.date, el.checked); render(); }
+  else if (act==="wr-toggle"){ wrSetDone(el.dataset.date, el.checked); render(); }
+  else if (act==="wr-check"){ const ds=el.dataset.d, id="wr_"+ds, d=wrDoc(id)||{}; wrSave({...d, id, type:"wr", date:ds, k:wrIdx(ds), checks:{...(d.checks||{}), [el.dataset.i]:el.checked}}); }
   else if (act==="cn-check"){ const x=cnCaseDoc(el.dataset.date); if (!x) return; x.checks={...(x.checks||{}), [el.dataset.i]:el.checked}; spSave(x); render(); }
   else if (act==="jp-toggle"){ jpSet(el.dataset.date, el.checked); render(); }
   else if (act==="cf-toggle"){ cfSet(el.dataset.date, el.dataset.id, el.checked); render(); }
@@ -4472,7 +4724,7 @@ function navBadge(){ const t=today(); return deadlines().filter(x=>x.task && x.d
 
 /* ---------- ⌘K search ---------- */
 function skItems(q){ q=q.trim().toLowerCase(); const out=[], has=s=>String(s||"").toLowerCase().includes(q); if (!q) return out;
-  ["home","gym","review","papers","toeic","speak","break","japan","certs","money"].forEach(k=>{ const n=T("nav_"+k); if (has(n)||has(k)) out.push({g:T("sk_pages"), t:"↪ "+n, s:"", go:{tab:k}}); });
+  ["home","gym","review","papers","toeic","speak","write","break","japan","certs","money"].forEach(k=>{ const n=T("nav_"+k); if (has(n)||has(k)) out.push({g:T("sk_pages"), t:"↪ "+n, s:"", go:{tab:k}}); });
   allTasks().forEach(x=>{ if (!x.k && has(x.title)) out.push({g:T("sk_tasks"), t:(x.done?"✓ ":"☐ ")+x.title, s:x.due?md(x.due):"", go:{tab:"home", task:x.id}}); });
   allDayKeys().sort().reverse().forEach(ds=>{ const d=day(ds); [...(d.items||[]).map(i=>[i,""]), ...(d.projects||[]).flatMap(p=>p.items.map(i=>[i,p.name]))].forEach(([i,p])=>{ if (!i.k && i.t && has(i.t)) out.push({g:T("sk_days"), t:(i.d?"✓ ":"☐ ")+i.t, s:md(ds)+(p?" "+p:""), go:{tab:"home", date:ds}}); }); });
   allPapers().forEach(x=>{ if (has(x.title)||has(x.author)) out.push({g:T("nav_papers"), t:"📄 "+x.title, s:x.author||"", go:{tab:"papers"}}); });
