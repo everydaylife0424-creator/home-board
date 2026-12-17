@@ -273,6 +273,15 @@ details.proj .inner{padding-left:16px}
 .cf-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,420px),1fr));gap:16px;margin-top:16px}
 .cf-card .cf-h{display:flex;gap:12px;align-items:flex-start}.cf-card .cf-h>div:first-child{flex:1;min-width:0}.cf-card h3{margin:0}.cf-card h4{margin:14px 0 4px;font-size:14px}
 .cf-big{text-align:right;display:flex;flex-direction:column}.cf-big b{font-size:20px}.cf-meta{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;margin:10px 0 4px}
+.wb-tt{list-style:none;margin:8px 0 0;padding:0}.wb-tt li{display:flex;gap:8px;align-items:baseline;padding:6px 0;border-bottom:1px solid var(--line);font-size:14px}.wb-tt li:last-child{border-bottom:0}.wb-tt li.gap{color:var(--muted)}
+.wb-tm{flex:none;width:3.2em;font-family:var(--f-mono);font-size:12.5px;color:var(--muted)}.wb-ic{flex:none;width:1.4em}.wb-tx{flex:1;min-width:0;line-height:1.5}.wb-mn{flex:none;font-family:var(--f-mono);font-size:12.5px;color:var(--muted);margin-left:auto}
+.wb-tt .ghost.mini{border:0;background:none;padding:0 2px;min-height:0;font-size:12.5px;color:var(--muted);text-decoration:underline}
+.wb-ty{border-top:1px solid var(--line);padding:8px 0}.wb-ty summary{display:flex;gap:8px;align-items:baseline;cursor:pointer;flex-wrap:wrap}.wb-ty summary .sub{font-size:12.5px}.wb-note{margin-top:10px;line-height:1.6}
+.wb-rv{list-style:none;margin:8px 0;padding:0}.wb-rv>li{display:flex;gap:8px;padding:6px 0;border-bottom:1px solid var(--line);font-size:14px;line-height:1.55}.wb-rv>li>div{flex:1;min-width:0}.wb-cm{margin:6px 0 0;padding-left:1.4em;font-size:13.5px}.wb-cm li{margin:3px 0}.wb-cm details{display:inline}.wb-cm summary{display:inline;cursor:pointer;color:var(--muted);font-size:12.5px}
+.wb-cheat{width:100%;box-sizing:border-box;font:inherit;font-size:15px;line-height:1.55;border:1px solid var(--line);border-radius:8px;padding:8px 10px;background:transparent;color:var(--fg);resize:vertical;margin-top:6px}
+.wb-nf{display:flex;gap:8px;margin:10px 0}.wb-nf input{flex:1;min-width:0;font-size:16px}.wb-log{list-style:none;margin:6px 0 0;padding:0}.wb-log li{display:flex;gap:8px;padding:5px 0;border-bottom:1px solid var(--line);font-size:13.5px;line-height:1.5}
+.wb-xs{list-style:none;margin:8px 0;padding:0}.wb-xs>li{border-bottom:1px solid var(--line);padding:6px 0;font-size:14px}.wb-xs summary{cursor:pointer;display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}.wb-xs li.done summary>span:last-child{color:var(--muted);text-decoration:line-through}.wb-xs li.today{background:var(--accent-soft);border-radius:6px;padding-left:6px}.wb-xs p{margin:6px 0;line-height:1.6;font-size:13.5px}
+.wb-iv{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.wb-iv input[type=text]{flex:1;min-width:10em}.brk .tc-day .ghost.mini{margin-left:auto}.brk>details.card{margin-top:16px}.wb-xs summary .tc-dd{width:auto;white-space:nowrap}.wb-ty summary>b{min-width:7em}
 .cf-chip{font-size:13px;padding:2px 8px;border-radius:999px;background:var(--surface-2,var(--accent-soft));border:1px solid var(--line)}.cf-ck{display:inline-flex;gap:4px;align-items:center}
 .cf-note{font-size:13.5px;line-height:1.6;color:var(--muted);margin:8px 0 0}.cf-card.later{opacity:.92}.cf-card.passed .cf-big b{color:var(--accent)}.cf-later-h{margin:28px 0 0}.certs>.tc-basis{margin-top:16px}.cf-form label.cf-ck{flex-direction:row;align-self:center}@media (max-width:700px){.cf-card .cf-h{flex-wrap:wrap}.cf-card .cf-h>div:first-child{flex-basis:calc(100% - 68px)}.cf-big{text-align:left;order:3;flex-basis:100%}}.cf-form{margin:10px 0;gap:10px;align-items:flex-end}
 .jp-phs li{display:grid;grid-template-columns:auto auto 1fr;gap:4px 10px;align-items:baseline;padding:6px 0;border-bottom:1px solid var(--line);font-size:14px}.jp-phs li:last-child{border:0}.jp-phs li.cur{background:var(--accent-soft);border-radius:6px;padding-left:6px}.jp-phs .sub{font-family:var(--f-mono);font-size:12.5px}
@@ -855,10 +864,46 @@ const I18N = {
     tq_ans:"正解", tq_why:"解析", tq_zh:"中譯", tq_pzh:"全文中譯", er_title:"錯題複習", er_pass:"看原文", er_due:n=>`今天 ${n} 題`, er_none:"今天沒有要複習的錯題。", er_paused:d=>`多益計畫暫停中，錯題複習從 ${d} 開始。`, er_next:(a,b)=>`明天 ${a} 題，7 天內 ${b} 題`, er_master:n=>`已記熟 ${n} 題`, er_total:n=>`錯題本共 ${n} 題`, er_how:"答錯的題目會照記憶曲線在第 1、3、7、14、30 天再出現；答對就往下一關，答錯就從明天重來，五關都過算記熟。", er_yes:"記得", er_no:"忘了", er_right:"答對了，下次", er_wrong:"答錯了，明天再來一次", er_in:n=>n<=0?"明天":`${n} 天後`, er_done_all:"記熟了，不會再出現", er_li:n=>`錯題複習 ${n} 題`, er_from:(d,p)=>`${d} 的題目 · Part ${p}`, er_lapse:n=>`錯過 ${n} 次`, tq_review:"本週單字複習：選出正確的中文意思", tq_no_voice:"這台裝置沒有英文語音，請到系統設定加一個英文（美國）語音。", tq_listen_hint:"先看題目和選項，再按播放。只能聽一次最接近考試。", tq_part2:"聽完問句和三個回答，選最適合的一個。",
     tq_go:"做題 →", tq_hide_zh:"遮住中文", tq_show_zh:"顯示中文",
     nav_speak:"口說", sk_intro:"每天約 15 分鐘，從對稿唸開始熟悉英語口說，主題輪流是求職和日常對話。稿子由 Claude 每週一寫好，週一到週五各一篇，週六重練本週最弱的一篇，週日休息。", sk_start:"開始練口說",
+    nav_break:"寒假課表", cr_go:"打開", cr_edit:"改日期", cr_starts:d=>`${d} 開始`, wb_hm:(h,m)=>`${h} 小時 ${m} 分`, wb_h:h=>`${h} 小時`, wb_m:m=>`${m} 分`, wb_min:" 分",
+    wb_today_is:k=>`今天是「${k}」`, wb_preview:d=>`寒假還沒開始，下面先看 ${d} 那天`, wb_today:"今天照這個順序做", wb_first:d=>`寒假第一天（${d}）照這個順序做`, wb_today_sub:"時間是建議，順序照著做就好。每一項都會出現在首頁的日卡片，做完在那裡打勾。",
+    wb_over:"寒假結束了", wb_over_sub:"下面是今天的求職準備；寒假時段留著參考", wb_today_job:"今天的求職準備", wb_none:"今天沒有排。", wb_week:"每週課表", wb_week_sub:"每天屬於哪一種，HOME 會自己判斷。點開看每一種的時段。",
+    wb_ty:{wk:"寒假一般日",feb:"2 月一般日",sat:"週六",sun:"週日",comp:"清大管顧競賽",mock:"多益補考日",off:"過年休息",eve:"多益考前一天",exam:"多益考試"},
+    wb_ty_when:{wk:"12/28–1/5、1/18–1/29 週一到五",feb:"2/1–2/19 週一到五（多益變 90 分）",sat:"每週六都是多益整份模考",sun:"每週日（1/10 除外）",comp:"1/6–1/15，每天"},
+    wb_special:"特別的日子：1/16 比賽檢討 30 分、1/17 中文履歷 3 小時、1/24 英文履歷 3 小時、1/31 SPSS 重做 90 分、2/7 多益補考（週日）、2/14 SPSS 補做＋履歷 STAR 各 20 分、2/5–2/6 過年全休、2/20 只看錯題早點睡、2/21 考多益。這些會自動加進當天的時段。",
+    wb_b:{tcL:"多益聽力（YouTube，照多益頁）",tcM:"多益單字或 Part 5＋錯題複習",tcE:"多益晚上：聽寫跟讀或閱讀",jpA:"日文 Anki（含昨天的新字）",jpN:"日文新課：寫一頁自己的筆記，最後闔書小考",jpP:"日文練習：不看筆記重做前 3 課",jpL:"日文聽力：課本音檔跟讀",jpQ:"日文累積小考（第 1 課到目前抽考）",jpR:"日文訂正＋最弱一課不看筆記重做",jpSun:"日文 Anki",jpComp:"日文 Anki（假名＋10 個漢字）",
+      brk:"休息",lunch:"午餐、休息",free:"自由時間（健身、休息）",cf:"金常道：先重做昨天錯的題，再做今天的題號",sk:"口說：今天的稿子，錄音比對",skSat:"口說：重練本週最弱的一篇",cm:"管顧速算 5 題",cs:"管顧英文個案 2 分鐘",
+      mock:"多益整份模考（計時 2 小時）",mockR:"多益模考檢討：錯題進錯題本，寫下錯的原因",tcW:"多益本週單字複習",news:"金融新聞：挑 1 則，寫一句「發生什麼＋對銀行有什麼影響」",newsSat:"金融新聞本週回顧：先不看紀錄說出 3 則",
+      rev:"週日複習：先不看筆記混做，再寫本週筆記",comp:"比賽（其他科目全停）",off:"全部休息",eve:"只看錯題本和單字",sleep:"早點睡",exam:"多益考試 💪"},
+    cr_t:{cv:{zh:m=>`中文履歷（${Math.round(m/60)} 小時）：列經歷→每條寫「動詞＋做了什麼＋數字」→對照富邦、玉山 MA 職缺挑關鍵字→排成一頁，多益先寫 780`, en:m=>`英文履歷（${Math.round(m/60)} 小時）：中文版每條改寫成英文動詞開頭的句子（不是逐字翻）→加 Skills（R、SPSS、Excel）→唸一遍→存 PDF`, star:m=>`履歷 STAR（${m} 分）：不看履歷，每一條經歷各說 1 分鐘「情境、任務、行動、結果」，卡住的條目補細節`, toeic:m=>`多益成績出來了（${m} 分）：把中英文履歷的多益分數改成新的`},
+      news:"金融新聞 15 分：看經濟日報或央行新聞稿，挑 1 則寫一句「發生什麼＋對銀行有什麼影響」", newsWeek:"金融新聞本週回顧 15 分：先不看紀錄說出這週 3 則和影響，再打開紀錄補上漏的", newsMonth:"金融新聞月回顧 15 分：不看紀錄說出這個月利率、匯率、股市各怎麼變，再對照紀錄",
+      rev:"週日複習 45 分：先不看筆記混做上週和一個月前的題目，對完答案再用自己的話寫本週筆記（寒假課表頁有題目）",
+      retro:"清大管顧競賽檢討 30 分：用自己的話寫 3 個做得好、3 個要改、這次學到的框架或公式",
+      spss:"SPSS 重做 90 分：只拿題目和資料，不看筆記從頭做一次迴歸作業（匯入→跑迴歸→看 R²、係數、p 值→寫一段解釋），卡住才翻筆記，卡住的步驟寫進 cheat sheet",
+      spss2:"SPSS 補做 20 分：只重做上次卡住的步驟，再用自己的話解釋一次輸出表",
+      xs:(n,N,m,w,t)=>`Excel/SQL S${n}/${N}（${m} 分）｜${w?"暖身：不看筆記重做 "+w+"；":""}${t}；最後用自己的話寫進 cheat sheet`, xsW:(n,a)=>`S${n}（${a}）`, ago1w:"1 週前", ago1m:"約 1 個月前",
+      xr:n=>`Excel/SQL 隔天重做 15 分：不看筆記把昨天的 S${n} 從頭做一次，卡住的步驟補進 cheat sheet`,
+      xm:(a,b)=>`Excel/SQL 每月維持 30 分：不看筆記重做 S${a}（Excel）和 S${b}（SQL），做完再看 cheat sheet`,
+      iv3:n=>`面試前 3 天複習 30 分${n?"（"+n+"）":""}：不看筆記混做 Excel、SQL 各 1 題，看 cheat sheet，練一次專案 1 分鐘口述`,
+      iv1:n=>`明天面試${n?"（"+n+"）":""}，20 分：只看 cheat sheet、近 2 週新聞紀錄，履歷每條 STAR 說一次`},
+    cr_rv:{cf:(a,b)=>`金常道：不看答案重做${a?" "+a+"（1 週前）":""}${a&&b?"，和":""}${b?" "+b+"（約 1 個月前）":""}，各挑 10 題，錯的寫進筆記`, cm:d=>`管顧速算：重算 ${d} 那天的 5 題（先自己算，再看答案）`, sk:(d,t)=>`口說：不看稿重講 ${d} 那篇「${t}」1 次並錄音`, retro1:"比賽：不看檢討，說出上次寫的 3 個要改的地方，再打開對照", retro2:"比賽（1 個月後）：不看檢討，再說一次 3 個要改的地方和學到的框架",
+      tc:"多益：錯題本照 1、3、7、14、30 天自動出題，今天不用另外做", jp:"日文：日文頁每天已排「不看筆記重做前 3 課」，這裡不重複"},
+    cr_rev_h:"週日複習：不看筆記混做＋寫本週筆記", cr_rev_sub:d=>`${d}。先照順序不看筆記做完，再對答案，最後把錯的、想不起來的用自己的話寫在下面。`, cr_rev_none:"寒假的週日才有。", cr_ans:"答案", cr_rev_notes:"本週筆記（用自己的話寫）", cr_rev_ph:"例：should 開頭的倒裝＝if 省略；金常道：存款保險上限 300 萬；損益兩平＝固定成本 ÷ 單位邊際貢獻",
+    cr_news_h:"每天 15 分金融新聞", cr_news_sub:"挑 1 則，寫一句：發生什麼、對銀行（利差、放款、匯兌、股市）有什麼影響。MA 面試常問最近的利率和匯率，週六先不看紀錄回想。", cr_cbc:"央行新聞稿", cr_news_when:(a,b)=>`${a}–${b}，週日休`,
+    cr_news_ph:"今天這則：發生什麼＋對銀行的影響", cr_news_ph_sat:"不看紀錄，先寫出這週記得的 3 則", cr_news_save:"記下並打勾", cr_news_done:"今天已完成", cr_news_off:"今天不用看（週日或休息日）。", cr_news_log:"最近的紀錄",
+    cr_cv_h:"中英文履歷和其他寒假任務", cr_cv_sub:"排在週日（平日已經滿了）。富邦 3/15、玉山 4/6 截止前就準備好。", cr_cv_how:"履歷怎麼寫",
+    cr_cv_steps:["先把所有經歷列出來：學歷、工作或實習、競賽、課堂專題（油價通膨報告、CRM 報表、R 分析）。","每條用「動詞＋做了什麼＋數字結果」寫，例如「用 R 分析 3 年油價與 CPI 資料，找出……」。","對照富邦、玉山 MA 的職缺說明，把裡面出現的能力換成你的經歷證明。","一頁就好。多益先寫 780，3/8 成績出來再改。","英文版不是逐字翻，改成英文履歷常用的動詞開頭句。"],
+    cr_more_h:"比賽檢討和 SPSS 重做", cr_spss_cheat:"SPSS cheat sheet（用自己的話：每一步在做什麼、什麼時候用）", cr_cheat_ph:"用自己的話寫：這一步在做什麼、什麼時候用、容易錯在哪",
+    cr_f_cvzh:"中文履歷", cr_f_cven:"英文履歷", cr_f_star:"履歷 STAR", cr_f_cvtc:"更新多益分數", cr_f_spss:"SPSS 重做", cr_f_spss2:"SPSS 補做", cr_f_ns:"新聞開始", cr_f_ne:"新聞結束", cr_f_xs:"Excel/SQL 開始",
+    cr_xs_h:"Excel 樞紐分析＋基本 SQL（3 月起）", cr_xs_sub:(a,b,x,n)=>`${a}–${b}，每週三 50 分、週六 80 分，隔天 15 分重做。全部用同一份真實的台灣銀行信用卡資料回答具體問題，最後做成一個專案。完成 ${x} / ${n} 次。`, cr_data:"UCI 台灣信用卡違約資料",
+    cr_xs_after:"做完 16 次之後，每月第一個週六 30 分不看筆記混做一次 Excel 和 SQL，一直到 12 月。有面試就在下面加日期，HOME 會在前 3 天和前 1 天排複習。",
+    cr_iv_h:"面試前複習", cr_iv_sub:"加上面試日期，HOME 會在前 3 天排 30 分混做，前 1 天排 20 分看 cheat sheet 和新聞。", cr_iv_date:"面試日期", cr_iv_ph:"公司（例：富邦 MA）", cr_iv_add:"加入", cr_iv_rows:(a,b)=>`${a}、${b} 複習`, cr_iv_none:"還沒有面試。",
+    cr_changes_h:"這次改了什麼、挪了什麼",
+    cr_changes:["新增：每天 15 分金融新聞（晚上）、週日 45 分「不看筆記混做＋寫本週筆記」、1/16 比賽檢討、1/17 和 1/24 兩個週日寫中英文履歷、1/31 SPSS 不看筆記重做、2/14 SPSS 補做＋履歷 STAR、3/8 更新多益分數、3 月起 Excel/SQL 專案和面試前複習。","改：金常道每天先重做昨天錯的題，時間還是 20 分。日文頁另外加了「寫一頁自己的筆記、闔書小考、不看筆記重做前 3 課」。","沒刪任何東西。多益錯題本本來就照 1、3、7、14、30 天出題，口說週六本來就重練最弱的稿，所以不重複加。","總量：寒假一般日約 5 小時 5 分，2 月約 5 小時 35 分（多益變 90 分）。週日約 1 小時 45 分，寫履歷那兩個週日約 4 小時 45 分。","最重的是週六：多益整份模考加檢討 3 小時、日文 3 小時，合計約 7 小時。太累的話建議先把週六的口說（20 分）挪到週日，再不夠就把週六金常道挪到週日。","3 月開學後：日文 2 小時、信託 40 分、新聞 15 分，週三再加 Excel/SQL 50 分、週六 80 分，週三晚上會比較滿。"],
+    cr_basis:["隔 1 天、1 週、1 個月再做一次：同樣的練習時間，分散在多天比集中一次記得久（間隔效應，Cepeda 等 2006 統合分析 317 個實驗）。間隔約為「要記多久」的 10–20% 效果最好（Cepeda 等 2008），所以面試前幾個月用 1 週到 1 個月的間隔。","不看筆記重做，不是重讀：自己回想比重讀記得牢（測驗效果，Roediger & Karpicke 2006），也比畫概念圖有效（Karpicke & Blunt 2011, Science）。Dunlosky 等（2013）整理 10 種讀書方法，練習測驗和分散練習效果最高，重讀和畫重點效果低。","先做完才翻筆記：回想不出來後馬上看答案，錯的地方之後記得更牢（Butler & Roediger 2008；Kornell 等 2009 發現先試著答，即使答錯，也比直接看答案學得好）。","自己寫 cheat sheet，不抄：自己產生的內容比讀到的記得好（生成效果，Slamecka & Graf 1978），用自己的話解釋每一步為什麼這樣做，理解比較深（自我解釋，Chi 等 1994）。","Excel 和 SQL 題、新舊題混著做：混做時每題都要先判斷「該用哪個方法」，這正是工作和面試會遇到的情況，測驗成績比一次只練一種好（交錯練習，Rohrer & Taylor 2007；Kornell & Bjork 2008）。","用真實銀行資料回答具體問題：在有意義的情境裡學，之後比較能用到新的問題上（Bransford, Brown & Cocking 2000《How People Learn》）。資料是台灣某銀行 2005 年 30,000 位信用卡持卡人（Yeh & Lien 2009，UCI 資料庫）。","面試前再短複習：技能沒用會退化，超過一年不用退得很多，而且思考型的技能比動作型退得快（Arthur 等 1998 技能退化統合分析），所以每月維持一次、面試前 3 天和前 1 天再複習。","新聞每天寫一句、週六不看紀錄回想：一樣是生成效果加提取練習，也讓你面試時有自己的例子可以講。","時段和每天總量是我的建議，你還沒確認。HOME 裡的日期可以按 ✎ 改。"],
     nav_certs:"證照", tr_w_cf:"證照", cf_go:"打開證照頁", cf_mins:m=>`${m} 分｜`, cf_edit:"修改這張證照", cf_date:"考試日", cf_tbd:"待公告", cf_start:"開始讀", cf_mins_l:"每天分鐘", cf_plan_on:"排進每日", cf_passed:"已考過", cf_passed_b:"已考過 ✓",
     cf_exam_on:d=>`${d} 考試`, cf_daily:m=>`每天 ${m} 分（週日休）`, cf_prog:(a,b)=>`完成 ${a} / ${b} 天`, cf_not_planned:"還沒排進每日", cf_src:"官方時程", cf_src_all:"台灣金融研訓院 116 年度筆試時程", cf_later:"之後再考", cf_starts:d=>`${d} 開始，到時候每天會出現在首頁的日卡片。`,
     cf_goal:"目標", cf_goal_v:"銀行 MA", cf_order:"順序", cf_reg_opens:(n,d)=>`${n}今天開放報名（${d} 截止）`, cf_reg_closing:(n,d)=>`${n}報名 ${d} 截止，還沒報名`, nf_cf_reg:(n,d,dd)=>`${n}報名剩 ${d} 天（${dd} 截止）`,
-    cf_t:{q:(n,r)=>`${n} 第 ${r} 題`, sec:(n,r,c)=>`${n} 第 ${r} / ${c} 段：講義＋該段題目`, cont:(n,a,c)=>`${n} 第 ${a} / ${c} 段（續）＋錯題重做`, rev:(i,n)=>`總複習 ${i}/${n}：歷屆試題一回（計時）＋錯題`, last:"考前一天：只看錯題和易混淆的數字、期限", exam:"考試日：帶身分證和准考證"},
+    cf_redo:"先重做昨天錯的題，再做 ", cf_t:{q:(n,r)=>`${n} 第 ${r} 題`, sec:(n,r,c)=>`${n} 第 ${r} / ${c} 段：講義＋該段題目`, cont:(n,a,c)=>`${n} 第 ${a} / ${c} 段（續）＋錯題重做`, rev:(i,n)=>`總複習 ${i}/${n}：歷屆試題一回（計時）＋錯題`, last:"考前一天：只看錯題和易混淆的數字、期限", exam:"考試日：帶身分證和准考證"},
     cf_basis:["優先順序照銀行 MA 常見的要求：金常道幾乎每家都要，所以寒假先考；信託和洗防是銀行最常列的加分證照；理財規劃、初階授信看分到哪個部門再考。","寒假已經排了多益、口說、管顧和日文，所以多益考完前只放每天 20 分的金常道題庫，信託等多益考完（2/22）才開始。","每天一點、分散在很多天，比考前幾天集中讀記得久（分散練習效果，Cepeda 等 2006）。","最後幾天做計時的歷屆試題，而不是重讀講義：用考的方式複習比重讀記得更牢（測驗效果，Roediger & Karpicke 2006）。","日期來源：台灣金融研訓院 116 年度筆試預定時程（2026/12/17 查）。金常道每月的筆試場次約前一個月才公告，所以標「待公告」。"],
     nav_japan:"日文", tr_w_jp:"日文", jp_go:"打開日文頁", jp_mins:m=>`${m} 分｜`, jp_setup:"建立日文計劃", jp_edit:"修改日文計劃", jp_make:"建立計劃", jp_setup_sub:"從零開始，目標 2027 年 7 月 JLPT N3。預設：寒假每天 3 小時（Anki、新課、休息、練習題、聽力），開學後每天 2 小時，週日只做 15 分 Anki。每個日期和分鐘數都可以改。",
     jp_start:"開始日", jp_date:"考試日期", jp_target:"目標級數", jp_target_sub:"3 月直接報 N3", jp_light_to:"寒假衝刺到", jp_min_l:"寒假每天（分）", jp_min_f:"開學後每天（分）", jp_ph_from:n=>`${n} 開始`, jp_now:"目前階段", jp_not_yet:d=>`${d} 開始`, jp_hours:"累積／預估總時數", jp_h:(a,b)=>`${a} / ${b} 小時`, jp_tbd:"（待公告）",
@@ -1028,10 +1073,46 @@ const I18N = {
     tq_ans:"Answer", tq_why:"Why", tq_zh:"Chinese", tq_pzh:"Full translation", er_title:"Error review", er_pass:"Show passage", er_due:n=>`${n} due today`, er_none:"Nothing to review today.", er_paused:d=>`The TOEIC plan is paused; error review resumes on ${d}.`, er_next:(a,b)=>`${a} tomorrow, ${b} within 7 days`, er_master:n=>`${n} mastered`, er_total:n=>`${n} in the log`, er_how:"Missed questions come back on day 1, 3, 7, 14 and 30. Right moves it up a step; wrong sends it back to tomorrow. Pass all five to master it.", er_yes:"Got it", er_no:"Forgot", er_right:"Right. Next time", er_wrong:"Wrong. Again tomorrow", er_in:n=>n<=0?"tomorrow":`in ${n} days`, er_done_all:"Mastered, it won't come back", er_li:n=>`Review ${n} missed questions`, er_from:(d,p)=>`From ${d} · Part ${p}`, er_lapse:n=>`missed ${n}×`, tq_review:"Week review: pick the right meaning", tq_no_voice:"No English voice on this device. Add an English (US) voice in system settings.", tq_listen_hint:"Read the questions and options first, then press play. Listening once is closest to the real test.", tq_part2:"Listen to the question and three responses, then pick the best one.",
     tq_go:"Questions →", tq_hide_zh:"Hide meanings", tq_show_zh:"Show meanings",
     nav_speak:"Speaking", sk_intro:"About 15 minutes a day, starting with reading a script aloud. Claude writes the scripts every Monday: one for each weekday, Saturday redoes the week's weakest one, Sunday is off.", sk_start:"Start speaking practice",
+    nav_break:"Winter plan", cr_go:"Open", cr_edit:"Change dates", cr_starts:d=>`Starts ${d}`, wb_hm:(h,m)=>`${h} h ${m} min`, wb_h:h=>`${h} h`, wb_m:m=>`${m} min`, wb_min:" min",
+    wb_today_is:k=>`Today is a "${k}"`, wb_preview:d=>`The break hasn't started; here is ${d}`, wb_today:"Do today in this order", wb_first:d=>`First day of the break (${d}), in this order`, wb_today_sub:"Times are suggestions; keep the order. Every item also shows on the home day card; tick it there.",
+    wb_over:"Break is over", wb_over_sub:"Below is today's job prep; the break timetable stays for reference", wb_today_job:"Today's job prep", wb_none:"Nothing today.", wb_week:"Weekly timetable", wb_week_sub:"HOME decides which kind each day is. Open one to see its blocks.",
+    wb_ty:{wk:"Break weekday",feb:"February weekday",sat:"Saturday",sun:"Sunday",comp:"Consulting competition",mock:"TOEIC make-up day",off:"New Year break",eve:"Day before TOEIC",exam:"TOEIC test"},
+    wb_ty_when:{wk:"12/28–1/5, 1/18–1/29, Mon–Fri",feb:"2/1–2/19 Mon–Fri (TOEIC 90 min)",sat:"Every Saturday is a full TOEIC mock",sun:"Every Sunday (not 1/10)",comp:"1/6–1/15, every day"},
+    wb_special:"Special days: 1/16 competition review 30 min, 1/17 Chinese résumé 3 h, 1/24 English résumé 3 h, 1/31 SPSS redo 90 min, 2/7 TOEIC make-up mock (Sunday), 2/14 SPSS follow-up + résumé STAR 20 min each, 2/5–2/6 off, 2/20 misses only and sleep early, 2/21 TOEIC. These are added to that day's blocks.",
+    wb_b:{tcL:"TOEIC listening (YouTube, see TOEIC page)",tcM:"TOEIC words or Part 5 + error review",tcE:"TOEIC evening: dictation & shadowing or reading",jpA:"Japanese Anki (incl. yesterday's words)",jpN:"Japanese new lesson: write one page of your own notes, closed-book quiz",jpP:"Japanese practice: redo the last 3 lessons without notes",jpL:"Japanese listening: shadow the audio",jpQ:"Japanese cumulative quiz",jpR:"Japanese corrections + redo the weakest lesson without notes",jpSun:"Japanese Anki",jpComp:"Japanese Anki (kana + 10 kanji)",
+      brk:"Break",lunch:"Lunch & rest",free:"Free (gym, rest)",cf:"Ethics test: first redo yesterday's misses, then today's questions",sk:"Speaking: today's script, record & compare",skSat:"Speaking: redo the week's weakest script",cm:"Case math, 5 questions",cs:"2-minute English case",
+      mock:"Full TOEIC mock (2 h timed)",mockR:"Mock review: misses into the error log with the reason",tcW:"TOEIC weekly word review",news:"Finance news: pick 1 story, write one line 'what happened + what it means for banks'",newsSat:"Finance news weekly recall: name 3 stories before looking",
+      rev:"Sunday review: mixed redo without notes, then write the week's notes",comp:"Competition (everything else paused)",off:"Rest",eve:"Error log and words only",sleep:"Sleep early",exam:"TOEIC test 💪"},
+    cr_t:{cv:{zh:m=>`Chinese résumé (${Math.round(m/60)} h): list experience → each line 'verb + what you did + number' → match Fubon / E.SUN MA job keywords → one page, TOEIC 780 for now`, en:m=>`English résumé (${Math.round(m/60)} h): rewrite each line as an action-verb bullet (not word for word) → add Skills (R, SPSS, Excel) → read it aloud → save PDF`, star:m=>`Résumé STAR (${m} min): without the résumé, tell each line as a 1-minute Situation-Task-Action-Result story; add detail where stuck`, toeic:m=>`TOEIC score is out (${m} min): update the score on both résumés`},
+      news:"Finance news 15 min: Economic Daily News or a central-bank release, pick 1 story, write one line 'what happened + what it means for banks'", newsWeek:"Finance news weekly recall 15 min: name the week's 3 stories and their impact before opening the log, then fill gaps", newsMonth:"Finance news monthly recall 15 min: without the log, say how rates, the TWD and stocks moved this month, then check",
+      rev:"Sunday review 45 min: redo last week's and last month's questions without notes, check, then write the week's notes in your own words (questions on the Winter plan page)",
+      retro:"Competition review 30 min: in your own words, 3 things that went well, 3 to change, frameworks or formulas you learned",
+      spss:"SPSS redo 90 min: only the task and data, redo the regression homework from scratch without notes (import → run → read R², coefficients, p → write a paragraph); open notes only when stuck, add those steps to the cheat sheet",
+      spss2:"SPSS follow-up 20 min: redo only the steps you got stuck on, explain the output table in your own words",
+      xs:(n,N,m,w,t)=>`Excel/SQL S${n}/${N} (${m} min) | ${w?"Warm-up: redo "+w+" without notes; ":""}${t}; finish by writing it in your own words in the cheat sheet`, xsW:(n,a)=>`S${n} (${a})`, ago1w:"1 week ago", ago1m:"~1 month ago",
+      xr:n=>`Excel/SQL next-day redo 15 min: redo yesterday's S${n} from scratch without notes; add stuck steps to the cheat sheet`,
+      xm:(a,b)=>`Excel/SQL monthly upkeep 30 min: redo S${a} (Excel) and S${b} (SQL) without notes, then check the cheat sheet`,
+      iv3:n=>`Interview in 3 days${n?" ("+n+")":""}, 30 min: one Excel and one SQL task without notes, read the cheat sheet, practise the 1-minute project pitch`,
+      iv1:n=>`Interview tomorrow${n?" ("+n+")":""}, 20 min: cheat sheet, last 2 weeks of news notes, one STAR story per résumé line`},
+    cr_rv:{cf:(a,b)=>`Ethics test: redo without answers${a?" "+a+" (1 week ago)":""}${a&&b?" and":""}${b?" "+b+" (~1 month ago)":""}, 10 questions each; misses go in your notes`, cm:d=>`Case math: redo the 5 questions from ${d} (work them out, then check)`, sk:(d,t)=>`Speaking: retell the ${d} script "${t}" without the text, once, recorded`, retro1:"Competition: without your review, name the 3 things to change, then compare", retro2:"Competition (1 month on): again, the 3 things to change and the frameworks learned",
+      tc:"TOEIC: the error log already brings misses back on days 1, 3, 7, 14, 30; nothing extra today", jp:"Japanese: the Japanese page already has a daily no-notes redo of the last 3 lessons"},
+    cr_rev_h:"Sunday review: mixed redo without notes + the week's notes", cr_rev_sub:d=>`${d}. Do these in order without notes, check the answers, then write what you missed in your own words below.`, cr_rev_none:"Only on break Sundays.", cr_ans:"Answer", cr_rev_notes:"This week's notes (your own words)", cr_rev_ph:"e.g. 'Should' inversion = dropped 'if'; break-even = fixed cost ÷ unit margin",
+    cr_news_h:"15 minutes of finance news a day", cr_news_sub:"Pick one story and write one line: what happened and what it means for banks (spreads, lending, FX, stocks). MA interviews ask about recent rates and FX; on Saturdays recall before looking.", cr_cbc:"CBC releases", cr_news_when:(a,b)=>`${a}–${b}, Sundays off`,
+    cr_news_ph:"Today's story: what happened + impact on banks", cr_news_ph_sat:"Before looking: the 3 stories you remember", cr_news_save:"Save & tick", cr_news_done:"Done today", cr_news_off:"Nothing today (Sunday or a rest day).", cr_news_log:"Recent notes",
+    cr_cv_h:"Résumés and other break tasks", cr_cv_sub:"On Sundays (weekdays are full). Ready before Fubon 3/15 and E.SUN 4/6.", cr_cv_how:"How to write the résumé",
+    cr_cv_steps:["List everything: education, jobs or internships, competitions, course projects (oil-price inflation report, CRM reports, R analysis).","Each line: verb + what you did + a number, e.g. 'Analysed 3 years of oil-price and CPI data in R, finding…'.","Match the skills in the Fubon / E.SUN MA job posts with your experience.","One page. TOEIC 780 for now; update on 3/8.","The English version is not a word-for-word translation: use action-verb bullets."],
+    cr_more_h:"Competition review and SPSS redo", cr_spss_cheat:"SPSS cheat sheet (your own words: what each step does, when to use it)", cr_cheat_ph:"Your own words: what this step does, when to use it, where it goes wrong",
+    cr_f_cvzh:"Chinese résumé", cr_f_cven:"English résumé", cr_f_star:"Résumé STAR", cr_f_cvtc:"Update TOEIC score", cr_f_spss:"SPSS redo", cr_f_spss2:"SPSS follow-up", cr_f_ns:"News from", cr_f_ne:"News until", cr_f_xs:"Excel/SQL from",
+    cr_xs_h:"Excel pivot tables + basic SQL (from March)", cr_xs_sub:(a,b,x,n)=>`${a}–${b}, Wed 50 min and Sat 80 min, 15-min redo the next day. All on one real Taiwanese bank credit-card dataset with concrete questions, ending in a project. ${x} of ${n} done.`, cr_data:"UCI Taiwan credit-card default data",
+    cr_xs_after:"After the 16 sessions: first Saturday of each month, 30 min mixed Excel + SQL redo without notes, through December. Add interview dates below and HOME plans reviews 3 days and 1 day before.",
+    cr_iv_h:"Interview review", cr_iv_sub:"Add an interview date; HOME adds a 30-min mixed redo 3 days before and a 20-min cheat-sheet and news review the day before.", cr_iv_date:"Interview date", cr_iv_ph:"Company (e.g. Fubon MA)", cr_iv_add:"Add", cr_iv_rows:(a,b)=>`review ${a}, ${b}`, cr_iv_none:"No interviews yet.",
+    cr_changes_h:"What changed and what moved",
+    cr_changes:["Added: 15 min of finance news each evening, a 45-min Sunday 'mixed redo without notes + weekly notes', 1/16 competition review, résumés on Sundays 1/17 and 1/24, 1/31 SPSS redo without notes, 2/14 SPSS follow-up + résumé STAR, 3/8 TOEIC score update, Excel/SQL project from March and interview reviews.","Changed: the ethics test starts each day by redoing yesterday's misses, still 20 min. The Japanese page now has 'one page of your own notes, closed-book quiz, no-notes redo of the last 3 lessons'.","Nothing removed. The TOEIC error log already uses 1/3/7/14/30-day spacing and Saturday speaking already redoes the weakest script, so those are not doubled.","Load: break weekday about 5 h 5 min, February about 5 h 35 min (TOEIC 90 min). Sunday about 1 h 45 min; the two résumé Sundays about 4 h 45 min.","Saturday is heaviest: full TOEIC mock + review 3 h and Japanese 3 h, about 7 h. If it's too much, move Saturday speaking (20 min) to Sunday first, then the Saturday ethics questions.","From March: Japanese 2 h, Trust 40 min, news 15 min, plus Excel/SQL 50 min on Wednesday and 80 min on Saturday; Wednesday evenings get full."],
+    cr_basis:["Redo after 1 day, 1 week, 1 month: the same practice time spread over days is remembered longer (spacing effect, Cepeda et al. 2006 meta-analysis of 317 experiments). Gaps of about 10–20% of how long you need to remember work best (Cepeda et al. 2008), so 1-week to 1-month gaps months before interviews.","Redo without notes instead of rereading: recall beats rereading (testing effect, Roediger & Karpicke 2006) and beats concept mapping (Karpicke & Blunt 2011, Science). Dunlosky et al. (2013) rated practice testing and distributed practice highest of 10 techniques; rereading and highlighting low.","Check notes only after trying: feedback right after a failed recall fixes errors (Butler & Roediger 2008); trying first, even wrongly, beats just reading the answer (Kornell et al. 2009).","Write your own cheat sheet, don't copy: what you generate is remembered better (generation effect, Slamecka & Graf 1978), and explaining each step in your own words deepens understanding (self-explanation, Chi et al. 1994).","Mix Excel and SQL, old and new: mixing forces you to choose the method for each task, as at work and in interviews, and beats one-kind-at-a-time practice on tests (interleaving, Rohrer & Taylor 2007; Kornell & Bjork 2008).","Real bank data and concrete questions: learning in a meaningful context transfers better to new problems (Bransford, Brown & Cocking 2000, How People Learn). The data: 30,000 credit-card holders of a Taiwanese bank in 2005 (Yeh & Lien 2009, UCI repository).","Short review before interviews: unused skills decay, a lot after a year, and thinking tasks faster than physical ones (Arthur et al. 1998 skill-decay meta-analysis), so monthly upkeep plus reviews 3 days and 1 day before.","One line of news a day and a no-look recall on Saturdays: again generation plus retrieval, and your own examples for interviews.","Times and daily totals are my suggestions; you haven't confirmed them. Dates can be changed with ✎."],
     nav_certs:"Certificates", tr_w_cf:"Certificates", cf_go:"Open Certificates", cf_mins:m=>`${m} min · `, cf_edit:"Edit this certificate", cf_date:"Test date", cf_tbd:"TBA", cf_start:"Start studying", cf_mins_l:"Minutes a day", cf_plan_on:"Add to daily plan", cf_passed:"Passed", cf_passed_b:"Passed ✓",
     cf_exam_on:d=>`Test ${d}`, cf_daily:m=>`${m} min a day (Sundays off)`, cf_prog:(a,b)=>`${a} of ${b} days done`, cf_not_planned:"Not in the daily plan yet", cf_src:"Official schedule", cf_src_all:"TABF 2027 test schedule", cf_later:"Later", cf_starts:d=>`Starts ${d}; daily tasks then show on the home day cards.`,
     cf_goal:"Goal", cf_goal_v:"Bank MA", cf_order:"Order", cf_reg_opens:(n,d)=>`${n} registration opens today (closes ${d})`, cf_reg_closing:(n,d)=>`${n} registration closes ${d}`, nf_cf_reg:(n,d,dd)=>`${n} registration: ${d} days left (closes ${dd})`,
-    cf_t:{q:(n,r)=>`${n} questions ${r}`, sec:(n,r,c)=>`${n} part ${r} of ${c}: guide + questions`, cont:(n,a,c)=>`${n} part ${a} of ${c} (cont.) + redo misses`, rev:(i,n)=>`Review ${i}/${n}: one timed past paper + misses`, last:"Day before: only misses and easily confused numbers and deadlines", exam:"Test day: bring ID and admission ticket"},
+    cf_redo:"redo yesterday's misses first, then ", cf_t:{q:(n,r)=>`${n} questions ${r}`, sec:(n,r,c)=>`${n} part ${r} of ${c}: guide + questions`, cont:(n,a,c)=>`${n} part ${a} of ${c} (cont.) + redo misses`, rev:(i,n)=>`Review ${i}/${n}: one timed past paper + misses`, last:"Day before: only misses and easily confused numbers and deadlines", exam:"Test day: bring ID and admission ticket"},
     cf_basis:["Order follows what banks ask MA hires for: the ethics test is nearly universal, so it goes first; Trust and AML are the most listed extras; Planning and Credit depend on the department.","Winter break already holds TOEIC, speaking, consulting and Japanese, so before the TOEIC test only 20 min a day of ethics questions; Trust starts after TOEIC (2/22).","A little every day over many days beats cramming (spacing effect, Cepeda et al. 2006).","The last days are timed past papers rather than rereading: testing yourself beats rereading (testing effect, Roediger & Karpicke 2006).","Dates: TABF 2027 schedule (checked 2026-12-17). Monthly ethics test dates are announced about a month ahead, so they are marked TBA."],
     nav_japan:"Japanese", tr_w_jp:"Japanese", jp_go:"Open Japanese", jp_mins:m=>`${m} min · `, jp_setup:"Set up a Japanese plan", jp_edit:"Edit Japanese plan", jp_make:"Create plan", jp_setup_sub:"From zero to JLPT N3 in July 2027. Default: 3 hours a day in winter break (Anki, new lesson, break, practice, listening), 2 hours a day once classes start; Sundays are 15 min of Anki only. Every date and number can be changed.",
     jp_start:"Start", jp_date:"Test date", jp_target:"Level", jp_target_sub:"Register for N3 in March", jp_light_to:"Winter push until", jp_min_l:"Winter break (min/day)", jp_min_f:"Semester (min/day)", jp_ph_from:n=>`${n} starts`, jp_now:"Current phase", jp_not_yet:d=>`Starts ${d}`, jp_hours:"Hours done / planned", jp_h:(a,b)=>`${a} / ${b} h`, jp_tbd:"(TBA)",
@@ -1193,6 +1274,7 @@ const ICON = {
   style:'<path d="M4 20h16"/><path d="M6 16l6-12 6 12"/><path d="M8.5 11h7"/>',
   theme:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"/>',
   pen:'<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13 7l4 4"/>',
+  break:'<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 9h16M9 3v4M15 3v4M8 13h3M8 16h6"/>',
   certs:'<path d="M4 4h16v12H4z"/><path d="M8 8h8M8 11h5"/><circle cx="16" cy="17" r="2.5"/><path d="M14.5 19l-1 3 2.5-1 2.5 1-1-3"/>',
   japan:'<path d="M3 5c6 1.6 12 1.6 18 0M5 9h14M7 6.5V21M17 6.5V21M12 9v4"/>',
   speak:'<path d="M12 3a3 3 0 0 1 3 3v6a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3z"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M9 21h6"/>',
@@ -1412,7 +1494,7 @@ function render(){
   const eb=document.getElementById("editBar"); eb.hidden=!S.edit; eb.textContent=T("edit_hint");
   document.getElementById("pageTitle").innerHTML = S.tab==="home" ? L("app_title") : L("nav_"+S.tab);
   const n=new Date(); document.getElementById("todayLabel").textContent = T("today_label", n.getFullYear(), n.getMonth()+1, n.getDate(), T("wd")[n.getDay()]);
-  v.innerHTML = S.tab==="home" ? viewHome() : S.tab==="review" ? viewReview() : S.tab==="gym" ? viewGym() : S.tab==="papers" ? viewPapers() : S.tab==="toeic" ? viewToeic() : S.tab==="speak" ? viewSpeak() : S.tab==="japan" ? viewJapan() : S.tab==="certs" ? viewCerts() : viewMoney();
+  v.innerHTML = S.tab==="home" ? viewHome() : S.tab==="review" ? viewReview() : S.tab==="gym" ? viewGym() : S.tab==="papers" ? viewPapers() : S.tab==="toeic" ? viewToeic() : S.tab==="speak" ? viewSpeak() : S.tab==="japan" ? viewJapan() : S.tab==="certs" ? viewCerts() : S.tab==="break" ? viewBreak() : viewMoney();
   injectNotes(v);
   renderHero(); renderHdr();
   if (S.tab==="home") positionPop();
@@ -1434,7 +1516,7 @@ function renderSide(){
   document.getElementById("sideInner").innerHTML = `
     <div class="brand"><span class="mark">H</span><span class="lbl">${L("app_title")}</span></div>
     <div class="grp"><span class="lbl">${L("grp_pages")}</span></div>
-    ${page("home")}${page("gym")}${page("review")}${page("papers")}${page("toeic")}${page("speak")}${page("japan")}${page("certs")}${page("money")}
+    ${page("home")}${page("gym")}${page("review")}${page("papers")}${page("toeic")}${page("speak")}${page("break")}${page("japan")}${page("certs")}${page("money")}
     ${S.tab==="home" ? `<div class="grp"><span class="lbl">${L("grp_sections")}</span></div>
       ${sec("s-overview","overview",T("sec_overview"))}${sec("s-tasks","tasks",T("sec_tasks"))}${sec("s-week","week",T("sec_week"))}${sec("s-cal","cal",T("sec_cal"))}` : ""}
     <button class="navb" data-act="undo" title="⌘Z">${svg("undo")}<span class="lbl">${T("undo")}</span><span class="val lbl">⌘Z</span></button>
@@ -2125,7 +2207,7 @@ function cfTask(x, ds){ if (!cfOn(x) || ds<x.start || ds>x.date) return null; co
   const parts=x.parts||[], tot=parts.reduce((s,p)=>s+(+p.c||0),0)||1, a=Math.floor(i*tot/n)+1, b=Math.max(a, Math.floor((i+1)*tot/n)), pb=i>0?Math.max(Math.floor((i-1)*tot/n)+1, Math.floor(i*tot/n)):0;
   const seg=[]; let off=0; for (const p of parts){ const c=+p.c||0, lo=Math.max(a,off+1)-off, hi=Math.min(b,off+c)-off; off+=c; if (lo>hi) continue; const nm=cfTx(p,"n"), r=lo===hi?lo:lo+"–"+hi;
     seg.push(p.u==="題" ? t.q(nm, r) : (a<=pb && !seg.length ? t.cont(nm, lo, c) : t.sec(nm, r, c))); }
-  if (seg.length) return pre+seg.join("、");
+  if (seg.length) return pre+(i>0 && parts.some(p=>p.u==="題") ? T("cf_redo") : "")+seg.join("、");
   return pre+t.rev(1,1); }
 function cfItem(ds, id){ return (day(ds).items||[]).find(i=>i.cf===id); }
 function cfSet(ds, id, on){ const x=cfAll().list.find(c=>c.id===id); if (!x) return; const d=dayCopy(ds), i=d.items.findIndex(it=>it.cf===id);
@@ -2171,6 +2253,152 @@ function viewCerts(){ const c=cfAll(), t=today(), L=c.list, on=L.filter(cfOn), l
     <div class="cf-grid">${on.map(x=>cfCard(x,t)).join("")}</div>
     <h3 class="cf-later-h">${T("cf_later")}</h3><div class="cf-grid">${later.map(x=>cfCard(x,t)).join("")}</div>
     <details class="card tc-plan tc-basis"><summary><h3>${T("tc_basis")}</h3></summary><ul>${T("cf_basis").map(x=>`<li>${esc(x)}</li>`).join("")}</ul><p class="sub"><a href="${CF_SRC}" target="_blank" rel="noopener">${T("cf_src_all")}</a></p></details>
+  </section>`; }
+
+/* ---------- winter-break plan (寒假課表) + bank-MA job prep: settings.career overrides CR_DEF (shallow per key).
+   Day-card rows: résumé days, daily finance news (one-line note), Sunday notes + mixed no-notes redo, SPSS redo, competition retro,
+   Excel/SQL project from March (spaced redo next day / 1 week / ~1 month), interview reviews. A ticked row becomes a real item {cr:key, dc:date}. ---------- */
+const CR_DEF={
+  wb:{start:"2026-12-28", end:"2027-02-21", comp:{from:"2027-01-06", to:"2027-01-15"}, retro:"2027-01-16", feb:"2027-02-01"},
+  off:[{from:"2027-02-05",to:"2027-02-06",why:"過年"},{from:"2027-02-20",to:"2027-02-21",why:"多益"}],
+  cv:[{id:"zh",date:"2027-01-17",mins:180},{id:"en",date:"2027-01-24",mins:180},{id:"star",date:"2027-02-14",mins:20},{id:"toeic",date:"2027-03-08",mins:15}],
+  news:{start:"2026-12-28", end:"2027-08-31"},
+  spss:["2027-01-31","2027-02-14"],
+  xs:{start:"2027-03-01", wd:[3,6], mins:{3:50,6:80}, off:[{from:"2027-04-10",to:"2027-04-11",why:"信託考試"}], until:"2027-12-31"},
+  iv:[], cheat:{}};
+const CR_DATA="https://archive.ics.uci.edu/dataset/350/default+of+credit+card+clients";
+const CR_XS=[
+  {k:"x", zh:"Excel｜下載 UCI 台灣信用卡違約資料（30,000 位持卡人），轉成表格（Ctrl+T），用 XLOOKUP 把教育、婚姻代碼換成中文。要回答：每一欄代表什麼？", en:"Excel | Download the UCI Taiwan credit-card default data (30,000 cardholders), make it a table (Ctrl+T), use XLOOKUP to turn education and marriage codes into words. Answer: what does each column mean?"},
+  {k:"x", zh:"Excel｜樞紐分析：列＝教育程度，值＝人數、違約的平均（＝違約率）。要回答：哪個教育程度違約率最高？", en:"Excel | Pivot table: rows = education, values = count and average of default (= default rate). Answer: which education level defaults most?"},
+  {k:"x", zh:"Excel｜樞紐分組：年齡每 10 歲一組、額度分 5 級，做年齡×額度的違約率交叉表，加性別交叉分析篩選器。要回答：哪一格風險最高？", en:"Excel | Pivot grouping: age by 10 years, credit limit in 5 bands, age × limit default-rate table, add a sex slicer. Answer: which cell is riskiest?"},
+  {k:"x", zh:"Excel｜不用樞紐，用 COUNTIFS、AVERAGEIFS 重算上一次的交叉表對答案；用 IF 加一欄「上個月有沒有遲繳」。要回答：遲繳過的人違約率是沒遲繳的幾倍？", en:"Excel | Without a pivot, rebuild last session's table with COUNTIFS / AVERAGEIFS and compare; add an IF column 'paid late last month'. Answer: how many times higher is the default rate of late payers?"},
+  {k:"x", zh:"Excel｜樞紐分析圖＋條件式格式（熱度圖），每張圖下面用一句話寫結論。", en:"Excel | Pivot charts + conditional-format heat map; write a one-sentence conclusion under each chart."},
+  {k:"x", zh:"Excel 小考｜計時 30 分，只用樞紐回答 3 題：婚姻×性別的違約率、繳款比（PAY_AMT1 ÷ BILL_AMT2）分組、哪個年齡層額度用得最滿。", en:"Excel quiz | 30 min timed, pivots only: default rate by marriage × sex; payment ratio (PAY_AMT1 ÷ BILL_AMT2) bands; which age group uses most of its limit."},
+  {k:"q", zh:"SQL｜安裝 DB Browser for SQLite（免費），匯入同一份 CSV；SELECT、WHERE、ORDER BY、LIMIT：額度前 10 名是誰、25 歲以下有幾人。", en:"SQL | Install DB Browser for SQLite (free), import the same CSV; SELECT, WHERE, ORDER BY, LIMIT: top 10 limits, how many under 25."},
+  {k:"q", zh:"SQL｜GROUP BY＋COUNT、AVG 重算各教育程度的違約率，和 Excel 的結果對照，要一模一樣。", en:"SQL | GROUP BY + COUNT, AVG: default rate by education; it must match your Excel result."},
+  {k:"q", zh:"SQL｜CASE WHEN 做年齡、額度分組，重算年齡×額度交叉表；HAVING 拿掉人數少於 100 的組。", en:"SQL | CASE WHEN for age and limit bands, rebuild the age × limit table; HAVING drops groups under 100 people."},
+  {k:"q", zh:"SQL｜自己建一張教育代碼對照表，用 JOIN 換成中文；比較 INNER JOIN 和 LEFT JOIN 結果差在哪。", en:"SQL | Build an education code table, JOIN it to get names; compare INNER JOIN and LEFT JOIN results."},
+  {k:"q", zh:"SQL｜用 WITH（CTE）先算每個人 6 個月的平均額度使用率，再分組看違約率。", en:"SQL | WITH (CTE): each person's 6-month average limit usage first, then default rate by usage band."},
+  {k:"q", zh:"SQL 小考｜計時 30 分，用 SQL 回答 Excel 小考那 3 題，答案要和 Excel 一樣。", en:"SQL quiz | 30 min timed: answer the 3 Excel-quiz questions in SQL; answers must match."},
+  {k:"p", zh:"專案｜定題：「如果你是信用卡部 MA，哪些客群下個月最可能違約？額度要怎麼調？」寫 3 個子問題，用 SQL 算出主要數字。", en:"Project | Question: 'As a card-division MA, which customers are most likely to default next month, and how would you change their limits?' Write 3 sub-questions and get the key numbers in SQL."},
+  {k:"p", zh:"專案｜用 Excel 樞紐和圖做 3 張圖，各回答一個子問題。", en:"Project | Three Excel pivot charts, one per sub-question."},
+  {k:"p", zh:"專案｜寫一頁結論：風險最高的客群、你的建議、資料限制（2005 年的資料、只有 6 個月）。", en:"Project | One-page conclusion: riskiest group, your recommendation, data limits (2005 data, only 6 months)."},
+  {k:"p", zh:"專案｜濃縮成履歷一條（動詞＋方法＋數字結果）和 1 分鐘口述，錄音聽一次；把 cheat sheet 整理成一頁。", en:"Project | Turn it into one résumé bullet (verb + method + number) and a 1-minute pitch; record and listen once; tidy the cheat sheet into one page."}];
+function crCfg(){ const s=settings().career||{}; return {...CR_DEF, ...s, wb:{...CR_DEF.wb, ...(s.wb||{})}, news:{...CR_DEF.news, ...(s.news||{})}, xs:{...CR_DEF.xs, ...(s.xs||{})}}; }
+function crL(o){ return S.lang==="en" && o.en ? o.en : o.zh; }
+function crOff(ds, L){ return (L||crCfg().off||[]).find(o=>o && ds>=o.from && ds<=o.to) || null; }
+const CR_MEMO=new Map();
+function crSessions(){ const x=crCfg().xs, key=JSON.stringify(x); if (CR_MEMO.has(key)) return CR_MEMO.get(key);
+  const out=[]; if (x.start) for (let d=x.start, i=0; out.length<CR_XS.length && i<400; d=addDays(d,1), i++){ if ((x.wd||[]).includes(parse(d).getDay()) && !crOff(d, x.off||[])) out.push(d); }
+  CR_MEMO.set(key,out); return out; }
+function crInBreak(ds){ const w=crCfg().wb; return ds>=w.start && ds<=w.end; }
+function crComp(ds){ const c=crCfg().wb.comp; return !!c && ds>=c.from && ds<=c.to; }
+function crSunRev(ds){ if (parse(ds).getDay()!==0 || !crInBreak(ds) || crComp(ds) || crOff(ds)) return false; const tc=settings().toeic||{}; return !(tc.moves||{})[ds] && tc.date!==ds; }
+/* first Sunday on or after a date */
+function crSunAfter(ds){ let d=ds; while (parse(d).getDay()!==0) d=addDays(d,1); return d; }
+function crNewsOn(ds){ const n=crCfg().news; return !!n.start && ds>=n.start && (!n.end || ds<=n.end) && parse(ds).getDay()!==0 && !crOff(ds); }
+function crLastSat(ds){ return parse(ds).getDay()===6 && parse(addDays(ds,7)).getMonth()!==parse(ds).getMonth(); }
+/* the day's rows: [{key, ic, t, go}] */
+function crTasks(ds){ const c=crCfg(), t=T("cr_t"), out=[];
+  (c.cv||[]).forEach(v=>{ if (v.date===ds) out.push({key:"cv_"+v.id, ic:"📄", t:t.cv[v.id]?t.cv[v.id](v.mins):v.id}); });
+  if (crNewsOn(ds)) out.push({key:"news", ic:"📰", t: parse(ds).getDay()===6 ? (crLastSat(ds)?t.newsMonth:t.newsWeek) : t.news});
+  if (crSunRev(ds)) out.push({key:"rev", ic:"🔁", t:t.rev});
+  if (c.wb.retro===ds) out.push({key:"retro", ic:"🏆", t:t.retro});
+  (c.spss||[]).forEach((d,i)=>{ if (d===ds) out.push({key:"spss"+i, ic:"📈", t:i===0?t.spss:t.spss2}); });
+  const L=crSessions(), i=L.indexOf(ds), x=c.xs;
+  if (i>=0){ const n=i+1, w=[n-2>=1?t.xsW(n-2,t.ago1w):"", n-8>=1?t.xsW(n-8,t.ago1m):""].filter(Boolean).join("、");
+    out.push({key:"xs", ic:"📊", t:t.xs(n, L.length, (x.mins||{})[parse(ds).getDay()]||60, w, crL(CR_XS[i]))}); }
+  const j=L.indexOf(addDays(ds,-1)); if (j>=0 && i<0) out.push({key:"xr", ic:"📊", t:t.xr(j+1)});
+  const last=L[L.length-1]; if (last && ds>addDays(last,14) && (!x.until || ds<=x.until) && parse(ds).getDay()===6 && parse(ds).getDate()<=7){ const m=parse(ds).getMonth(), a=(m*2)%6+1, b=7+(m*2+3)%6;
+    out.push({key:"xm", ic:"📊", t:t.xm(a,b)}); }
+  (c.iv||[]).forEach(v=>{ if (!v.date) return; if (addDays(v.date,-3)===ds) out.push({key:"iv3_"+v.id, ic:"🎯", t:t.iv3(v.name||"")}); if (addDays(v.date,-1)===ds) out.push({key:"iv1_"+v.id, ic:"🎯", t:t.iv1(v.name||"")}); });
+  return out; }
+function crItem(ds, key){ return (day(ds).items||[]).find(i=>i.cr===key); }
+function crSet(ds, key, on, note){ const tk=crTasks(ds).find(x=>x.key===key), d=dayCopy(ds), i=d.items.findIndex(it=>it.cr===key);
+  if (on){ const txt=(tk?tk.ic+" "+tk.t:key)+(note?"｜"+note:""); if (i<0) d.items.push({id:uid(), t:txt, d:true, cr:key, dc:ds, dn:today()<ds?ds:today(), ...(note?{note}:{})}); else { d.items[i].d=true; d.items[i].dn=today(); if (note){ d.items[i].note=note; d.items[i].t=txt; } } }
+  else if (i>=0) d.items.splice(i,1);
+  save("days/"+ds,d,200); }
+function crVirtualLi(ds){ return crTasks(ds).map(x=> crItem(ds,x.key) ? "" : `<li class="item tc-v"><input type="checkbox" data-act="cr-toggle" data-key="${x.key}" data-date="${ds}" aria-label="${T("done")}"><span class="t">${x.ic} ${esc(x.t)}</span><span class="acts"><button class="ghost mini" data-act="cr-go" data-to="${x.key==="news"?"wb-news":x.key==="rev"?"wb-rev":x.key.startsWith("x")?"wb-xs":"wb-more"}">${T("cr_go")}</button></span></li>`).join(""); }
+function crSave(fn){ const st=clone(settings()), o=clone(st.career||{}); fn(o); st.career=o; CR_MEMO.clear(); save("settings/main",st,50); }
+/* the timetable: type of a break day and its blocks [time, minutes, icon, text, tab] */
+function wbType(ds){ const c=crCfg(), w=c.wb; if (ds<w.start || ds>w.end) return null; const tc=settings().toeic||{};
+  if (tc.date===ds) return "exam"; if (addDays(tc.date||"",-1)===ds) return "eve"; if (crOff(ds)) return "off"; if (crComp(ds)) return "comp";
+  const wd=parse(ds).getDay(); if ((tc.moves||{})[ds]) return "mock"; if (wd===6) return "sat"; if (wd===0) return "sun"; return ds>=w.feb ? "feb" : "wk"; }
+function wbBlocks(type, ds){ const B=T("wb_b"), fe=type==="feb", tm=fe?30:20, extra=[];
+  if (ds){ crTasks(ds).forEach(x=>{ if (x.key.startsWith("cv_")||x.key.startsWith("spss")||x.key==="retro") extra.push(["15:00", x.key==="retro"?30:x.key.startsWith("spss")?(x.key==="spss0"?90:20):(crCfg().cv.find(v=>"cv_"+v.id===x.key)||{}).mins||60, x.ic, x.t, "wb-more"]); }); }
+  const wk=[["08:30",tm,"🎧",B.tcL,"toeic"],["08:50",30,"🇯🇵",B.jpA,"japan"],["09:20",60,"🇯🇵",B.jpN,"japan"],["10:20",15,"☕",B.brk,""],["10:35",45,"🇯🇵",B.jpP,"japan"],["11:20",20,"🏦",B.cf,"certs"],["11:40",0,"🍱",B.lunch,""],
+    ["13:30",tm,"✏️",B.tcM,"toeic"],["13:50",25,"🗣",B.sk,"speak"],["14:15",5,"🧮",B.cm,"speak"],["14:20",0,"🏃",B.free,""],["16:30",30,"🇯🇵",B.jpL,"japan"],["20:00",tm,"🌙",B.tcE,"toeic"],["20:30",15,"📰",B.news,"wb-news"]];
+  const R={
+    wk, feb:wk,
+    sat:[["08:30",120,"📝",B.mock,"toeic"],["10:30",15,"☕",B.brk,""],["10:45",30,"🇯🇵",B.jpA,"japan"],["11:15",60,"🇯🇵",B.jpQ,"japan"],["12:15",0,"🍱",B.lunch,""],["13:30",60,"📝",B.mockR,"toeic"],["14:30",45,"🇯🇵",B.jpR,"japan"],["15:15",15,"☕",B.brk,""],["15:30",30,"🇯🇵",B.jpL,"japan"],["16:00",20,"🏦",B.cf,"certs"],["16:20",20,"🗣",B.skSat,"speak"],["20:30",15,"📰",B.newsSat,"wb-news"]],
+    mock:[["08:30",120,"📝",B.mock,"toeic"],["10:30",0,"🍱",B.lunch,""],["13:30",60,"📝",B.mockR,"toeic"],["14:30",15,"🇯🇵",B.jpSun,"japan"],["15:00",0,"🏃",B.free,""]],
+    sun:[["10:00",15,"🇯🇵",B.jpSun,"japan"],["10:15",30,"📚",B.tcW,"toeic"],["10:45",15,"💼",B.cs,"speak"],["11:00",45,"🔁",B.rev,"wb-rev"],["11:45",0,"🏃",B.free,""]],
+    comp:[["08:00",30,"🇯🇵",B.jpComp,"japan"],["09:00",0,"🏆",B.comp,""],["22:00",15,"📰",B.news,"wb-news"]],
+    off:[["",0,"🧧",B.off,""]], eve:[["",30,"📚",B.eve,"toeic"],["",0,"😴",B.sleep,""]], exam:[["",0,"💪",B.exam,"toeic"]]};
+  const L=(R[type]||[]).slice(); if (type==="sun" && ds && !crSunRev(ds)) L.splice(L.findIndex(b=>b[4]==="wb-rev"),1);
+  if (type==="sun" && ds && !cnKind(ds)) { const k=L.findIndex(b=>b[2]==="💼"); if (k>=0) L.splice(k,1); }
+  if (type==="sat" && ds && parse(ds).getDay()===6 && !crNewsOn(ds)) L.pop();
+  return L.concat(extra).sort((a,b)=>a[0]<b[0]?-1:a[0]>b[0]?1:0); }
+function wbMins(L){ return L.reduce((s,b)=>s+(+b[1]||0),0); }
+function wbHm(m){ const h=Math.floor(m/60), r=m%60; return h ? (r?T("wb_hm",h,r):T("wb_h",h)) : T("wb_m",r); }
+function wbTable(L){ return `<ol class="wb-tt">${L.map(b=>`<li class="${b[1]?"":"gap"}"><span class="wb-tm">${b[0]}</span><span class="wb-ic">${b[2]}</span><span class="wb-tx">${esc(b[3])}</span><span class="wb-mn">${b[1]?b[1]+T("wb_min"):""}</span>${b[4]?`<button class="ghost mini" data-act="cr-go" data-to="${b[4]}">${T("cr_go")}</button>`:""}</li>`).join("")}</ol>`; }
+/* Sunday mixed redo: what to redo from 1 week and ~1 month ago, built from the other plans */
+function crRevParts(ds){ const t=T("cr_rv"), out=[]; const fm=cfAll().list.find(x=>x.id==="fmk");
+  const fmAt=d0=>{ if (!fm) return null; for (let d=d0, i=0; i<6; d=addDays(d,1), i++){ const k=cfTask(fm,d); if (k) return [d, k.replace(T("cf_mins",+fm.mins||30),"").replace(T("cf_redo"),"")]; } return null; };
+  const a=fmAt(addDays(ds,-6)), b=fmAt(addDays(ds,-27)); if (a||b) out.push({ic:"🏦", t:t.cf(a?md(a[0])+" "+a[1]:"", b?md(b[0])+" "+b[1]:"")});
+  let cm=null; for (let d=addDays(ds,-6); d<ds; d=addDays(d,1)) if (cnKind(d)==="cm"){ cm=d; break; }
+  if (cm) out.push({ic:"🧮", t:t.cm(md(cm)), qs:cmSet(cm)});
+  let sp=null; for (let d=addDays(ds,-6); d<ds; d=addDays(d,1)){ const x=spDoc(d); if (x && x.title && !String(d).startsWith("c")){ sp=[d,x.title]; break; } }
+  if (sp) out.push({ic:"🗣", t:t.sk(md(sp[0]), sp[1]), go:sp[0]});
+  const r=crCfg().wb.retro; if (r){ if (crSunAfter(addDays(r,7))===ds) out.push({ic:"🏆", t:t.retro1}); if (crSunAfter(addDays(r,28))===ds) out.push({ic:"🏆", t:t.retro2}); }
+  out.push({ic:"📝", t:t.tc}); out.push({ic:"🇯🇵", t:t.jp});
+  return out; }
+function crNextSun(t){ const c=crCfg().wb; let d=t<c.start?c.start:t; for (let i=0; i<70; i++, d=addDays(d,1)){ if (d>c.end) return null; if (crSunRev(d)) return d; } return null; }
+function crCheat(k, ph, rows=3){ const v=(crCfg().cheat||{})[k]||""; return `<textarea class="wb-cheat" data-act="cr-cheat" data-k="${esc(k)}" rows="${rows}" placeholder="${esc(ph)}">${esc(v)}</textarea>`; }
+function crNewsLog(){ const out=[]; const t=today(); for (let d=t, i=0; i<60 && out.length<14; d=addDays(d,-1), i++){ const it=crItem(d,"news"); if (it && it.note) out.push([d,it.note]); } return out; }
+function crForm(){ const c=crCfg(), f=(k,lab,v,ty="date")=>`<label>${lab}<input type="${ty}" data-k="${k}" value="${esc(String(v??""))}"></label>`, cv=k=>(c.cv.find(v=>v.id===k)||{}).date;
+  return `<form class="tc-form cf-form" data-act="cr-save">${f("cv_zh",T("cr_f_cvzh"),cv("zh"))}${f("cv_en",T("cr_f_cven"),cv("en"))}${f("cv_star",T("cr_f_star"),cv("star"))}${f("cv_toeic",T("cr_f_cvtc"),cv("toeic"))}
+    ${f("spss0",T("cr_f_spss"),(c.spss||[])[0])}${f("spss1",T("cr_f_spss2"),(c.spss||[])[1])}${f("news_start",T("cr_f_ns"),c.news.start)}${f("news_end",T("cr_f_ne"),c.news.end)}${f("xs_start",T("cr_f_xs"),c.xs.start)}
+    <button class="primary" type="submit">${T("tc_save")}</button><button class="ghost" type="button" data-act="cr-edit">${T("tc_cancel")}</button></form>`; }
+function viewBreak(){ const c=crCfg(), t=today(), w=c.wb, ty=wbType(t), after=t>w.end, first=t<w.start?w.start:t, fty=wbType(first)||"wk", L=after?crTasks(t).map(x=>["",0,x.ic,x.t,x.key==="news"?"wb-news":x.key.startsWith("x")?"wb-xs":"wb-more"]):wbBlocks(ty||fty, ty?t:first);
+  const tts=["wk","feb","sat","sun","comp"].map(k=>({k, L:wbBlocks(k)}));
+  const tot=tts.reduce((o,x)=>(o[x.k]=wbMins(x.L),o),{});
+  const ns=crNewsOn(t), nit=crItem(t,"news"), log=crNewsLog();
+  const sun=crNextSun(t), parts=sun?crRevParts(sun):[];
+  const XS=crSessions(), xsDone=XS.filter(d=>crItem(d,"xs")).length;
+  const cvRow=v=>{ const it=crItem(v.date,"cv_"+v.id); return `<li class="tc-day ${v.date===t?"today":""} ${it?"done":v.date<t?"miss":""}"><span class="tc-dd">${md(v.date)} ${dow(v.date)}</span><label><input type="checkbox" data-act="cr-toggle" data-key="cv_${v.id}" data-date="${v.date}" ${it?"checked":""}> <span>${esc(T("cr_t").cv[v.id](v.mins))}</span></label></li>`; };
+  return `<section class="block brk">
+    <div class="tc-head card"><div class="tc-big"><b>${after?T("wb_over"):ty?wbHm(wbMins(L)):T("cr_starts",md(w.start))}</b><span class="sub">${after?T("wb_over_sub"):ty?T("wb_today_is",T("wb_ty")[ty]):T("wb_preview",md(first))}</span></div>
+      <div class="tc-st"><span class="sub">${T("wb_ty").wk}</span><b>${wbHm(tot.wk)}</b></div><div class="tc-st"><span class="sub">${T("wb_ty").feb}</span><b>${wbHm(tot.feb)}</b></div>
+      <div class="tc-st"><span class="sub">${T("wb_ty").sat}</span><b>${wbHm(tot.sat)}</b></div><div class="tc-st"><span class="sub">${T("wb_ty").sun}</span><b>${wbHm(tot.sun)}</b></div></div>
+    <div class="cf-grid">
+      <div class="card wb-today"><h3>${after?T("wb_today_job"):ty?T("wb_today"):T("wb_first",md(first)+" "+dow(first))}</h3><p class="sub">${T("wb_today_sub")}</p>${L.length?wbTable(L):`<p class="sub">${T("wb_none")}</p>`}</div>
+      <div class="card"><h3>${T("wb_week")}</h3><p class="sub">${T("wb_week_sub")}</p>
+        ${tts.map(x=>`<details class="wb-ty"><summary><b>${T("wb_ty")[x.k]}</b><span class="sub">${esc(T("wb_ty_when")[x.k])}</span><span class="wb-mn">${wbHm(tot[x.k])}</span></summary>${wbTable(x.L)}</details>`).join("")}
+        <p class="sub wb-note">${T("wb_special")}</p></div>
+      <div class="card" id="wb-rev"><h3>${T("cr_rev_h")}</h3><p class="sub">${sun?T("cr_rev_sub",md(sun)+" "+dow(sun)):T("cr_rev_none")}</p>
+        ${sun?`<ol class="wb-rv">${parts.map(p=>`<li><span>${p.ic}</span><div>${esc(p.t)}${p.go?` <button class="ghost mini" data-act="sk-go" data-date="${p.go}">${T("cr_go")}</button>`:""}${p.qs?`<ol class="wb-cm">${p.qs.map(q=>`<li>${esc(q.q)} <details><summary>${T("cr_ans")}</summary>${esc(String(Math.round(q.a*100)/100))}</details></li>`).join("")}</ol>`:""}</div></li>`).join("")}</ol>
+        <h4>${T("cr_rev_notes")}</h4>${crCheat("wk_"+sun, T("cr_rev_ph"), 5)}`:""}</div>
+      <div class="card" id="wb-news"><h3>${T("cr_news_h")}</h3><p class="sub">${T("cr_news_sub")}</p>
+        <p class="cf-meta"><a class="cf-chip" href="https://money.udn.com/money/index" target="_blank" rel="noopener">經濟日報</a><a class="cf-chip" href="https://www.cbc.gov.tw/tw/lp-302-1.html" target="_blank" rel="noopener">${T("cr_cbc")}</a><span class="cf-chip">${T("cr_news_when", md(c.news.start), md(c.news.end))}</span></p>
+        ${ns?(nit?`<p>✓ ${esc(nit.note||T("cr_news_done"))}</p>`:`<form class="wb-nf" data-act="cr-news" data-date="${t}"><input id="cr-news-in" type="text" placeholder="${esc(parse(t).getDay()===6?T("cr_news_ph_sat"):T("cr_news_ph"))}"><button class="primary" type="submit">${T("cr_news_save")}</button></form>`):`<p class="sub">${T("cr_news_off")}</p>`}
+        ${log.length?`<h4>${T("cr_news_log")}</h4><ul class="wb-log">${log.map(x=>`<li><span class="tc-dd">${md(x[0])}</span>${esc(x[1])}</li>`).join("")}</ul>`:""}</div>
+      <div class="card" id="wb-more"><div class="cf-h"><div><h3>${T("cr_cv_h")}</h3><p class="sub">${T("cr_cv_sub")}</p></div><button class="icon-btn" data-act="cr-edit" title="${T("cr_edit")}">✎</button></div>
+        ${S.crEdit?crForm():""}
+        <ul class="tc-week">${(c.cv||[]).map(cvRow).join("")}</ul>
+        <details class="tc-plan"><summary><h4>${T("cr_cv_how")}</h4></summary><ul class="tc-basis-l">${T("cr_cv_steps").map(x=>`<li>${esc(x)}</li>`).join("")}</ul></details>
+        <h4>${T("cr_more_h")}</h4><ul class="tc-week">${[[w.retro,"retro"],...(c.spss||[]).map((d,i)=>[d,"spss"+i])].filter(x=>x[0]).map(([d,k])=>{ const it=crItem(d,k), tk=crTasks(d).find(z=>z.key===k); return tk?`<li class="tc-day ${d===t?"today":""} ${it?"done":d<t?"miss":""}"><span class="tc-dd">${md(d)} ${dow(d)}</span><label><input type="checkbox" data-act="cr-toggle" data-key="${k}" data-date="${d}" ${it?"checked":""}> <span>${tk.ic} ${esc(tk.t)}</span></label></li>`:""; }).join("")}</ul>
+        <h4>${T("cr_spss_cheat")}</h4>${crCheat("spss", T("cr_cheat_ph"))}</div>
+      <div class="card" id="wb-xs"><h3>${T("cr_xs_h")}</h3><p class="sub">${T("cr_xs_sub", XS[0]?md(XS[0]):"—", XS.length?md(XS[XS.length-1]):"—", xsDone, XS.length)}</p>
+        <p class="cf-meta"><a class="cf-chip" href="${CR_DATA}" target="_blank" rel="noopener">${T("cr_data")}</a><a class="cf-chip" href="https://sqlitebrowser.org/" target="_blank" rel="noopener">DB Browser for SQLite</a></p>
+        <ol class="wb-xs">${XS.map((d,i)=>{ const it=crItem(d,"xs"); return `<li class="${it?"done":""} ${d===t?"today":""}"><details><summary><span class="tc-dd">S${i+1} · ${md(d)} ${dow(d)}</span> <label><input type="checkbox" data-act="cr-toggle" data-key="xs" data-date="${d}" ${it?"checked":""}></label> <span>${esc(crL(CR_XS[i]).split("｜")[0].split(" | ")[0])}</span></summary><p>${esc(crL(CR_XS[i]))}</p>${crCheat("xs"+(i+1), T("cr_cheat_ph"))}</details></li>`; }).join("")}</ol>
+        <p class="sub">${T("cr_xs_after")}</p></div>
+      <div class="card" id="wb-iv"><h3>${T("cr_iv_h")}</h3><p class="sub">${T("cr_iv_sub")}</p>
+        <form class="tc-form wb-iv" data-act="cr-iv"><input type="date" id="cr-iv-d" aria-label="${T("cr_iv_date")}"><input type="text" id="cr-iv-n" placeholder="${T("cr_iv_ph")}"><button class="primary" type="submit">${T("cr_iv_add")}</button></form>
+        <ul class="tc-week">${(c.iv||[]).slice().sort((a,b)=>a.date<b.date?-1:1).map(v=>`<li class="tc-day ${v.date<t?"done":""}"><span class="tc-dd">${md(v.date)} ${dow(v.date)}</span><span>${esc(v.name||"")}｜${T("cr_iv_rows",md(addDays(v.date,-3)),md(addDays(v.date,-1)))}</span><button class="ghost mini" data-act="cr-iv-del" data-id="${v.id}">✕</button></li>`).join("")||`<li class="sub">${T("cr_iv_none")}</li>`}</ul></div>
+    </div>
+    <details class="card tc-plan tc-basis"><summary><h3>${T("cr_changes_h")}</h3></summary><ul>${T("cr_changes").map(x=>`<li>${esc(x)}</li>`).join("")}</ul></details>
+    <details class="card tc-plan tc-basis"><summary><h3>${T("tc_basis")}</h3></summary><ul>${T("cr_basis").map(x=>`<li>${esc(x)}</li>`).join("")}</ul></details>
   </section>`; }
 
 /* ---------- daily questions: toeic/set_<date> {type:"set",date,vocab:[{w,pos,zh,ex}],blocks:[{part,passage?,script?:[[spk,line]],qs:[{q,opts,a,why,tag}]}],ans:{"b-i":n},done,score}
@@ -2549,7 +2777,7 @@ function viewWeek(){
     const topCar=myCar.filter(c=>!c.proj);
     return `<div class="day ${td?"today":""}" data-day="${date}">
       <div class="day-h"><b>${md(date)}</b><span>${dow(date)}</span>${td?`<span class="badge">${L("today_badge")}</span>`:""}${dayFreeBadge(date)}</div>
-      ${dayClassChips(date)}<div class="day-body" data-keep-y="${date}"><ul class="list">${topCar.map(c=>itemLi(c.it,c.date,-1,true)).join("")}${(d.items||[]).filter(i=>i.tc||i.sp||i.jp||i.cf).map(it=>itemLi(it,date,-1,false)).join("")}${tcVirtualLi(date)}${spVirtualLi(date)}${cnVirtualLi(date)}${jpVirtualLi(date)}${cfVirtualLi(date)}${(own=>(nn=>own.map((it,i)=>itemLi(it,date,-1,false,nn[i])).join(""))(olNums(own)))((d.items||[]).filter(i=>!i.tc&&!i.sp&&!i.jp&&!i.cf))}</ul>${addForm(date)}
+      ${dayClassChips(date)}<div class="day-body" data-keep-y="${date}"><ul class="list">${topCar.map(c=>itemLi(c.it,c.date,-1,true)).join("")}${(d.items||[]).filter(i=>i.tc||i.sp||i.jp||i.cf||i.cr).map(it=>itemLi(it,date,-1,false)).join("")}${tcVirtualLi(date)}${spVirtualLi(date)}${cnVirtualLi(date)}${jpVirtualLi(date)}${cfVirtualLi(date)}${crVirtualLi(date)}${(own=>(nn=>own.map((it,i)=>itemLi(it,date,-1,false,nn[i])).join(""))(olNums(own)))((d.items||[]).filter(i=>!i.tc&&!i.sp&&!i.jp&&!i.cf&&!i.cr))}</ul>${addForm(date)}
       ${projs}</div>
       <div class="day-foot">
         <select data-act="proj-add" data-date="${date}" aria-label="${T("add_proj")}"><option value="">${T("add_proj")}</option>${projOpts.filter(p=>!names.has(p)).map(p=>`<option>${esc(p)}</option>`).join("")}<option value="__new">${T("new_proj")}</option></select>
@@ -3466,6 +3694,10 @@ document.addEventListener("submit", e=>{
     const g=id=>document.getElementById(id).value, start=g("jp-start"), date=g("jp-date"); if (!start || !date || date<=start) return; const st=clone(settings()), o=st.jp||{};
     st.jp={...JP_DEF, ...o, start, date, target:"N3", regFrom:g("jp-reg-from")||null, regTo:g("jp-reg-to")||null, lightTo:g("jp-light-to")||null, minL:+g("jp-min-l")||180, minF:+g("jp-min-f")||120,
       ph:{kanji:g("jp-ph-kanji")||null, n5:g("jp-ph-n5"), n4:g("jp-ph-n4"), n3:g("jp-ph-n3"), mock:g("jp-ph-mock")}, off:o.off||[], anki:o.anki||[], mocks:o.mocks||[]}; S.jpEdit=false; save("settings/main",st,50); render();
+  } else if (act==="cr-news"){ const v=(document.getElementById("cr-news-in").value||"").trim(); if (!v) return; crSet(f.dataset.date, "news", true, v); render();
+  } else if (act==="cr-iv"){ const d=document.getElementById("cr-iv-d").value, n=(document.getElementById("cr-iv-n").value||"").trim(); if (!d) return; crSave(o=>{ o.iv=[...(o.iv||[]), {id:uid(), date:d, name:n}]; }); render();
+  } else if (act==="cr-save"){ const g=k=>(f.querySelector(`[data-k="${k}"]`)||{}).value||null, c=crCfg();
+    crSave(o=>{ o.cv=c.cv.map(v=>({...v, date:g("cv_"+v.id)||v.date})); o.spss=[g("spss0"),g("spss1")].filter(Boolean); o.news={...c.news, start:g("news_start"), end:g("news_end")}; o.xs={...c.xs, start:g("xs_start")}; }); S.crEdit=false; render();
   } else if (act==="cf-save"){
     const id=f.dataset.id, g=k=>f.querySelector(`[data-k="${k}"]`); cfSave(o=>{ const x=o.list.find(c=>c.id===id); if (!x) return;
       x.date=g("date").value||null; x.tbd=g("tbd").checked; x.regFrom=g("regFrom").value||null; x.regTo=g("regTo").value||null; x.start=g("start").value||null; x.mins=+g("mins").value||30; x.plan=g("plan").checked; x.done=g("done").checked; }); S.cfEdit=null; render();
@@ -3580,6 +3812,9 @@ document.addEventListener("click", e=>{
   else if (act==="cm-redo"){ const x=cnSaved("cm_"+b.dataset.date); if (x){ save("speak/cm_"+b.dataset.date, {...x, ans:null}, 200); delete CN.t0[b.dataset.date]; render(); } }
   else if (act==="jp-go"){ setTab("japan"); }
   else if (act==="cf-go"){ setTab("certs"); }
+  else if (act==="cr-go"){ const to=b.dataset.to||""; if (!to.startsWith("wb-")){ setTab(to); return; } if (S.tab!=="break") setTab("break"); setTimeout(()=>{ const el=document.getElementById(to); el && el.scrollIntoView({behavior: matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth", block:"start"}); },60); }
+  else if (act==="cr-edit"){ S.crEdit=!S.crEdit; render(); }
+  else if (act==="cr-iv-del"){ const id=b.dataset.id; crSave(o=>{ o.iv=(o.iv||crCfg().iv||[]).filter(v=>v.id!==id); }); render(); }
   else if (act==="cf-edit"){ const id=b.dataset.id||null; S.cfEdit=S.cfEdit===id?null:id; render(); }
   else if (act==="jp-edit"){ S.jpEdit=true; render(); }
   else if (act==="jp-edit-cancel"){ S.jpEdit=false; render(); }
@@ -3729,6 +3964,8 @@ document.addEventListener("change", e=>{
   else if (act==="cn-check"){ const x=cnCaseDoc(el.dataset.date); if (!x) return; x.checks={...(x.checks||{}), [el.dataset.i]:el.checked}; spSave(x); render(); }
   else if (act==="jp-toggle"){ jpSet(el.dataset.date, el.checked); render(); }
   else if (act==="cf-toggle"){ cfSet(el.dataset.date, el.dataset.id, el.checked); render(); }
+  else if (act==="cr-toggle"){ crSet(el.dataset.date, el.dataset.key, el.checked); render(); }
+  else if (act==="cr-cheat"){ const k=el.dataset.k, v=el.value; crSave(o=>{ o.cheat={...(o.cheat||{}), [k]:v}; }); }
   else if (act==="cf-reg-done"){ const id=el.dataset.id, v=el.checked; cfSave(o=>{ const x=o.list.find(c=>c.id===id); if (x) x.regDone=v; }); }
   else if (act==="jp-reg-done"){ const st=clone(settings()); st.jp={...st.jp, regDone:el.checked}; save("settings/main",st,50); render(); }
   else if (act==="jp-lv"){ S.jpLv=el.value; render(); }
@@ -3737,6 +3974,7 @@ document.addEventListener("change", e=>{
   else if (act==="sk-step"){ const x=clone(spDoc(el.dataset.date)); if (!x) return; x.steps={...(x.steps||{}), [el.dataset.i]:el.checked}; spSave(x); if ([0,1,2,3].every(i=>x.steps[i]) && spTask(el.dataset.day)) spSet(el.dataset.day,true); render(); }
   else if (act==="er-pick"){ const e=tcDocs("err").find(x=>x.id===el.dataset.id); if (!e||!e.qd||(S.erRes||{})[e.id]) return; const my=+el.value; erGrade(e.id, my===e.qd.a, my); render(); }
   else if (act==="tq-pick"){ const set=clone(tqSet(el.dataset.date)); if (!set || set.done) return; set.ans={...(set.ans||{}), [el.dataset.k]:+el.value}; tqSave(set); const f=document.querySelector(".tq-foot .sub"), n=tqCount(set)-Object.keys(set.ans).length; if (f) f.textContent=n?T("tq_left",n):""; }
+  else if (act==="it-toggle" && !el.checked && (listOf(dayCopy(el.dataset.date),+el.dataset.pi).find(i=>i.id===el.dataset.id)||{}).cr){ const it=listOf(dayCopy(el.dataset.date),+el.dataset.pi).find(i=>i.id===el.dataset.id); crSet(el.dataset.date, it.cr, false); render(); }
   else if (act==="it-toggle" && !el.checked && (listOf(dayCopy(el.dataset.date),+el.dataset.pi).find(i=>i.id===el.dataset.id)||{}).tc){ tcSet(el.dataset.date, false); render(); }
   else if (act==="it-toggle" && !el.checked && (listOf(dayCopy(el.dataset.date),+el.dataset.pi).find(i=>i.id===el.dataset.id)||{}).sp){ spSet(el.dataset.date, false); render(); }
   else if (act==="pg-shift"){ const n=+el.value; el.value=""; if (n) progShift(n); }
@@ -4234,7 +4472,7 @@ function navBadge(){ const t=today(); return deadlines().filter(x=>x.task && x.d
 
 /* ---------- ⌘K search ---------- */
 function skItems(q){ q=q.trim().toLowerCase(); const out=[], has=s=>String(s||"").toLowerCase().includes(q); if (!q) return out;
-  ["home","gym","review","papers","toeic","speak","japan","certs","money"].forEach(k=>{ const n=T("nav_"+k); if (has(n)||has(k)) out.push({g:T("sk_pages"), t:"↪ "+n, s:"", go:{tab:k}}); });
+  ["home","gym","review","papers","toeic","speak","break","japan","certs","money"].forEach(k=>{ const n=T("nav_"+k); if (has(n)||has(k)) out.push({g:T("sk_pages"), t:"↪ "+n, s:"", go:{tab:k}}); });
   allTasks().forEach(x=>{ if (!x.k && has(x.title)) out.push({g:T("sk_tasks"), t:(x.done?"✓ ":"☐ ")+x.title, s:x.due?md(x.due):"", go:{tab:"home", task:x.id}}); });
   allDayKeys().sort().reverse().forEach(ds=>{ const d=day(ds); [...(d.items||[]).map(i=>[i,""]), ...(d.projects||[]).flatMap(p=>p.items.map(i=>[i,p.name]))].forEach(([i,p])=>{ if (!i.k && i.t && has(i.t)) out.push({g:T("sk_days"), t:(i.d?"✓ ":"☐ ")+i.t, s:md(ds)+(p?" "+p:""), go:{tab:"home", date:ds}}); }); });
   allPapers().forEach(x=>{ if (has(x.title)||has(x.author)) out.push({g:T("nav_papers"), t:"📄 "+x.title, s:x.author||"", go:{tab:"papers"}}); });
