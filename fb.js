@@ -72,20 +72,15 @@ const SCENE = { img: "bg/18.jpg", thumb: "bg/t/18.jpg", w: 6240, h: 4160, posY: 
   // outline of the sea in the photo (0..1 of the image) and the pier inside it; glints only appear on the water
   water: [[0, .427], [1, .427], [1, .45], [.85, .47], [.7, .5], [.62, .53], [.58, .6], [.5, .635], [.2, .635], [.1, .585], [0, .585]],
   pier: [.455, .515, .61, .565], horizon: .424, near: .635,
-  glow: [.36, .52],
-  wBox: [0, .42, 1, .64], keep: [.47, .455, .615, .555], // keep: the lighthouse and pier stay still on top of the moving sea
-  // trees and bushes that sway a little (not the house roof bottom-left)
-  leaves: [{ box: [.55, .26, 1, .82], poly: [[.56, .26], [1, .26], [1, .82], [.6, .82], [.56, .6]] }, { box: [0, .5, .23, .74], poly: [[0, .52], [.2, .5], [.23, .74], [0, .74]] }, { box: [.44, .7, 1, 1], poly: [[.44, .72], [1, .7], [1, 1], [.44, 1]] }] }; // centre of the brightest stretch of water, where most glints gather
+  glow: [.36, .52], // centre of the brightest stretch of water, where most glints gather
+  sky: [.1, .36] }; // band where birds fly
 const scss = document.createElement("style");
 scss.textContent = `#fbScene *{box-sizing:border-box}#fbScene div,#fbScene p,#fbScene h1,#fbScene h2{background:none;border:0;box-shadow:none}
 #fbScene{position:fixed;inset:0;z-index:101;background:#05080c;color:#f3f5f7;overflow:hidden;font-family:inherit;-webkit-font-smoothing:antialiased}
 #fbScene .fbs-pic{position:absolute;transform-origin:50% 50%;filter:brightness(.78) saturate(.86) contrast(1.04)}
 #fbScene .fbs-ph{position:absolute;inset:0;background:#0b1016 center/100% 100% no-repeat}
-#fbScene .fbs-lay{position:absolute;overflow:hidden;opacity:0;transition:opacity 1.5s}#fbScene.fbs-live .fbs-lay{opacity:1}
-#fbScene .fbs-lay i{position:absolute;background:center/100% 100% no-repeat}
-#fbScene .fbs-wat{filter:url(#fbsWater)}#fbScene .fbs-leaf{filter:url(#fbsLeaf)}
 #fbScene .fbs-ph.fbs-full{opacity:0;transition:opacity 1.2s ease}#fbScene .fbs-ph.fbs-full.fbs-ok{opacity:1}
-#fbScene canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;mix-blend-mode:screen}
+#fbScene canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}#fbScene canvas.fbs-sea{mix-blend-mode:screen}
 #fbScene .fbs-shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(4,7,11,.55) 0%,rgba(4,7,11,.12) 22%,rgba(4,7,11,0) 42%,rgba(4,7,11,.35) 62%,rgba(4,7,11,.86) 100%),radial-gradient(120% 90% at 50% 45%,rgba(0,0,0,0) 55%,rgba(0,0,0,.45) 100%)}
 #fbScene .fbs-stage{position:absolute;inset:0}
 #fbScene .fbs-top{position:absolute;left:0;right:0;top:0;display:flex;justify-content:space-between;align-items:flex-start;padding:max(28px,env(safe-area-inset-top)) clamp(20px,4vw,48px) 0}
@@ -130,28 +125,22 @@ const GLOGO = `<svg class="g" viewBox="0 0 48 48" aria-hidden="true"><path fill=
 let sceneRedraw = null; // re-renders the current card after a language switch
 function scene(body, redraw) {
   let s = document.getElementById("fbScene");
-  if (!body) { if (s) { s.classList.add("fbs-out"); setTimeout(() => { s.remove(); waveStop(); }, 720); } sceneRedraw = null; return null; }
+  if (!body) { if (s) { s.classList.add("fbs-out"); setTimeout(() => { s.remove(); seaStop(); }, 720); } sceneRedraw = null; return null; }
   sceneRedraw = redraw || null;
   if (!s) {
     s = document.createElement("div"); s.id = "fbScene"; s.className = "fbs-intro";
-    const lay = (cls, [x0, y0, x1, y1], poly) => { const w = x1 - x0, h = y1 - y0;
-      const cp = poly.map(([x, y]) => `${((x - x0) / w * 100).toFixed(2)}% ${((y - y0) / h * 100).toFixed(2)}%`).join(",");
-      return `<div class="fbs-lay ${cls}" style="left:${x0 * 100}%;top:${y0 * 100}%;width:${w * 100}%;height:${h * 100}%;clip-path:polygon(${cp})"><i style="width:${100 / w}%;height:${100 / h}%;left:${-x0 / w * 100}%;top:${-y0 / h * 100}%"></i></div>`; };
-    s.innerHTML = `<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="fbsWater" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.006 0.09" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="7" xChannelSelector="R" yChannelSelector="G"/></filter>
-      <filter id="fbsLeaf" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.02 0.025" numOctaves="2" seed="8"/><feDisplacementMap in="SourceGraphic" scale="4" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
-      <div class="fbs-pic"><div class="fbs-ph fbs-lo" style="background-image:url(${SCENE.thumb})"></div><div class="fbs-ph fbs-full"></div>
-      ${lay("fbs-wat", SCENE.wBox, SCENE.water)}${SCENE.leaves.map(l => lay("fbs-leaf", l.box, l.poly)).join("")}${lay("fbs-keep", SCENE.keep, [[SCENE.keep[0], SCENE.keep[1]], [SCENE.keep[2], SCENE.keep[1]], [SCENE.keep[2], SCENE.keep[3]], [SCENE.keep[0], SCENE.keep[3]]])}</div>
-      <canvas></canvas><div class="fbs-shade"></div><div class="fbs-line"></div><div class="fbs-stage"></div>`;
+    s.innerHTML = `<div class="fbs-pic"><div class="fbs-ph fbs-lo" style="background-image:url(${SCENE.thumb})"></div><div class="fbs-ph fbs-full"></div></div>
+      <canvas class="fbs-sea"></canvas><canvas class="fbs-sky"></canvas><div class="fbs-shade"></div><div class="fbs-line"></div><div class="fbs-stage"></div>`;
     document.body.appendChild(s);
     const pic = s.querySelector(".fbs-pic"), full = s.querySelector(".fbs-ph.fbs-full"), im = new Image();
     // the picture keeps the photo's own shape and covers the screen, so layers and glints can use photo coordinates
     const fitPic = () => { const W = innerWidth, H = innerHeight, k = Math.max(W / SCENE.w, H / SCENE.h), iw = SCENE.w * k, ih = SCENE.h * k;
       Object.assign(pic.style, { width: iw + "px", height: ih + "px", left: (W - iw) / 2 + "px", top: (H - ih) * SCENE.posY + "px" }); };
     fitPic(); addEventListener("resize", fitPic);
-    im.onload = () => { full.style.backgroundImage = `url(${SCENE.img})`; s.querySelectorAll(".fbs-lay i").forEach(i => i.style.backgroundImage = `url(${SCENE.img})`); full.classList.add("fbs-ok"); s.classList.add("fbs-live"); }; im.src = SCENE.img;
+    im.onload = () => { full.style.backgroundImage = `url(${SCENE.img})`; full.classList.add("fbs-ok"); s.classList.add("fbs-live"); }; im.src = SCENE.img;
     setTimeout(() => { s.classList.remove("fbs-intro"); pic.classList.add("fbs-drift"); }, 3400);
     s.addEventListener("click", e => { const b = e.target.closest("[data-lng]"); if (!b || b.dataset.lng === lang()) return; lsSet("home.lang", b.dataset.lng); sceneRedraw && sceneRedraw(); });
-    waveStart(s);
+    seaStart(s);
   }
   const L = lang();
   s.querySelector(".fbs-stage").innerHTML = `<div class="fbs-top"><div class="fbs-brand"><b>HOME</b><small>${TX.brandSub}</small></div>
@@ -161,60 +150,91 @@ function scene(body, redraw) {
   document.documentElement.lang = L === "en" ? "en" : "zh-Hant";
   return s;
 }
-// sparkling water: short-lived glints drawn only on the sea part of the photo, smaller and denser near the horizon
-// plus moving ripples on the sea and swaying leaves (SVG displacement whose noise drifts over time).
-// Kept on with reduced motion too: Adam asked for moving water; only the intro and the zoom stop.
-let glintRaf = 0;
-function waveStop() { cancelAnimationFrame(glintRaf); glintRaf = 0; }
-function waveStart(sc) {
-  const cv = sc.querySelector("canvas"), pic = sc.querySelector(".fbs-pic");
-  const [tw, tl] = sc.querySelectorAll("feTurbulence"); let fT = 0;
-  const ctx = cv.getContext("2d"), dpr = Math.min(2, devicePixelRatio || 1);
-  let W = 0, H = 0, R = null, pts = [];
-  const fit = () => {
-    W = cv.clientWidth; H = cv.clientHeight; cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    pts = []; const n = Math.round(Math.min(380, W * H / 3600));
-    for (let i = 0; i < n; i++) pts.push(spawn(Math.random()));
-  };
+// Live sea, drawn on canvases over the photo (the photo itself never bends):
+//  - glints that sparkle and drift with the water, gathered in the bright stretch,
+//  - swell lines: faint highlights that roll from the horizon toward the shore, wider and faster up close,
+//  - now and then a few birds gliding across the sky.
+// Kept on with reduced motion: Adam asked for moving water; only the intro and the zoom stop.
+let seaRaf = 0;
+function seaStop() { cancelAnimationFrame(seaRaf); seaRaf = 0; }
+function seaStart(sc) {
+  const cv = sc.querySelector(".fbs-sea"), bv = sc.querySelector(".fbs-sky"), pic = sc.querySelector(".fbs-pic");
+  const ctx = cv.getContext("2d"), btx = bv.getContext("2d"), dpr = Math.min(2, devicePixelRatio || 1);
+  const H0 = SCENE.horizon, H1 = SCENE.near, rnd = Math.random;
+  let W = 0, H = 0, R = null, pts = [], swells = [], birds = [], nextBird = 2.5;
   const inPoly = (x, y, P) => { let c = false; for (let i = 0, j = P.length - 1; i < P.length; j = i++) if ((P[i][1] > y) !== (P[j][1] > y) && x < (P[j][0] - P[i][0]) * (y - P[i][1]) / (P[j][1] - P[i][1]) + P[i][0]) c = !c; return c; };
+  const onPier = (x, y) => x > SCENE.pier[0] && x < SCENE.pier[2] && y > SCENE.pier[1] && y < SCENE.pier[3];
+  const yAt = u => H0 + (H1 - H0) * u * u; // perspective: rows bunch up near the horizon
   function spawn(age) {
     let fx, fy, n = 0;
-    do { const lane = Math.random() < .55; fx = lane ? SCENE.glow[0] + (Math.random() + Math.random() + Math.random() - 1.5) * .16 : Math.random(); fy = SCENE.horizon + (SCENE.near - SCENE.horizon) * Math.pow(Math.random(), 1.6); n++; }
-    while (n < 40 && (!inPoly(fx, fy, SCENE.water) || (fx > SCENE.pier[0] && fx < SCENE.pier[2] && fy > SCENE.pier[1] && fy < SCENE.pier[3])));
-    const depth = (fy - SCENE.horizon) / (SCENE.near - SCENE.horizon); // 0 at the horizon, 1 near the shore
-    return { fx, fy, len: 1.2 + depth * 7 + Math.random() * 2.5, life: 0.5 + Math.random() * 1.3, t: age * 1.5, a: (0.4 + Math.random() * 0.6) * (0.55 + depth * 0.45) * (Math.abs(fx - SCENE.glow[0]) < .14 ? 1.25 : .8), sp: 0.7 + Math.random() * 0.7 };
+    do { const lane = rnd() < .55; fx = lane ? SCENE.glow[0] + (rnd() + rnd() + rnd() - 1.5) * .16 : rnd(); fy = yAt(Math.pow(rnd(), .8)); n++; }
+    while (n < 40 && (!inPoly(fx, fy, SCENE.water) || onPier(fx, fy)));
+    const d = (fy - H0) / (H1 - H0); // 0 at the horizon, 1 near the shore
+    return { fx, fy, d, len: 1.2 + d * 7 + rnd() * 2.5, life: .5 + rnd() * 1.3, t: age * 1.5, sp: .7 + rnd() * .7,
+      vx: (.002 + rnd() * .004) * (rnd() < .5 ? -1 : 1), a: (.4 + rnd() * .6) * (.55 + d * .45) * (Math.abs(fx - SCENE.glow[0]) < .14 ? 1.25 : .8) };
   }
+  const fit = () => {
+    W = cv.clientWidth; H = cv.clientHeight;
+    for (const [c, x] of [[cv, ctx], [bv, btx]]) { c.width = W * dpr; c.height = H * dpr; x.setTransform(dpr, 0, 0, dpr, 0, 0); }
+    pts = []; const n = Math.round(Math.min(380, W * H / 3600));
+    for (let i = 0; i < n; i++) pts.push(spawn(rnd()));
+    swells = []; for (let i = 0; i < 26; i++) swells.push({ u: i / 26, ph: rnd() * 6.3, k: 3 + rnd() * 4 });
+  };
   let mT = 0; const readR = () => { const b = pic.getBoundingClientRect(); R = { x: b.left, y: b.top, w: b.width, h: b.height }; }; readR();
   addEventListener("resize", fit); fit();
+  const X = fx => R.x + fx * R.w, Y = fy => R.y + fy * R.h;
+  function bird() { // a small flock enters from one side
+    const dir = rnd() < .5 ? 1 : -1, y = SCENE.sky[0] + rnd() * (SCENE.sky[1] - SCENE.sky[0]), n = 1 + Math.floor(rnd() * 3), sz = 5 + rnd() * 4;
+    for (let i = 0; i < n; i++) birds.push({ fx: dir > 0 ? -.03 - i * .02 : 1.03 + i * .02, fy: y + (rnd() - .5) * .03, v: dir * (.018 + rnd() * .01), sz: sz * (.8 + rnd() * .4), fl: rnd() * 6.3, fr: 6 + rnd() * 3, bob: rnd() * 6.3 });
+  }
   let last = performance.now();
   const frame = now => {
     if (!cv.isConnected) return;
-    const dt = Math.min(0.05, (now - last) / 1000); last = now;
+    const dt = Math.min(.05, (now - last) / 1000), t = now / 1000; last = now;
     if (now - mT > 120) { readR(); mT = now; }
-    if (now - fT > 40) { fT = now; const t = now / 1000; // ~25 fps is enough for the slow ripples
-      tw.setAttribute("baseFrequency", `${(.006 + .0012 * Math.sin(t * .7)).toFixed(5)} ${(.09 + .012 * Math.sin(t * 1.3)).toFixed(5)}`);
-      tl.setAttribute("baseFrequency", `${(.02 + .002 * Math.sin(t * .9)).toFixed(5)} ${(.025 + .003 * Math.cos(t * .6)).toFixed(5)}`); }
-    ctx.clearRect(0, 0, W, H);
-    { // soft sheen under the glints
-      const gx = R.x + SCENE.glow[0] * R.w, gy = R.y + SCENE.glow[1] * R.h, rw = R.w * .22;
-      const pulse = .1 + .03 * Math.sin(now / 1900);
+    ctx.clearRect(0, 0, W, H); btx.clearRect(0, 0, W, H);
+    // sea only: clip to the outline of the water
+    ctx.save(); ctx.beginPath(); SCENE.water.forEach(([x, y], i) => i ? ctx.lineTo(X(x), Y(y)) : ctx.moveTo(X(x), Y(y))); ctx.closePath(); ctx.clip();
+    { // soft sheen that breathes slowly
+      const gx = X(SCENE.glow[0]), gy = Y(SCENE.glow[1]), rw = R.w * .22, pulse = .1 + .03 * Math.sin(t / 1.9);
       ctx.save(); ctx.translate(gx, gy); ctx.scale(1, .28);
       const rg = ctx.createRadialGradient(0, 0, 0, 0, 0, rw); rg.addColorStop(0, `rgba(255,246,225,${pulse})`); rg.addColorStop(1, "rgba(255,246,225,0)");
       ctx.fillStyle = rg; ctx.beginPath(); ctx.arc(0, 0, rw, 0, 7); ctx.fill(); ctx.restore();
     }
+    // swell lines rolling toward the shore
+    for (const w of swells) {
+      w.u += dt * .022; if (w.u >= 1) { w.u -= 1; w.ph = rnd() * 6.3; w.k = 3 + rnd() * 4; }
+      const fy = yAt(w.u), y0 = Y(fy), fade = Math.sin(Math.PI * w.u), al = .09 + .11 * w.u;
+      const amp = (.6 + 3.2 * w.u) * R.h / 1000, th = (.5 + 1.8 * w.u) * R.h / 1000;
+      ctx.beginPath();
+      for (let x = 0; x <= W; x += 14) { const y = y0 + Math.sin(x / W * w.k * 6.3 + w.ph + t * .35) * amp; x ? ctx.lineTo(x, y) : ctx.moveTo(x, y); }
+      ctx.strokeStyle = `rgba(225,235,245,${al * fade})`; ctx.lineWidth = th; ctx.stroke();
+    }
+    // glints: sparkle while drifting sideways and a little toward the shore
     for (let i = 0; i < pts.length; i++) {
-      const p = pts[i]; p.t += dt * p.sp;
-      if (p.t > p.life) { pts[i] = spawn(0); continue; }
-      const f = Math.sin(Math.PI * p.t / p.life), al = p.a * f * f;
-      const x = R.x + p.fx * R.w, y = R.y + p.fy * R.h; if (y > H || x < -20 || x > W + 20) continue;
+      const p = pts[i]; p.t += dt * p.sp; p.fx += p.vx * dt; p.fy += dt * .0012 * (.3 + p.d);
+      if (p.t > p.life || onPier(p.fx, p.fy)) { pts[i] = spawn(0); continue; }
+      const f = Math.sin(Math.PI * p.t / p.life), al = p.a * f * f, x = X(p.fx), y = Y(p.fy);
       const len = p.len * R.w / 1440, g = ctx.createLinearGradient(x - len, y, x + len, y);
       g.addColorStop(0, "rgba(255,250,235,0)"); g.addColorStop(.5, `rgba(255,250,235,${al})`); g.addColorStop(1, "rgba(255,250,235,0)");
       ctx.fillStyle = g; ctx.fillRect(x - len, y - .7, len * 2, 1.4 + len * .08);
       if (al > .55 && p.len > 6) { ctx.fillStyle = `rgba(255,255,255,${(al - .55) * 1.6})`; ctx.beginPath(); ctx.arc(x, y, 1.2, 0, 7); ctx.fill(); }
     }
-    glintRaf = requestAnimationFrame(frame);
+    ctx.restore();
+    // birds
+    nextBird -= dt; if (nextBird <= 0) { bird(); nextBird = 9 + rnd() * 12; }
+    btx.strokeStyle = "rgba(20,26,34,.75)"; btx.lineCap = "round";
+    birds = birds.filter(b => b.fx > -.1 && b.fx < 1.1);
+    for (const b of birds) {
+      b.fx += b.v * dt; b.fl += dt * b.fr;
+      const x = X(b.fx), y = Y(b.fy) + Math.sin(t * .8 + b.bob) * 3, s = b.sz * R.w / 1440, wing = Math.sin(b.fl) * .9;
+      btx.lineWidth = Math.max(1, s * .22); btx.beginPath();
+      btx.moveTo(x - s, y - wing * s * .7); btx.quadraticCurveTo(x - s * .45, y - s * .1 - wing * s * .3, x, y);
+      btx.quadraticCurveTo(x + s * .45, y - s * .1 - wing * s * .3, x + s, y - wing * s * .7); btx.stroke();
+    }
+    seaRaf = requestAnimationFrame(frame);
   };
-  glintRaf = requestAnimationFrame(frame);
+  seaRaf = requestAnimationFrame(frame);
 }
 
 /* ---------- the db object index.html expects ---------- */
