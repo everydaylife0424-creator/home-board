@@ -585,6 +585,7 @@ html{-webkit-text-size-adjust:100%}
 .cell.gcell.sel{background:var(--accent-soft)}
 .gday{margin-top:12px;padding:12px 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
 .gday h4{margin:12px 0 4px}.gday h4 .gchip{display:inline-flex;font-size:12.5px}
+.pop-gym h4{margin:4px 0 2px}.pop-gym h4 .gchip{display:inline-flex;font-size:12.5px}.pop-gym .list{margin-bottom:6px}
 .gday table{width:100%;border-collapse:collapse;font-size:13px}.gday td{padding:3px 8px;border-top:1px solid var(--line)}
 @media (max-width:700px){.cell.gcell{height:52px}.cell .gchip{font-size:0;height:6px;padding:0;border-left-width:0;background:hsl(var(--h,0) var(--gs,0%) 50%)}.gday td:nth-child(5){display:none}}
 .cell{height:118px;min-height:0;overflow:hidden}
@@ -1046,7 +1047,7 @@ const I18N = {
     settings_hint:"勾選「每天自動出現」的專案，每一天都會自動有這個進度區塊，不用再手動建立。",
     pin_lbl:"每天自動出現", proj_remove_title:"從清單移除（不影響已記錄的內容）", proj_new_ph:"＋ 新增專案（Enter）",
     cal_title:(y,m)=>`${y} 年 ${m} 月`, prev_month:"上個月", this_month:"本月", next_month:"下個月",
-    cal_note:"勾掉的 to-do 和任務會自動記在完成那天。點日期看當天詳情，按右鍵可以標記截止日或重大事件，項目可以拖到其他日期。",
+    cal_note:"有運動紀錄的日子，健身課表會排在最上面。勾掉的 to-do 和任務會自動記在完成那天。點日期看當天詳情，按右鍵可以標記截止日或重大事件，項目可以拖到其他日期。",
     cal_detail:d=>`${d} 完成的事`, cal_empty_day:"這天沒有完成紀錄。", src_board:"任務板", src_todo:"To-do",
     cal_month_total:n=>`本月完成 ${n} 項`,
     prev_day:"前一天", next_day:"後一天", today:"今天",
@@ -1271,7 +1272,7 @@ const I18N = {
     settings_hint:"Projects marked “Show every day” get their own section on every day automatically.",
     pin_lbl:"Show every day", proj_remove_title:"Remove from list (keeps what you already logged)", proj_new_ph:"+ New project (Enter)",
     cal_title:(y,m)=>`${new Date(y,m-1,1).toLocaleString("en",{month:"long"})} ${y}`, prev_month:"Previous", this_month:"This month", next_month:"Next",
-    cal_note:"Checked to-dos and tasks land on the day you finished them. Click a date for details, right-click to mark a deadline or key event, drag items to move them.",
+    cal_note:"Workouts sit at the top of each day. Checked to-dos and tasks land on the day you finished them. Click a date for details, right-click to mark a deadline or key event, drag items to move them.",
     cal_detail:d=>`Finished on ${d}`, cal_empty_day:"Nothing finished this day.", src_board:"Task board", src_todo:"To-do",
     cal_month_total:n=>`${n} done this month`,
     prev_day:"Previous day", next_day:"Next day", today:"Today",
@@ -3156,7 +3157,7 @@ function viewDoneCalendar(tasks){
   const [y,m]=S.calMonth.split("-").map(Number);
   const cells=[]; let ds=mondayOf(new Date(y,m-1,1));
   do { for (let i=0;i<7;i++){ cells.push(ds); ds=addDays(ds,1); } } while (parse(ds).getMonth()===m-1);
-  const by=doneByDate(tasks), mk=marksByDate(tasks), gc=gcByDate(), t=today();
+  const by=doneByDate(tasks), mk=marksByDate(tasks), gc=gcByDate(), t=today(), gk=gymKit(gymPlan().routines||[], gymEntries().filter(real)), gy=gk.by;
   gcWatch(cells[0], addDays(cells[cells.length-1],1));
   const total=Object.entries(by).filter(([k])=>k.startsWith(S.calMonth)).reduce((s,[,v])=>s+v.length,0);
   const sel=S.calSel;
@@ -3165,26 +3166,28 @@ function viewDoneCalendar(tasks){
     <div class="sec-h"><h2>${L("sec_cal")} · ${T("cal_title",y,m)}</h2><span class="sub">${T("cal_month_total",total)}</span>${gcStatus()}<span class="sp"></span>
       <button class="ghost" data-act="calmonth" data-n="-1" aria-label="${T("prev_month")}">←</button><button class="ghost" data-act="calmonth" data-n="0">${T("this_month")}</button><button class="ghost" data-act="calmonth" data-n="1" aria-label="${T("next_month")}">→</button></div>
     <div class="cal" id="calGrid">${T("wd_mon_first").map(w=>`<div class="wh">${w}</div>`).join("")}
-    ${cells.map(c=>{ const list=by[c]||[], marks=mk[c]||[], gl=gcDedup(gc[c]||[], marks);
-      return `<div role="button" tabindex="0" class="cell ${parse(c).getMonth()!==m-1?"out":""} ${c===t?"today":""} ${list.length?"has":""} ${marks.some(x=>x.kind==="busy")?"busy":""} ${c===sel?"sel":""}" data-act="cal-sel" data-drop-date="${c}" data-date="${c}" aria-label="${c}">
+    ${cells.map(c=>{ const list=by[c]||[], marks=mk[c]||[], gl=gcDedup(gc[c]||[], marks), gks=Object.keys(gy[c]||{});
+      return `<div role="button" tabindex="0" class="cell ${parse(c).getMonth()!==m-1?"out":""} ${c===t?"today":""} ${list.length?"has":""} ${gks.length?"trained":""} ${marks.some(x=>x.kind==="busy")?"busy":""} ${c===sel?"sel":""}" data-act="cal-sel" data-drop-date="${c}" data-date="${c}" aria-label="${c}">
         <span class="n"><span>${parse(c).getDate()}</span>${list.length?`<em>✓${list.length}</em>`:""}</span>
-        ${(()=>{ const cap=3, shown=marks.slice(0,cap), gs=gl.slice(0,cap-shown.length), room=cap-shown.length-gs.length, more=marks.length+gl.length-shown.length-gs.length+Math.max(0,list.length-room);
+        ${gks.map(k=>gk.chip(k,gy[c][k].length)).join("")}
+        ${(()=>{ const cap=Math.max(1,3-gks.length), shown=marks.slice(0,cap), gs=gl.slice(0,cap-shown.length), room=cap-shown.length-gs.length, more=marks.length+gl.length-shown.length-gs.length+Math.max(0,list.length-room);
           return shown.map(pill).join("") + gs.map(x=>`<span class="gev ${x.kind}" title="${esc((x.tm?x.tm+" ":"")+x.t)}">${x.tm?`<b>${x.tm}</b> `:""}${esc(x.t)}</span>`).join("") + list.slice(0,room).map(x=>`<span class="ln" ${dragAttr(x.drag)} title="${esc(x.t)}">${esc(x.t)}</span>`).join("") + (more>0?`<span class="more">+${more}</span>`:""); })()}
       </div>`; }).join("")}
-      ${sel?calDetail(sel, by[sel]||[], mk[sel]||[], gcDedup(gc[sel]||[], mk[sel]||[])):""}
+      ${sel?calDetail(sel, by[sel]||[], mk[sel]||[], gcDedup(gc[sel]||[], mk[sel]||[]), gk):""}
       ${S.ctx?ctxMenu():""}
     </div>
     <p class="sub" style="margin-top:8px">${L("cal_note")}</p>
   </section>`;
 }
 /* small window for one day: marks, what got done, and that day's review */
-function calDetail(sel, list, marks, gl=[]){
+function calDetail(sel, list, marks, gl=[], gk=null){
   const mv = d => `<input type="date" class="mv" value="${sel}" data-act="mv-date" data-drag="${esc(JSON.stringify(d))}" title="${T("move_date")}" aria-label="${T("move_date")}">`;
   const d=day(sel), r=d.review||{}, st=dayStats(d);
   const snip=[["f_done",r.done],["f_improve",r.improve],["f_tomorrow",r.tomorrow],["f_free",r.free]].filter(([,v])=>v&&v.trim());
   return `<div class="cal-pop" id="calPop" role="dialog" aria-label="${md(sel)}">
     <div class="pop-h"><b>${md(sel)} ${dow(sel)}</b>${d.mood?`<span class="pop-mood">${T("mood_label")} ${d.mood}/5</span>`:""}<span class="sp"></span><button class="icon-btn" data-act="cal-sel" data-date="${sel}" aria-label="close">✕</button></div>
     <div class="pop-body">
+      ${gk&&gk.by[sel]?`<div class="pop-gym">${Object.keys(gk.by[sel]).map(k=>`<h4>${gk.chip(k,gk.by[sel][k].length)}</h4><ul class="list">${gk.by[sel][k].map(e=>`<li class="item"><span class="t">${esc(e.exName||"")}</span><span class="src">${esc([e.sets,e.weight].filter(Boolean).join(" · "))}</span></li>`).join("")}</ul>`).join("")}</div>`:""}
       ${marks.length?`<ul class="list">${marks.map(x=>x.task?`<li class="item"><span class="mark ${x.kind}">${MARK_ICON[x.kind]||"★"}</span><span class="t">${esc(x.t)}</span><span class="src">${T("cd_src")}</span></li>`:`<li class="item"><span class="mark ${x.kind}">${MARK_ICON[x.kind]||"★"}</span><span class="t" ${x.id&&ev(x.id)?`data-cmr="${esc(JSON.stringify({k:"ev",id:x.id}))}"`:""}>${esc(x.t)}</span>${mv(x.drag)}<button class="icon-btn" data-act="ev-del" data-id="${x.id}" title="${T("del")}">✕</button></li>`).join("")}</ul>`:""}
       ${gl.length?`<h4>${T("gc_title")}</h4><ul class="list">${gl.map(x=>`<li class="item"><span class="gev ${x.kind}">${x.tm||T("gc_allday")}</span><span class="t">${esc(x.t)}</span>${x.link?`<a class="src" href="${esc(x.link)}" target="_blank" rel="noopener">${T("gc_open")} ↗</a>`:""}</li>`).join("")}</ul>`:""}
       <h4>${T("cal_detail",md(sel))}${st.n?` <span class="sub">· ${T("day_done",st.k,st.n)}</span>`:""}</h4>
@@ -3481,16 +3484,21 @@ function viewVolTotal(all){ const wk=S.volWeek===true, pgS=gymPlan().program?.st
   return `<div class="card vt">${head}<div class="vt-grid">${gs.map(mini).join("")}</div><p class="sub vt-how">${T(wk?"vt_how_wk":"vt_how")}</p></div>`; }
 /* training calendar: gym records only, its own month, not tied to the main calendar */
 const GHUES=[212,145,28,330,265,180,52,0];
+/* workouts grouped by date and routine, with the coloured routine chip; shared by the gym calendar and the home calendar */
+function gymKit(rs, all){
+  const exR={}; rs.forEach(r=>(r.groups||[]).forEach(g=>(g.ex||[]).forEach(x=>exR[x.id]=r.id)));
+  const rid=e=>rs.some(r=>r.id===e.routineId)?e.routineId:(exR[e.exId]||"_");
+  const hue=id=>{ const i=rs.findIndex(r=>r.id===id); return i<0?null:GHUES[i%GHUES.length]; };
+  const rname=id=>rs.find(r=>r.id===id)?.name||T("gcal_other");
+  const by={}; all.forEach(e=>{ if (!e.date) return; const d=(by[e.date]=by[e.date]||{}); const k=rid(e); (d[k]=d[k]||[]).push(e); });
+  const chip=(k,n,dt)=>{ const h=hue(k); return `<span class="gchip" ${h==null?"":`style="--h:${h}"`} ${dt?dragAttr({k:"gr",date:dt,r:k}):""} title="${esc(rname(k))} · ${n}${dt?" · "+T("gdrag_hint"):""}">${esc(rname(k))}<b>${n}</b></span>`; };
+  return {by, hue, rname, chip};
+}
 function viewGymCal(rs, all){
   const [y,m]=S.gcalMonth.split("-").map(Number), t=today();
   const cells=[]; let ds=mondayOf(new Date(y,m-1,1));
   do { for (let i=0;i<7;i++){ cells.push(ds); ds=addDays(ds,1); } } while (parse(ds).getMonth()===m-1);
-  const exR={}; rs.forEach(r=>r.groups.forEach(g=>g.ex.forEach(x=>exR[x.id]=r.id)));
-  const rid=e=>rs.some(r=>r.id===e.routineId)?e.routineId:(exR[e.exId]||"_");
-  const hue=id=>{ const i=rs.findIndex(r=>r.id===id); return i<0?null:GHUES[i%GHUES.length]; };
-  const rname=id=>rs.find(r=>r.id===id)?.name||T("gcal_other");
-  const by={}; all.forEach(e=>{ const d=(by[e.date]=by[e.date]||{}); const k=rid(e); (d[k]=d[k]||[]).push(e); });
-  const chip=(k,n,dt)=>{ const h=hue(k); return `<span class="gchip" ${h==null?"":`style="--h:${h}"`} ${dt?dragAttr({k:"gr",date:dt,r:k}):""} title="${esc(rname(k))} · ${n}${dt?" · "+T("gdrag_hint"):""}">${esc(rname(k))}<b>${n}</b></span>`; };
+  const {by, hue, rname, chip}=gymKit(rs, all);
   const mine=Object.keys(by).filter(d=>d.startsWith(S.gcalMonth)), mN=mine.reduce((s,d)=>s+Object.values(by[d]).flat().length,0);
   const days=Object.keys(by).filter(d=>d<=t).sort(), lastAny=days[days.length-1];
   const sum=rs.map(r=>{ const ds=Object.keys(by).filter(d=>by[d][r.id]&&d<=t).sort(), last=ds[ds.length-1], n=mine.filter(d=>by[d][r.id]).length;
