@@ -252,6 +252,30 @@ details.proj .inner{padding-left:16px}
 .ex-curve .ln{fill:none;stroke:var(--accent);stroke-width:2;stroke-linejoin:round}.ex-curve .pt{fill:var(--surface);stroke:var(--accent);stroke-width:1.5}.ex-curve .pr{fill:var(--accent)}.ex-curve .prl{fill:var(--accent);font-size:10.5px;font-weight:600}
 @media (max-width:700px){.pp-body{padding-left:0}.pp-meta{grid-template-columns:1fr}.ex-spark{display:none}.ex-curve .ax{font-size:15px}.ex-curve .prl{font-size:14px}}
 @media (pointer:coarse){.pp-st{min-height:44px}.pp-t{min-height:44px}}
+.notes .nb-head{align-items:center}.nb-hb{margin-left:auto;display:flex;gap:8px;align-items:center}
+.nb-rev{padding:18px 20px;margin-bottom:12px;border:1.5px solid var(--accent)}.nb-rh{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;margin-bottom:10px}.nb-rh .sp{flex:1}
+.nb-chip{font-size:12.5px;padding:2px 8px;border-radius:999px;background:var(--surface-2,var(--line));color:var(--fg)}.nb-chip.warn{background:color-mix(in srgb,var(--accent) 18%,transparent)}
+.nb-src{max-width:46ch;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.nb-q{font-size:19px;line-height:1.6;margin:6px 0 14px;font-weight:600;white-space:pre-wrap}
+.nb-opts{display:grid;gap:8px;margin-bottom:12px}.nb-opt{text-align:left;padding:10px 14px;min-height:44px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--fg);font:inherit;line-height:1.5;cursor:pointer}
+.nb-opt:hover:not([disabled]){border-color:var(--accent)}.nb-opt.right{border-color:#2e7d4f;background:color-mix(in srgb,#2e7d4f 14%,transparent)}.nb-opt.wrong{border-color:#b3412e;background:color-mix(in srgb,#b3412e 12%,transparent)}.nb-opt[disabled]{cursor:default;color:var(--fg)}
+.nb-a{border-top:1px dashed var(--line);padding-top:10px;margin-bottom:10px}.nb-a p{margin:4px 0;line-height:1.6;white-space:pre-wrap}.nb-res.ok{color:#2e7d4f;font-weight:600}.nb-res.no{color:#b3412e;font-weight:600}
+.nb-btns{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.nb-btns button{min-height:44px;padding:6px 16px;border-radius:10px;font:inherit;cursor:pointer;display:inline-flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.25}
+.nb-btns .nb-g0,.nb-btns .nb-g1{border:1px solid var(--line);background:var(--surface);color:var(--fg)}.nb-btns small{font-size:11.5px;opacity:.8}
+.nb-add{padding:12px 16px;margin-bottom:12px}.nb-add>summary{cursor:pointer}.nb-add>summary h3{display:inline;margin:0}
+.nb-form{display:flex;flex-direction:column;gap:10px;margin-top:10px}.nb-form label{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--muted)}
+.nb-form input:not([type=checkbox]),.nb-form textarea{font:inherit;font-size:15px;color:var(--fg);background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:7px 10px}
+.nb-form textarea{line-height:1.6;resize:vertical;min-height:140px}.nb-frow{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end}.nb-frow>label{flex:1 1 180px}.nb-frow .sp{flex:1}
+.nb-fb{align-items:center}.nb-fb>label.nb-ck{flex:0 0 auto;flex-direction:row;align-items:center;gap:6px;color:var(--fg)}.nb-file{flex:0 0 auto!important;cursor:pointer;color:var(--fg)!important;border:1px solid var(--line);border-radius:8px;padding:8px 12px;font-size:13.5px!important}
+.nb-tips{margin-top:10px;font-size:13.5px;color:var(--muted)}.nb-tips summary{cursor:pointer}.nb-tips li{margin:4px 0;line-height:1.55}
+.nb-filter{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 10px}.nb-filter .on{background:var(--fg);color:var(--bg)}
+.nb-list{display:flex;flex-direction:column;gap:10px}.nb-note{padding:12px 16px}.nb-note>summary{cursor:pointer;list-style:none}.nb-note>summary::-webkit-details-marker{display:none}
+.nb-nt{display:flex;flex-direction:column;gap:2px}.nb-nt b{font-size:16px}.nb-acts{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}.nb-acts .danger{color:#b3412e;border-color:#b3412e}
+.nb-cf{flex-direction:row;flex-wrap:wrap;align-items:flex-end}.nb-cf label{flex:1 1 200px}
+.nb-cl{list-style:none;margin:6px 0 0;padding:0}.nb-c{display:grid;grid-template-columns:auto 1fr auto auto auto;gap:4px 10px;align-items:center;padding:7px 0;border-top:1px solid var(--line)}.nb-c.off{opacity:.55}
+.nb-ty{font-size:11.5px;padding:1px 7px;border-radius:6px;border:1px solid var(--line);color:var(--muted);white-space:nowrap}.nb-qa{display:flex;flex-direction:column;min-width:0}.nb-qa .t{line-height:1.5;overflow-wrap:anywhere}.nb-qa .sub{overflow-wrap:anywhere;line-height:1.5}
+.nb-when{font-size:12.5px;white-space:nowrap}.notes>.tc-basis{margin-top:16px}
+@media (max-width:700px){.nb-c{grid-template-columns:auto 1fr auto auto}.nb-when{grid-column:2/3;grid-row:2}.nb-src{max-width:100%}.nb-q{font-size:17px}.nb-hb{margin-left:0;width:100%}}
 .tc-head{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:flex-end;padding:14px 16px;margin-bottom:12px;position:relative}
 .tc-big b{display:block;font-size:26px;font-weight:700;color:var(--accent)}.tc-st{display:flex;flex-direction:column;gap:2px}.tc-st b{font-family:var(--f-mono);font-size:18px;font-weight:600}
 .tc-edit{position:absolute;top:8px;right:8px}.tc-reg-open{color:var(--warn-ink)}.tc-st label.sub{display:flex;gap:4px;align-items:center;min-height:28px}
@@ -1025,6 +1049,23 @@ const I18N = {
     cr_changes_h:"這次改了什麼、挪了什麼",
     cr_changes:["新增：每天 15 分金融新聞（晚上）、週日 45 分「不看筆記混做＋寫本週筆記」、1/16 比賽檢討、1/17 和 1/24 兩個週日寫中英文履歷、1/31 SPSS 不看筆記重做、2/14 SPSS 補做＋履歷 STAR、3/8 更新多益分數、3 月起 Excel/SQL 專案和面試前複習。","改：金常道每天先重做昨天錯的題，時間還是 20 分。日文頁另外加了「寫一頁自己的筆記、闔書小考、不看筆記重做前 3 課」。","沒刪任何東西。多益錯題本本來就照 1、3、7、14、30 天出題，口說週六本來就重練最弱的稿，所以不重複加。","總量：寒假一般日約 5 小時 5 分，2 月約 5 小時 35 分（多益變 90 分）。週日約 1 小時 45 分，寫履歷那兩個週日約 4 小時 45 分。","最重的是週六：多益整份模考加檢討 3 小時、日文 3 小時，合計約 7 小時。太累的話建議先把週六的口說（20 分）挪到週日，再不夠就把週六金常道挪到週日。","3 月開學後：日文 2 小時、信託 40 分、新聞 15 分，週三再加 Excel/SQL 50 分、週六 80 分，週三晚上會比較滿。"],
     cr_basis:["隔 1 天、1 週、1 個月再做一次：同樣的練習時間，分散在多天比集中一次記得久（間隔效應，Cepeda 等 2006 統合分析 317 個實驗）。間隔約為「要記多久」的 10–20% 效果最好（Cepeda 等 2008），所以面試前幾個月用 1 週到 1 個月的間隔。","不看筆記重做，不是重讀：自己回想比重讀記得牢（測驗效果，Roediger & Karpicke 2006），也比畫概念圖有效（Karpicke & Blunt 2011, Science）。Dunlosky 等（2013）整理 10 種讀書方法，練習測驗和分散練習效果最高，重讀和畫重點效果低。","先做完才翻筆記：回想不出來後馬上看答案，錯的地方之後記得更牢（Butler & Roediger 2008；Kornell 等 2009 發現先試著答，即使答錯，也比直接看答案學得好）。","自己寫 cheat sheet，不抄：自己產生的內容比讀到的記得好（生成效果，Slamecka & Graf 1978），用自己的話解釋每一步為什麼這樣做，理解比較深（自我解釋，Chi 等 1994）。","Excel 和 SQL 題、新舊題混著做：混做時每題都要先判斷「該用哪個方法」，這正是工作和面試會遇到的情況，測驗成績比一次只練一種好（交錯練習，Rohrer & Taylor 2007；Kornell & Bjork 2008）。","用真實銀行資料回答具體問題：在有意義的情境裡學，之後比較能用到新的問題上（Bransford, Brown & Cocking 2000《How People Learn》）。資料是台灣某銀行 2005 年 30,000 位信用卡持卡人（Yeh & Lien 2009，UCI 資料庫）。","面試前再短複習：技能沒用會退化，超過一年不用退得很多，而且思考型的技能比動作型退得快（Arthur 等 1998 技能退化統合分析），所以每月維持一次、面試前 3 天和前 1 天再複習。","新聞每天寫一句、週六不看紀錄回想：一樣是生成效果加提取練習，也讓你面試時有自己的例子可以講。","時段和每天總量是我的建議，你還沒確認。HOME 裡的日期可以按 ✎ 改。"],
+    nav_notes:"筆記庫", nb_other:"其他", nb_nothing:"今天沒有要複習的題目", nb_item:"筆記複習", nb_item_done:(n,k)=>`筆記複習｜${n} 題，答對 ${k}`,
+    nb_row:(d,n,m)=>`筆記複習｜到期 ${d} 題${n?`＋新題 ${n}`:""}（約 ${m} 分）`, nb_start:"開始複習", nb_start_n:(n,m)=>`開始複習 ${n} 題（約 ${m} 分）`,
+    nb_what:q=>`「${q}」是什麼？`, nb_fin:"今天這輪做完了", nb_fin_n:(n,k)=>`做了 ${n} 題，第一次就答對 ${k} 題。`, nb_fin_more:n=>`還有 ${n} 題到期，可以再按一次開始複習。`, nb_fin_none:"今天的份都做完了，已經在今天的卡片打勾。",
+    nb_back:"回筆記庫", nb_relearn:"再看一次", nb_new:"新題", nb_stop:"先停", nb_right:"答對", nb_wrong:"答錯", nb_from:"筆記原文：", nb_show:"顯示答案", nb_say:"先在心裡說出答案，再看",
+    nb_got:"記住了", nb_next:"下一題", nb_g0:"忘了", nb_g1:"模糊", nb_g2:"記得", nb_tmr:"明天", nb_days:n=>`${n} 天後`, nb_days_n:n=>`${n} 天`,
+    nb_f_title:"標題", nb_f_title_ph:"例：計量第 12 講 工具變數", nb_f_subj:"科目", nb_f_exam:"考試日（選填）", nb_f_text:"筆記內容",
+    nb_f_text_ph:"貼上筆記，或匯入檔案。\n名詞：解釋　→ 出成「名詞是什麼？」\nQ: 問題 / A: 答案　→ 問答題\n句子裡用【重點】框起來　→ 填空題\n# 標題　→ 當作題目的出處",
+    nb_f_file:"匯入檔案（txt、md、PDF）", nb_prev:n=>`現在可以自動出 ${n} 題`, nb_f_ask:"今晚請 Claude 再出幾題", nb_f_add:"加入",
+    nb_c_wait:"今晚 Claude 會出題", nb_c_more:"筆記改過，今晚 Claude 會補題", nb_c_done:(n,d)=>`Claude 出了 ${n} 題（${d}）`,
+    nb_ty_def:"名詞", nb_ty_qa:"問答", nb_ty_cloze:"填空", nb_ty_mcq:"選擇", nb_paused:"暫停中", nb_due_now:"今天到期", nb_due_on:d=>`${d} 複習`, nb_by_me:"自己加的",
+    nb_resume:"恢復這題", nb_pause:"暫停這題（不再出現）", nb_untitled:"（沒有標題）", nb_counts:(a,d,n)=>`${a} 題 · 到期 ${d} · 新題 ${n}`, nb_exam_on:d=>`${d} 考試`,
+    nb_only:"只複習這份", nb_edit:"編輯筆記", nb_ask:"請 Claude 出題", nb_ask_undo:"取消 Claude 出題", nb_addc:"自己加一題", nb_del:"刪除", nb_del_sure:"再按一次刪除",
+    nb_cq:"問題", nb_ca:"答案", nb_nocards:"還沒有題目。照上面的格式寫，或勾「請 Claude 出題」，今晚就會有。",
+    nb_s_new:"每天最多幾題新題", nb_s_max:"最長多久複習一次（天）", nb_cfg:"修改每天份量", nb_h_today:(d,n)=>`今天要做（到期 ${d}＋新題 ${n}）`, nb_h_cards:"題目總數", nb_h_rate:"近 30 天答對率", nb_h_streak:"連續複習",
+    nb_today_done:"今天已經做完 ✓", nb_add_h:"加入新筆記", nb_tips_h:"怎麼寫筆記，比較好出題", nb_all:"全部", nb_saved:n=>`已存，自動出了 ${n} 題`, nb_pdf_busy:"讀取 PDF 中…", nb_pdf_fail:"這個檔案讀不到文字（可能是掃描圖片），請貼上文字，或把檔案丟給 Claude。", nb_too_long:"筆記太長，只存前 20 萬字",
+    nb_tips:["一行一個重點最好出題：「名詞：解釋」會變成「名詞是什麼？」，答對兩次以後改成不看選項直接回想。","想考的關鍵字用【】框起來，例如「工具變數要和【內生變數】相關、和誤差項無關」，會變成填空題。","題庫或課本習題可以寫成 Q: 題目，下一行 A: 答案。","# 標題 會顯示成題目的出處，複習時知道是哪一章。","PDF 只讀得到文字版；掃描檔、照片、手寫筆記請直接丟給 Claude，它會幫你整理成文字和題目。","勾「今晚請 Claude 再出幾題」，Claude 每晚 23:07 會讀這份筆記，補上應用題、比較題和有解析的選擇題。"],
+    nb_basis:["先考再看答案：Roediger 和 Karpicke（2006）讓學生讀完文章後，一組重讀、一組做回想測驗，一週後回想組記得的比重讀組多約 50%。所以每張卡先問、你先在心裡答，再翻答案。","間隔重複：Cepeda 等人（2006）整合 254 篇研究，分散複習比集中複習記得久；Cepeda 等人（2008）發現最好的間隔大約是「離考試還有多久」的 10–20%。所以答對後間隔從 1 天、3 天一路拉長，有填考試日的筆記，最後一次複習會排在考試前。","答不出來也有用：Kornell、Hays 和 Bjork（2009）發現先猜錯再看答案，比直接看答案記得好；Pyc 和 Rawson（2009）發現越費力想起來的，留得越久。所以「忘了」的題目當場再看一次，明天再考。","交錯練習：Rohrer 和 Taylor（2007）發現混著不同題型練，延後測驗比一次練同一型好。所以每天的題目會輪流出不同科目和筆記。","選擇題先、回想題後：辨認比回想容易，新名詞先用四選一建立印象，答對兩次以後改成直接回想；Dunlosky 等人（2013）把練習測驗和分散練習評為 10 種讀書方法中效果最高的兩種。","每天新題上限預設 15 題：新題太多會讓之後每天的複習量一路堆高，可以按 ✎ 調整。"],
     nav_certs:"證照", tr_w_cf:"證照", cf_go:"打開證照頁", cf_mins:m=>`${m} 分｜`, cf_edit:"修改這張證照", cf_date:"考試日", cf_tbd:"待公告", cf_start:"開始讀", cf_mins_l:"每天分鐘", cf_plan_on:"排進每日", cf_passed:"已考過", cf_passed_b:"已考過 ✓",
     cf_exam_on:d=>`${d} 考試`, cf_daily:m=>`每天 ${m} 分（週日休）`, cf_prog:(a,b)=>`完成 ${a} / ${b} 天`, cf_not_planned:"還沒排進每日", cf_src:"官方時程", cf_src_all:"台灣金融研訓院 116 年度筆試時程", cf_later:"之後再考", cf_starts:d=>`${d} 開始，到時候每天會出現在首頁的日卡片。`,
     cf_goal:"目標", cf_goal_v:"銀行 MA", cf_order:"順序", cf_reg_opens:(n,d)=>`${n}今天開放報名（${d} 截止）`, cf_reg_closing:(n,d)=>`${n}報名 ${d} 截止，還沒報名`, nf_cf_reg:(n,d,dd)=>`${n}報名剩 ${d} 天（${dd} 截止）`,
@@ -1262,6 +1303,23 @@ const I18N = {
     cr_changes_h:"What changed and what moved",
     cr_changes:["Added: 15 min of finance news each evening, a 45-min Sunday 'mixed redo without notes + weekly notes', 1/16 competition review, résumés on Sundays 1/17 and 1/24, 1/31 SPSS redo without notes, 2/14 SPSS follow-up + résumé STAR, 3/8 TOEIC score update, Excel/SQL project from March and interview reviews.","Changed: the ethics test starts each day by redoing yesterday's misses, still 20 min. The Japanese page now has 'one page of your own notes, closed-book quiz, no-notes redo of the last 3 lessons'.","Nothing removed. The TOEIC error log already uses 1/3/7/14/30-day spacing and Saturday speaking already redoes the weakest script, so those are not doubled.","Load: break weekday about 5 h 5 min, February about 5 h 35 min (TOEIC 90 min). Sunday about 1 h 45 min; the two résumé Sundays about 4 h 45 min.","Saturday is heaviest: full TOEIC mock + review 3 h and Japanese 3 h, about 7 h. If it's too much, move Saturday speaking (20 min) to Sunday first, then the Saturday ethics questions.","From March: Japanese 2 h, Trust 40 min, news 15 min, plus Excel/SQL 50 min on Wednesday and 80 min on Saturday; Wednesday evenings get full."],
     cr_basis:["Redo after 1 day, 1 week, 1 month: the same practice time spread over days is remembered longer (spacing effect, Cepeda et al. 2006 meta-analysis of 317 experiments). Gaps of about 10–20% of how long you need to remember work best (Cepeda et al. 2008), so 1-week to 1-month gaps months before interviews.","Redo without notes instead of rereading: recall beats rereading (testing effect, Roediger & Karpicke 2006) and beats concept mapping (Karpicke & Blunt 2011, Science). Dunlosky et al. (2013) rated practice testing and distributed practice highest of 10 techniques; rereading and highlighting low.","Check notes only after trying: feedback right after a failed recall fixes errors (Butler & Roediger 2008); trying first, even wrongly, beats just reading the answer (Kornell et al. 2009).","Write your own cheat sheet, don't copy: what you generate is remembered better (generation effect, Slamecka & Graf 1978), and explaining each step in your own words deepens understanding (self-explanation, Chi et al. 1994).","Mix Excel and SQL, old and new: mixing forces you to choose the method for each task, as at work and in interviews, and beats one-kind-at-a-time practice on tests (interleaving, Rohrer & Taylor 2007; Kornell & Bjork 2008).","Real bank data and concrete questions: learning in a meaningful context transfers better to new problems (Bransford, Brown & Cocking 2000, How People Learn). The data: 30,000 credit-card holders of a Taiwanese bank in 2005 (Yeh & Lien 2009, UCI repository).","Short review before interviews: unused skills decay, a lot after a year, and thinking tasks faster than physical ones (Arthur et al. 1998 skill-decay meta-analysis), so monthly upkeep plus reviews 3 days and 1 day before.","One line of news a day and a no-look recall on Saturdays: again generation plus retrieval, and your own examples for interviews.","Times and daily totals are my suggestions; you haven't confirmed them. Dates can be changed with ✎."],
+    nav_notes:"Notes", nb_other:"Other", nb_nothing:"Nothing to review today", nb_item:"Notes review", nb_item_done:(n,k)=>`Notes review · ${n} cards, ${k} right`,
+    nb_row:(d,n,m)=>`Notes review · ${d} due${n?` + ${n} new`:""} (~${m} min)`, nb_start:"Start review", nb_start_n:(n,m)=>`Review ${n} cards (~${m} min)`,
+    nb_what:q=>`What is "${q}"?`, nb_fin:"Round finished", nb_fin_n:(n,k)=>`${n} cards, ${k} right the first time.`, nb_fin_more:n=>`${n} more are due: press Start review again.`, nb_fin_none:"All done for today; ticked on today's card.",
+    nb_back:"Back to notes", nb_relearn:"Once more", nb_new:"New", nb_stop:"Stop", nb_right:"Right", nb_wrong:"Wrong", nb_from:"From your note:", nb_show:"Show answer", nb_say:"Say the answer in your head first",
+    nb_got:"Got it", nb_next:"Next", nb_g0:"Forgot", nb_g1:"Unsure", nb_g2:"Knew it", nb_tmr:"tomorrow", nb_days:n=>`in ${n} days`, nb_days_n:n=>`${n} days`,
+    nb_f_title:"Title", nb_f_title_ph:"e.g. Econometrics L12: IV", nb_f_subj:"Subject", nb_f_exam:"Test date (optional)", nb_f_text:"Notes",
+    nb_f_text_ph:"Paste your notes or import a file.\nterm: meaning → \"What is term?\"\nQ: question / A: answer → Q&A card\nwrap a key word in 【】 → fill-in-the-blank\n# heading → shown as the source",
+    nb_f_file:"Import file (txt, md, PDF)", nb_prev:n=>`${n} cards can be made now`, nb_f_ask:"Ask Claude for more questions tonight", nb_f_add:"Add",
+    nb_c_wait:"Claude writes questions tonight", nb_c_more:"Note changed; Claude adds more tonight", nb_c_done:(n,d)=>`Claude wrote ${n} (${d})`,
+    nb_ty_def:"Term", nb_ty_qa:"Q&A", nb_ty_cloze:"Blank", nb_ty_mcq:"Choice", nb_paused:"Paused", nb_due_now:"Due today", nb_due_on:d=>`Next ${d}`, nb_by_me:"yours",
+    nb_resume:"Resume this card", nb_pause:"Pause this card", nb_untitled:"(untitled)", nb_counts:(a,d,n)=>`${a} cards · ${d} due · ${n} new`, nb_exam_on:d=>`test ${d}`,
+    nb_only:"Review this note", nb_edit:"Edit note", nb_ask:"Ask Claude", nb_ask_undo:"Cancel Claude", nb_addc:"Add a card", nb_del:"Delete", nb_del_sure:"Press again to delete",
+    nb_cq:"Question", nb_ca:"Answer", nb_nocards:"No cards yet. Use the formats above, or tick Ask Claude and they arrive tonight.",
+    nb_s_new:"New cards a day", nb_s_max:"Longest gap (days)", nb_cfg:"Change daily amount", nb_h_today:(d,n)=>`Today (${d} due + ${n} new)`, nb_h_cards:"Cards", nb_h_rate:"Right, last 30 days", nb_h_streak:"Streak",
+    nb_today_done:"Done for today ✓", nb_add_h:"Add a note", nb_tips_h:"How to write notes that make good questions", nb_all:"All", nb_saved:n=>`Saved; ${n} cards made`, nb_pdf_busy:"Reading PDF…", nb_pdf_fail:"No text in this file (maybe a scan). Paste the text or send the file to Claude.", nb_too_long:"Note too long; kept the first 200,000 characters",
+    nb_tips:["One point per line works best: \"term: meaning\" becomes \"What is term?\", multiple choice at first, free recall after two right answers.","Wrap the key word in 【】 to make a fill-in-the-blank card.","Question banks: Q: question, then A: answer on the next line.","# headings show as the source during review.","Only text PDFs can be read. Send scans, photos and handwriting to Claude instead.","Tick Ask Claude and at 23:07 each night Claude reads the note and adds application, comparison and explained multiple-choice questions."],
+    nb_basis:["Test, then check: Roediger & Karpicke (2006) found students who practised recall remembered about 50% more a week later than those who reread. So every card asks first.","Spacing: Cepeda et al. (2006), a review of 254 studies, found spaced review beats massed; Cepeda et al. (2008) found the best gap is about 10–20% of the time until the test. Gaps grow from 1 to 3 days and on; a note with a test date gets its last review before the test.","Failing helps: Kornell, Hays & Bjork (2009) found guessing wrong before seeing the answer beats just reading it; Pyc & Rawson (2009) found harder recall lasts longer. Forgotten cards come back once now and again tomorrow.","Interleaving: Rohrer & Taylor (2007) found mixed practice beats blocked on delayed tests, so the queue rotates notes and subjects.","Recognition first: new terms start as 4-choice, then free recall after two right answers. Dunlosky et al. (2013) rated practice testing and spaced practice the two most useful of ten study methods.","New cards are capped at 15 a day so future reviews don't pile up; change it with ✎."],
     nav_certs:"Certificates", tr_w_cf:"Certificates", cf_go:"Open Certificates", cf_mins:m=>`${m} min · `, cf_edit:"Edit this certificate", cf_date:"Test date", cf_tbd:"TBA", cf_start:"Start studying", cf_mins_l:"Minutes a day", cf_plan_on:"Add to daily plan", cf_passed:"Passed", cf_passed_b:"Passed ✓",
     cf_exam_on:d=>`Test ${d}`, cf_daily:m=>`${m} min a day (Sundays off)`, cf_prog:(a,b)=>`${a} of ${b} days done`, cf_not_planned:"Not in the daily plan yet", cf_src:"Official schedule", cf_src_all:"TABF 2027 test schedule", cf_later:"Later", cf_starts:d=>`Starts ${d}; daily tasks then show on the home day cards.`,
     cf_goal:"Goal", cf_goal_v:"Bank MA", cf_order:"Order", cf_reg_opens:(n,d)=>`${n} registration opens today (closes ${d})`, cf_reg_closing:(n,d)=>`${n} registration closes ${d}`, nf_cf_reg:(n,d,dd)=>`${n} registration: ${d} days left (closes ${dd})`,
@@ -1437,6 +1495,7 @@ const ICON = {
   news:'<path d="M4 5h13v14a1 1 0 0 1-1 1H6a2 2 0 0 1-2-2z"/><path d="M17 9h3v9a2 2 0 0 1-2 2"/><path d="M7 9h7M7 12h7M7 15h4"/>',
   break:'<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 9h16M9 3v4M15 3v4M8 13h3M8 16h6"/>',
   write:'<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13 7l4 4M14 20h6"/>',
+  notes:'<path d="M6 3h9l3 3v15H6z"/><path d="M9 9h6M9 13h6M9 17h3"/><path d="M15 3v3h3"/>',
   certs:'<path d="M4 4h16v12H4z"/><path d="M8 8h8M8 11h5"/><circle cx="16" cy="17" r="2.5"/><path d="M14.5 19l-1 3 2.5-1 2.5 1-1-3"/>',
   japan:'<path d="M3 5c6 1.6 12 1.6 18 0M5 9h14M7 6.5V21M17 6.5V21M12 9v4"/>',
   speak:'<path d="M12 3a3 3 0 0 1 3 3v6a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3z"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M9 21h6"/>',
@@ -1455,7 +1514,7 @@ const S = {
   tab:"home", lang:"zh", theme:"system",
   weekStart: mondayOf(new Date()), reviewDate: ymd(new Date()), month: ymd(new Date()).slice(0,7),
   calMonth: ymd(new Date()).slice(0,7), calSel: null, gcalMonth: ymd(new Date()).slice(0,7), gcalSel: null, ctx:null, gymR:null, gymOpen:{}, gymlog:{}, gymPlan:null, events:{}, wpOpen:false, wpAdj:null, cm:null, gymAsc:(()=>{ try{ return localStorage.getItem("home.gymAsc")==="1"; }catch(_){ return false; } })(), wpBusy:false, confirmDel:null,
-  tasks:{}, days:{}, expenses:{}, weekly:{}, radar:{}, rdOpen:null, settings:null, inbox:{}, toeic:{}, tcEdit:false, speak:{}, spDay:null, news:{}, nwDay:null, nwTag:"all", papers:{}, ppF:{st:"all",proj:"all"}, ppOpen:{}, pgEdit:null, chkOpen:false, volAll:{}, volFix:null, split:null, qc:false, wkRev: mondayOf(new Date()),
+  tasks:{}, days:{}, expenses:{}, weekly:{}, radar:{}, rdOpen:null, settings:null, inbox:{}, toeic:{}, tcEdit:false, speak:{}, spDay:null, news:{}, nwDay:null, nwTag:"all", papers:{}, notes:{}, ppF:{st:"all",proj:"all"}, ppOpen:{}, pgEdit:null, chkOpen:false, volAll:{}, volFix:null, split:null, qc:false, wkRev: mondayOf(new Date()),
   showDone:{}, expType:"out", showSettings:false, edit:false,
 };
 function lsGet(k){ try { return localStorage.getItem(k); } catch(e){ return null; } }
@@ -1563,7 +1622,7 @@ function dayStats(d){ const all=[...(d.items||[]), ...(d.projects||[]).flatMap(p
 /* undo: remember what a document looked like before each user action (actions within 0.8 s form one step) */
 const undoStack=[]; let undoMute=false, lastUserAt=0, undoGroup=null;
 ["pointerdown","keydown","change"].forEach(t=>document.addEventListener(t, ()=>{ lastUserAt=performance.now(); }, true));
-function cachedDoc(path){ const [c,id]=path.split("/"); if (path==="gym/plan") return S.gymPlan; if (path==="settings/main") return S.settings; const m={tasks:S.tasks,days:S.days,expenses:S.expenses,events:S.events,gymlog:S.gymlog,inbox:S.inbox,papers:S.papers,toeic:S.toeic,speak:S.speak,news:S.news}[c]; return m?m[id]:undefined; }
+function cachedDoc(path){ const [c,id]=path.split("/"); if (path==="gym/plan") return S.gymPlan; if (path==="settings/main") return S.settings; const m={tasks:S.tasks,days:S.days,expenses:S.expenses,events:S.events,gymlog:S.gymlog,inbox:S.inbox,papers:S.papers,notes:S.notes,toeic:S.toeic,speak:S.speak,news:S.news}[c]; return m?m[id]:undefined; }
 function recordUndo(path){
   if (undoMute || performance.now()-lastUserAt>1500) return;
   const a=document.activeElement; if (a && a.tagName==="TEXTAREA") return;
@@ -1627,14 +1686,14 @@ async function flush(path){
     else toast(T("save_fail", e && e.message || e));
   } finally { inflight.delete(path); }
 }
-function setCache(path, body){ const [c,id]=path.split("/"); if (c==="tasks") S.tasks[id]=body; else if (c==="days") S.days[id]=body; else if (c==="expenses") S.expenses[id]=body; else if (c==="events") S.events[id]=body; else if (c==="gymlog") S.gymlog[id]=body; else if (path==="gym/plan") S.gymPlan=body; else if (path==="settings/main") S.settings=body; else if (c==="inbox") S.inbox[id]=body; else if (c==="papers") S.papers[id]=body; else if (c==="toeic") S.toeic[id]=body; else if (c==="speak") S.speak[id]=body; else if (c==="news") S.news[id]=body; }
+function setCache(path, body){ const [c,id]=path.split("/"); if (c==="tasks") S.tasks[id]=body; else if (c==="days") S.days[id]=body; else if (c==="expenses") S.expenses[id]=body; else if (c==="events") S.events[id]=body; else if (c==="gymlog") S.gymlog[id]=body; else if (path==="gym/plan") S.gymPlan=body; else if (path==="settings/main") S.settings=body; else if (c==="inbox") S.inbox[id]=body; else if (c==="papers") S.papers[id]=body; else if (c==="notes") (S.notes=S.notes||{})[id]=body; else if (c==="toeic") S.toeic[id]=body; else if (c==="speak") S.speak[id]=body; else if (c==="news") S.news[id]=body; }
 async function remove(path){
   if (path.startsWith("events/")){ const e=cachedDoc(path)||pending.get(path); if (e&&e.gcalId){ gcQ("home.gcDel", q=>[...q,e.gcalId]); gcSyncSoon(); } }
   if (path.startsWith("tasks/")) gcSyncSoon();
   if (trOn(path)){ const was=pending.has(path)?pending.get(path):cachedDoc(path); if (was){ TR.q.push({path, whole:true, item:clone(was), at:Date.now()}); trSoon(); } }
   recordUndo(path);
   pending.delete(path); clearTimeout(timers.get(path));
-  const [c,id]=path.split("/"); if (c==="tasks") delete S.tasks[id]; if (c==="events") delete S.events[id]; if (c==="inbox") delete S.inbox[id]; if (c==="papers") delete S.papers[id]; if (c==="toeic") delete S.toeic[id]; if (c==="speak") delete S.speak[id]; if (c==="radar") delete S.radar[id];
+  const [c,id]=path.split("/"); if (c==="tasks") delete S.tasks[id]; if (c==="events") delete S.events[id]; if (c==="inbox") delete S.inbox[id]; if (c==="papers") delete S.papers[id]; if (c==="notes" && S.notes) delete S.notes[id]; if (c==="toeic") delete S.toeic[id]; if (c==="speak") delete S.speak[id]; if (c==="radar") delete S.radar[id];
   if (db) { try { await db.doc(path).delete(); } catch(e){ toast(T("del_fail")); } }
 }
 
@@ -1658,7 +1717,7 @@ function render(){
   const eb=document.getElementById("editBar"); eb.hidden=!S.edit; eb.textContent=T("edit_hint");
   document.getElementById("pageTitle").innerHTML = S.tab==="home" ? L("app_title") : L("nav_"+S.tab);
   const n=new Date(); document.getElementById("todayLabel").textContent = T("today_label", n.getFullYear(), n.getMonth()+1, n.getDate(), T("wd")[n.getDay()]);
-  v.innerHTML = (isStudy(S.tab)?studyBar():"") + (S.tab==="study" ? viewStudy() : S.tab==="home" ? viewHome() : S.tab==="review" ? viewReview() : S.tab==="gym" ? viewGym() : S.tab==="papers" ? viewPapers() : S.tab==="toeic" ? viewToeic() : S.tab==="speak" ? viewSpeak() : S.tab==="japan" ? viewJapan() : S.tab==="certs" ? viewCerts() : S.tab==="break" ? viewBreak() : S.tab==="write" ? viewWrite() : S.tab==="news" ? viewNews() : viewMoney());
+  v.innerHTML = (isStudy(S.tab)?studyBar():"") + (S.tab==="study" ? viewStudy() : S.tab==="home" ? viewHome() : S.tab==="review" ? viewReview() : S.tab==="gym" ? viewGym() : S.tab==="papers" ? viewPapers() : S.tab==="toeic" ? viewToeic() : S.tab==="speak" ? viewSpeak() : S.tab==="japan" ? viewJapan() : S.tab==="certs" ? viewCerts() : S.tab==="break" ? viewBreak() : S.tab==="write" ? viewWrite() : S.tab==="notes" ? viewNotes() : S.tab==="news" ? viewNews() : viewMoney());
   if (S.tab==="write") wrRestore();
   injectNotes(v);
   renderHero(); renderHdr();
@@ -2425,6 +2484,141 @@ function viewCerts(){ const c=cfAll(), t=today(), L=c.list, on=L.filter(cfOn), l
     <details class="card tc-plan tc-basis"><summary><h3>${T("tc_basis")}</h3></summary><ul>${T("cf_basis").map(x=>`<li>${esc(x)}</li>`).join("")}</ul><p class="sub"><a href="${CF_SRC}" target="_blank" rel="noopener">${T("cf_src_all")}</a></p></details>
   </section>`; }
 
+/* ---------- 筆記庫 (notes that quiz you): notes/<id> {id,title,subj,exam,text,createdAt,upd,ask,gen:{at,n},cards:[card]}
+   card {id,t:"qa"|"cloze"|"mcq",q,a,opts,ans,why,src,ctx,def,key,by:"auto"|"claude"|"me",due,ivl,ease,n,lapse,last,hist,off}
+   notes/_stats {d:{<date>:{n,ok,nw}}}; settings.notes {newDay,max}. Auto cards come from the note text (term：meaning, Q:/A:, 【cloze】);
+   Claude adds better ones at night (tools/weekly.py notes-dump / notes-write) when ask is true. Spaced: 1 day → 3 days → ×ease, Again = tomorrow + relearn now.
+   Finishing today's queue writes a done day item {nb:1, dc:date} ---------- */
+const NB_DEF={newDay:15, max:90};
+const NB_RE=/【([^】]{1,40})】|\*\*([^*]{1,40})\*\*|\{\{([^}]{1,40})\}\}/g;
+function nbCfg(){ return {...NB_DEF, ...(settings().notes||{})}; }
+function nbNote(id){ return pending.get("notes/"+id) || (S.notes||{})[id]; }
+function nbAll(){ const ids=new Set(Object.keys(S.notes||{})); for (const p of pending.keys()) if (p.startsWith("notes/")) ids.add(p.slice(6)); return [...ids].filter(i=>!i.startsWith("_")).map(nbNote).filter(Boolean).sort((a,b)=>(a.createdAt||0)-(b.createdAt||0)); }
+function nbStats(){ return nbNote("_stats") || {d:{}}; }
+function nbHash(s){ let h=0; for (const c of String(s)) h=(Math.imul(h,31)+c.charCodeAt(0))|0; return (h>>>0).toString(36); }
+/* turn note text into cards: "Q: … / A: …" pairs, 【word】, **word** or {{word}} blanks, and "term：meaning" lines (also = and " - ") */
+function nbParse(text){ const out=[], seen=new Set(); let ctx="", q=null;
+  const push=c=>{ c.key=nbHash(c.t+"|"+c.q+"|"+c.a); if (seen.has(c.key)) return; seen.add(c.key); out.push({...c, ctx}); };
+  String(text||"").replace(/\r/g,"").split("\n").forEach(raw=>{ const ln=raw.trim(); if (!ln) return;
+    const h=ln.match(/^#{1,6}\s+(.+)/) || ln.match(/^([一二三四五六七八九十]+、|第.{1,3}[章節講課]|[IVX]+\.)\s*(.{1,40})$/); if (h){ ctx=(h[2]?h[1]+h[2]:h[1]).replace(NB_RE,(_,a,b,c)=>a||b||c).trim(); q=null; return; }
+    const s=ln.replace(/^([-*•‧・●○▪]|\(?\d{1,2}[.、)）])\s*/,"");
+    let m=s.match(/^(?:Q|問|題目?)\s*[:：.、]\s*(.+)/i); if (m){ q=m[1].trim(); return; }
+    m=s.match(/^(?:A|答|解答?)\s*[:：.、]\s*(.+)/i); if (m && q){ push({t:"qa", q, a:m[1].trim(), src:q+" → "+m[1].trim()}); q=null; return; }
+    q=null;
+    const cz=[...s.matchAll(NB_RE)];
+    if (cz.length){ const plain=s.replace(NB_RE,(_,a,b,c)=>a||b||c);
+      cz.slice(0,4).forEach((z,i)=>{ let k=0; const qq=s.replace(NB_RE,(_,a,b,c)=>(k++===i)?"＿＿＿":(a||b||c)); push({t:"cloze", q:qq, a:z[1]||z[2]||z[3], src:plain}); }); return; }
+    m=s.match(/^([^：:=＝]{1,30}?)\s*(?:[:：=＝]|\s[-–—]\s)\s*(.{3,400})$/);
+    if (m && !/^(https?|www)$/i.test(m[1].trim()) && !/^\d+$/.test(m[1].trim())) push({t:"qa", q:m[1].trim(), a:m[2].trim(), def:true, src:s}); });
+  return out; }
+/* rebuild a note's auto cards after its text changes; cards that still match keep their schedule */
+function nbRegen(x){ const old=new Map((x.cards||[]).filter(c=>c.by==="auto").map(c=>[c.key,c]));
+  const auto=nbParse(x.text).map(c=>{ const o=old.get(c.key); return o ? {...o, ctx:c.ctx, src:c.src} : {id:uid(), ...c, by:"auto", n:0}; });
+  x.cards=[...auto, ...(x.cards||[]).filter(c=>c.by!=="auto")]; return x; }
+function nbSubjects(){ const s=new Set(); classList().forEach(c=>c&&c.name&&s.add(c.name)); cfAll().list.forEach(x=>s.add(cfTx(x,"short"))); nbAll().forEach(x=>x.subj&&s.add(x.subj)); s.add(T("nb_other")); return [...s]; }
+function nbIsNew(c){ return !c.due; }
+function nbDue(ds, only){ const out=[]; nbAll().forEach(x=>{ if (only && x.id!==only) return; (x.cards||[]).forEach(c=>{ if (!c.off && c.due && c.due<=ds) out.push([x.id,c.id]); }); }); return out; }
+function nbNew(only){ const out=[]; nbAll().forEach(x=>{ if (only && x.id!==only) return; (x.cards||[]).forEach(c=>{ if (!c.off && nbIsNew(c)) out.push([x.id,c.id]); }); }); return out; }
+function nbNewLeft(ds){ return Math.max(0, (+nbCfg().newDay||0)-((nbStats().d||{})[ds]?.nw||0)); }
+function nbToday(ds){ const d=nbDue(ds).length, n=Math.min(nbNewLeft(ds), nbNew().length); return {d, n, all:d+n}; }
+function nbMin(n){ return Math.max(1, Math.round(n*0.4)); }
+/* mix notes: take one card from each note in turn so subjects interleave */
+function nbMix(list){ const by=new Map(); list.forEach(p=>{ if (!by.has(p[0])) by.set(p[0],[]); by.get(p[0]).push(p); }); const qs=[...by.values()].map(l=>l.sort(()=>Math.random()-.5)), out=[];
+  while (qs.some(l=>l.length)) qs.forEach(l=>{ if (l.length) out.push(l.shift()); }); return out; }
+function nbStart(only){ const t=today(), due=nbDue(t,only), nw=nbNew(only).slice(0, only?Math.max(nbNewLeft(t),10):nbNewLeft(t));
+  const q=nbMix([...due, ...nw].map(p=>[p[0],p[1]])); if (!q.length){ toast(T("nb_nothing")); return; }
+  S.nbRev={q:q.map(p=>({n:p[0], c:p[1]})), i:0, show:false, pick:null, ok:0, done:0, only:only||null}; setTab("notes"); }
+function nbCard(nid,cid){ const x=nbNote(nid); return x ? (x.cards||[]).find(c=>c.id===cid) : null; }
+function nbNext(c, g, exam){ const t=today(); let ivl=c.ivl||0, ease=c.ease||2.5;
+  if (g===0){ ivl=1; ease=Math.max(1.3,ease-.2); }
+  else if (g===1){ ivl=Math.max(1, Math.round(Math.max(ivl,1)*1.2)); ease=Math.max(1.3,ease-.15); }
+  else ivl = !c.n ? 1 : c.n===1 ? 3 : Math.max(ivl+1, Math.round(Math.max(ivl,1)*ease));
+  ivl=Math.min(ivl, +nbCfg().max||90); if (exam && exam>t){ const left=daysBetween(t,exam)-1; if (left>=1 && ivl>left) ivl=left; }
+  return {ivl, ease:+ease.toFixed(2)}; }
+function nbGrade(nid, cid, g){ const x=clone(nbNote(nid)); if (!x) return; const c=(x.cards||[]).find(c=>c.id===cid); if (!c) return; const t=today(), wasNew=nbIsNew(c), r=nbNext(c,g,x.exam);
+  Object.assign(c, {ivl:r.ivl, ease:r.ease, n:(c.n||0)+1, last:t, due:addDays(t,r.ivl), hist:[...(c.hist||[]).slice(-9), [t,g]]}); if (g===0) c.lapse=(c.lapse||0)+1;
+  save("notes/"+nid, x, 400);
+  const st=clone(nbStats()); st.d=st.d||{}; const k=st.d[t]||{n:0,ok:0,nw:0}; k.n++; if (g>0) k.ok++; if (wasNew) k.nw++; st.d[t]=k;
+  Object.keys(st.d).sort().slice(0,-120).forEach(d=>delete st.d[d]); save("notes/_stats", st, 800); }
+function nbItem(ds){ return (day(ds).items||[]).find(i=>i.nb); }
+function nbSet(ds, on, n, ok){ const d=dayCopy(ds), i=d.items.findIndex(it=>it.nb);
+  if (on){ const t="🧠 "+(n?T("nb_item_done",n,ok):T("nb_item")); if (i<0) d.items.push({id:uid(), t, d:true, nb:1, dc:ds, dn:today()}); else { d.items[i].d=true; d.items[i].t=t; } }
+  else if (i>=0) d.items.splice(i,1);
+  save("days/"+ds, d, 200); }
+function nbVirtualLi(ds){ if (ds!==today() || nbItem(ds)) return ""; const k=nbToday(ds); if (!k.all) return "";
+  return `<li class="item tc-v"><input type="checkbox" data-act="nb-toggle" data-date="${ds}" aria-label="${T("done")}"><span class="t">🧠 ${esc(T("nb_row",k.d,k.n,nbMin(k.all)))}</span><span class="acts"><button class="ghost mini" data-act="nb-start">${T("nb_start")}</button></span></li>`; }
+function nbStreak(){ const d=nbStats().d||{}; let n=0, ds=today(); if (!(d[ds]?.n)) ds=addDays(ds,-1); while (d[ds]?.n){ n++; ds=addDays(ds,-1); } return n; }
+function nbRate(){ const d=nbStats().d||{}, from=addDays(today(),-30); let n=0, ok=0; Object.entries(d).forEach(([k,v])=>{ if (k>=from){ n+=v.n||0; ok+=v.ok||0; } }); return n ? Math.round(ok*100/n) : null; }
+/* how a card is asked: definitions start as 4-choice (meaning from the same subject) for the first two goes, then free recall */
+function nbOpts(x, c){ if (c.t==="mcq" && Array.isArray(c.opts)) return {opts:c.opts, ans:+c.ans||0};
+  if (!c.def || (c.n||0)>=2) return null; const pool=nbAll().filter(y=>(y.subj||"")===(x.subj||"")).flatMap(y=>(y.cards||[]).filter(d=>d.def && d.id!==c.id && d.a!==c.a).map(d=>d.a));
+  const uniq=[...new Set(pool)]; if (uniq.length<3) return null; const seed=nbHash(c.id+(c.n||0)), pick=uniq.sort((a,b)=>nbHash(seed+a)<nbHash(seed+b)?-1:1).slice(0,3), at=parseInt(seed,36)%4, opts=[...pick]; opts.splice(at,0,c.a); return {opts, ans:at}; }
+function nbQ(c){ return c.def ? T("nb_what", c.q) : c.q; }
+function nbRevView(){ const R=S.nbRev; if (!R) return ""; const it=R.q[R.i];
+  if (!it){ const k=nbToday(today()); return `<section class="card nb-rev nb-end"><h2>${T("nb_fin")}</h2><p>${T("nb_fin_n", R.done, R.ok)}</p>${k.all?`<p class="sub">${T("nb_fin_more",k.all)}</p>`:`<p class="sub">${T("nb_fin_none")}</p>`}<div class="nb-btns"><button class="primary" data-act="nb-quit">${T("nb_back")}</button></div></section>`; }
+  const x=nbNote(it.n), c=nbCard(it.n,it.c); if (!x || !c){ R.i++; return nbRevView(); }
+  const op=it.re?null:nbOpts(x,c), show=R.show || (op && R.pick!=null), right=op && R.pick===op.ans;
+  const lab=g=>{ const r=nbNext(c,g,x.exam); return r.ivl===1?T("nb_tmr"):T("nb_days",r.ivl); };
+  const head=`<div class="nb-rh"><span class="sub">${R.i+1} / ${R.q.length}</span><span class="nb-chip">${esc(x.subj||T("nb_other"))}</span><span class="sub nb-src">${esc(x.title||"")}${c.ctx?" · "+esc(c.ctx):""}</span><span class="sp"></span>${it.re?`<span class="nb-chip warn">${T("nb_relearn")}</span>`:nbIsNew(c)?`<span class="nb-chip">${T("nb_new")}</span>`:""}<button class="ghost mini" data-act="nb-quit">${T("nb_stop")}</button></div>`;
+  const q=`<p class="nb-q">${esc(nbQ(c))}</p>`;
+  const opts=op?`<div class="nb-opts">${op.opts.map((o,i)=>`<button class="nb-opt ${R.pick!=null?(i===op.ans?"right":i===R.pick?"wrong":""):""}" data-act="nb-pick" data-i="${i}" ${R.pick!=null?"disabled":""}>${esc(o)}</button>`).join("")}</div>`:"";
+  const ans=show?`<div class="nb-a">${op?`<p class="nb-res ${right?"ok":"no"}">${right?T("nb_right"):T("nb_wrong")}</p>`:""}<p><b>${esc(c.a||"")}</b></p>${c.why?`<p class="sub">${esc(c.why)}</p>`:""}${c.src&&c.src!==c.a?`<p class="sub nb-from">${T("nb_from")} ${esc(c.src)}</p>`:""}</div>`:"";
+  const btns = !show ? (op?"":`<button class="primary" data-act="nb-show">${T("nb_show")}</button><span class="sub">${T("nb_say")}</span>`)
+    : it.re ? `<button class="primary" data-act="nb-g" data-g="2">${T("nb_got")}</button>`
+    : op && !right ? `<button class="primary" data-act="nb-g" data-g="0">${T("nb_next")} · ${lab(0)}</button>`
+    : `${op?"":`<button class="nb-g0" data-act="nb-g" data-g="0">${T("nb_g0")}<small>${lab(0)}</small></button>`}<button class="nb-g1" data-act="nb-g" data-g="1">${T("nb_g1")}<small>${lab(1)}</small></button><button class="nb-g2 primary" data-act="nb-g" data-g="2">${T("nb_g2")}<small>${lab(2)}</small></button>`;
+  return `<section class="card nb-rev" id="nb-rev">${head}${q}${opts}${ans}<div class="nb-btns">${btns}</div></section>`; }
+function nbAct(g){ const R=S.nbRev, it=R&&R.q[R.i]; if (!it) return; if (it.re){ R.i++; } else { nbGrade(it.n, it.c, g); R.done++; if (g>0) R.ok++; if (g===0) R.q.push({...it, re:true}); R.i++; }
+  R.show=false; R.pick=null; if (R.i>=R.q.length && !R.only){ const t=today(); if (!nbToday(t).all || !nbItem(t)) nbSet(t, true, R.done, R.ok); } render(); document.getElementById("nb-rev")?.scrollIntoView({block:"nearest"}); }
+function nbForm(x){ const subs=nbSubjects(), v=x||{};
+  return `<form class="nb-form" data-act="nb-save" data-id="${v.id||""}">
+    <div class="nb-frow"><label>${T("nb_f_title")}<input name="title" value="${esc(v.title||"")}" placeholder="${T("nb_f_title_ph")}" required autocomplete="off"></label>
+      <label>${T("nb_f_subj")}<input name="subj" list="nb-subjs" value="${esc(v.subj||S.nbLastSubj||"")}" placeholder="${esc(subs[0]||"")}" autocomplete="off"></label>
+      <label>${T("nb_f_exam")}<input type="date" name="exam" value="${esc(v.exam||"")}"></label></div>
+    <datalist id="nb-subjs">${subs.map(s=>`<option value="${esc(s)}">`).join("")}</datalist>
+    <label class="nb-txt">${T("nb_f_text")}<textarea name="text" rows="${x?14:9}" placeholder="${esc(T("nb_f_text_ph"))}">${esc(v.text||"")}</textarea></label>
+    <div class="nb-frow nb-fb"><label class="nb-file ghost">${T("nb_f_file")}<input type="file" accept=".txt,.md,.pdf,text/plain,text/markdown,application/pdf" data-act="nb-file" hidden></label>
+      <span class="sub nb-prev" aria-live="polite">${T("nb_prev",nbParse(v.text).length)}</span><span class="sp"></span>
+      <label class="nb-ck"><input type="checkbox" name="ask" ${!x||v.ask?"checked":""}> ${T("nb_f_ask")}</label>
+      <button class="primary" type="submit">${x?T("tc_save"):T("nb_f_add")}</button>${x?`<button class="ghost" type="button" data-act="nb-edit" data-id="">${T("tc_cancel")}</button>`:""}</div></form>`; }
+function nbClaudeTxt(x){ if (x.ask) return x.gen&&x.gen.at ? T("nb_c_more") : T("nb_c_wait"); return x.gen&&x.gen.at ? T("nb_c_done", x.gen.n||0, md(ymd(new Date(x.gen.at)))) : ""; }
+function nbCardLi(x, c){ const key=k=>esc(JSON.stringify({k, id:x.id+"|"+c.id})), t=today();
+  return `<li class="nb-c ${c.off?"off":""}"><span class="nb-ty">${T("nb_ty_"+(c.def?"def":c.t))}</span><span class="nb-qa"><span class="t" data-cmr="${key("nbq")}">${esc(nbQ(c))}</span><span class="sub" data-cmr="${key("nba")}">${esc(c.a||"")}</span></span>
+    <span class="sub nb-when">${c.off?T("nb_paused"):nbIsNew(c)?T("nb_new"):c.due<=t?T("nb_due_now"):T("nb_due_on",md(c.due))}${c.by==="claude"?" · Claude":c.by==="me"?" · "+T("nb_by_me"):""}</span>
+    <button class="icon-btn" data-act="nb-off" data-id="${x.id}" data-c="${c.id}" title="${c.off?T("nb_resume"):T("nb_pause")}">${c.off?"▶":"⏸"}</button><button class="icon-btn" data-act="nb-cdel" data-id="${x.id}" data-c="${c.id}" title="${T("del")}">✕</button></li>`; }
+function nbNoteCard(x){ const t=today(), cs=x.cards||[], due=cs.filter(c=>!c.off&&c.due&&c.due<=t).length, nw=cs.filter(c=>!c.off&&nbIsNew(c)).length, ct=nbClaudeTxt(x), open=!!(S.nbOpen||{})[x.id];
+  return `<details class="card nb-note" data-id="${x.id}" ${open?"open":""}><summary><span class="nb-nt"><b data-cmr="${esc(JSON.stringify({k:"nbn",id:x.id}))}">${esc(x.title||T("nb_untitled"))}</b><span class="sub">${T("nb_counts",cs.length,due,nw)}${x.exam?" · "+T("nb_exam_on",md(x.exam)):""}${ct?" · "+esc(ct):""}</span></span></summary>
+    <div class="nb-acts"><button class="ghost mini" data-act="nb-start" data-id="${x.id}">${T("nb_only")}</button><button class="ghost mini" data-act="nb-edit" data-id="${x.id}">${T("nb_edit")}</button>
+      <button class="ghost mini" data-act="nb-ask" data-id="${x.id}">${x.ask?T("nb_ask_undo"):T("nb_ask")}</button><button class="ghost mini" data-act="nb-addc" data-id="${x.id}">${T("nb_addc")}</button>
+      <button class="ghost mini ${S.confirmDel==="nb:"+x.id?"danger":""}" data-act="nb-del" data-id="${x.id}">${S.confirmDel==="nb:"+x.id?T("nb_del_sure"):T("nb_del")}</button></div>
+    ${S.nbEdit===x.id?nbForm(x):""}
+    ${S.nbAddC===x.id?`<form class="nb-form nb-cf" data-act="nb-cadd" data-id="${x.id}"><label>${T("nb_cq")}<input name="q" required autocomplete="off"></label><label>${T("nb_ca")}<input name="a" required autocomplete="off"></label><button class="primary" type="submit">${T("nb_f_add")}</button></form>`:""}
+    ${cs.length?`<ul class="nb-cl">${cs.map(c=>nbCardLi(x,c)).join("")}</ul>`:`<p class="sub">${T("nb_nocards")}</p>`}</details>`; }
+function nbSetForm(){ const c=nbCfg(); return `<form class="tc-form nb-set" data-act="nb-set"><label>${T("nb_s_new")}<input type="number" name="newDay" value="${c.newDay}" min="0" max="200" inputmode="numeric"></label><label>${T("nb_s_max")}<input type="number" name="max" value="${c.max}" min="7" max="365" inputmode="numeric"></label><button class="primary" type="submit">${T("tc_save")}</button><button class="ghost" type="button" data-act="nb-cfg">${T("tc_cancel")}</button></form>`; }
+function viewNotes(){ const t=today(), L=nbAll(), k=nbToday(t), all=L.reduce((s,x)=>s+(x.cards||[]).length,0), rate=nbRate(), done=nbItem(t);
+  const subs=[...new Set(L.map(x=>x.subj||T("nb_other")))], f=S.nbF&&subs.includes(S.nbF)?S.nbF:"all", shown=L.filter(x=>f==="all"||(x.subj||T("nb_other"))===f).reverse();
+  return `<section class="block notes">
+    ${S.nbRev?nbRevView():""}
+    <div class="tc-head card nb-head"><div class="tc-big"><b>${k.all}</b><span class="sub">${T("nb_h_today",k.d,k.n)}</span></div>
+      <div class="tc-st"><span class="sub">${T("nb_h_cards")}</span><b>${all}</b></div>
+      <div class="tc-st"><span class="sub">${T("nb_h_rate")}</span><b>${rate==null?"—":rate+"%"}</b></div>
+      <div class="tc-st"><span class="sub">${T("nb_h_streak")}</span><b>${T("nb_days_n",nbStreak())}</b></div>
+      <div class="nb-hb">${S.nbRev?"":k.all?`<button class="primary" data-act="nb-start">${T("nb_start_n",k.all,nbMin(k.all))}</button>`:`<span class="sub">${done?T("nb_today_done"):T("nb_nothing")}</span>`}<button class="icon-btn" data-act="nb-cfg" title="${T("nb_cfg")}">✎</button></div></div>
+    ${S.nbCfg?`<div class="card">${nbSetForm()}</div>`:""}
+    <details class="card nb-add" ${S.nbAdd||!L.length?"open":""}><summary><h3>${T("nb_add_h")}</h3></summary>${nbForm(null)}
+      <details class="nb-tips"><summary>${T("nb_tips_h")}</summary><ul>${T("nb_tips").map(x=>`<li>${esc(x)}</li>`).join("")}</ul></details></details>
+    ${L.length?`<div class="nb-filter" role="group" aria-label="${T("nb_f_subj")}">${["all",...subs].map(s=>`<button class="ghost mini ${f===s?"on":""}" data-act="nb-f" data-s="${esc(s)}" aria-pressed="${f===s}">${s==="all"?T("nb_all"):esc(s)}</button>`).join("")}</div>`:""}
+    <div class="nb-list">${shown.map(nbNoteCard).join("")}</div>
+    <details class="card tc-plan tc-basis"><summary><h3>${T("tc_basis")}</h3></summary><ul>${T("nb_basis").map(x=>`<li>${esc(x)}</li>`).join("")}</ul></details>
+  </section>`; }
+async function nbReadFile(f){
+  if (/\.pdf$/i.test(f.name) || f.type==="application/pdf"){
+    const lib=await import(new URL("vendor/pdfjs/pdf.min.mjs", location.href).href); lib.GlobalWorkerOptions.workerSrc=new URL("vendor/pdfjs/pdf.worker.min.mjs", location.href).href;
+    const doc=await lib.getDocument({data:new Uint8Array(await f.arrayBuffer())}).promise; let s="";
+    for (let i=1;i<=doc.numPages;i++){ const p=await doc.getPage(i), tc=await p.getTextContent(); s+=tc.items.map(it=>(it.str||"")+(it.hasEOL?"\n":"")).join("")+"\n\n"; }
+    return s.replace(/[ \t]+\n/g,"\n").replace(/\n{3,}/g,"\n\n").trim(); }
+  return (await f.text()).trim(); }
+
 /* writing tasks, in order; g = mail | copy | ana | job. keys = [Chinese, English] sentences from the model, redone without notes later */
 const WR_TASKS=[
  {g:"mail", title:"Ask an agency for a quote", words:"80–120",
@@ -3187,7 +3381,7 @@ function viewWeek(){
     const topCar=myCar.filter(c=>!c.proj);
     return `<div class="day ${td?"today":""}" data-day="${date}">
       <div class="day-h"><b>${md(date)}</b><span>${dow(date)}</span>${td?`<span class="badge">${L("today_badge")}</span>`:""}${dayFreeBadge(date)}</div>
-      ${dayClassChips(date)}<div class="day-body" data-keep-y="${date}"><ul class="list">${topCar.map(c=>itemLi(c.it,c.date,-1,true)).join("")}${(d.items||[]).filter(i=>i.tc||i.sp||i.jp||i.cf||i.cr).map(it=>itemLi(it,date,-1,false)).join("")}${tcVirtualLi(date)}${spVirtualLi(date)}${cnVirtualLi(date)}${wrVirtualLi(date)}${jpVirtualLi(date)}${cfVirtualLi(date)}${crVirtualLi(date)}${(own=>(nn=>own.map((it,i)=>itemLi(it,date,-1,false,nn[i])).join(""))(olNums(own)))((d.items||[]).filter(i=>!i.tc&&!i.sp&&!i.jp&&!i.cf&&!i.cr))}</ul>${addForm(date)}
+      ${dayClassChips(date)}<div class="day-body" data-keep-y="${date}"><ul class="list">${topCar.map(c=>itemLi(c.it,c.date,-1,true)).join("")}${(d.items||[]).filter(i=>i.tc||i.sp||i.jp||i.cf||i.cr||i.nb).map(it=>itemLi(it,date,-1,false)).join("")}${nbVirtualLi(date)}${tcVirtualLi(date)}${spVirtualLi(date)}${cnVirtualLi(date)}${wrVirtualLi(date)}${jpVirtualLi(date)}${cfVirtualLi(date)}${crVirtualLi(date)}${(own=>(nn=>own.map((it,i)=>itemLi(it,date,-1,false,nn[i])).join(""))(olNums(own)))((d.items||[]).filter(i=>!i.tc&&!i.sp&&!i.jp&&!i.cf&&!i.cr&&!i.nb))}</ul>${addForm(date)}
       ${projs}</div>
       <div class="day-foot">
         <select data-act="proj-add" data-date="${date}" aria-label="${T("add_proj")}"><option value="">${T("add_proj")}</option>${projOpts.filter(p=>!names.has(p)).map(p=>`<option>${esc(p)}</option>`).join("")}<option value="__new">${T("new_proj")}</option></select>
@@ -3517,6 +3711,9 @@ const CMR={
   ev:{get:a=>ev(a.id)?.title, set:(a,v)=>{ const e=ev(a.id); if (e) save("events/"+e.id,{...e,title:v},50); }, del:a=>remove("events/"+a.id)},
   exp:{get:a=>month(S.month).entries.find(x=>x.id===a.id)?.note||"", set:(a,v)=>{ const m=clone(month(S.month)), x=m.entries.find(x=>x.id===a.id); if (x){ x.note=v; save("expenses/"+S.month,m,50); } }, del:a=>{ const m=clone(month(S.month)); m.entries=m.entries.filter(x=>x.id!==a.id); save("expenses/"+S.month,m,50); }, empty:true},
   vol:{get:a=>{ const n=volDay(a).length; return `${md(a.d)} · ${T("vol_n",n)}`; }, del:a=>{ const ids=new Set(volDay(a).map(e=>e.id)), m=clone(gymMonth(a.d.slice(0,7))); m.entries=m.entries.filter(e=>!ids.has(e.id)); save("gymlog/"+a.d.slice(0,7),m,50); if (S.volFix===a.g+"|"+a.d) S.volFix=null; }},
+  nbq:{get:a=>{ const [n,c]=a.id.split("|"); return nbCard(n,c)?.q; }, set:(a,v)=>{ const [n,c]=a.id.split("|"), x=clone(nbNote(n)), k=x&&x.cards.find(k=>k.id===c); if (k){ k.q=v; if (k.by==="auto") k.by="me"; save("notes/"+n,x,50); } }, del:a=>{ const [n,c]=a.id.split("|"), x=clone(nbNote(n)); if (x){ x.cards=x.cards.filter(k=>k.id!==c); save("notes/"+n,x,50); } }},
+  nba:{get:a=>{ const [n,c]=a.id.split("|"); return nbCard(n,c)?.a; }, set:(a,v)=>{ const [n,c]=a.id.split("|"), x=clone(nbNote(n)), k=x&&x.cards.find(k=>k.id===c); if (k){ k.a=v; if (k.by==="auto") k.by="me"; save("notes/"+n,x,50); } }, del:a=>{ const [n,c]=a.id.split("|"), x=clone(nbNote(n)); if (x){ x.cards=x.cards.filter(k=>k.id!==c); save("notes/"+n,x,50); } }},
+  nbn:{get:a=>nbNote(a.id)?.title, set:(a,v)=>{ const x=nbNote(a.id); if (x) save("notes/"+a.id,{...x,title:v},50); }, del:a=>remove("notes/"+a.id)},
   tcerr:{get:a=>tcDocs("err").find(e=>e.id===a.id)?.note||"", set:(a,v)=>{ const e=tcDocs("err").find(e=>e.id===a.id); if (e) save("toeic/"+e.id,{...e,note:v},50); }, del:a=>remove("toeic/"+a.id), empty:true},
 };
 /* one group's real gym entries on one day (a row of the 訓練量 table) */
@@ -4119,6 +4316,15 @@ document.addEventListener("submit", e=>{
     st.write={...o, start:g("start").value||WR_DEF.start, end:g("end").value||null, mins:+g("mins").value||WR_DEF.mins, rmins:+g("rmins").value||WR_DEF.rmins, stop:g("stop").checked}; WR.memo.clear(); S.wrEdit=false; save("settings/main",st,50); render();
   } else if (act==="cr-save"){ const g=k=>(f.querySelector(`[data-k="${k}"]`)||{}).value||null, c=crCfg();
     crSave(o=>{ o.cv=c.cv.map(v=>({...v, date:g("cv_"+v.id)||v.date})); o.spss=[g("spss0"),g("spss1")].filter(Boolean); o.news={...c.news, start:g("news_start"), end:g("news_end")}; o.xs={...c.xs, start:g("xs_start")}; }); S.crEdit=false; render();
+  } else if (act==="nb-save"){
+    const fd=new FormData(f), id=f.dataset.id, old=id?nbNote(id):null; let text=String(fd.get("text")||"").trim(); if (text.length>200000){ text=text.slice(0,200000); toast(T("nb_too_long")); }
+    const x=nbRegen({...(old?clone(old):{id:uid(), createdAt:Date.now(), cards:[]}), title:String(fd.get("title")||"").trim(), subj:String(fd.get("subj")||"").trim()||T("nb_other"), exam:fd.get("exam")||null, text, upd:Date.now(),
+      ask: !!fd.get("ask") && (!old || old.text!==text || !old.gen || old.ask) });
+    if (old && !fd.get("ask")) x.ask=false; S.nbLastSubj=x.subj; save("notes/"+x.id, x, 50); S.nbEdit=null; if (!old) S.nbAdd=false; (S.nbOpen=S.nbOpen||{})[x.id]=true;
+    if (!old) f.reset(); toast(T("nb_saved", x.cards.filter(c=>c.by==="auto").length)); render();
+  } else if (act==="nb-cadd"){ const fd=new FormData(f), x=clone(nbNote(f.dataset.id)); if (!x) return; const q=String(fd.get("q")||"").trim(), a=String(fd.get("a")||"").trim(); if (!q||!a) return;
+    x.cards=[...(x.cards||[]), {id:uid(), t:"qa", q, a, by:"me", n:0}]; save("notes/"+x.id,x,50); f.reset(); render(); setTimeout(()=>document.querySelector(".nb-cf input")?.focus(),0);
+  } else if (act==="nb-set"){ const fd=new FormData(f), st=clone(settings()); st.notes={newDay:Math.max(0,Math.min(200,+fd.get("newDay")||0)), max:Math.max(7,Math.min(365,+fd.get("max")||90))}; save("settings/main",st,50); S.nbCfg=false; render();
   } else if (act==="cf-save"){
     const id=f.dataset.id, g=k=>f.querySelector(`[data-k="${k}"]`); cfSave(o=>{ const x=o.list.find(c=>c.id===id); if (!x) return;
       x.date=g("date").value||null; x.tbd=g("tbd").checked; x.regFrom=g("regFrom").value||null; x.regTo=g("regTo").value||null; x.start=g("start").value||null; x.mins=+g("mins").value||30; x.plan=g("plan").checked; x.done=g("done").checked; }); S.cfEdit=null; render();
@@ -4257,6 +4463,19 @@ document.addEventListener("click", e=>{
   else if (act==="cm-redo"){ const x=cnSaved("cm_"+b.dataset.date); if (x){ save("speak/cm_"+b.dataset.date, {...x, ans:null}, 200); delete CN.t0[b.dataset.date]; render(); } }
   else if (act==="jp-go"){ setTab("japan"); }
   else if (act==="cf-go"){ setTab("certs"); }
+  else if (act==="nb-start"){ nbStart(b.dataset.id||null); }
+  else if (act==="nb-quit"){ S.nbRev=null; render(); }
+  else if (act==="nb-show"){ if (S.nbRev){ S.nbRev.show=true; render(); } }
+  else if (act==="nb-pick"){ const R=S.nbRev; if (R && R.pick==null){ R.pick=+b.dataset.i; render(); } }
+  else if (act==="nb-g"){ nbAct(+b.dataset.g); }
+  else if (act==="nb-cfg"){ S.nbCfg=!S.nbCfg; render(); }
+  else if (act==="nb-f"){ S.nbF=b.dataset.s; render(); }
+  else if (act==="nb-edit"){ const id=b.dataset.id||null; S.nbEdit=S.nbEdit===id?null:id; if (id) (S.nbOpen=S.nbOpen||{})[id]=true; render(); }
+  else if (act==="nb-addc"){ const id=b.dataset.id; S.nbAddC=S.nbAddC===id?null:id; (S.nbOpen=S.nbOpen||{})[id]=true; render(); setTimeout(()=>document.querySelector(".nb-cf input")?.focus(),0); }
+  else if (act==="nb-ask"){ const x=clone(nbNote(b.dataset.id)); if (x){ x.ask=!x.ask; save("notes/"+x.id,x,50); render(); } }
+  else if (act==="nb-off"){ const x=clone(nbNote(b.dataset.id)), c=x&&x.cards.find(c=>c.id===b.dataset.c); if (c){ c.off=!c.off; save("notes/"+x.id,x,50); render(); } }
+  else if (act==="nb-cdel"){ const x=clone(nbNote(b.dataset.id)); if (x){ x.cards=x.cards.filter(c=>c.id!==b.dataset.c); save("notes/"+x.id,x,50); render(); } }
+  else if (act==="nb-del"){ const k="nb:"+b.dataset.id; if (S.confirmDel===k){ S.confirmDel=null; remove("notes/"+b.dataset.id); } else { S.confirmDel=k; setTimeout(()=>{ if (S.confirmDel===k){ S.confirmDel=null; render(); } },3000); } render(); }
   else if (act==="nw-star"){ nwToggle(b.dataset.date, b.dataset.id); render(); }
   else if (act==="nw-day"){ if (b.dataset.d){ S.nwDay=b.dataset.d===today()?null:b.dataset.d; render(); } }
   else if (act==="nw-tag"){ S.nwTag=b.dataset.v; render(); }
@@ -4414,6 +4633,10 @@ document.addEventListener("change", e=>{
   else if (act==="wr-check"){ const ds=el.dataset.d, id="wr_"+ds, d=wrDoc(id)||{}; wrSave({...d, id, type:"wr", date:ds, k:wrIdx(ds), checks:{...(d.checks||{}), [el.dataset.i]:el.checked}}); }
   else if (act==="cn-check"){ const x=cnCaseDoc(el.dataset.date); if (!x) return; x.checks={...(x.checks||{}), [el.dataset.i]:el.checked}; spSave(x); render(); }
   else if (act==="jp-toggle"){ jpSet(el.dataset.date, el.checked); render(); }
+  else if (act==="nb-toggle"){ nbSet(el.dataset.date, el.checked); render(); }
+  else if (act==="nb-file"){ const f=el.files&&el.files[0], form=el.closest("form"); if (!f||!form) return; const ta=form.querySelector("textarea"), ti=form.querySelector("[name=title]"); if (/pdf/i.test(f.type+f.name)) toast(T("nb_pdf_busy"));
+    nbReadFile(f).then(txt=>{ if (!txt){ toast(T("nb_pdf_fail")); return; } ta.value=(ta.value.trim()?ta.value.trim()+"\n\n":"")+txt; if (ti && !ti.value.trim()) ti.value=f.name.replace(/\.[^.]+$/,""); ta.dispatchEvent(new Event("input",{bubbles:true})); }).catch(()=>toast(T("nb_pdf_fail"))); el.value=""; }
+  else if (act==="it-toggle" && !el.checked && (listOf(dayCopy(el.dataset.date),+el.dataset.pi).find(i=>i.id===el.dataset.id)||{}).nb){ nbSet(el.dataset.date, false); render(); }
   else if (act==="cf-toggle"){ cfSet(el.dataset.date, el.dataset.id, el.checked); render(); }
   else if (act==="cr-toggle"){ crSet(el.dataset.date, el.dataset.key, el.checked); render(); }
   else if (act==="cr-cheat"){ const k=el.dataset.k, v=el.value; crSave(o=>{ o.cheat={...(o.cheat||{}), [k]:v}; }); }
@@ -4934,7 +5157,7 @@ function navBadge(){ const t=today(); return deadlines().filter(x=>x.task && x.d
 
 /* ---------- ⌘K search ---------- */
 function skItems(q){ q=q.trim().toLowerCase(); const out=[], has=s=>String(s||"").toLowerCase().includes(q); if (!q) return out;
-  ["home","news","study","gym","review","papers","toeic","speak","write","break","japan","certs","money"].forEach(k=>{ const n=T("nav_"+k); if (has(n)||has(k)) out.push({g:T("sk_pages"), t:"↪ "+n, s:"", go:{tab:k}}); });
+  ["home","news","study","gym","review","papers","notes","toeic","speak","write","break","japan","certs","money"].forEach(k=>{ const n=T("nav_"+k); if (has(n)||has(k)) out.push({g:T("sk_pages"), t:"↪ "+n, s:"", go:{tab:k}}); });
   allTasks().forEach(x=>{ if (!x.k && has(x.title)) out.push({g:T("sk_tasks"), t:(x.done?"✓ ":"☐ ")+x.title, s:x.due?md(x.due):"", go:{tab:"home", task:x.id}}); });
   allDayKeys().sort().reverse().forEach(ds=>{ const d=day(ds); [...(d.items||[]).map(i=>[i,""]), ...(d.projects||[]).flatMap(p=>p.items.map(i=>[i,p.name]))].forEach(([i,p])=>{ if (!i.k && i.t && has(i.t)) out.push({g:T("sk_days"), t:(i.d?"✓ ":"☐ ")+i.t, s:md(ds)+(p?" "+p:""), go:{tab:"home", date:ds}}); }); });
   allPapers().forEach(x=>{ if (has(x.title)||has(x.author)) out.push({g:T("nav_papers"), t:"📄 "+x.title, s:x.author||"", go:{tab:"papers"}}); });
@@ -4971,7 +5194,7 @@ ICON.more='<path d="M5 12h.5M12 12h.5M19 12h.5" stroke-width="3"/>';
 ICON.grid='<rect x="4" y="5" width="16" height="14" rx="2"/><path d="M4 10h16M4 14.5h16M9.3 5v14M14.7 5v14"/>';
 ICON.today='<circle cx="12" cy="12" r="8"/><path d="M12 8v4.2l2.8 1.8"/>';
 ICON.eye='<path d="M2.5 12s3.5-6 9.5-6 9.5 6 9.5 6-3.5 6-9.5 6-9.5-6-9.5-6z"/><circle cx="12" cy="12" r="2.5"/>';
-const STUDY_TABS=["toeic","speak","write","japan","certs","break"];
+const STUDY_TABS=["notes","toeic","speak","write","japan","certs","break"];
 const isStudy=t=>t==="study"||STUDY_TABS.includes(t);
 /* home blocks: settings.homeBlocks {order, hide, mhide (phone only), top (today's day card in the 今天 block)} */
 const HB_ALL=["today","radar","grid","tasks","week","cal","ov"], HB_HIDE0=["ov"], HB_MHIDE0=["ov","week","cal"];
@@ -5047,11 +5270,12 @@ function mbarHtml(){ const on=k=>k==="study"?isStudy(S.tab):k==="tasks"?false:S.
 /* this week at a glance: one row per plan, one cell per day (done / part / not done / later / paused) */
 function wgPlans(){
   const gd=new Set(gymEntries().filter(real).map(e=>e.date)), pg=program();
-  const pl=i=>i.tc||i.sp||i.jp||i.cf||i.cr, dls=dlList().filter(x=>x.k!=="hr");
+  const pl=i=>i.tc||i.sp||i.jp||i.cf||i.cr||i.nb, dls=dlList().filter(x=>x.k!=="hr");
   return [
     {k:"todo", n:T("wg_todo"), go:"day", f:ds=>{ const d=day(ds), its=[...(d.items||[]).filter(i=>!i.k&&!pl(i)), ...(d.projects||[]).flatMap(p=>(p.items||[]).filter(i=>!i.k&&!i.dl))]; return [its.length, its.filter(i=>i.d).length, false]; }},
     {k:"dl", n:T("wg_dl"), go:"day", f:ds=>[dls.length, dls.filter(x=>dlDone(ds,x.id)).length, false]},
     {k:"gym", n:T("nav_gym"), go:"gym", f:ds=>{ const s=pg&&progPlanned(pg,ds)?1:0, d=gd.has(ds)?1:0; return [Math.max(s,d), d, false]; }},
+    {k:"notes", n:T("nav_notes"), go:"notes", f:ds=>{ const it=nbItem(ds), t=today(); if (it) return [1,1,false]; if (ds>t || !nbAll().length) return [0,0,false]; return [ds===t?(nbToday(t).all?1:0):((nbStats().d||{})[ds]?.n?1:0), 0, false]; }},
     {k:"toeic", n:T("nav_toeic"), go:"toeic", f:ds=>{ const c=tcCfg(); if (!c) return [0,0,false]; return [tcTask(ds)?1:0, tcItem(ds)?1:0, !!tcOff(c,ds) && !(c.moves||{})[ds]]; }},
     {k:"speak", n:T("nav_speak"), go:"speak", f:ds=>{ const c=spCfg(); if (!c) return [0,0,false]; return [spTask(ds)?1:0, spItem(ds)?1:0, !!spOff(c,ds) && ds>=c.start]; }},
     {k:"consult", n:T("wg_consult"), go:"speak", f:ds=>{ const c=cnCfg(); if (!c) return [0,0,false]; return [cnKind(ds)?1:0, cnDone(ds)?1:0, !!spOff(c,ds) && ds>=c.start && (!c.end||ds<=c.end)]; }},
@@ -5117,7 +5341,7 @@ function busyPanel(){ const t=today(), pl=studyPlans(), rs=bzRanges();
 function studyBar(){ return `<nav class="st-bar" aria-label="${esc(T("nav_study"))}">${["study",...STUDY_TABS].map(k=>`<button class="st-tab" data-act="nav" data-tab="${k}" ${S.tab===k?'aria-current="page"':""}>${k==="study"?T("st_home"):L("nav_"+k)}</button>`).join("")}
     <span class="sp"></span><button class="ghost st-bz ${S.bzOpen?"on":""}" data-act="bz-open" aria-expanded="${!!S.bzOpen}">${T("bz_btn")}</button></nav>${S.bzOpen?busyPanel():""}`; }
 function viewStudy(){ const t=today(), mon=mondayOf(new Date()), wg=wgData(mon), pl=studyPlans();
-  const rows=tcVirtualLi(t)+spVirtualLi(t)+cnVirtualLi(t)+wrVirtualLi(t)+jpVirtualLi(t)+cfVirtualLi(t)+crVirtualLi(t);
+  const rows=nbVirtualLi(t)+tcVirtualLi(t)+spVirtualLi(t)+cnVirtualLi(t)+wrVirtualLi(t)+jpVirtualLi(t)+cfVirtualLi(t)+crVirtualLi(t);
   const fm=freeMin(t);
   const doneT=wg.filter(r=>r.k!=="todo"&&r.k!=="dl"&&r.k!=="gym").filter(r=>{ const c=r.cells.find(c=>c.ds===t); return c && c.k>0; });
   const stTxt=p=>p.st==="wait"?T("st_wait",md(p.from)):p.st==="end"?T("st_end"):p.st==="off"?T("st_off",md(p.off.to)):T("st_on",p.to?md(p.to):"");
@@ -5133,6 +5357,8 @@ function viewStudy(){ const t=today(), mon=mondayOf(new Date()), wg=wgData(mon),
     </tbody></table><p class="sub">${T("st_pl_how")}</p></section>
   </div>`; }
 
+document.addEventListener("input", e=>{ const el=e.target; if (el.tagName!=="TEXTAREA" || !el.closest(".nb-form")) return; const p=el.closest("form").querySelector(".nb-prev"); if (p) p.textContent=T("nb_prev", nbParse(el.value).length); });
+document.addEventListener("toggle", e=>{ const d=e.target; if (d.classList && d.classList.contains("nb-note")) (S.nbOpen=S.nbOpen||{})[d.dataset.id]=d.open; if (d.classList && d.classList.contains("nb-add")) S.nbAdd=d.open; }, true);
 /* ---------- boot ---------- */
 PHONE.addEventListener?.("change", ()=>render());
 render();
@@ -5150,6 +5376,7 @@ function banner(msg){ const b=document.getElementById("banner"); b.textContent=m
   sub("tasks"); sub("days"); sub("expenses"); sub("events"); sub("gymlog");
   db.collection("speak").onSnapshot(snap=>{ const o={}; snap.docs.forEach(d=>o[d.id]=d.data()); S.speak=o; softRender(); }, ()=>{});
   db.collection("toeic").onSnapshot(snap=>{ const o={}; snap.docs.forEach(d=>o[d.id]=d.data()); S.toeic=o; softRender(); }, ()=>{});
+  db.collection("notes").onSnapshot(snap=>{ const o={}; snap.docs.forEach(d=>o[d.id]=d.data()); S.notes=o; softRender(); }, ()=>{});
   db.collection("papers").onSnapshot(snap=>{ const o={}; snap.docs.forEach(d=>o[d.id]=d.data()); S.papers=o; softRender(); }, ()=>{});
   // Claude's Monday suggestions (written by the scheduled run, read-only here)
   db.collection("trash").onSnapshot(snap=>{ const o={}; snap.docs.forEach(d=>o[d.id]=d.data()); S.trash=o; trSweep(); trDraw(); softRender(); }, ()=>{});

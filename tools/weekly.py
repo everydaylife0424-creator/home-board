@@ -11,6 +11,8 @@
   python3 tools/weekly.py speak-write scripts.json  # save speak/<date> scripts, or {"date","fb"} feedback on past ones (practice records are kept)
   python3 tools/weekly.py write-dump              # writing page: submitted drafts (speak/wr_<date>) that still need Claude's feedback + past error tags
   python3 tools/weekly.py write-fb fb.json        # save [{"date","fb":{sum,score,fix,better,tags}}] onto speak/wr_<date> (draft kept)
+  python3 tools/weekly.py notes-dump              # 筆記庫: notes asking for Claude questions (ask true): text + existing cards
+  python3 tools/weekly.py notes-write cards.json  # add [{"id","cards":[{t,q,a,opts,ans,why,src,ctx}],"drop":[card ids]}] to notes/<id> (review history kept)
   python3 tools/weekly.py radar-dump              # opportunity radar: items already found (with Adam's status) + titles of HOME events/tasks, to avoid repeats
   python3 tools/weekly.py radar-write finds.json  # upsert radar/<id> finds; "cal": true also puts the deadline (and key date) on the HOME calendar
   python3 tools/weekly.py news-dump               # finance brief: last 10 days' headlines (to avoid repeats) + starred tags
@@ -347,6 +349,40 @@ def news_write(path):
     body["star"] = [s for s in ((old.to_dict() or {}).get("star") or []) if s in keep] if old.exists else []
     ref.set(body); print(f"saved news/{d}: {len(items)} items")
 
+def notes_dump():
+    u = connect(); todo = []
+    for x in u.collection("notes").stream():
+        if x.id.startswith("_"): continue
+        n = x.to_dict()
+        if not n.get("ask"): continue
+        todo.append(dict(id=x.id, title=n.get("title"), subj=n.get("subj"), exam=n.get("exam"), text=n.get("text"),
+                         cards=[dict(id=c.get("id"), t=c.get("t"), q=c.get("q"), a=c.get("a"), by=c.get("by"), reviewed=bool(c.get("n"))) for c in n.get("cards") or []]))
+    print(json.dumps(dict(todo=todo, note="Write new cards only for notes in todo. Card t = qa | cloze | mcq (mcq needs opts list of 4 and ans index 0-3). Every card needs why (1-2 sentence explanation) and src (the note line it comes from). Ask for understanding: application, compare, why/how, calculation; not trivia copies of auto cards. drop may list auto card ids that are wrong or useless and never reviewed."), ensure_ascii=False, indent=1))
+
+def notes_write(path):
+    u = connect(); n = 0; now = int(dt.datetime.now().timestamp() * 1000)
+    for it in json.load(open(path, encoding="utf-8")):
+        ref = u.collection("notes").document(it["id"]); old = ref.get()
+        if not old.exists: print(f"skip {it['id']}"); continue
+        x = old.to_dict(); cards = x.get("cards") or []; drop = set(it.get("drop") or [])
+        cards = [c for c in cards if not (c.get("id") in drop and c.get("by") == "auto" and not c.get("n"))]
+        have = {(c.get("q") or "").strip() for c in cards}; add = 0
+        for i, c in enumerate(it.get("cards") or []):
+            q, a = (c.get("q") or "").strip(), (c.get("a") or "").strip()
+            if not q or not a or q in have: continue
+            t = c.get("t") if c.get("t") in ("qa", "cloze", "mcq") else "qa"
+            card = dict(id=f"c{now:x}{i}", t=t, q=q, a=a, by="claude", n=0)
+            for k in ("why", "src", "ctx"):
+                if c.get(k): card[k] = str(c[k])
+            if t == "mcq":
+                opts = [str(o) for o in (c.get("opts") or [])]
+                if len(opts) < 2 or not isinstance(c.get("ans"), int) or not 0 <= c["ans"] < len(opts): card["t"] = "qa"
+                else: card["opts"], card["ans"] = opts, c["ans"]
+            cards.append(card); have.add(q); add += 1
+        x["cards"] = cards; x["ask"] = False; x["gen"] = dict(at=now, n=(x.get("gen") or {}).get("n", 0) + add)
+        ref.set(x); n += 1; print(f"notes/{it['id']}: +{add} cards, dropped {len(drop)}")
+    print(f"{n} notes updated")
+
 if __name__ == "__main__":
     a = sys.argv[1:]
     if a[:1] == ["dump"]:
@@ -377,5 +413,9 @@ if __name__ == "__main__":
         news_dump()
     elif a[:1] == ["news-write"] and len(a) == 2:
         news_write(a[1])
+    elif a[:1] == ["notes-dump"]:
+        notes_dump()
+    elif a[:1] == ["notes-write"] and len(a) == 2:
+        notes_write(a[1])
     else:
         sys.exit(__doc__)
