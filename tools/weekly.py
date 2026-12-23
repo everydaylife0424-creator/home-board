@@ -13,6 +13,8 @@
   python3 tools/weekly.py write-fb fb.json        # save [{"date","fb":{sum,score,fix,better,tags}}] onto speak/wr_<date> (draft kept)
   python3 tools/weekly.py radar-dump              # opportunity radar: items already found (with Adam's status) + titles of HOME events/tasks, to avoid repeats
   python3 tools/weekly.py radar-write finds.json  # upsert radar/<id> finds; "cal": true also puts the deadline (and key date) on the HOME calendar
+  python3 tools/weekly.py news-dump               # finance brief: last 10 days' headlines (to avoid repeats) + starred tags
+  python3 tools/weekly.py news-write brief.json   # save {"date","items":[{tag,co,t,what,credit,wealth,src:[{n,u}]}],"ask":{q,a}} to news/<date> (stars kept)
 
 Needs the env var FIREBASE_SA: the Firebase service-account key JSON (raw or base64).
 Optional HOME_UID to pick the user when the project has more than one.
@@ -316,6 +318,34 @@ def radar_write(path):
         ref.set(doc); n += 1
         print(f"{'new ' if not old else 'upd '}radar/{rid} [{doc['st']}] {doc['title']} {doc.get('dl') or 'TBA'}")
     print(f"{n} finds saved, {c} calendar marks written")
+NEWS_TAGS = ("tw", "cbc", "fhc", "macro", "fx", "policy")
+
+def news_dump():
+    u = connect(); since = (dt.datetime.now(TZ).date() - dt.timedelta(days=10)).isoformat()
+    recent, starred = [], {}
+    for x in u.collection("news").stream():
+        d = x.to_dict(); st = set(d.get("star") or [])
+        for it in d.get("items") or []:
+            if it.get("id") in st: starred[it.get("tag")] = starred.get(it.get("tag"), 0) + 1
+            if x.id >= since: recent.append(dict(date=x.id, tag=it.get("tag"), co=it.get("co"), t=it.get("t")))
+    print(json.dumps(dict(recent=sorted(recent, key=lambda r: r["date"]), starredTags=starred, tags=NEWS_TAGS), ensure_ascii=False, indent=1))
+
+def news_write(path):
+    u = connect(); b = json.load(open(path, encoding="utf-8"))
+    d = dt.date.fromisoformat(b["date"]).isoformat(); ref = u.collection("news").document(d); old = ref.get()
+    clip = lambda v, n: str(v or "").strip()[:n]
+    items = []
+    for i, it in enumerate((b.get("items") or [])[:8]):
+        tag = it.get("tag") if it.get("tag") in NEWS_TAGS else "macro"
+        src = [dict(n=clip(s.get("n"), 40), u=s["u"]) for s in it.get("src") or [] if str(s.get("u", "")).startswith("https://")][:3]
+        items.append(dict(id=f"{d}-{i + 1}", tag=tag, co=clip(it.get("co"), 30), t=clip(it.get("t"), 80), what=clip(it.get("what"), 240),
+                          credit=clip(it.get("credit"), 200), wealth=clip(it.get("wealth"), 200), src=src))
+    if not items: sys.exit("no items")
+    body = dict(date=d, at=int(dt.datetime.now().timestamp() * 1000), items=items)
+    if (b.get("ask") or {}).get("q"): body["ask"] = dict(q=clip(b["ask"]["q"], 200), a=clip(b["ask"].get("a"), 500))
+    keep = set(x["id"] for x in items)
+    body["star"] = [s for s in ((old.to_dict() or {}).get("star") or []) if s in keep] if old.exists else []
+    ref.set(body); print(f"saved news/{d}: {len(items)} items")
 
 if __name__ == "__main__":
     a = sys.argv[1:]
@@ -343,5 +373,9 @@ if __name__ == "__main__":
         radar_dump()
     elif a[:1] == ["radar-write"] and len(a) == 2:
         radar_write(a[1])
+    elif a[:1] == ["news-dump"]:
+        news_dump()
+    elif a[:1] == ["news-write"] and len(a) == 2:
+        news_write(a[1])
     else:
         sys.exit(__doc__)

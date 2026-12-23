@@ -279,6 +279,16 @@ details.proj .inner{padding-left:16px}
 .wb-ty{border-top:1px solid var(--line);padding:8px 0}.wb-ty summary{display:flex;gap:8px;align-items:baseline;cursor:pointer;flex-wrap:wrap}.wb-ty summary .sub{font-size:12.5px}.wb-note{margin-top:10px;line-height:1.6}
 .wb-rv{list-style:none;margin:8px 0;padding:0}.wb-rv>li{display:flex;gap:8px;padding:6px 0;border-bottom:1px solid var(--line);font-size:14px;line-height:1.55}.wb-rv>li>div{flex:1;min-width:0}.wb-cm{margin:6px 0 0;padding-left:1.4em;font-size:13.5px}.wb-cm li{margin:3px 0}.wb-cm details{display:inline}.wb-cm summary{display:inline;cursor:pointer;color:var(--muted);font-size:12.5px}
 .wb-cheat{width:100%;box-sizing:border-box;font:inherit;font-size:15px;line-height:1.55;border:1px solid var(--line);border-radius:8px;padding:8px 10px;background:transparent;color:var(--fg);resize:vertical;margin-top:6px}
+.nw-head .nw-nav{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:8px}.nw-head .nw-nav b{font-size:17px}
+.nw-grid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:16px;margin-top:16px;align-items:start}@media (max-width:900px){.nw-grid{grid-template-columns:minmax(0,1fr)}}
+.nw-main,.nw-side{display:flex;flex-direction:column;gap:12px;min-width:0}
+.nw-it{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 16px}.nw-it h4{margin:6px 0 6px;font-size:16px;line-height:1.45}.nw-it p{margin:0 0 6px;line-height:1.6}
+.nw-top{display:flex;align-items:center;gap:8px}.nw-co{font-size:13px;color:var(--muted)}.nw-star{margin-left:auto;font-size:18px}.nw-star[aria-pressed="true"]{color:var(--accent)}
+.nw-dl{display:grid;grid-template-columns:auto 1fr;gap:4px 10px;margin:8px 0 4px;font-size:14px;line-height:1.55}.nw-dl dt{font-weight:600;white-space:nowrap}.nw-dl dd{margin:0}
+@media (max-width:520px){.nw-dl{grid-template-columns:1fr}.nw-dl dd{margin-bottom:4px}}
+.nw-src{font-size:12.5px;color:var(--muted)}.nw-src a{color:inherit}
+.nw-f{cursor:pointer;margin:0 6px 6px 0}.nw-f[aria-pressed="true"]{background:var(--accent);color:var(--bg);border-color:var(--accent)}
+.nw-fav{list-style:none;margin:6px 0 0;padding:0}.nw-fav li{display:flex;gap:8px;align-items:flex-start;padding:7px 0;border-bottom:1px solid var(--line);font-size:13.5px;line-height:1.5}.nw-fav li>div{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
 .wb-nf{display:flex;gap:8px;margin:10px 0}.wb-nf input{flex:1;min-width:0;font-size:16px}.wb-log{list-style:none;margin:6px 0 0;padding:0}.wb-log li{display:flex;gap:8px;padding:5px 0;border-bottom:1px solid var(--line);font-size:13.5px;line-height:1.5}
 .wb-xs{list-style:none;margin:8px 0;padding:0}.wb-xs>li{border-bottom:1px solid var(--line);padding:6px 0;font-size:14px}.wb-xs summary{cursor:pointer;display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}.wb-xs li.done summary>span:last-child{color:var(--muted);text-decoration:line-through}.wb-xs li.today{background:var(--accent-soft);border-radius:6px;padding-left:6px}.wb-xs p{margin:6px 0;line-height:1.6;font-size:13.5px}
 .wb-iv{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.wb-iv input[type=text]{flex:1;min-width:10em}.brk .tc-day .ghost.mini{margin-left:auto}.brk>details.card{margin-top:16px}.wb-xs summary .tc-dd{width:auto;white-space:nowrap}.wb-ty summary>b{min-width:7em}
@@ -973,6 +983,12 @@ const I18N = {
     wr_chk:{mail:["主旨一看就知道要幹嘛","第一段就講目的","要對方做的事＋期限寫清楚","語氣客氣但不繞圈","一段只講一件事"],copy:["沒有逐字翻，英文讀起來自然","句子短、多用主動語態","寫具體好處，不只寫形容詞","數字和事實跟中文一致","沒有誇大療效的字"],ana:["第一句就是結論或建議","每個重點都有一個數字","有說「這對我們代表什麼」","最後有具體建議","沒有把所有數字都列出來"],job:["每條／每段都有具體經歷","強動詞開頭，沒有 responsible for","有數字或結果","跟職缺內容對得上","全部是我自己的真實經歷"],mix:["25 分內寫完","延後原因、新時程、要對方做的事都有","替換文案翻得自然","語氣有道歉也有解決方法","沒有看筆記"]},
     wr_basis:["一三五寫新題、二四不看筆記重寫，每份新題開頭再重寫 1 週前和約 1 個月前的重點句。寫作要大量練、每次都有回饋才會進步（Kellogg & Whiteford 2009，刻意練習）；隔 1 天、1 週、1 個月不看筆記再寫一次，比同一天重複記得久（Cepeda et al. 2006；Roediger & Karpicke 2006）。","先自己寫，再看範文，再改寫：Hanaoka（2007）的四階段寫作研究發現，先寫過才會知道自己卡在哪，看範文時會主動找到要用的說法，改寫時真的用上。所以範文要寫完才打開。","題型照職缺：email、文案中翻英、市場／競品分析、履歷與求職信。依文體練（genre-based）：每種文體有固定的結構和用語，先看清楚結構再寫，比只練文法有用（Hyland 2007）。","Claude 每晚只挑最多 3 個重點錯：集中在少數錯誤類型的書面回饋，比每個錯都改更能減少同類錯誤，效果在 10 個月的追蹤裡還在（Bitchener & Knoch 2010）；統合分析也發現書面糾正回饋對正確度有中到大的效果（Kang & Han 2015）。","中翻英：先比較中英文說法差在哪再翻，比只讀英文更記得住（Laufer & Girsai 2008）。行銷文案是 transcreation，要讓英文讀者買單，不是逐字翻。","時數：寒假平日已經約 5 小時，所以寫作放在 14:20 原本空的時段，一三五 30 分、二四 10 分，一週約 1 小時 50 分，週六日不加。清大管顧競賽（1/6–1/15）、過年和多益前兩天都停。"],
     wb_wr:"英文寫作（一三五 30 分新題，二四 10 分重寫）",
+    nav_news:"財經快報", nw_open:"看今天的快報", nw_intro:"每天早上 7 點前，Claude 整理台股重大訊息、央行和金控新聞，每則附一句授信和理財業務會怎麼看。挑一則用自己的話寫一句，星號收進面試素材。",
+    nw_none:"這天沒有快報。", nw_wait:"今天的快報還沒寫好，早上 7 點左右會出現。", nw_made:t=>`${t} 寫好`, nw_today:"今天", nw_prev:"前一天", nw_next:"後一天",
+    nw_what:"發生什麼", nw_credit:"授信怎麼看", nw_wealth:"理財怎麼看", nw_star:"收進面試素材", nw_unstar:"取消收藏", nw_ask:"面試可能這樣問", nw_ans:"回答方向",
+    nw_mine:"用自己的話寫一句", nw_mine_sub:"不要照抄上面，寫「發生什麼＋對銀行有什麼影響」。寫完今天的每日金融新聞就打勾。", nw_mine_off:"寒假課表的每日新聞從 12/28 開始，先看快報就好。",
+    nw_bank:"面試素材", nw_bank_sub:"你收藏的新聞，面試前照標籤翻。", nw_bank_none:"還沒有收藏。看到能拿來回答「最近有什麼金融新聞」的就按 ☆。", nw_all:"全部", nw_n:n=>`${n} 則`,
+    nw_tags:{tw:"台股重訊",cbc:"央行",fhc:"金控銀行",macro:"總經",fx:"匯市",policy:"金管會"}, nw_src:"來源",
     nav_break:"寒假課表", cr_go:"打開", cr_edit:"改日期", cr_starts:d=>`${d} 開始`, wb_hm:(h,m)=>`${h} 小時 ${m} 分`, wb_h:h=>`${h} 小時`, wb_m:m=>`${m} 分`, wb_min:" 分",
     wb_today_is:k=>`今天是「${k}」`, wb_preview:d=>`寒假還沒開始，下面先看 ${d} 那天`, wb_today:"今天照這個順序做", wb_first:d=>`寒假第一天（${d}）照這個順序做`, wb_today_sub:"時間是建議，順序照著做就好。每一項都會出現在首頁的日卡片，做完在那裡打勾。",
     wb_over:"寒假結束了", wb_over_sub:"下面是今天的求職準備；寒假時段留著參考", wb_today_job:"今天的求職準備", wb_none:"今天沒有排。", wb_week:"每週課表", wb_week_sub:"每天屬於哪一種，HOME 會自己判斷。點開看每一種的時段。",
@@ -1204,6 +1220,12 @@ const I18N = {
     wr_chk:{mail:["Subject line says what it's about","Purpose in the first paragraph","What you need and by when is clear","Polite but direct","One idea per paragraph"],copy:["Not word for word; reads naturally","Short sentences, active voice","Concrete benefits, not just adjectives","Numbers and facts match the Chinese","No exaggerated claims"],ana:["First sentence is the conclusion","Each point has a number","Says what it means for us","Ends with a concrete recommendation","Doesn't list every number"],job:["Each line has a concrete experience","Strong verbs, no 'responsible for'","Numbers or results","Matches the job ad","All of it is my real experience"],mix:["Finished in 25 minutes","Reason, new timeline and the ask are all there","Replacement line reads naturally","Apologises and offers a fix","No notes used"]},
     wr_basis:["New task Mon/Wed/Fri, no-notes redo Tue/Thu, and each new task starts by redoing key sentences from 1 week and ~1 month ago. Writing improves with lots of practice and feedback every time (Kellogg & Whiteford 2009, deliberate practice); spaced, no-notes retrieval lasts longer than same-day repetition (Cepeda et al. 2006; Roediger & Karpicke 2006).","Write first, then read the model, then rewrite: Hanaoka (2007) found that writing first shows you where you're stuck, so you notice the phrases you need in the model and use them in the rewrite. That's why the model opens only after you finish.","Task types follow the job ad: email, copy translation, market and competitor analysis, résumé and cover letter. Genre-based practice: each genre has a set structure and phrases, and learning them works better than grammar drills alone (Hyland 2007).","Claude picks at most 3 key errors each night: focused written feedback reduces the same errors more than marking everything, and the effect held over 10 months (Bitchener & Knoch 2010); a meta-analysis found moderate-to-large effects on accuracy (Kang & Han 2015).","Chinese to English: comparing how the two languages say it, then translating, is remembered better than reading English alone (Laufer & Girsai 2008). Marketing copy is transcreation, not word-for-word translation.","Time: winter weekdays already hold about 5 hours, so writing sits in the free 14:20 slot: 30 min Mon/Wed/Fri, 10 min Tue/Thu, about 1 h 50 min a week, nothing at weekends. Paused for the competition (1/6–1/15), New Year and the two days before TOEIC."],
     wb_wr:"English writing (new task 30 min Mon/Wed/Fri, 10-min redo Tue/Thu)",
+    nav_news:"Finance brief", nw_open:"Today's brief", nw_intro:"Before 7 am each day Claude sums up Taiwan listed-company announcements, central-bank and financial-holding news, each with one line on how a lending and a wealth-management banker would read it. Pick one, write a line in your own words, star the ones worth keeping for interviews.",
+    nw_none:"No brief for this day.", nw_wait:"Today's brief isn't ready yet; it shows up around 7 am.", nw_made:t=>`Written ${t}`, nw_today:"Today", nw_prev:"Previous day", nw_next:"Next day",
+    nw_what:"What happened", nw_credit:"Lending view", nw_wealth:"Wealth view", nw_star:"Keep for interviews", nw_unstar:"Remove from interview notes", nw_ask:"How an interviewer might ask", nw_ans:"How to answer",
+    nw_mine:"One line in your own words", nw_mine_sub:"Don't copy the brief: write 'what happened + what it means for banks'. Saving ticks today's finance-news task.", nw_mine_off:"The daily news task in the winter plan starts 12/28; just read the brief for now.",
+    nw_bank:"Interview notes", nw_bank_sub:"News you starred, by tag, to flip through before interviews.", nw_bank_none:"Nothing starred yet. Tap ☆ on stories you could use for 'any recent finance news?'.", nw_all:"All", nw_n:n=>`${n} stories`,
+    nw_tags:{tw:"TW filings",cbc:"Central bank",fhc:"Banks & FHCs",macro:"Macro",fx:"FX",policy:"FSC"}, nw_src:"Source",
     nav_break:"Winter plan", cr_go:"Open", cr_edit:"Change dates", cr_starts:d=>`Starts ${d}`, wb_hm:(h,m)=>`${h} h ${m} min`, wb_h:h=>`${h} h`, wb_m:m=>`${m} min`, wb_min:" min",
     wb_today_is:k=>`Today is a "${k}"`, wb_preview:d=>`The break hasn't started; here is ${d}`, wb_today:"Do today in this order", wb_first:d=>`First day of the break (${d}), in this order`, wb_today_sub:"Times are suggestions; keep the order. Every item also shows on the home day card; tick it there.",
     wb_over:"Break is over", wb_over_sub:"Below is today's job prep; the break timetable stays for reference", wb_today_job:"Today's job prep", wb_none:"Nothing today.", wb_week:"Weekly timetable", wb_week_sub:"HOME decides which kind each day is. Open one to see its blocks.",
@@ -1412,6 +1434,7 @@ const ICON = {
   style:'<path d="M4 20h16"/><path d="M6 16l6-12 6 12"/><path d="M8.5 11h7"/>',
   theme:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"/>',
   pen:'<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13 7l4 4"/>',
+  news:'<path d="M4 5h13v14a1 1 0 0 1-1 1H6a2 2 0 0 1-2-2z"/><path d="M17 9h3v9a2 2 0 0 1-2 2"/><path d="M7 9h7M7 12h7M7 15h4"/>',
   break:'<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 9h16M9 3v4M15 3v4M8 13h3M8 16h6"/>',
   write:'<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13 7l4 4M14 20h6"/>',
   certs:'<path d="M4 4h16v12H4z"/><path d="M8 8h8M8 11h5"/><circle cx="16" cy="17" r="2.5"/><path d="M14.5 19l-1 3 2.5-1 2.5 1-1-3"/>',
@@ -1432,7 +1455,7 @@ const S = {
   tab:"home", lang:"zh", theme:"system",
   weekStart: mondayOf(new Date()), reviewDate: ymd(new Date()), month: ymd(new Date()).slice(0,7),
   calMonth: ymd(new Date()).slice(0,7), calSel: null, gcalMonth: ymd(new Date()).slice(0,7), gcalSel: null, ctx:null, gymR:null, gymOpen:{}, gymlog:{}, gymPlan:null, events:{}, wpOpen:false, wpAdj:null, cm:null, gymAsc:(()=>{ try{ return localStorage.getItem("home.gymAsc")==="1"; }catch(_){ return false; } })(), wpBusy:false, confirmDel:null,
-  tasks:{}, days:{}, expenses:{}, weekly:{}, radar:{}, rdOpen:null, settings:null, inbox:{}, toeic:{}, tcEdit:false, speak:{}, spDay:null, papers:{}, ppF:{st:"all",proj:"all"}, ppOpen:{}, pgEdit:null, chkOpen:false, volAll:{}, volFix:null, split:null, qc:false, wkRev: mondayOf(new Date()),
+  tasks:{}, days:{}, expenses:{}, weekly:{}, radar:{}, rdOpen:null, settings:null, inbox:{}, toeic:{}, tcEdit:false, speak:{}, spDay:null, news:{}, nwDay:null, nwTag:"all", papers:{}, ppF:{st:"all",proj:"all"}, ppOpen:{}, pgEdit:null, chkOpen:false, volAll:{}, volFix:null, split:null, qc:false, wkRev: mondayOf(new Date()),
   showDone:{}, expType:"out", showSettings:false, edit:false,
 };
 function lsGet(k){ try { return localStorage.getItem(k); } catch(e){ return null; } }
@@ -1540,7 +1563,7 @@ function dayStats(d){ const all=[...(d.items||[]), ...(d.projects||[]).flatMap(p
 /* undo: remember what a document looked like before each user action (actions within 0.8 s form one step) */
 const undoStack=[]; let undoMute=false, lastUserAt=0, undoGroup=null;
 ["pointerdown","keydown","change"].forEach(t=>document.addEventListener(t, ()=>{ lastUserAt=performance.now(); }, true));
-function cachedDoc(path){ const [c,id]=path.split("/"); if (path==="gym/plan") return S.gymPlan; if (path==="settings/main") return S.settings; const m={tasks:S.tasks,days:S.days,expenses:S.expenses,events:S.events,gymlog:S.gymlog,inbox:S.inbox,papers:S.papers,toeic:S.toeic,speak:S.speak}[c]; return m?m[id]:undefined; }
+function cachedDoc(path){ const [c,id]=path.split("/"); if (path==="gym/plan") return S.gymPlan; if (path==="settings/main") return S.settings; const m={tasks:S.tasks,days:S.days,expenses:S.expenses,events:S.events,gymlog:S.gymlog,inbox:S.inbox,papers:S.papers,toeic:S.toeic,speak:S.speak,news:S.news}[c]; return m?m[id]:undefined; }
 function recordUndo(path){
   if (undoMute || performance.now()-lastUserAt>1500) return;
   const a=document.activeElement; if (a && a.tagName==="TEXTAREA") return;
@@ -1604,7 +1627,7 @@ async function flush(path){
     else toast(T("save_fail", e && e.message || e));
   } finally { inflight.delete(path); }
 }
-function setCache(path, body){ const [c,id]=path.split("/"); if (c==="tasks") S.tasks[id]=body; else if (c==="days") S.days[id]=body; else if (c==="expenses") S.expenses[id]=body; else if (c==="events") S.events[id]=body; else if (c==="gymlog") S.gymlog[id]=body; else if (path==="gym/plan") S.gymPlan=body; else if (path==="settings/main") S.settings=body; else if (c==="inbox") S.inbox[id]=body; else if (c==="papers") S.papers[id]=body; else if (c==="toeic") S.toeic[id]=body; else if (c==="speak") S.speak[id]=body; }
+function setCache(path, body){ const [c,id]=path.split("/"); if (c==="tasks") S.tasks[id]=body; else if (c==="days") S.days[id]=body; else if (c==="expenses") S.expenses[id]=body; else if (c==="events") S.events[id]=body; else if (c==="gymlog") S.gymlog[id]=body; else if (path==="gym/plan") S.gymPlan=body; else if (path==="settings/main") S.settings=body; else if (c==="inbox") S.inbox[id]=body; else if (c==="papers") S.papers[id]=body; else if (c==="toeic") S.toeic[id]=body; else if (c==="speak") S.speak[id]=body; else if (c==="news") S.news[id]=body; }
 async function remove(path){
   if (path.startsWith("events/")){ const e=cachedDoc(path)||pending.get(path); if (e&&e.gcalId){ gcQ("home.gcDel", q=>[...q,e.gcalId]); gcSyncSoon(); } }
   if (path.startsWith("tasks/")) gcSyncSoon();
@@ -1635,7 +1658,7 @@ function render(){
   const eb=document.getElementById("editBar"); eb.hidden=!S.edit; eb.textContent=T("edit_hint");
   document.getElementById("pageTitle").innerHTML = S.tab==="home" ? L("app_title") : L("nav_"+S.tab);
   const n=new Date(); document.getElementById("todayLabel").textContent = T("today_label", n.getFullYear(), n.getMonth()+1, n.getDate(), T("wd")[n.getDay()]);
-  v.innerHTML = (isStudy(S.tab)?studyBar():"") + (S.tab==="study" ? viewStudy() : S.tab==="home" ? viewHome() : S.tab==="review" ? viewReview() : S.tab==="gym" ? viewGym() : S.tab==="papers" ? viewPapers() : S.tab==="toeic" ? viewToeic() : S.tab==="speak" ? viewSpeak() : S.tab==="japan" ? viewJapan() : S.tab==="certs" ? viewCerts() : S.tab==="break" ? viewBreak() : S.tab==="write" ? viewWrite() : viewMoney());
+  v.innerHTML = (isStudy(S.tab)?studyBar():"") + (S.tab==="study" ? viewStudy() : S.tab==="home" ? viewHome() : S.tab==="review" ? viewReview() : S.tab==="gym" ? viewGym() : S.tab==="papers" ? viewPapers() : S.tab==="toeic" ? viewToeic() : S.tab==="speak" ? viewSpeak() : S.tab==="japan" ? viewJapan() : S.tab==="certs" ? viewCerts() : S.tab==="break" ? viewBreak() : S.tab==="write" ? viewWrite() : S.tab==="news" ? viewNews() : viewMoney());
   if (S.tab==="write") wrRestore();
   injectNotes(v);
   renderHero(); renderHdr();
@@ -2664,7 +2687,7 @@ function crSet(ds, key, on, note){ const tk=crTasks(ds).find(x=>x.key===key), d=
   if (on){ const txt=(tk?tk.ic+" "+tk.t:key)+(note?"｜"+note:""); if (i<0) d.items.push({id:uid(), t:txt, d:true, cr:key, dc:ds, dn:today()<ds?ds:today(), ...(note?{note}:{})}); else { d.items[i].d=true; d.items[i].dn=today(); if (note){ d.items[i].note=note; d.items[i].t=txt; } } }
   else if (i>=0) d.items.splice(i,1);
   save("days/"+ds,d,200); }
-function crVirtualLi(ds){ return crTasks(ds).map(x=> crItem(ds,x.key) ? "" : `<li class="item tc-v"><input type="checkbox" data-act="cr-toggle" data-key="${x.key}" data-date="${ds}" aria-label="${T("done")}"><span class="t">${x.ic} ${esc(x.t)}</span><span class="acts"><button class="ghost mini" data-act="cr-go" data-to="${x.key==="news"?"wb-news":x.key==="rev"?"wb-rev":x.key.startsWith("x")?"wb-xs":"wb-more"}">${T("cr_go")}</button></span></li>`).join(""); }
+function crVirtualLi(ds){ return crTasks(ds).map(x=> crItem(ds,x.key) ? "" : `<li class="item tc-v"><input type="checkbox" data-act="cr-toggle" data-key="${x.key}" data-date="${ds}" aria-label="${T("done")}"><span class="t">${x.ic} ${esc(x.t)}</span><span class="acts"><button class="ghost mini" data-act="cr-go" data-to="${x.key==="news"?"news":x.key==="rev"?"wb-rev":x.key.startsWith("x")?"wb-xs":"wb-more"}">${T("cr_go")}</button></span></li>`).join(""); }
 function crSave(fn){ const st=clone(settings()), o=clone(st.career||{}); fn(o); st.career=o; CR_MEMO.clear(); save("settings/main",st,50); }
 /* the timetable: type of a break day and its blocks [time, minutes, icon, text, tab] */
 function wbType(ds){ const c=crCfg(), w=c.wb; if (ds<w.start || ds>w.end) return null; const tc=settings().toeic||{};
@@ -2673,13 +2696,13 @@ function wbType(ds){ const c=crCfg(), w=c.wb; if (ds<w.start || ds>w.end) return
 function wbBlocks(type, ds){ const B=T("wb_b"), fe=type==="feb", tm=fe?30:20, extra=[];
   if (ds){ crTasks(ds).forEach(x=>{ if (x.key.startsWith("cv_")||x.key.startsWith("spss")||x.key==="retro") extra.push(["15:00", x.key==="retro"?30:x.key.startsWith("spss")?(x.key==="spss0"?90:20):(crCfg().cv.find(v=>"cv_"+v.id===x.key)||{}).mins||60, x.ic, x.t, "wb-more"]); }); }
   const wk=[["08:30",tm,"🎧",B.tcL,"toeic"],["08:50",30,"🇯🇵",B.jpA,"japan"],["09:20",60,"🇯🇵",B.jpN,"japan"],["10:20",15,"☕",B.brk,""],["10:35",45,"🇯🇵",B.jpP,"japan"],["11:20",20,"🏦",B.cf,"certs"],["11:40",0,"🍱",B.lunch,""],
-    ["13:30",tm,"✏️",B.tcM,"toeic"],["13:50",25,"🗣",B.sk,"speak"],["14:15",5,"🧮",B.cm,"speak"],["14:20",0,"🏃",B.free,""],["16:30",30,"🇯🇵",B.jpL,"japan"],["20:00",tm,"🌙",B.tcE,"toeic"],["20:30",15,"📰",B.news,"wb-news"]];
+    ["13:30",tm,"✏️",B.tcM,"toeic"],["13:50",25,"🗣",B.sk,"speak"],["14:15",5,"🧮",B.cm,"speak"],["14:20",0,"🏃",B.free,""],["16:30",30,"🇯🇵",B.jpL,"japan"],["20:00",tm,"🌙",B.tcE,"toeic"],["20:30",15,"📰",B.news,"news"]];
   const R={
     wk, feb:wk,
-    sat:[["08:30",120,"📝",B.mock,"toeic"],["10:30",15,"☕",B.brk,""],["10:45",30,"🇯🇵",B.jpA,"japan"],["11:15",60,"🇯🇵",B.jpQ,"japan"],["12:15",0,"🍱",B.lunch,""],["13:30",60,"📝",B.mockR,"toeic"],["14:30",45,"🇯🇵",B.jpR,"japan"],["15:15",15,"☕",B.brk,""],["15:30",30,"🇯🇵",B.jpL,"japan"],["16:00",20,"🏦",B.cf,"certs"],["16:20",20,"🗣",B.skSat,"speak"],["20:30",15,"📰",B.newsSat,"wb-news"]],
+    sat:[["08:30",120,"📝",B.mock,"toeic"],["10:30",15,"☕",B.brk,""],["10:45",30,"🇯🇵",B.jpA,"japan"],["11:15",60,"🇯🇵",B.jpQ,"japan"],["12:15",0,"🍱",B.lunch,""],["13:30",60,"📝",B.mockR,"toeic"],["14:30",45,"🇯🇵",B.jpR,"japan"],["15:15",15,"☕",B.brk,""],["15:30",30,"🇯🇵",B.jpL,"japan"],["16:00",20,"🏦",B.cf,"certs"],["16:20",20,"🗣",B.skSat,"speak"],["20:30",15,"📰",B.newsSat,"news"]],
     mock:[["08:30",120,"📝",B.mock,"toeic"],["10:30",0,"🍱",B.lunch,""],["13:30",60,"📝",B.mockR,"toeic"],["14:30",15,"🇯🇵",B.jpSun,"japan"],["15:00",0,"🏃",B.free,""]],
     sun:[["10:00",15,"🇯🇵",B.jpSun,"japan"],["10:15",30,"📚",B.tcW,"toeic"],["10:45",15,"💼",B.cs,"speak"],["11:00",45,"🔁",B.rev,"wb-rev"],["11:45",0,"🏃",B.free,""]],
-    comp:[["08:00",30,"🇯🇵",B.jpComp,"japan"],["09:00",0,"🏆",B.comp,""],["22:00",15,"📰",B.news,"wb-news"]],
+    comp:[["08:00",30,"🇯🇵",B.jpComp,"japan"],["09:00",0,"🏆",B.comp,""],["22:00",15,"📰",B.news,"news"]],
     off:[["",0,"🧧",B.off,""]], eve:[["",30,"📚",B.eve,"toeic"],["",0,"😴",B.sleep,""]], exam:[["",0,"💪",B.exam,"toeic"]]};
   const L=(R[type]||[]).slice();
   if ((type==="wk"||type==="feb") && !wrStop()){ const k=ds?wrKind(ds):"new", f=L.findIndex(b=>b[2]==="🏃"); if (k && f>=0) L.splice(f,0,["14:20",ds?wrMins(ds):wrCfg().mins,"✍️",ds?wrTaskText(ds):T("wb_wr"),"write"]); }
@@ -2708,7 +2731,45 @@ function crForm(){ const c=crCfg(), f=(k,lab,v,ty="date")=>`<label>${lab}<input 
   return `<form class="tc-form cf-form" data-act="cr-save">${f("cv_zh",T("cr_f_cvzh"),cv("zh"))}${f("cv_en",T("cr_f_cven"),cv("en"))}${f("cv_star",T("cr_f_star"),cv("star"))}${f("cv_toeic",T("cr_f_cvtc"),cv("toeic"))}
     ${f("spss0",T("cr_f_spss"),(c.spss||[])[0])}${f("spss1",T("cr_f_spss2"),(c.spss||[])[1])}${f("news_start",T("cr_f_ns"),c.news.start)}${f("news_end",T("cr_f_ne"),c.news.end)}${f("xs_start",T("cr_f_xs"),c.xs.start)}
     <button class="primary" type="submit">${T("tc_save")}</button><button class="ghost" type="button" data-act="cr-edit">${T("tc_cancel")}</button></form>`; }
-function viewBreak(){ const c=crCfg(), t=today(), w=c.wb, ty=wbType(t), after=t>w.end, first=t<w.start?w.start:t, fty=wbType(first)||"wk", L=after?crTasks(t).map(x=>["",0,x.ic,x.t,x.key==="news"?"wb-news":x.key.startsWith("x")?"wb-xs":"wb-more"]):wbBlocks(ty||fty, ty?t:first);
+/* ---------- 財經快報 (news/<date>): written each morning by the scheduled task via tools/weekly.py news-write ----------
+   doc {date, at, items:[{id, tag, co, t, what, credit, wealth, src:[{n,u}]}], ask:{q,a}, star:[ids]}; star is the only field the page writes */
+function nwDoc(d){ return pending.get("news/"+d) || S.news[d] || null; }
+function nwDates(){ return Object.keys(S.news).filter(k=>/^\d{4}-\d{2}-\d{2}$/.test(k)).sort(); }
+function nwTag(k){ return (T("nw_tags")||{})[k] || k || ""; }
+function nwUrl(u){ return /^https:\/\//.test(u||"") ? u : ""; }
+function nwStarred(){ const out=[]; nwDates().reverse().forEach(d=>{ const x=nwDoc(d)||{}, st=x.star||[]; (x.items||[]).forEach(it=>{ if (st.includes(it.id)) out.push({...it, date:d}); }); }); return out; }
+function nwToggle(d,id){ const x=clone(nwDoc(d)||{}); if (!x.items) return; const st=new Set(x.star||[]); st.has(id)?st.delete(id):st.add(id); x.star=[...st]; save("news/"+d, x, 200); }
+function nwItem(it, d, st){ const on=st.includes(it.id), src=(it.src||[]).filter(s=>nwUrl(s.u));
+  return `<article class="nw-it">
+    <div class="nw-top"><span class="cf-chip nw-tag nw-${esc(it.tag||"")}">${esc(nwTag(it.tag))}</span>${it.co?`<span class="nw-co">${esc(it.co)}</span>`:""}
+      <button class="icon-btn nw-star" data-act="nw-star" data-date="${d}" data-id="${esc(it.id)}" aria-pressed="${on}" title="${on?T("nw_unstar"):T("nw_star")}" aria-label="${on?T("nw_unstar"):T("nw_star")}">${on?"★":"☆"}</button></div>
+    <h4>${esc(it.t)}</h4>
+    ${it.what?`<p>${esc(it.what)}</p>`:""}
+    <dl class="nw-dl">${it.credit?`<dt>🏦 ${T("nw_credit")}</dt><dd>${esc(it.credit)}</dd>`:""}${it.wealth?`<dt>💰 ${T("nw_wealth")}</dt><dd>${esc(it.wealth)}</dd>`:""}</dl>
+    ${src.length?`<p class="nw-src">${T("nw_src")}：${src.map(s=>`<a href="${esc(nwUrl(s.u))}" target="_blank" rel="noopener">${esc(s.n||s.u)}</a>`).join("、")}</p>`:""}
+  </article>`; }
+function viewNews(){ const t=today(), ds=S.nwDay||t, x=nwDoc(ds), st=(x&&x.star)||[], ns=crNewsOn(t), nit=crItem(t,"news"), log=crNewsLog();
+  const dates=nwDates(), i=dates.indexOf(ds), prev=i>0?dates[i-1]:(i<0?dates.filter(d=>d<ds).pop():null), next=i>=0&&i<dates.length-1?dates[i+1]:(i<0?dates.find(d=>d>ds):null);
+  const fav=nwStarred(), tags=[...new Set(fav.map(f=>f.tag))], tg=tags.includes(S.nwTag)?S.nwTag:"all", favL=fav.filter(f=>tg==="all"||f.tag===tg);
+  const hm=x&&x.at?new Date(x.at).toTimeString().slice(0,5):"";
+  return `<section class="block nw">
+    <div class="card nw-head"><p class="cn-note">${T("nw_intro")}</p>
+      <div class="nw-nav"><button class="icon-btn" data-act="nw-day" data-d="${prev||""}" ${prev?"":"disabled"} aria-label="${T("nw_prev")}">←</button>
+        <b>${md(ds)} ${dow(ds)}</b>${hm?`<span class="sub">${T("nw_made",hm)}</span>`:""}
+        <button class="icon-btn" data-act="nw-day" data-d="${next||""}" ${next?"":"disabled"} aria-label="${T("nw_next")}">→</button>
+        ${ds!==t?`<button class="ghost mini" data-act="nw-day" data-d="${t}">${T("nw_today")}</button>`:""}</div></div>
+    <div class="nw-grid">
+      <div class="nw-main">${x&&x.items&&x.items.length?x.items.map(it=>nwItem(it,ds,st)).join(""):`<div class="card"><p class="sub">${ds===t?T("nw_wait"):T("nw_none")}</p></div>`}
+        ${x&&x.ask&&x.ask.q?`<div class="card nw-ask"><h3>${T("nw_ask")}</h3><p>${esc(x.ask.q)}</p>${x.ask.a?`<details><summary>${T("nw_ans")}</summary><p>${esc(x.ask.a)}</p></details>`:""}</div>`:""}</div>
+      <div class="nw-side">
+        ${ds===t?`<div class="card"><h3>${T("nw_mine")}</h3><p class="sub">${ns?T("nw_mine_sub"):T("nw_mine_off")}</p>
+          ${ns?(nit?`<p>✓ ${esc(nit.note||T("cr_news_done"))}</p>`:`<form class="wb-nf" data-act="cr-news" data-date="${t}"><input id="cr-news-in" type="text" placeholder="${esc(parse(t).getDay()===6?T("cr_news_ph_sat"):T("cr_news_ph"))}"><button class="primary" type="submit">${T("cr_news_save")}</button></form>`):""}
+          ${log.length?`<h4>${T("cr_news_log")}</h4><ul class="wb-log">${log.slice(0,7).map(y=>`<li><span class="tc-dd">${md(y[0])}</span>${esc(y[1])}</li>`).join("")}</ul>`:""}</div>`:""}
+        <div class="card" id="nw-bank"><h3>${T("nw_bank")} <span class="sub">${T("nw_n",fav.length)}</span></h3><p class="sub">${T("nw_bank_sub")}</p>
+          ${tags.length>1?`<p class="cf-meta">${["all",...tags].map(k=>`<button class="cf-chip nw-f" data-act="nw-tag" data-v="${esc(k)}" aria-pressed="${tg===k}">${k==="all"?T("nw_all"):esc(nwTag(k))}</button>`).join("")}</p>`:""}
+          ${favL.length?`<ul class="nw-fav">${favL.map(f=>`<li><span class="tc-dd">${md(f.date)}</span><div><b>${esc(f.t)}</b>${f.credit?`<span class="sub">🏦 ${esc(f.credit)}</span>`:""}${f.wealth?`<span class="sub">💰 ${esc(f.wealth)}</span>`:""}</div><button class="icon-btn nw-star" data-act="nw-star" data-date="${f.date}" data-id="${esc(f.id)}" aria-pressed="true" aria-label="${T("nw_unstar")}" title="${T("nw_unstar")}">★</button></li>`).join("")}</ul>`:`<p class="sub">${T("nw_bank_none")}</p>`}</div>
+      </div></div></section>`; }
+function viewBreak(){ const c=crCfg(), t=today(), w=c.wb, ty=wbType(t), after=t>w.end, first=t<w.start?w.start:t, fty=wbType(first)||"wk", L=after?crTasks(t).map(x=>["",0,x.ic,x.t,x.key==="news"?"news":x.key.startsWith("x")?"wb-xs":"wb-more"]):wbBlocks(ty||fty, ty?t:first);
   const tts=["wk","feb","sat","sun","comp"].map(k=>({k, L:wbBlocks(k)}));
   const tot=tts.reduce((o,x)=>(o[x.k]=wbMins(x.L),o),{});
   const ns=crNewsOn(t), nit=crItem(t,"news"), log=crNewsLog();
@@ -2727,7 +2788,7 @@ function viewBreak(){ const c=crCfg(), t=today(), w=c.wb, ty=wbType(t), after=t>
       <div class="card" id="wb-rev"><h3>${T("cr_rev_h")}</h3><p class="sub">${sun?T("cr_rev_sub",md(sun)+" "+dow(sun)):T("cr_rev_none")}</p>
         ${sun?`<ol class="wb-rv">${parts.map(p=>`<li><span>${p.ic}</span><div>${esc(p.t)}${p.go?` <button class="ghost mini" data-act="sk-go" data-date="${p.go}">${T("cr_go")}</button>`:""}${p.qs?`<ol class="wb-cm">${p.qs.map(q=>`<li>${esc(q.q)} <details><summary>${T("cr_ans")}</summary>${esc(String(Math.round(q.a*100)/100))}</details></li>`).join("")}</ol>`:""}</div></li>`).join("")}</ol>
         <h4>${T("cr_rev_notes")}</h4>${crCheat("wk_"+sun, T("cr_rev_ph"), 5)}`:""}</div>
-      <div class="card" id="wb-news"><h3>${T("cr_news_h")}</h3><p class="sub">${T("cr_news_sub")}</p>
+      <div class="card" id="wb-news"><div class="cf-h"><div><h3>${T("cr_news_h")}</h3><p class="sub">${T("cr_news_sub")}</p></div><button class="ghost mini" data-act="nav" data-tab="news">${T("nw_open")}</button></div>
         <p class="cf-meta"><a class="cf-chip" href="https://money.udn.com/money/index" target="_blank" rel="noopener">經濟日報</a><a class="cf-chip" href="https://www.cbc.gov.tw/tw/lp-302-1.html" target="_blank" rel="noopener">${T("cr_cbc")}</a><span class="cf-chip">${T("cr_news_when", md(c.news.start), md(c.news.end))}</span></p>
         ${ns?(nit?`<p>✓ ${esc(nit.note||T("cr_news_done"))}</p>`:`<form class="wb-nf" data-act="cr-news" data-date="${t}"><input id="cr-news-in" type="text" placeholder="${esc(parse(t).getDay()===6?T("cr_news_ph_sat"):T("cr_news_ph"))}"><button class="primary" type="submit">${T("cr_news_save")}</button></form>`):`<p class="sub">${T("cr_news_off")}</p>`}
         ${log.length?`<h4>${T("cr_news_log")}</h4><ul class="wb-log">${log.map(x=>`<li><span class="tc-dd">${md(x[0])}</span>${esc(x[1])}</li>`).join("")}</ul>`:""}</div>
@@ -4196,6 +4257,9 @@ document.addEventListener("click", e=>{
   else if (act==="cm-redo"){ const x=cnSaved("cm_"+b.dataset.date); if (x){ save("speak/cm_"+b.dataset.date, {...x, ans:null}, 200); delete CN.t0[b.dataset.date]; render(); } }
   else if (act==="jp-go"){ setTab("japan"); }
   else if (act==="cf-go"){ setTab("certs"); }
+  else if (act==="nw-star"){ nwToggle(b.dataset.date, b.dataset.id); render(); }
+  else if (act==="nw-day"){ if (b.dataset.d){ S.nwDay=b.dataset.d===today()?null:b.dataset.d; render(); } }
+  else if (act==="nw-tag"){ S.nwTag=b.dataset.v; render(); }
   else if (act==="cr-go"){ const to=b.dataset.to||""; if (!to.startsWith("wb-")){ setTab(to); return; } if (S.tab!=="break") setTab("break"); setTimeout(()=>{ const el=document.getElementById(to); el && el.scrollIntoView({behavior: matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth", block:"start"}); },60); }
   else if (act==="cr-edit"){ S.crEdit=!S.crEdit; render(); }
   else if (act==="cr-iv-del"){ const id=b.dataset.id; crSave(o=>{ o.iv=(o.iv||crCfg().iv||[]).filter(v=>v.id!==id); }); render(); }
@@ -4870,7 +4934,7 @@ function navBadge(){ const t=today(); return deadlines().filter(x=>x.task && x.d
 
 /* ---------- ⌘K search ---------- */
 function skItems(q){ q=q.trim().toLowerCase(); const out=[], has=s=>String(s||"").toLowerCase().includes(q); if (!q) return out;
-  ["home","study","gym","review","papers","toeic","speak","write","break","japan","certs","money"].forEach(k=>{ const n=T("nav_"+k); if (has(n)||has(k)) out.push({g:T("sk_pages"), t:"↪ "+n, s:"", go:{tab:k}}); });
+  ["home","news","study","gym","review","papers","toeic","speak","write","break","japan","certs","money"].forEach(k=>{ const n=T("nav_"+k); if (has(n)||has(k)) out.push({g:T("sk_pages"), t:"↪ "+n, s:"", go:{tab:k}}); });
   allTasks().forEach(x=>{ if (!x.k && has(x.title)) out.push({g:T("sk_tasks"), t:(x.done?"✓ ":"☐ ")+x.title, s:x.due?md(x.due):"", go:{tab:"home", task:x.id}}); });
   allDayKeys().sort().reverse().forEach(ds=>{ const d=day(ds); [...(d.items||[]).map(i=>[i,""]), ...(d.projects||[]).flatMap(p=>p.items.map(i=>[i,p.name]))].forEach(([i,p])=>{ if (!i.k && i.t && has(i.t)) out.push({g:T("sk_days"), t:(i.d?"✓ ":"☐ ")+i.t, s:md(ds)+(p?" "+p:""), go:{tab:"home", date:ds}}); }); });
   allPapers().forEach(x=>{ if (has(x.title)||has(x.author)) out.push({g:T("nav_papers"), t:"📄 "+x.title, s:x.author||"", go:{tab:"papers"}}); });
@@ -4965,7 +5029,7 @@ function viewRadar(){ const t=today(), all=rdAll(), last=all.map(x=>x.found||"")
   </section>`; }
 
 /* rail: pages in three groups; settings.hidePages tucks pages away (right-click / long-press a page) */
-const PG_GROUPS=[["grp_daily",["home","gym","money"]],["grp_study",["study","papers"]],["grp_look",["review"]]];
+const PG_GROUPS=[["grp_daily",["home","news","gym","money"]],["grp_study",["study","papers"]],["grp_look",["review"]]];
 function hidPages(){ return (settings().hidePages||[]).filter(k=>k!=="home"); }
 function railPages(page){ const hid=hidPages(); let h="";
   PG_GROUPS.forEach(([g,ks])=>{ const l=ks.filter(k=>!hid.includes(k)); if (!l.length) return; h+=`<div class="grp"><span class="lbl">${T(g)}</span></div>`+l.map(page).join(""); });
@@ -5090,6 +5154,7 @@ function banner(msg){ const b=document.getElementById("banner"); b.textContent=m
   // Claude's Monday suggestions (written by the scheduled run, read-only here)
   db.collection("trash").onSnapshot(snap=>{ const o={}; snap.docs.forEach(d=>o[d.id]=d.data()); S.trash=o; trSweep(); trDraw(); softRender(); }, ()=>{});
   db.collection("radar").onSnapshot(snap=>{ const o={}; snap.docs.forEach(d=>o[d.id]=d.data()); S.radar=o; softRender(); }, ()=>{});
+  db.collection("news").onSnapshot(snap=>{ const o={}; snap.docs.forEach(d=>o[d.id]=d.data()); S.news=o; softRender(); }, ()=>{});
   db.collection("weekly").onSnapshot(snap=>{ const o={}; snap.docs.forEach(d=>o[d.id]=d.data()); S.weekly=o; softRender(); }, ()=>{});
   db.doc("gym/plan").onSnapshot(s=>{ S.gymPlan=s.exists?s.data():null; done("gym",s); softRender(); }, fail("gym"));
   db.doc("settings/main").onSnapshot(s=>{ S.settings=s.exists?s.data():null; S.settingsSeen=true; done("settings",s); softRender(); }, fail("settings"));
