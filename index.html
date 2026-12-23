@@ -771,6 +771,7 @@ input[type=checkbox]:checked{animation:tick .22s cubic-bezier(.3,.7,.4,1)}
 
 /* deadlines card + timeline row */
 .today-row{display:grid;grid-template-columns:1fr;gap:16px;align-items:start}
+.rd-list{display:flex;flex-direction:column;gap:2px}.rd-row{padding:10px 4px;border-bottom:1px solid var(--line);list-style:none}.rd-row:last-child{border-bottom:0}.rd-top{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}.rd-t{font-weight:600;flex:1 1 14em;min-width:0}.rd-k{font-size:12px;padding:1px 8px;border-radius:999px;background:var(--surface-2,var(--line));color:var(--fg);white-space:nowrap}.rd-k.k-comp{background:color-mix(in srgb,var(--accent) 18%,transparent)}.rd-k.k-sch{background:color-mix(in srgb,#2f8f5b 20%,transparent)}.rd-k.k-intern{background:color-mix(in srgb,#3a6fc4 20%,transparent)}.rd-tag{font-size:12px;color:var(--muted);white-space:nowrap}.rd-tag.new{color:var(--accent);font-weight:600}.rd-tbd{color:var(--muted)}.rd-sub{font-size:13px;color:var(--muted);margin:4px 0 0;line-height:1.5}.rd-sub a{color:inherit;text-decoration:underline}.rd-acts{display:flex;gap:8px;justify-content:flex-end;align-items:center;margin-top:6px}.rd-acts button{min-height:32px;padding:4px 12px;font-size:13px}@media (min-width:900px){.rd-row{display:flex;gap:16px;align-items:center}.rd-main{flex:1;min-width:0}.rd-acts{margin-top:0;flex:none}}@media (pointer:coarse){.rd-acts button{min-height:44px}}
 .cd-card h2,.tl-card h2{font-size:17px}
 .cd-add{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:4px 0 2px}.cd-add input[type=text]{flex:1 1 100%;min-width:0}.cd-add input{font:inherit;font-size:14px;border:1px solid var(--line);border-radius:6px;padding:6px 8px;background:var(--surface);color:var(--fg)}
 @media (pointer:coarse){.cd-add input{font-size:16px}}
@@ -1101,7 +1102,7 @@ const I18N = {
     nav_home:"待辦", nav_review:"每週回顧", nav_money:"記帳",
     grp_pages:"頁面", grp_sections:"本頁段落", grp_switch:"切換",
     grp_daily:"每天", grp_study:"學習", grp_look:"回顧", nav_study:"學習", pg_hid_n:n=>`收起來的頁面 ${n} 個`, pg_hide:"收起這個頁面", pg_show:"放回側欄", pg_menu_h:p=>`頁面「${p}」`, pg_hidden:p=>`已收起「${p}」，側欄最下面的「收起來的頁面」可以叫回來`,
-    hb_today:"今天", hb_grid:"這週進度", hb_tasks:"Tasks", hb_week:"這週日卡", hb_cal:"月曆", hb_ov:"概況列", hb_menu_h:n=>`首頁區塊「${n}」`, hb_up:"往上移", hb_down:"往下移", hb_hide:"先藏起來", hb_mhide:"只在手機藏起來", hb_mshow:"手機上也顯示", hb_off:"已藏", hb_moff:"手機藏", hb_show_tip:"點一下叫回來", hb_hidden:n=>`已藏起「${n}」，側欄「本頁段落」點一下就回來`, hb_top_off:"今天的日卡放回這週日卡", hb_top_on:"今天的日卡放到最上面",
+    hb_today:"今天", hb_radar:"機會雷達", rd_sub:"每週一 Claude 自動找符合你條件的競賽、獎學金、實習，也看 Gmail 的相關信", rd_empty:"還沒有發現。第一次掃描後會出現在這裡。", rd_k:{comp:"競賽",sch:"獎學金",intern:"實習",other:"其他"}, rd_new:"新", rd_cal:"排進行事曆", rd_task:"加到待辦", rd_skip:"略過", rd_back:"恢復", rd_in:"已排進", rd_tasked:"已加到待辦", rd_tbd:"日期待公告", rd_dl:d=>`截止 ${d}`, rd_mail:"看信", rd_link:"官網", rd_skipped:n=>`略過的 ${n} 筆`, rd_past:n=>`已截止 ${n} 筆`, rd_last:d=>`上次掃描 ${d}`, rd_ev_dl:t=>`截止：${t}`, rd_done_cal:"已排進 HOME 行事曆，開著 HOME 時會同步到 Google 日曆", rd_done_skip:"已略過，行事曆上的標記也拿掉了", hb_grid:"這週進度", hb_tasks:"Tasks", hb_week:"這週日卡", hb_cal:"月曆", hb_ov:"概況列", hb_menu_h:n=>`首頁區塊「${n}」`, hb_up:"往上移", hb_down:"往下移", hb_hide:"先藏起來", hb_mhide:"只在手機藏起來", hb_mshow:"手機上也顯示", hb_off:"已藏", hb_moff:"手機藏", hb_show_tip:"點一下叫回來", hb_hidden:n=>`已藏起「${n}」，側欄「本頁段落」點一下就回來`, hb_top_off:"今天的日卡放回這週日卡", hb_top_on:"今天的日卡放到最上面",
     mb_tasks:"待辦", mb_more:"更多",
     wg_plan:"計畫", wg_sum:"完成", wg_todo:"待辦", wg_dl:"每日進度", wg_consult:"管顧基本功", wg_prev:"上一週", wg_next:"下一週", wg_this:"本週", wg_none:"這週還沒有排任何東西。", wg_how:"每一格是一天，點格子到那個計畫的頁面（待辦、每日進度會跳到那天的日卡）。完成欄只算到今天、不算暫停日。", wg_s_done:"做完", wg_s_part:"做了一部分", wg_s_miss:"沒做", wg_s_todo:"今天還沒做", wg_s_fut:"還沒到", wg_s_off:"暫停", wg_s_none:"沒排",
     st_home:"今天的學習", st_q:"今天的學習", st_q_none:"今天的學習都做完了，或今天沒有排。", st_q_how:"打勾會記到各自的頁面，和日卡上的同一列一樣。", st_mins:n=>`排了約 ${n} 分`, st_free:h=>`今天空檔 ${h}`, st_done:l=>`今天已完成：${l}`, st_plans:"所有計畫", st_c_plan:"計畫", st_c_state:"狀態", st_c_week:"本週", st_pl_how:"「本週」是這週到今天做完幾天。點計畫名稱到那一頁。", st_wait:d=>`${d} 開始`, st_end:"已結束", st_off:d=>`暫停中，到 ${d}`, st_on:d=>d?`進行中，到 ${d}`:"進行中",
@@ -1332,7 +1333,7 @@ const I18N = {
     nav_home:"To-dos", nav_review:"Weekly review", nav_money:"Expenses",
     grp_pages:"PAGES", grp_sections:"ON THIS PAGE", grp_switch:"SWITCHES",
     grp_daily:"DAILY", grp_study:"STUDY", grp_look:"REVIEW", nav_study:"Study", pg_hid_n:n=>`${n} tucked-away page${n===1?"":"s"}`, pg_hide:"Tuck this page away", pg_show:"Put back in the sidebar", pg_menu_h:p=>`Page "${p}"`, pg_hidden:p=>`"${p}" tucked away. Bring it back from the bottom of the sidebar`,
-    hb_today:"Today", hb_grid:"This week", hb_tasks:"Tasks", hb_week:"Day cards", hb_cal:"Calendar", hb_ov:"Overview strip", hb_menu_h:n=>`Home block "${n}"`, hb_up:"Move up", hb_down:"Move down", hb_hide:"Hide for now", hb_mhide:"Hide on phone only", hb_mshow:"Show on phone too", hb_off:"hidden", hb_moff:"phone", hb_show_tip:"Click to bring it back", hb_hidden:n=>`"${n}" hidden. Click it under "On this page" to bring it back`, hb_top_off:"Put today's card back with the day cards", hb_top_on:"Put today's card at the top",
+    hb_today:"Today", hb_radar:"Opportunity radar", rd_sub:"Every Monday Claude looks for competitions, scholarships and internships that fit you, and checks Gmail", rd_empty:"Nothing found yet. Finds show up here after the first scan.", rd_k:{comp:"Competition",sch:"Scholarship",intern:"Internship",other:"Other"}, rd_new:"New", rd_cal:"Add to calendar", rd_task:"Add to tasks", rd_skip:"Skip", rd_back:"Restore", rd_in:"In calendar", rd_tasked:"In tasks", rd_tbd:"Date TBA", rd_dl:d=>`Due ${d}`, rd_mail:"Email", rd_link:"Website", rd_skipped:n=>`${n} skipped`, rd_past:n=>`${n} closed`, rd_last:d=>`Last scan ${d}`, rd_ev_dl:t=>`Due: ${t}`, rd_done_cal:"Added to the HOME calendar; it syncs to Google while HOME is open", rd_done_skip:"Skipped, and its calendar marks are gone", hb_grid:"This week", hb_tasks:"Tasks", hb_week:"Day cards", hb_cal:"Calendar", hb_ov:"Overview strip", hb_menu_h:n=>`Home block "${n}"`, hb_up:"Move up", hb_down:"Move down", hb_hide:"Hide for now", hb_mhide:"Hide on phone only", hb_mshow:"Show on phone too", hb_off:"hidden", hb_moff:"phone", hb_show_tip:"Click to bring it back", hb_hidden:n=>`"${n}" hidden. Click it under "On this page" to bring it back`, hb_top_off:"Put today's card back with the day cards", hb_top_on:"Put today's card at the top",
     mb_tasks:"Tasks", mb_more:"More",
     wg_plan:"Plan", wg_sum:"Done", wg_todo:"To-dos", wg_dl:"Daily list", wg_consult:"Consulting basics", wg_prev:"Previous week", wg_next:"Next week", wg_this:"This week", wg_none:"Nothing planned this week yet.", wg_how:"Each cell is a day. Click one to open that plan's page (to-dos and the daily list jump to that day's card). Done counts days up to today, without paused days.", wg_s_done:"done", wg_s_part:"partly done", wg_s_miss:"not done", wg_s_todo:"not done yet today", wg_s_fut:"later", wg_s_off:"paused", wg_s_none:"nothing planned",
     st_home:"Today's study", st_q:"Today's study", st_q_none:"All of today's study is done, or nothing is planned today.", st_q_how:"Ticking here is the same as ticking the row on the day card.", st_mins:n=>`About ${n} min planned`, st_free:h=>`Free today: ${h}`, st_done:l=>`Done today: ${l}`, st_plans:"All plans", st_c_plan:"Plan", st_c_state:"State", st_c_week:"This week", st_pl_how:"This week = days done so far this week. Click a plan to open its page.", st_wait:d=>`Starts ${d}`, st_end:"Finished", st_off:d=>`Paused until ${d}`, st_on:d=>d?`Running until ${d}`:"Running",
@@ -1402,6 +1403,7 @@ const ICON = {
   home:'<path d="M4 6h16M4 12h16M4 18h10"/><path d="M18 16l2 2 3-4"/>',
   review:'<path d="M5 4h11l3 3v13H5z"/><path d="M8 10h8M8 14h8M8 18h5"/>',
   money:'<rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M16 15h2"/>',
+  radar:'<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><path d="M12 12l5.5-5.5"/><circle cx="12" cy="12" r="1"/>',
   overview:'<rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/>',
   tasks:'<path d="M4 5h4v14H4zM10 5h4v10h-4zM16 5h4v6h-4z"/>',
   week:'<rect x="3" y="5" width="18" height="15" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',
@@ -1430,7 +1432,7 @@ const S = {
   tab:"home", lang:"zh", theme:"system",
   weekStart: mondayOf(new Date()), reviewDate: ymd(new Date()), month: ymd(new Date()).slice(0,7),
   calMonth: ymd(new Date()).slice(0,7), calSel: null, gcalMonth: ymd(new Date()).slice(0,7), gcalSel: null, ctx:null, gymR:null, gymOpen:{}, gymlog:{}, gymPlan:null, events:{}, wpOpen:false, wpAdj:null, cm:null, gymAsc:(()=>{ try{ return localStorage.getItem("home.gymAsc")==="1"; }catch(_){ return false; } })(), wpBusy:false, confirmDel:null,
-  tasks:{}, days:{}, expenses:{}, weekly:{}, settings:null, inbox:{}, toeic:{}, tcEdit:false, speak:{}, spDay:null, papers:{}, ppF:{st:"all",proj:"all"}, ppOpen:{}, pgEdit:null, chkOpen:false, volAll:{}, volFix:null, split:null, qc:false, wkRev: mondayOf(new Date()),
+  tasks:{}, days:{}, expenses:{}, weekly:{}, radar:{}, rdOpen:null, settings:null, inbox:{}, toeic:{}, tcEdit:false, speak:{}, spDay:null, papers:{}, ppF:{st:"all",proj:"all"}, ppOpen:{}, pgEdit:null, chkOpen:false, volAll:{}, volFix:null, split:null, qc:false, wkRev: mondayOf(new Date()),
   showDone:{}, expType:"out", showSettings:false, edit:false,
 };
 function lsGet(k){ try { return localStorage.getItem(k); } catch(e){ return null; } }
@@ -1609,7 +1611,7 @@ async function remove(path){
   if (trOn(path)){ const was=pending.has(path)?pending.get(path):cachedDoc(path); if (was){ TR.q.push({path, whole:true, item:clone(was), at:Date.now()}); trSoon(); } }
   recordUndo(path);
   pending.delete(path); clearTimeout(timers.get(path));
-  const [c,id]=path.split("/"); if (c==="tasks") delete S.tasks[id]; if (c==="events") delete S.events[id]; if (c==="inbox") delete S.inbox[id]; if (c==="papers") delete S.papers[id]; if (c==="toeic") delete S.toeic[id]; if (c==="speak") delete S.speak[id];
+  const [c,id]=path.split("/"); if (c==="tasks") delete S.tasks[id]; if (c==="events") delete S.events[id]; if (c==="inbox") delete S.inbox[id]; if (c==="papers") delete S.papers[id]; if (c==="toeic") delete S.toeic[id]; if (c==="speak") delete S.speak[id]; if (c==="radar") delete S.radar[id];
   if (db) { try { await db.doc(path).delete(); } catch(e){ toast(T("del_fail")); } }
 }
 
@@ -1758,6 +1760,7 @@ function viewHome(){
   const P={
     ov:()=>`<section class="block" id="s-overview" data-hb="ov" data-lpm="hb:ov">${overview(tasks)}</section>`,
     today:()=>`<section class="block today-row ${top?"has-day":""}" id="s-today" data-hb="today">${top?`<div class="td-day">${top}</div>`:""}<div class="td-side">${viewDeadlineCard()}</div><div class="td-tl" data-lpm="hb:today">${viewTimeline()}</div></section>`,
+    radar:()=>viewRadar(),
     grid:()=>viewWeekGrid(),
     tasks:()=>`<section class="block" id="s-tasks" data-hb="tasks">
       <div class="sec-h" data-lpm="hb:tasks"><h2>${L("sec_tasks")}</h2><span class="sub">${L("tasks_sub")}</span></div>
@@ -4136,6 +4139,7 @@ document.addEventListener("click", e=>{
   const act=b.dataset.act;
   if (act==="nav") setTab(b.dataset.tab);
   else if (hbAct(act,b)) {}
+  else if (rdAct(act,b)) {}
   else if (act==="pg-hid"){ S.pgHid=!S.pgHid; renderSide(); }
   else if (act==="pg-hide"||act==="pg-show"){ const k=b.dataset.k, st=clone(settings()), l=(st.hidePages||[]).filter(x=>x!==k); if (act==="pg-hide") l.push(k); st.hidePages=l; save("settings/main",st,50); render(); if (act==="pg-hide") toast(T("pg_hidden", T("nav_"+k))); }
   else if (act==="mb-go"){ const to=b.dataset.to; if (S.tab!=="home") setTab("home"); if (to==="s-tasks" && !hbShown("tasks")) hbSave(c=>{ c.hide=c.hide.filter(x=>x!=="tasks"); c.mhide=c.mhide.filter(x=>x!=="tasks"); }); setTimeout(()=>{ const el=document.getElementById(to); el && el.scrollIntoView({behavior: matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth", block:"start"}); },60); }
@@ -4906,9 +4910,9 @@ ICON.eye='<path d="M2.5 12s3.5-6 9.5-6 9.5 6 9.5 6-3.5 6-9.5 6-9.5-6-9.5-6z"/><c
 const STUDY_TABS=["toeic","speak","write","japan","certs","break"];
 const isStudy=t=>t==="study"||STUDY_TABS.includes(t);
 /* home blocks: settings.homeBlocks {order, hide, mhide (phone only), top (today's day card in the 今天 block)} */
-const HB_ALL=["today","grid","tasks","week","cal","ov"], HB_HIDE0=["ov"], HB_MHIDE0=["ov","week","cal"];
-const HB_ID={today:"s-today",grid:"s-grid",tasks:"s-tasks",week:"s-week",cal:"s-cal",ov:"s-overview"}, HB_IC={today:"today",grid:"grid",tasks:"tasks",week:"week",cal:"cal",ov:"overview"};
-function hbCfg(){ const h=settings().homeBlocks||{}, ok=x=>HB_ALL.includes(x); const order=(h.order||[]).filter(ok); HB_ALL.forEach(x=>{ if (!order.includes(x)) order.push(x); });
+const HB_ALL=["today","radar","grid","tasks","week","cal","ov"], HB_HIDE0=["ov"], HB_MHIDE0=["ov","week","cal"];
+const HB_ID={today:"s-today",grid:"s-grid",tasks:"s-tasks",week:"s-week",cal:"s-cal",ov:"s-overview",radar:"s-radar"}, HB_IC={radar:"radar",today:"today",grid:"grid",tasks:"tasks",week:"week",cal:"cal",ov:"overview"};
+function hbCfg(){ const h=settings().homeBlocks||{}, ok=x=>HB_ALL.includes(x); const order=(h.order||[]).filter(ok); HB_ALL.forEach((x,i)=>{ if (order.includes(x)) return; const prev=HB_ALL[i-1], j=prev?order.indexOf(prev):-1; order.splice(j+1,0,x); });
   return {order, hide:(h.hide||HB_HIDE0).filter(ok), mhide:(h.mhide||HB_MHIDE0).filter(ok), top:h.top!==false}; }
 function hbSave(f){ const c=hbCfg(); f(c); const st=clone(settings()); st.homeBlocks={order:c.order, hide:c.hide, mhide:c.mhide, top:c.top}; save("settings/main",st,50); render(); }
 function hbShown(k, c){ c=c||hbCfg(); return !c.hide.includes(k) && !(PHONE.matches && c.mhide.includes(k)); }
@@ -4926,6 +4930,39 @@ function hbAct(act, b){ const k=b.dataset.k;
   else if (act==="hb-mhide") hbSave(c=>{ c.mhide=c.mhide.includes(k)?c.mhide.filter(x=>x!==k):[...c.mhide,k]; });
   else if (act==="hb-top") hbSave(c=>{ c.top=!c.top; });
   else return false; return true; }
+
+
+/* ---------- opportunity radar: users/<uid>/radar/<id>, written weekly by Claude (tools/weekly.py radar-write)
+   {id, kind comp|sch|intern|other, title, org, dl (deadline), dlTbd, date (key event day), dateT, url, mail (Gmail link), why, note,
+    src web|gmail, found, st new|cal|task|skip, ev:[event ids], task} ---------- */
+function rd(id){ return pending.get("radar/"+id) || S.radar[id]; }
+function rdAll(){ const ids=new Set(Object.keys(S.radar||{})); for (const p of pending.keys()) if (p.startsWith("radar/")) ids.add(p.slice(6)); return [...ids].map(rd).filter(x=>x&&x.title); }
+function rdEvents(x){ const out=[]; if (x.dl && !x.dlTbd) out.push({id:"rd_"+x.id+"_d", date:x.dl, title:T("rd_ev_dl",x.title), kind:"deadline"});
+  if (x.date && x.date!==x.dl) out.push({id:"rd_"+x.id+"_e", date:x.date, title:(x.dateT?x.dateT+"："+x.title:x.title), kind:"event"}); return out; }
+function rdAct(act, b){ const id=b.dataset.id, x=id&&rd(id); if (!act.startsWith("rd-")) return false; if (!x) return true;
+  if (act==="rd-cal"){ const evs=rdEvents(x); evs.forEach(e=>save("events/"+e.id,{...e, radar:x.id},50)); save("radar/"+id,{...x, st:"cal", ev:evs.map(e=>e.id)},50); toast(T("rd_done_cal")); }
+  else if (act==="rd-task"){ const bl=bucketList(), tid="rdt_"+id; save("tasks/"+tid,{id:tid, title:x.title, bucket:(bl[1]||bl[0]).id, done:false, due:(x.dl&&!x.dlTbd)?x.dl:null, note:[x.why,x.url].filter(Boolean).join("\n"), createdAt:Date.now()},50); save("radar/"+id,{...x, st:"task", task:tid},50); toast(T("rd_tasked")); }
+  else if (act==="rd-skip"){ (x.ev||[]).forEach(e=>{ if (ev(e)) remove("events/"+e); }); save("radar/"+id,{...x, st:"skip", ev:[]},50); toast(T("rd_done_skip")); }
+  else if (act==="rd-back"){ save("radar/"+id,{...x, st:"new"},50); }
+  else if (act==="rd-more"){ S.rdOpen=S.rdOpen===b.dataset.k?null:b.dataset.k; }
+  render(); return true; }
+function viewRadar(){ const t=today(), all=rdAll(), last=all.map(x=>x.found||"").sort().pop()||"";
+  const open=x=>x.st!=="skip" && (!x.dl || x.dlTbd || x.dl>=t), list=all.filter(open).sort((a,b)=>((a.dlTbd||!a.dl)?"9":a.dl).localeCompare((b.dlTbd||!b.dl)?"9":b.dl)||(a.title<b.title?-1:1));
+  const skip=all.filter(x=>x.st==="skip"), past=all.filter(x=>x.st!=="skip" && x.dl && !x.dlTbd && x.dl<t);
+  const kinds=T("rd_k"), row=x=>{ const isNew=x.found && x.found>=addDays(last||t,-1) && x.st==="new";
+    const when=x.dl&&!x.dlTbd ? `<span class="cd-dt">${md(x.dl)} ${dow(x.dl)}</span>` : `<span class="cd-dt rd-tbd">${T("rd_tbd")}</span>`;
+    const links=[x.url?`<a href="${esc(x.url)}" target="_blank" rel="noopener">${T("rd_link")}</a>`:"", x.mail?`<a href="${esc(x.mail)}" target="_blank" rel="noopener">✉ ${T("rd_mail")}</a>`:""].filter(Boolean).join(" · ");
+    const acts = x.st==="skip" ? `<button class="mini" data-act="rd-back" data-id="${x.id}">${T("rd_back")}</button>`
+      : `${x.st==="cal"?`<span class="rd-tag on">✓ ${T("rd_in")}</span>`:x.st==="task"?`<span class="rd-tag on">✓ ${T("rd_tasked")}</span>`:(rdEvents(x).length?`<button class="mini primary" data-act="rd-cal" data-id="${x.id}">${T("rd_cal")}</button>`:`<button class="mini primary" data-act="rd-task" data-id="${x.id}">${T("rd_task")}</button>`)}<button class="mini" data-act="rd-skip" data-id="${x.id}">${T("rd_skip")}</button>`;
+    return `<li class="rd-row"><div class="rd-main"><div class="rd-top"><span class="rd-k k-${esc(x.kind||"other")}">${esc(kinds[x.kind]||kinds.other)}</span>${isNew?`<span class="rd-tag new">${T("rd_new")}</span>`:""}${when}<b class="rd-t">${esc(x.title)}</b>${x.dl&&!x.dlTbd&&x.dl>=t?`<span class="cd-n" data-cd="${x.dl}">${cdText(x.dl)}</span>`:""}</div>
+      ${(sub=>sub?`<div class="rd-sub">${sub}</div>`:"")([x.org?esc(x.org):"", x.why?esc(x.why):"", x.date&&x.date!==x.dl?`${esc(x.dateT||"")} ${md(x.date)}`.trim():"", links].filter(Boolean).join(" · "))}
+      </div><div class="rd-acts">${acts}</div></li>`; };
+  const more=(k,l,lab)=>l.length?`<button class="done-toggle" data-act="rd-more" data-k="${k}">${lab} ${S.rdOpen===k?"▴":"▾"}</button>${S.rdOpen===k?`<ul class="list rd-list">${l.map(row).join("")}</ul>`:""}`:"";
+  return `<section class="block" id="s-radar" data-hb="radar">
+    <div class="sec-h" data-lpm="hb:radar"><h2>${L("hb_radar")}</h2><span class="sub">${last?T("rd_last",md(last))+" · ":""}${T("rd_sub")}</span></div>
+    <div class="card rd-card">${list.length?`<ul class="list rd-list">${list.map(row).join("")}</ul>`:`<p class="empty mini">${T("rd_empty")}</p>`}
+    ${more("skip",skip,T("rd_skipped",skip.length))}${more("past",past,T("rd_past",past.length))}</div>
+  </section>`; }
 
 /* rail: pages in three groups; settings.hidePages tucks pages away (right-click / long-press a page) */
 const PG_GROUPS=[["grp_daily",["home","gym","money"]],["grp_study",["study","papers"]],["grp_look",["review"]]];
@@ -5052,6 +5089,7 @@ function banner(msg){ const b=document.getElementById("banner"); b.textContent=m
   db.collection("papers").onSnapshot(snap=>{ const o={}; snap.docs.forEach(d=>o[d.id]=d.data()); S.papers=o; softRender(); }, ()=>{});
   // Claude's Monday suggestions (written by the scheduled run, read-only here)
   db.collection("trash").onSnapshot(snap=>{ const o={}; snap.docs.forEach(d=>o[d.id]=d.data()); S.trash=o; trSweep(); trDraw(); softRender(); }, ()=>{});
+  db.collection("radar").onSnapshot(snap=>{ const o={}; snap.docs.forEach(d=>o[d.id]=d.data()); S.radar=o; softRender(); }, ()=>{});
   db.collection("weekly").onSnapshot(snap=>{ const o={}; snap.docs.forEach(d=>o[d.id]=d.data()); S.weekly=o; softRender(); }, ()=>{});
   db.doc("gym/plan").onSnapshot(s=>{ S.gymPlan=s.exists?s.data():null; done("gym",s); softRender(); }, fail("gym"));
   db.doc("settings/main").onSnapshot(s=>{ S.settings=s.exists?s.data():null; S.settingsSeen=true; done("settings",s); softRender(); }, fail("settings"));
