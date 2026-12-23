@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>HOME</title>
+<meta name="description" content="把課業、求職、證照和生活的待辦放在同一個地方。">
+<meta name="theme-color" content="#3a5f62">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="HOME">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="../icons/180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@500;700&display=swap">
+<link rel="stylesheet" href="css/app.css">
+<script>try{const t=localStorage.getItem("homepu.theme");if(t&&t!=="auto")document.documentElement.dataset.theme=t;}catch(e){}</script>
+</head>
+<body>
+<nav class="rail" id="rail" aria-label="HOME">
+  <a class="brand" href="./">HOME</a>
+  <div class="nav" id="nav"></div>
+  <div class="who" id="who"></div>
+</nav>
+<main id="main" tabindex="-1"><p class="boot">載入中…</p></main>
+<div id="toast" role="status" aria-live="polite"></div>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

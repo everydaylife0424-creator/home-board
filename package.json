@@ -1,0 +1,16 @@
+{
+  "name": "home-board",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "npm run test:unit && npm run test:rules && npm run test:e2e",
+    "test:unit": "node --test tests/unit/*.test.mjs",
+    "test:rules": "firebase emulators:exec --only firestore --project demo-home 'node --test tests/rules/*.test.mjs'",
+    "test:e2e": "node --test tests/e2e/*.test.mjs"
+  },
+  "devDependencies": {
+    "@firebase/rules-unit-testing": "^4.0.1",
+    "firebase": "^11.0.2",
+    "firebase-tools": "^14.0.0"
+  }
+}
