@@ -11,6 +11,8 @@
   python3 tools/weekly.py speak-write scripts.json  # save speak/<date> scripts, or {"date","fb"} feedback on past ones (practice records are kept)
   python3 tools/weekly.py write-dump              # writing page: submitted drafts (speak/wr_<date>) that still need Claude's feedback + past error tags
   python3 tools/weekly.py write-fb fb.json        # save [{"date","fb":{sum,score,fix,better,tags}}] onto speak/wr_<date> (draft kept)
+  python3 tools/weekly.py radar-dump              # opportunity radar: items already found (with Adam's status) + titles of HOME events/tasks, to avoid repeats
+  python3 tools/weekly.py radar-write finds.json  # upsert radar/<id> finds; "cal": true also puts the deadline (and key date) on the HOME calendar
 
 Needs the env var FIREBASE_SA: the Firebase service-account key JSON (raw or base64).
 Optional HOME_UID to pick the user when the project has more than one.
@@ -277,6 +279,44 @@ def write_fb(path):
         ref.set({**old.to_dict(), "fb": fb}); n += 1; print(f"feedback wr_{d}: {len(fb['fix'])} fixes")
     print(f"{n} feedback notes written")
 
+RD_KEYS = ("kind", "title", "org", "dl", "dlTbd", "date", "dateT", "url", "mail", "why", "note", "src")
+
+def radar_dump():
+    u = connect(); t = dt.datetime.now(TZ).date().isoformat()
+    items = [x.to_dict() for x in u.collection("radar").stream()]
+    evs = [dict(date=e.get("date"), title=e.get("title"), kind=e.get("kind")) for e in (x.to_dict() for x in u.collection("events").stream()) if (e.get("date") or "") >= t]
+    tasks = [dict(title=k.get("title"), due=k.get("due")) for k in (x.to_dict() for x in u.collection("tasks").stream()) if not k.get("done") and (k.get("title") or "").strip()]
+    print(json.dumps(dict(today=t, radar=[{k: x.get(k) for k in ("id", "kind", "title", "org", "dl", "dlTbd", "date", "url", "src", "found", "st")} for x in items],
+        events=sorted(evs, key=lambda e: e["date"] or ""), openTasks=tasks,
+        note="st: new = not decided yet, cal = on calendar, task = in tasks, skip = Adam skipped it (never re-add, never write again under a new id)."), ensure_ascii=False, indent=1))
+
+def radar_write(path):
+    u = connect(); t = dt.datetime.now(TZ).date().isoformat(); n = c = 0
+    data = json.load(open(path, encoding="utf-8")); data = data.get("finds", data) if isinstance(data, dict) else data
+    for it in data:
+        rid = re.sub(r"[^a-z0-9_-]", "", (it.get("id") or "").lower())[:40]
+        if not rid or not it.get("title"): print(f"skip (needs id and title): {it.get('title')}"); continue
+        for k in ("dl", "date"):
+            if it.get(k): it[k] = dt.date.fromisoformat(it[k]).isoformat()
+        ref = u.collection("radar").document(rid); old = ref.get(); old = old.to_dict() if old.exists else None
+        body = {k: it[k] for k in RD_KEYS if it.get(k) not in (None, "")}
+        body["kind"] = body.get("kind") if body.get("kind") in ("comp", "sch", "intern", "other") else "other"
+        doc = {**(old or {}), **body, "id": rid, "found": (old or {}).get("found") or t, "st": (old or {}).get("st") or "new", "seen": t}
+        evs = []
+        if doc.get("dl") and not doc.get("dlTbd"): evs.append(dict(id=f"rd_{rid}_d", date=doc["dl"], title="截止：" + doc["title"], kind="deadline"))
+        if doc.get("date") and doc.get("date") != doc.get("dl"): evs.append(dict(id=f"rd_{rid}_e", date=doc["date"], title=(doc.get("dateT") + "：" if doc.get("dateT") else "") + doc["title"], kind="event"))
+        put = doc["st"] == "cal" or (doc["st"] == "new" and it.get("cal") and evs)
+        if put:
+            for e in evs:
+                er = u.collection("events").document(e["id"]); eo = er.get(); eo = eo.to_dict() if eo.exists else {}
+                if all(eo.get(k) == e[k] for k in ("date", "title", "kind")): continue
+                if not eo and (old or {}).get("st") == "cal": continue  # Adam deleted that mark himself: leave it gone
+                er.set({**eo, **e, "radar": rid}); c += 1  # same date/title/kind keeps gcalId; a change makes HOME update Google
+            doc["st"] = "cal"; doc["ev"] = [e["id"] for e in evs]
+        ref.set(doc); n += 1
+        print(f"{'new ' if not old else 'upd '}radar/{rid} [{doc['st']}] {doc['title']} {doc.get('dl') or 'TBA'}")
+    print(f"{n} finds saved, {c} calendar marks written")
+
 if __name__ == "__main__":
     a = sys.argv[1:]
     if a[:1] == ["dump"]:
@@ -299,5 +339,9 @@ if __name__ == "__main__":
         write_dump()
     elif a[:1] == ["write-fb"] and len(a) == 2:
         write_fb(a[1])
+    elif a[:1] == ["radar-dump"]:
+        radar_dump()
+    elif a[:1] == ["radar-write"] and len(a) == 2:
+        radar_write(a[1])
     else:
         sys.exit(__doc__)
