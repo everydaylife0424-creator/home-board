@@ -817,6 +817,70 @@ header.top .hx-tools{margin-left:auto;display:flex;gap:8px;align-items:center;al
 #view.fx-wait{opacity:0}
 html.fx-vt::view-transition-old(root),html.fx-vt::view-transition-new(root){animation:none;mix-blend-mode:normal}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}#view.fx-wait{opacity:1}}
+/* 2026-12 layout round: today block, week grid, study hub, phone tab bar */
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.ctx{max-height:calc(100vh - 16px);overflow-y:auto}
+.navb.sec.off{opacity:.62}.navb.sec.off .val{font-family:var(--f-body)}
+.today-row{grid-template-areas:"side" "tl"}.today-row>.td-side{grid-area:side;min-width:0}.today-row>.td-tl{grid-area:tl;min-width:0}.today-row>.td-day{grid-area:day;min-width:0}
+.today-row>.sec-h,.today-row>.sweep,.today-row>.wk-ready{grid-column:1/-1}
+.today-row.has-day{grid-template-columns:minmax(0,1.5fr) minmax(300px,1fr);grid-template-areas:"day side" "day tl"}
+.today-row.has-day>.td-day{grid-row:span 2}
+.td-day .day{max-height:none}.td-day .day-body{overflow:visible;max-height:none}
+@media (max-width:900px){.today-row.has-day{grid-template-columns:1fr;grid-template-areas:"day" "side" "tl"}.today-row.has-day>.td-day{grid-row:auto}}
+.wg{padding:16px 18px 12px;overflow-x:auto}
+.wg-t{width:100%;border-collapse:separate;border-spacing:6px 6px;table-layout:fixed;min-width:520px}
+.wg-t th{font-weight:500;font-size:13px;color:var(--muted);text-align:center;white-space:nowrap}
+.wg-t th b{font-family:var(--f-mono);font-weight:500}.wg-t thead th.on{color:var(--accent);font-weight:700}
+.wg-t th[scope=row]{text-align:left;color:var(--fg);font-size:14px;width:104px;overflow:hidden;text-overflow:ellipsis}
+.wg-t thead th:first-child{width:104px}.wg-t .wg-sum{width:58px;text-align:right;font-family:var(--f-mono);font-size:13px;color:var(--muted)}
+.wg-t td{padding:0}
+.wg-c{display:block;width:100%;height:30px;border-radius:7px;border:1.5px solid transparent;background:none;padding:0;cursor:pointer}
+i.wg-c{display:inline-block;width:18px;height:13px;border-radius:4px;vertical-align:-2px;margin-right:6px;cursor:default}
+.wg-c.s-done{background:var(--accent);border-color:var(--accent)}
+.wg-c.s-part{background:color-mix(in srgb,var(--accent) 42%,var(--surface));border-color:transparent}
+.wg-c.s-miss,.wg-c.s-todo{border-color:var(--muted);background:var(--surface)}
+.wg-c.s-todo{border-color:var(--accent)}
+.wg-c.s-fut{border:1.5px dashed var(--line)}
+.wg-c.s-none{border-color:transparent;background:var(--calm-soft);opacity:.45;cursor:default}
+.wg-c.s-off{background:repeating-linear-gradient(45deg,var(--line) 0 2px,transparent 2px 6px);border-color:var(--line)}
+.wg-c:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.wg-key{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:12.5px;color:var(--muted);padding:10px 6px 0;border-top:1px solid var(--line);margin-top:6px}
+.wg-how{margin:8px 6px 0;font-size:12.5px}
+@media (pointer:coarse){.wg-c{height:36px}}
+@media (max-width:700px){.wg{padding:12px 8px}.wg-t{border-spacing:3px 5px;min-width:0}.wg-t th[scope=row],.wg-t thead th:first-child{width:58px;font-size:12px;white-space:normal;line-height:1.25}.wg-t .wg-sum{width:40px;font-size:12px}.wg-t thead th{font-size:11.5px}.wg-t thead th b{display:block}#s-grid .sec-h{gap:8px}#s-grid .sec-h .ghost{padding:4px 10px;min-width:40px}}
+.st-bar{display:flex;flex-wrap:wrap;align-items:center;gap:2px;border-bottom:1px solid var(--line);margin:0 0 20px}
+.st-tab{border:0;background:none;font:inherit;font-size:15px;color:var(--muted);padding:10px 14px;min-height:44px;border-bottom:2.5px solid transparent;margin-bottom:-1px;cursor:pointer}
+.st-tab:hover{color:var(--fg)}.st-tab[aria-current="page"]{color:var(--fg);font-weight:700;border-bottom-color:var(--accent)}
+.st-bar .sp{flex:1}.st-bz{min-height:40px}.st-bz.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+.bz{padding:20px 22px;margin:0 0 20px;border:1.5px solid var(--accent)}
+.bz-h{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:12px}.bz-h h2{margin:0;font-size:18px}
+.bz-f{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 18px;align-items:end}
+.bz-f label{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--muted)}
+.bz-f input[type=date],.bz-f input[type=text]{font:inherit;font-size:15px;border:0;border-bottom:1.5px solid var(--line);background:transparent;color:var(--fg);padding:6px 0;min-height:36px}
+.bz-f input:focus{outline:none;border-bottom-color:var(--accent)}
+.bz-ks{grid-column:1/-1;border:0;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px 18px}.bz-ks legend{font-size:13px;color:var(--muted);padding:0;margin-bottom:6px}
+.bz-ks label{flex-direction:row;align-items:center;gap:8px;font-size:14.5px;color:var(--fg);min-height:36px}
+.bz-note{grid-column:1/-1;margin:0}.bz-btns{grid-column:1/-1;display:flex;gap:10px}
+.bz-list{margin-top:16px;border-top:1px solid var(--line);padding-top:12px}.bz-list h3{font-size:14px;margin:0 0 6px}.bz-rows{list-style:none;margin:0;padding:0}.bz-rows li{display:flex;align-items:center;gap:12px;justify-content:space-between;padding:6px 0;border-bottom:1px dashed var(--line);font-size:14px}.bz-rows .ghost{min-height:36px;flex:none}
+@media (pointer:coarse){.bz-f input{font-size:16px}}
+@media (max-width:700px){.bz-f{grid-template-columns:1fr 1fr}.bz-why{grid-column:1/-1}}
+.st-home{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:20px;align-items:start}
+@media (max-width:900px){.st-home{grid-template-columns:1fr}}
+.st-q,.st-pl{padding:18px 22px}.st-qh{display:flex;align-items:baseline;gap:12px}.st-q h2,.st-pl h2{margin:0 0 10px;font-size:18px}
+.st-load{margin:2px 0 10px}.st-load-t{display:flex;justify-content:space-between;font-size:13px;color:var(--muted);margin-bottom:6px}
+.st-day{border:0;padding:0;background:none;box-shadow:none;max-height:none;border-radius:0}
+.st-t{width:100%;border-collapse:collapse;font-size:14px}.st-t th,.st-t td{text-align:left;padding:10px 6px;border-bottom:1px dashed var(--line);vertical-align:middle}
+.st-t thead th{font-size:12.5px;color:var(--muted);font-weight:500;border-bottom:1px solid var(--line)}.st-t .n{text-align:right;font-family:var(--f-mono)}
+.st-t tr.st-end td,.st-t tr.st-end th{color:var(--muted)}.st-t tr.st-off td{color:var(--warn-ink)}
+.linklike{border:0;background:none;padding:0;font:inherit;font-weight:500;color:var(--fg);cursor:pointer;text-align:left;min-height:32px}.linklike:hover{color:var(--accent);text-decoration:underline}
+.mbar{display:none}
+@media (max-width:700px){
+  .mbar{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));position:fixed;left:0;right:0;bottom:0;z-index:15;background:var(--surface);border-top:1px solid var(--line);padding:4px 4px calc(4px + env(safe-area-inset-bottom,0px))}
+  .mb-b{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:52px;border:0;background:none;color:var(--muted);font:inherit;font-size:11px;cursor:pointer}
+  .mb-b svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+  .mb-b[aria-current="page"]{color:var(--accent);font-weight:700}
+  body{padding-bottom:calc(64px + env(safe-area-inset-bottom,0px))}
+}
 </style>
 
 <aside class="side" id="side" aria-label="目錄"><div class="side-scroll" id="sideInner"></div></aside>
@@ -835,6 +899,7 @@ html.fx-vt::view-transition-old(root),html.fx-vt::view-transition-new(root){anim
   <div id="banner" class="banner" hidden></div>
   <main id="view"><p class="empty">…</p></main>
 </div>
+<nav class="mbar" id="mbar" aria-label="分頁"></nav>
 <div class="toast" id="toast" role="status"></div>
 
 <script>
@@ -1014,6 +1079,12 @@ const I18N = {
     gc_curve:"訓練量變化", gc_pr:"破紀錄", gc_reps:"下", gc_sum_r:(a,b,c,n)=>`自重動作看總次數（組數×次數）起點 ${a} → 最新 ${b}（${c}）・破紀錄 ${n} 次`, gc_sum:(a,b,c,n)=>`訓練量（組數×次數×重量）起點 ${a} → 最新 ${b}（${c}）・破紀錄 ${n} 次`, gc_need:"記錄兩次以上就會畫出曲線。",
     nav_home:"待辦", nav_review:"每週回顧", nav_money:"記帳",
     grp_pages:"頁面", grp_sections:"本頁段落", grp_switch:"切換",
+    grp_daily:"每天", grp_study:"學習", grp_look:"回顧", nav_study:"學習", pg_hid_n:n=>`收起來的頁面 ${n} 個`, pg_hide:"收起這個頁面", pg_show:"放回側欄", pg_menu_h:p=>`頁面「${p}」`, pg_hidden:p=>`已收起「${p}」，側欄最下面的「收起來的頁面」可以叫回來`,
+    hb_today:"今天", hb_grid:"這週進度", hb_tasks:"Tasks", hb_week:"這週日卡", hb_cal:"月曆", hb_ov:"概況列", hb_menu_h:n=>`首頁區塊「${n}」`, hb_up:"往上移", hb_down:"往下移", hb_hide:"先藏起來", hb_mhide:"只在手機藏起來", hb_mshow:"手機上也顯示", hb_off:"已藏", hb_moff:"手機藏", hb_show_tip:"點一下叫回來", hb_hidden:n=>`已藏起「${n}」，側欄「本頁段落」點一下就回來`, hb_top_off:"今天的日卡放回這週日卡", hb_top_on:"今天的日卡放到最上面",
+    mb_tasks:"待辦", mb_more:"更多",
+    wg_plan:"計畫", wg_sum:"完成", wg_todo:"待辦", wg_dl:"每日進度", wg_consult:"管顧基本功", wg_prev:"上一週", wg_next:"下一週", wg_this:"本週", wg_none:"這週還沒有排任何東西。", wg_how:"每一格是一天，點格子到那個計畫的頁面（待辦、每日進度會跳到那天的日卡）。完成欄只算到今天、不算暫停日。", wg_s_done:"做完", wg_s_part:"做了一部分", wg_s_miss:"沒做", wg_s_todo:"今天還沒做", wg_s_fut:"還沒到", wg_s_off:"暫停", wg_s_none:"沒排",
+    st_home:"今天的學習", st_q:"今天的學習", st_q_none:"今天的學習都做完了，或今天沒有排。", st_q_how:"打勾會記到各自的頁面，和日卡上的同一列一樣。", st_mins:n=>`排了約 ${n} 分`, st_free:h=>`今天空檔 ${h}`, st_done:l=>`今天已完成：${l}`, st_plans:"所有計畫", st_c_plan:"計畫", st_c_state:"狀態", st_c_week:"本週", st_pl_how:"「本週」是這週到今天做完幾天。點計畫名稱到那一頁。", st_wait:d=>`${d} 開始`, st_end:"已結束", st_off:d=>`暫停中，到 ${d}`, st_on:d=>d?`進行中，到 ${d}`:"進行中",
+    bz_btn:"這幾天很忙…", bz_title:"一次暫停所有學習計畫", bz_sub:"不用一頁一頁改", bz_from:"從", bz_to:"到", bz_why:"原因", bz_why_ph:"例如：期末考", bz_why0:"很忙", bz_apply_to:"套用到", bz_gym:"健身課表也往後順延這幾天", bz_note:"選的計畫在這幾天會暫停，效果和各頁自己設的「暫停日」一樣，日卡上不會出現這些計畫的列。考試日不會變。", bz_go:"暫停這幾天", bz_list:"用這裡設定的暫停", bz_drop:"取消暫停", bz_done:(a,b)=>`已暫停 ${a} – ${b}`, bz_dropped:"已取消這段暫停", bz_bad:"結束日要在開始日之後", bz_pick:"至少選一個計畫",
     sec_overview:"總覽",
    
     sp_btn:"倒推拆解", sp_title:t=>`拆解「${t}」`, sp_steps:"步驟（一行一個）", sp_default:"找資料、規劃\n初稿\n修改\n最後檢查", sp_start:"從哪天開始", sp_due:d=>`截止日 ${d}，最後一步會排在前一天`, sp_preview:"會排成：", sp_go:"排進每日清單", sp_cancel:"取消", sp_done:n=>`已排進 ${n} 天的每日清單`, sp_need_due:"這個任務還沒有截止日",
@@ -1239,6 +1310,12 @@ const I18N = {
     gc_curve:"Volume over time", gc_pr:"PR", gc_reps:"reps", gc_sum_r:(a,b,c,n)=>`Bodyweight, so total reps (sets × reps) start ${a} → latest ${b} (${c}) · ${n} PRs`, gc_sum:(a,b,c,n)=>`Volume (sets × reps × weight) start ${a} → latest ${b} (${c}) · ${n} PRs`, gc_need:"Log it twice and a curve appears.",
     nav_home:"To-dos", nav_review:"Weekly review", nav_money:"Expenses",
     grp_pages:"PAGES", grp_sections:"ON THIS PAGE", grp_switch:"SWITCHES",
+    grp_daily:"DAILY", grp_study:"STUDY", grp_look:"REVIEW", nav_study:"Study", pg_hid_n:n=>`${n} tucked-away page${n===1?"":"s"}`, pg_hide:"Tuck this page away", pg_show:"Put back in the sidebar", pg_menu_h:p=>`Page "${p}"`, pg_hidden:p=>`"${p}" tucked away. Bring it back from the bottom of the sidebar`,
+    hb_today:"Today", hb_grid:"This week", hb_tasks:"Tasks", hb_week:"Day cards", hb_cal:"Calendar", hb_ov:"Overview strip", hb_menu_h:n=>`Home block "${n}"`, hb_up:"Move up", hb_down:"Move down", hb_hide:"Hide for now", hb_mhide:"Hide on phone only", hb_mshow:"Show on phone too", hb_off:"hidden", hb_moff:"phone", hb_show_tip:"Click to bring it back", hb_hidden:n=>`"${n}" hidden. Click it under "On this page" to bring it back`, hb_top_off:"Put today's card back with the day cards", hb_top_on:"Put today's card at the top",
+    mb_tasks:"Tasks", mb_more:"More",
+    wg_plan:"Plan", wg_sum:"Done", wg_todo:"To-dos", wg_dl:"Daily list", wg_consult:"Consulting basics", wg_prev:"Previous week", wg_next:"Next week", wg_this:"This week", wg_none:"Nothing planned this week yet.", wg_how:"Each cell is a day. Click one to open that plan's page (to-dos and the daily list jump to that day's card). Done counts days up to today, without paused days.", wg_s_done:"done", wg_s_part:"partly done", wg_s_miss:"not done", wg_s_todo:"not done yet today", wg_s_fut:"later", wg_s_off:"paused", wg_s_none:"nothing planned",
+    st_home:"Today's study", st_q:"Today's study", st_q_none:"All of today's study is done, or nothing is planned today.", st_q_how:"Ticking here is the same as ticking the row on the day card.", st_mins:n=>`About ${n} min planned`, st_free:h=>`Free today: ${h}`, st_done:l=>`Done today: ${l}`, st_plans:"All plans", st_c_plan:"Plan", st_c_state:"State", st_c_week:"This week", st_pl_how:"This week = days done so far this week. Click a plan to open its page.", st_wait:d=>`Starts ${d}`, st_end:"Finished", st_off:d=>`Paused until ${d}`, st_on:d=>d?`Running until ${d}`:"Running",
+    bz_btn:"Busy for a few days…", bz_title:"Pause every study plan at once", bz_sub:"No need to change each page", bz_from:"From", bz_to:"To", bz_why:"Why", bz_why_ph:"e.g. finals", bz_why0:"Busy", bz_apply_to:"Apply to", bz_gym:"Also push the gym program back by these days", bz_note:"The plans you pick pause on these days, exactly like each page's own pause days, so their rows leave the day cards. Exam dates stay.", bz_go:"Pause these days", bz_list:"Pauses set here", bz_drop:"Cancel pause", bz_done:(a,b)=>`Paused ${a} – ${b}`, bz_dropped:"Pause cancelled", bz_bad:"The end date must be on or after the start date", bz_pick:"Pick at least one plan",
     sec_overview:"Overview",
    
     sp_btn:"Plan backwards", sp_title:t=>`Break down “${t}”`, sp_steps:"Steps (one per line)", sp_default:"Research & plan\nFirst draft\nRevise\nFinal check", sp_start:"Start on", sp_due:d=>`Due ${d}. The last step lands the day before.`, sp_preview:"Schedule:", sp_go:"Add to daily lists", sp_cancel:"Cancel", sp_done:n=>`Added across ${n} days`, sp_need_due:"This task has no due date yet",
@@ -1533,7 +1610,7 @@ function render(){
   const eb=document.getElementById("editBar"); eb.hidden=!S.edit; eb.textContent=T("edit_hint");
   document.getElementById("pageTitle").innerHTML = S.tab==="home" ? L("app_title") : L("nav_"+S.tab);
   const n=new Date(); document.getElementById("todayLabel").textContent = T("today_label", n.getFullYear(), n.getMonth()+1, n.getDate(), T("wd")[n.getDay()]);
-  v.innerHTML = S.tab==="home" ? viewHome() : S.tab==="review" ? viewReview() : S.tab==="gym" ? viewGym() : S.tab==="papers" ? viewPapers() : S.tab==="toeic" ? viewToeic() : S.tab==="speak" ? viewSpeak() : S.tab==="japan" ? viewJapan() : S.tab==="certs" ? viewCerts() : S.tab==="break" ? viewBreak() : S.tab==="write" ? viewWrite() : viewMoney();
+  v.innerHTML = (isStudy(S.tab)?studyBar():"") + (S.tab==="study" ? viewStudy() : S.tab==="home" ? viewHome() : S.tab==="review" ? viewReview() : S.tab==="gym" ? viewGym() : S.tab==="papers" ? viewPapers() : S.tab==="toeic" ? viewToeic() : S.tab==="speak" ? viewSpeak() : S.tab==="japan" ? viewJapan() : S.tab==="certs" ? viewCerts() : S.tab==="break" ? viewBreak() : S.tab==="write" ? viewWrite() : viewMoney());
   if (S.tab==="write") wrRestore();
   injectNotes(v);
   renderHero(); renderHdr();
@@ -1545,20 +1622,18 @@ function render(){
   v.style.minHeight=""; if (Math.abs(window.scrollY-wy)>1) window.scrollTo(0,wy);
   if (fid){ const el=document.getElementById(fid); if (el){ el.focus({preventScroll:true}); if (sel && "setSelectionRange" in el) try{ el.setSelectionRange(sel[0],sel[1]); }catch(e){} } }
   fxAfterRender(v);
-  if (S.tab==="home" && !render._scrolled){ render._scrolled=true; const t=document.querySelector(".day.today"), w=document.querySelector(".week"); if (t&&w) w.scrollLeft=Math.max(0,t.offsetLeft-w.offsetLeft-8); }
+  if (S.tab==="home" && !render._scrolled){ render._scrolled=true; const t=document.querySelector(".week .day.today"), w=document.querySelector(".week"); if (t&&w) w.scrollLeft=Math.max(0,t.offsetLeft-w.offsetLeft-8); }
 }
 
 /* ---------- left rail ---------- */
 function renderSide(){
-  const nb=navBadge(), page = k => `<button class="navb" data-act="nav" data-tab="${k}" ${S.tab===k?'aria-current="page"':""}>${svg(k)}<span class="lbl">${L("nav_"+k)}</span>${k==="home"&&nb?`<span class="nbadge" title="${T("nb_tip",nb)}">${nb}</span>`:""}</button>`;
+  const nb=navBadge(), page = k => `<button class="navb" data-act="nav" data-tab="${k}" data-lpm="pg:${k}" ${(k==="study"?isStudy(S.tab):S.tab===k)?'aria-current="page"':""}>${svg(k)}<span class="lbl">${L("nav_"+k)}</span>${k==="home"&&nb?`<span class="nbadge" title="${T("nb_tip",nb)}">${nb}</span>`:""}</button>`;
   const sec = (id, icon, label) => `<button class="navb sec" data-act="jump" data-to="${id}">${svg(icon)}<span class="lbl">${label}</span></button>`;
   const themeName = T("theme_"+S.theme);
   document.getElementById("sideInner").innerHTML = `
     <div class="brand"><span class="mark">H</span><span class="lbl">${L("app_title")}</span></div>
-    <div class="grp"><span class="lbl">${L("grp_pages")}</span></div>
-    ${page("home")}${page("gym")}${page("review")}${page("papers")}${page("toeic")}${page("speak")}${page("write")}${page("break")}${page("japan")}${page("certs")}${page("money")}
-    ${S.tab==="home" ? `<div class="grp"><span class="lbl">${L("grp_sections")}</span></div>
-      ${sec("s-overview","overview",T("sec_overview"))}${sec("s-tasks","tasks",T("sec_tasks"))}${sec("s-week","week",T("sec_week"))}${sec("s-cal","cal",T("sec_cal"))}` : ""}
+    ${railPages(page)}
+    ${railSections()}
     <button class="navb" data-act="undo" title="⌘Z">${svg("undo")}<span class="lbl">${T("undo")}</span><span class="val lbl">⌘Z</span></button>
     <button class="navb" data-act="tr-open">${svg("trash")}<span class="lbl">${T("tr_title")}</span><span class="val lbl">${trList().length||""}</span></button>
     <div class="grp"><span class="lbl">${L("grp_switch")}</span></div>
@@ -1570,6 +1645,7 @@ function renderSide(){
     <button class="navb" data-act="edit" aria-pressed="${S.edit}" ${S.edit?'aria-current="page"':""}>${svg("pen")}<span class="lbl">${T("edit_btn")}</span>${S.edit?`<span class="val lbl">${T("edit_on")}</span>`:""}</button>
     ${window.HOME_ACCOUNT?`<button class="navb" data-act="signout" title="${esc(window.HOME_ACCOUNT.email||"")}">${svg("out")}<span class="lbl">${T("signout")}</span><span class="val lbl">${esc((window.HOME_ACCOUNT.email||"").split("@")[0])}</span></button>`:""}`;
   document.getElementById("side").setAttribute("aria-label", T("menu"));
+  const mb=document.getElementById("mbar"); if (mb){ mb.innerHTML=mbarHtml(); mb.setAttribute("aria-label", T("menu")); }
 }
 const side=document.getElementById("side"), scrim=document.getElementById("scrim");
 function setSide(open){ side.classList.toggle("open", open); scrim.hidden = !(open && matchMedia("(max-width:700px)").matches); }
@@ -1654,19 +1730,23 @@ function viewHome(){
       ${show?`<ul class="list">${done.map(li).join("")}</ul>`:""}
     </div>`;
   }).join("");
-  const dw=new Date().getDay();
-  const ovSec=`<section class="block" id="s-overview">${overview(tasks)}</section>`;
-  return `${ovSec}${sweepBar()}
+  const dw=new Date().getDay(), hc=hbCfg(), week=viewWeek(), top=viewWeek.top||"";
+  const P={
+    ov:()=>`<section class="block" id="s-overview" data-hb="ov" data-lpm="hb:ov">${overview(tasks)}</section>`,
+    today:()=>`<section class="block today-row ${top?"has-day":""}" id="s-today" data-hb="today">${top?`<div class="td-day">${top}</div>`:""}<div class="td-side">${viewDeadlineCard()}</div><div class="td-tl" data-lpm="hb:today">${viewTimeline()}</div></section>`,
+    grid:()=>viewWeekGrid(),
+    tasks:()=>`<section class="block" id="s-tasks" data-hb="tasks">
+      <div class="sec-h" data-lpm="hb:tasks"><h2>${L("sec_tasks")}</h2><span class="sub">${L("tasks_sub")}</span></div>
+      <div class="board" style="--ncol:${bl.length+1}">${cols}${viewDailyCol()}</div>
+    </section>`,
+    week:()=>week.replace('<section class="block" id="s-week">','<section class="block" id="s-week" data-hb="week">').replace('<div class="sec-h">','<div class="sec-h" data-lpm="hb:week">'),
+    cal:()=>viewDoneCalendar(tasks).replace('<section class="block" id="s-cal">','<section class="block" id="s-cal" data-hb="cal">').replace('<div class="sec-h">','<div class="sec-h" data-lpm="hb:cal">'),
+  };
+  return `${sweepBar()}
     ${dw===0||dw===1?`<button class="wk-ready" data-act="wk-open">${T("wk_ready")}</button>`:""}
-    <section class="block today-row" id="s-today">${viewDeadlineCard()}${viewTimeline()}</section>
     ${S.showSettings?settingsPanel():""}
     ${S.split?splitDialog():""}
-    <section class="block" id="s-tasks">
-      <div class="sec-h"><h2>${L("sec_tasks")}</h2><span class="sub">${L("tasks_sub")}</span></div>
-      <div class="board" style="--ncol:${bl.length+1}">${cols}${viewDailyCol()}</div>
-    </section>
-    ${viewWeek()}
-    ${viewDoneCalendar(tasks)}`;
+    ${hc.order.filter(k=>hbShown(k,hc)).map(k=>P[k]()).join("\n")}`;
 }
 
 /* unfinished items from the past 14 days, shown under today automatically */
@@ -2991,7 +3071,8 @@ function viewWeek(){
     ${busyUp.length?`<ul class="list busy-list">${busyUp.flatMap(d=>busy[d].map(e=>`<li class="item"><span class="mark busy">◆</span><span class="t"><b>${md(d)} ${dow(d)}</b> <span data-cmr="${esc(JSON.stringify({k:"ev",id:e.id}))}">${esc(e.title)}</span></span><span class="acts"><button class="icon-btn" data-act="ev-del" data-id="${e.id}" title="${T("busy_del")}" aria-label="${T("busy_del")}">✕</button></span></li>`)).join("")}</ul>`:""}
   </div>`;
   const projOpts=settings().projects, pins=pinned(), t=today();
-  const car=days.includes(t) ? carried(true) : [];
+  const hc=hbCfg(), topOn=S.tab==="home" && hc.top && hbShown("today",hc) && !busy[t];
+  const car=(days.includes(t)||topOn) ? carried(true) : [];
   const delBtn=(it,date,pi)=>`<span class="acts"><button class="icon-btn" data-act="it-del" data-date="${date}" data-pi="${pi}" data-id="${it.id}" title="${T("del")}">✕</button></span>`;
   const itemLi=(it,date,pi,tag,n)=> ["ul","ol","tg","tb"].includes(it.k) ? blkLi(it,{date,pi:String(pi),id:it.id},n,delBtn(it,date,pi)) : it.k ? `<li class="item blk k-${it.k}">${it.k==="hr"?`<hr>`:`<span class="t">${esc(it.t)}</span>`}
       <span class="acts"><button class="icon-btn" data-act="it-del" data-date="${date}" data-pi="${pi}" data-id="${it.id}" title="${T("del")}">✕</button></span></li>` : `<li class="item ${it.d?"done":""}" data-lp="${esc(JSON.stringify({date,pi,id:it.id}))}">
@@ -2999,7 +3080,7 @@ function viewWeek(){
       <span class="t${fmC(it)}">${it.pp&&paper(it.pp)?esc("📖 "+paper(it.pp).title):esc(it.t)}${ppDay(it)}</span>${tag?`<span class="carry-tag" title="${esc(T("carry_from",date))}">${md(date)}</span>`:""}
       <span class="acts"><button class="icon-btn" data-act="it-del" data-date="${date}" data-pi="${pi}" data-id="${it.id}" title="${T("del")}">✕</button></span></li>`;
   const addForm=(date,name)=>`<form class="add" data-act="it-add" data-date="${date}" ${name?`data-proj="${esc(name)}"`:""}><input type="text" id="add-${date}-${name?hash(name):"_"}" placeholder="${T("todo_ph")}" autocomplete="off"></form>`;
-  const dayCols=days.map(date=>{
+  const card=date=>{
     const d=day(date), td=date===t, myCar=[...(td?car.filter(c=>!c.it.d):[]), ...(date<=t?doneOn(date):[])];
     const secs=(d.projects||[]).map((p,pi)=>({name:p.name,pi,p}));
     const names=new Set(secs.map(s=>s.name));
@@ -3025,7 +3106,9 @@ function viewWeek(){
 
       </div>
     </div>`;
-  }).join("");
+  };
+  viewWeek.top = topOn ? card(t) : "";
+  const dayCols=days.filter(d=>!(topOn && d===t)).map(card).join("");
   return `<section class="block" id="s-week">
       <div class="sec-h"><h2>${L("week_title", md(days[0]), md(days[days.length-1]))}</h2><span class="sp"></span>
         <button class="ghost" data-act="days" data-n="-1" aria-label="${T("prev_day")}">←</button><button class="ghost" data-act="days" data-n="0">${T("today")}</button><button class="ghost" data-act="days" data-n="1" aria-label="${T("next_day")}">→</button></div>
@@ -3359,8 +3442,8 @@ function cmrEdit(key, idx){ const els=cmrSame(key), el=els[idx??cmrEdit.idx??0]|
 document.addEventListener("contextmenu", e=>{ const el=e.target.closest && (e.target.closest("[data-cmr]") || e.target.closest("li.item")?.querySelector(":scope > [data-cmr]")); if (!el || S.edit) return; cmrEdit.idx=cmrSame(el.dataset.cmr).indexOf(el); let a; try{ a=JSON.parse(el.dataset.cmr); }catch(_){ return; } if (!CMR[a.k]) return;
   e.preventDefault(); e.stopImmediatePropagation(); S.cm={row:"cmr", key:el.dataset.cmr, k:a.k, title:(CMR[a.k].get(a)||""), x:e.clientX, y:e.clientY}; renderCm(); }, true);
 let cmrLp=null;
-document.addEventListener("pointerdown", e=>{ if (e.pointerType!=="touch" || S.edit) return; const el=e.target.closest && e.target.closest("[data-cmr]"); if (!el || el.closest("li[data-lp],li[data-lpx],input,textarea,[contenteditable]")) return;
-  clearTimeout(cmrLp?.t); const x=e.clientX, y=e.clientY; cmrLp={x,y,id:e.pointerId,t:setTimeout(()=>{ cmrLp.fired=true; getSelection()?.removeAllRanges(); const t=el.isConnected?el:document.elementFromPoint(x,y)?.closest("[data-cmr]"); t && t.dispatchEvent(new MouseEvent("contextmenu",{bubbles:true,cancelable:true,clientX:x,clientY:y})); window.__lpBlock=performance.now(); },500)}; }, true);
+document.addEventListener("pointerdown", e=>{ if (e.pointerType!=="touch" || S.edit) return; const el=e.target.closest && e.target.closest("[data-cmr],[data-lpm]"); if (!el || el.closest("li[data-lp],li[data-lpx],input,textarea,[contenteditable]")) return;
+  clearTimeout(cmrLp?.t); const x=e.clientX, y=e.clientY; cmrLp={x,y,id:e.pointerId,t:setTimeout(()=>{ cmrLp.fired=true; getSelection()?.removeAllRanges(); const t=el.isConnected?el:document.elementFromPoint(x,y)?.closest("[data-cmr],[data-lpm]"); t && t.dispatchEvent(new MouseEvent("contextmenu",{bubbles:true,cancelable:true,clientX:x,clientY:y})); window.__lpBlock=performance.now(); },500)}; }, true);
 const cmrLpOff=e=>{ if (cmrLp && (!e || e.pointerId===cmrLp.id || !cmrLp.fired)){ clearTimeout(cmrLp.t); if (cmrLp.fired && e?.type==="pointerup") window.__lpBlock=performance.now(); cmrLp=null; } };
 document.addEventListener("pointerup", cmrLpOff, true); document.addEventListener("pointercancel", cmrLpOff, true);
 document.addEventListener("pointermove", e=>{ if (cmrLp && !cmrLp.fired && Math.hypot(e.clientX-cmrLp.x,e.clientY-cmrLp.y)>8) cmrLpOff(); }, true);
@@ -3972,6 +4055,10 @@ document.addEventListener("submit", e=>{
     const inp=f.querySelector("input"), n=inp.value.trim(); if(!n) return; const st=clone(settings()); st.buckets=[...bucketList(), {id:uid(), name:n}]; S.cm=null; save("settings/main",st,50); render();
   } else if (act==="cm-day-pick"){
     const v=f.querySelector("input").value; if(!v) return; S.cm=null; saveDayCards([...dayCards(), v]);
+  } else if (act==="bz-apply"){
+    const from=f.elements.from.value, to=f.elements.to.value, ks=[...f.querySelectorAll('input[name="k"]:checked')].map(x=>x.value), gym=!!f.querySelector('input[name="gym"]:checked');
+    if (!from || !to || to<from){ toast(T("bz_bad")); return; } if (!ks.length && !gym){ toast(T("bz_pick")); return; }
+    bzApply(from, to, f.elements.why.value.trim(), ks, gym); S.bzOpen=false; render(); toast(T("bz_done", md(from), md(to)));
   } else if (act==="busy-add"){
     const date=f.elements.date.value, title=f.elements.title.value.trim(); if (!date || !title) return;
     const id=uid(); save("events/"+id,{id,date,title,kind:"busy"},50); f.elements.title.value=""; render(); toast(T("busy_done", md(date)));
@@ -4024,6 +4111,17 @@ document.addEventListener("click", e=>{
   const b=e.target.closest("[data-act]"); if (!b) return;
   const act=b.dataset.act;
   if (act==="nav") setTab(b.dataset.tab);
+  else if (hbAct(act,b)) {}
+  else if (act==="pg-hid"){ S.pgHid=!S.pgHid; renderSide(); }
+  else if (act==="pg-hide"||act==="pg-show"){ const k=b.dataset.k, st=clone(settings()), l=(st.hidePages||[]).filter(x=>x!==k); if (act==="pg-hide") l.push(k); st.hidePages=l; save("settings/main",st,50); render(); if (act==="pg-hide") toast(T("pg_hidden", T("nav_"+k))); }
+  else if (act==="mb-go"){ const to=b.dataset.to; if (S.tab!=="home") setTab("home"); if (to==="s-tasks" && !hbShown("tasks")) hbSave(c=>{ c.hide=c.hide.filter(x=>x!=="tasks"); c.mhide=c.mhide.filter(x=>x!=="tasks"); }); setTimeout(()=>{ const el=document.getElementById(to); el && el.scrollIntoView({behavior: matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth", block:"start"}); },60); }
+  else if (act==="mb-more") setSide(true);
+  else if (act==="wg-wk"){ const n=+b.dataset.n; S.wgOff = n===0 ? 0 : (S.wgOff||0)+n; render(); }
+  else if (act==="wg-go"){ const g=b.dataset.go, ds=b.dataset.date; if (b.classList.contains("s-none")) return;
+    if (g==="day"){ if (hbCfg().top && ds===today() && hbShown("today")){ document.getElementById("s-today")?.scrollIntoView({behavior:"smooth",block:"start"}); return; } const dc=dayCards(); if (!dc.includes(ds)){ const off=daysBetween(dc[Math.min(1,dc.length-1)], ds); saveDayCards(dc.map(d=>addDays(d,off))); } render._scrolled=true; render(); setTimeout(()=>{ const el=document.querySelector(`.week .day[data-day="${ds}"]`), w=document.querySelector(".week"); if (el&&w){ w.scrollLeft=Math.max(0,el.offsetLeft-w.offsetLeft-8); el.scrollIntoView({behavior:"smooth",block:"nearest"}); } },60); }
+    else setTab(g); }
+  else if (act==="bz-open"){ S.bzOpen=!S.bzOpen; render(); }
+  else if (act==="bz-drop"){ bzDrop(b.dataset.from, b.dataset.to); render(); toast(T("bz_dropped")); }
   else if (act==="jump"){ const el=document.getElementById(b.dataset.to); setSide(false); el && el.scrollIntoView({behavior: matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth", block:"start"}); }
   else if (act==="pop-mark"){ const pop=document.getElementById("calPop"); S.ctx={date:b.dataset.date, kind:b.dataset.kind, x:pop?pop.offsetLeft+12:0, y:pop?pop.offsetTop+pop.offsetHeight-60:0}; S.calSel=null; render(); }
   else if (act==="ctx-kind"){ S.ctx={...S.ctx, kind:b.dataset.kind}; render(); }
@@ -4461,6 +4559,9 @@ function renderCm(){ const c=S.cm; if(!c){ cmEl.hidden=true; cmEl.innerHTML=""; 
     else if (c.note) h+=btn("tx-note-del", T("tx_del", esc(c.title)), `data-id="${esc(c.note)}"`);
     else { h+=btn("tx-add", T("tx_add"));
       const hid=Object.keys(settings().hideTk||{}); if (hid.length) h+=`<div class="ctx-h">${T("tx_restore")}</div>`+hid.map(k=>btn("tx-unhide","↺ "+esc(T(k)),`data-key="${esc(k)}"`)).join(""); } }
+  if (c.row==="pg"){ const hid=hidPages().includes(c.k), nm=T("nav_"+c.k); h+=`<div class="ctx-h">${T("pg_menu_h", esc(nm))}</div>`+(hid?btn("pg-show",`↺ ${T("pg_show")}`,`data-k="${c.k}"`):btn("pg-hide",`◌ ${T("pg_hide")}`,`data-k="${c.k}"`)); }
+  if (c.hb && S.tab==="home" && HB_ALL.includes(c.hb)) h+=(h?`<div class="ctx-sep"></div>`:"")+hbMenu(c.hb, btn);
+  if (!h){ cmEl.hidden=true; return; }
   cmEl.innerHTML=h; cmEl.hidden=false;
   const w=cmEl.offsetWidth, hh=cmEl.offsetHeight; cmEl.style.left=Math.max(8,Math.min(c.x, innerWidth-w-8))+"px"; cmEl.style.top=Math.max(8,Math.min(c.y, innerHeight-hh-8))+"px";
 }
@@ -4500,8 +4601,10 @@ document.addEventListener("contextmenu", e=>{ const t=e.target; if (!t.closest |
   let a; try{ a=JSON.parse(li.dataset.lpx); }catch(_){ return; } e.preventDefault(); S.cm={row:"ex", g:a.g, xid:a.x, x:e.clientX, y:e.clientY}; renderCm(); });
 document.addEventListener("contextmenu", e=>{
   const t=e.target; if (!t.closest || S.tab!=="home" || S.edit) return;
-  if (t.closest("#s-cal") || t.closest("#cmenu") || t.closest("input,textarea,select,[contenteditable]")) return;
-  let row=null, id=null;
+  if (t.closest("#cmenu") || t.closest("input,textarea,select,[contenteditable]")) return;
+  if (t.closest("#s-cal") && !t.closest("#s-cal > .sec-h")) return;
+  if (t.closest("#s-cal") && t.closest("button")) return;
+  let row=null, id=null; const hb=t.closest("[data-hb]")?.dataset.hb||null;
   const ov=t.closest(".ov[data-card]"), col=t.closest(".col[data-bucket]"), dy=t.closest(".day[data-day]"), dlc=t.closest(".col.daily");
   let extra={};
   if (dlc){ row="dl"; const li=t.closest("li[data-dl]"); if (li) extra={dl:li.dataset.dl}; }
@@ -4513,7 +4616,13 @@ document.addEventListener("contextmenu", e=>{
     else if (li && li.dataset.dlv) extra={dlv:li.dataset.dlv};
     if (sec){ const nm=sec.querySelector("summary")?.dataset.name; extra.sec={name:nm, pi:sec.dataset.pi??null}; } }
   else if (t.closest("#s-week")) row="day";
-  if (!row) return; e.preventDefault(); S.cm={row,id,x:e.clientX,y:e.clientY,sy:scrollY,...extra}; renderCm(); });
+  if (!row && hb) row="hb";
+  if (!row) return; e.preventDefault(); S.cm={row,id,x:e.clientX,y:e.clientY,sy:scrollY,...extra,hb}; renderCm(); });
+/* right-click / long-press a page in the rail: tuck it away or bring it back */
+document.addEventListener("contextmenu", e=>{ const n=e.target.closest && e.target.closest('#side .navb[data-tab]'); if (!n || S.edit) return; const k=n.dataset.tab; if (k==="home") return;
+  e.preventDefault(); e.stopImmediatePropagation(); S.cm={row:"pg", k, x:e.clientX, y:e.clientY}; renderCm(); }, true);
+/* long-press on a block heading opens the block menu (phones have no right-click) */
+document.addEventListener("contextmenu", e=>{ const h=e.target.closest && e.target.closest('[data-lpm^="hb:"]'); if (!h || S.edit || S.tab!=="home" || e.defaultPrevented) return; if (h.closest("#side")){ e.preventDefault(); S.cm={row:"hb", hb:h.dataset.lpm.slice(3), x:e.clientX, y:e.clientY}; renderCm(); } }, true);
 cmEl.addEventListener("click", e=>{ const b=e.target.closest("button[data-act]"); if (b && b.dataset.act==="fmt"){ let r; try{ r=JSON.parse(b.dataset.fr); }catch(_){ return; } fmSet(r, b.dataset.f, b.dataset.v); render(); renderCm(); return; } if (b && !b.closest("form")) setTimeout(()=>{ S.cm=null; renderCm(); },0); });
 cmEl.addEventListener("submit", ()=>setTimeout(()=>{ S.cm=null; renderCm(); },0));
 document.addEventListener("pointerdown", e=>{ if (S.cm && !e.target.closest("#cmenu")){ S.cm=null; renderCm(); } });
@@ -4732,7 +4841,7 @@ function navBadge(){ const t=today(); return deadlines().filter(x=>x.task && x.d
 
 /* ---------- ⌘K search ---------- */
 function skItems(q){ q=q.trim().toLowerCase(); const out=[], has=s=>String(s||"").toLowerCase().includes(q); if (!q) return out;
-  ["home","gym","review","papers","toeic","speak","write","break","japan","certs","money"].forEach(k=>{ const n=T("nav_"+k); if (has(n)||has(k)) out.push({g:T("sk_pages"), t:"↪ "+n, s:"", go:{tab:k}}); });
+  ["home","study","gym","review","papers","toeic","speak","write","break","japan","certs","money"].forEach(k=>{ const n=T("nav_"+k); if (has(n)||has(k)) out.push({g:T("sk_pages"), t:"↪ "+n, s:"", go:{tab:k}}); });
   allTasks().forEach(x=>{ if (!x.k && has(x.title)) out.push({g:T("sk_tasks"), t:(x.done?"✓ ":"☐ ")+x.title, s:x.due?md(x.due):"", go:{tab:"home", task:x.id}}); });
   allDayKeys().sort().reverse().forEach(ds=>{ const d=day(ds); [...(d.items||[]).map(i=>[i,""]), ...(d.projects||[]).flatMap(p=>p.items.map(i=>[i,p.name]))].forEach(([i,p])=>{ if (!i.k && i.t && has(i.t)) out.push({g:T("sk_days"), t:(i.d?"✓ ":"☐ ")+i.t, s:md(ds)+(p?" "+p:""), go:{tab:"home", date:ds}}); }); });
   allPapers().forEach(x=>{ if (has(x.title)||has(x.author)) out.push({g:T("nav_papers"), t:"📄 "+x.title, s:x.author||"", go:{tab:"papers"}}); });
@@ -4762,6 +4871,141 @@ function viewLoadStrip(){ const t=today(), w=dayWin(), win=Math.max(60,(toMin(w.
   return `<div class="ld" role="list">${days.map(ds=>{ const st=hasDay(ds)?dayStats(day(ds)):{n:0,k:0}, cm=classesOn(ds).reduce((s,c)=>s+toMin(c.e)-toMin(c.s),0)+gcTimedList(ds).reduce((s,x)=>s+x.b-x.a,0), dn=dl.filter(x=>x.date===ds).length;
       const load=Math.min(100, Math.round((cm + (st.n-st.k)*30 + dn*60)/win*100)), lv=load>=75?"hi":load>=45?"mid":"lo";
       return `<button class="ld-d ${ds===t?"on":""} ${lv}" role="listitem" data-act="ld-go" data-date="${ds}" title="${esc(T("ld_tip", st.n-st.k, hrs(cm), dn))}"><span>${T("wd")[parse(ds).getDay()]} ${parse(ds).getDate()}</span><i style="--w:${Math.max(4,load)}%"></i></button>`; }).join("")}</div>`; }
+
+/* ---------- 2026-12 layout round: home blocks (order / hide), grouped rail, week grid, study hub, phone tab bar ---------- */
+ICON.study='<path d="M3 9l9-4 9 4-9 4z"/><path d="M7 11v4.5c0 1.4 2.2 2.8 5 2.8s5-1.4 5-2.8V11"/>';
+ICON.more='<path d="M5 12h.5M12 12h.5M19 12h.5" stroke-width="3"/>';
+ICON.grid='<rect x="4" y="5" width="16" height="14" rx="2"/><path d="M4 10h16M4 14.5h16M9.3 5v14M14.7 5v14"/>';
+ICON.today='<circle cx="12" cy="12" r="8"/><path d="M12 8v4.2l2.8 1.8"/>';
+ICON.eye='<path d="M2.5 12s3.5-6 9.5-6 9.5 6 9.5 6-3.5 6-9.5 6-9.5-6-9.5-6z"/><circle cx="12" cy="12" r="2.5"/>';
+const STUDY_TABS=["toeic","speak","write","japan","certs","break"];
+const isStudy=t=>t==="study"||STUDY_TABS.includes(t);
+/* home blocks: settings.homeBlocks {order, hide, mhide (phone only), top (today's day card in the 今天 block)} */
+const HB_ALL=["today","grid","tasks","week","cal","ov"], HB_HIDE0=["ov"], HB_MHIDE0=["ov","week","cal"];
+const HB_ID={today:"s-today",grid:"s-grid",tasks:"s-tasks",week:"s-week",cal:"s-cal",ov:"s-overview"}, HB_IC={today:"today",grid:"grid",tasks:"tasks",week:"week",cal:"cal",ov:"overview"};
+function hbCfg(){ const h=settings().homeBlocks||{}, ok=x=>HB_ALL.includes(x); const order=(h.order||[]).filter(ok); HB_ALL.forEach(x=>{ if (!order.includes(x)) order.push(x); });
+  return {order, hide:(h.hide||HB_HIDE0).filter(ok), mhide:(h.mhide||HB_MHIDE0).filter(ok), top:h.top!==false}; }
+function hbSave(f){ const c=hbCfg(); f(c); const st=clone(settings()); st.homeBlocks={order:c.order, hide:c.hide, mhide:c.mhide, top:c.top}; save("settings/main",st,50); render(); }
+function hbShown(k, c){ c=c||hbCfg(); return !c.hide.includes(k) && !(PHONE.matches && c.mhide.includes(k)); }
+const hbName=k=>T("hb_"+k);
+function hbMenu(k, btn){ const c=hbCfg(), vis=c.order.filter(x=>hbShown(x,c)), i=vis.indexOf(k); let h=`<div class="ctx-h">${T("hb_menu_h", hbName(k))}</div>`;
+  if (i>0) h+=btn("hb-move",`↑ ${T("hb_up")}`,`data-k="${k}" data-n="-1"`); if (i>=0 && i<vis.length-1) h+=btn("hb-move",`↓ ${T("hb_down")}`,`data-k="${k}" data-n="1"`);
+  if (k==="today") h+=btn("hb-top", c.top?`▦ ${T("hb_top_off")}`:`▣ ${T("hb_top_on")}`);
+  h+=btn("hb-hide",`◌ ${T("hb_hide")}`,`data-k="${k}"`);
+  h+=btn("hb-mhide", c.mhide.includes(k)?`📱 ${T("hb_mshow")}`:`📱 ${T("hb_mhide")}`,`data-k="${k}"`);
+  return h; }
+function hbAct(act, b){ const k=b.dataset.k;
+  if (act==="hb-move") hbSave(c=>{ const vis=c.order.filter(x=>hbShown(x,c)), i=vis.indexOf(k), j=i+(+b.dataset.n), o=vis[j]; if (o==null) return; const a=c.order.indexOf(k), z=c.order.indexOf(o); c.order[a]=o; c.order[z]=k; });
+  else if (act==="hb-hide"){ hbSave(c=>{ if (!c.hide.includes(k)) c.hide.push(k); }); toast(T("hb_hidden", hbName(k))); }
+  else if (act==="hb-show"){ hbSave(c=>{ c.hide=c.hide.filter(x=>x!==k); if (PHONE.matches) c.mhide=c.mhide.filter(x=>x!==k); }); setTimeout(()=>document.getElementById(HB_ID[k])?.scrollIntoView({block:"start"}),60); }
+  else if (act==="hb-mhide") hbSave(c=>{ c.mhide=c.mhide.includes(k)?c.mhide.filter(x=>x!==k):[...c.mhide,k]; });
+  else if (act==="hb-top") hbSave(c=>{ c.top=!c.top; });
+  else return false; return true; }
+
+/* rail: pages in three groups; settings.hidePages tucks pages away (right-click / long-press a page) */
+const PG_GROUPS=[["grp_daily",["home","gym","money"]],["grp_study",["study","papers"]],["grp_look",["review"]]];
+function hidPages(){ return (settings().hidePages||[]).filter(k=>k!=="home"); }
+function railPages(page){ const hid=hidPages(); let h="";
+  PG_GROUPS.forEach(([g,ks])=>{ const l=ks.filter(k=>!hid.includes(k)); if (!l.length) return; h+=`<div class="grp"><span class="lbl">${T(g)}</span></div>`+l.map(page).join(""); });
+  if (hid.length){ h+=`<button class="navb sec" data-act="pg-hid" aria-expanded="${!!S.pgHid}">${svg("eye")}<span class="lbl">${T("pg_hid_n", hid.length)}</span><span class="val lbl">${S.pgHid?"▴":"▾"}</span></button>`; if (S.pgHid) h+=hid.map(page).join(""); }
+  return h; }
+function railSections(){ if (S.tab!=="home") return ""; const c=hbCfg();
+  return `<div class="grp"><span class="lbl">${L("grp_sections")}</span></div>`+c.order.map(k=>{
+    if (c.hide.includes(k)) return `<button class="navb sec off" data-act="hb-show" data-k="${k}" title="${esc(T("hb_show_tip"))}">${svg(HB_IC[k])}<span class="lbl">${hbName(k)}</span><span class="val lbl">${T("hb_off")}</span></button>`;
+    if (PHONE.matches && c.mhide.includes(k)) return `<button class="navb sec off" data-act="hb-show" data-k="${k}">${svg(HB_IC[k])}<span class="lbl">${hbName(k)}</span><span class="val lbl">${T("hb_moff")}</span></button>`;
+    return `<button class="navb sec" data-act="jump" data-to="${HB_ID[k]}" data-lpm="hb:${k}">${svg(HB_IC[k])}<span class="lbl">${hbName(k)}</span></button>`; }).join(""); }
+function mbarHtml(){ const on=k=>k==="study"?isStudy(S.tab):k==="tasks"?false:S.tab===k&&k!=="home";
+  const b=(k,ic,lab,act,extra="")=>`<button class="mb-b" data-act="${act}" ${extra} ${on(k)||(k==="today"&&S.tab==="home")?'aria-current="page"':""}>${svg(ic)}<span>${lab}</span></button>`;
+  return b("today","today",T("hb_today"),"mb-go",`data-tab="home" data-to="s-today"`)+b("tasks","tasks",T("mb_tasks"),"mb-go",`data-tab="home" data-to="s-tasks"`)+b("gym","gym",T("nav_gym"),"nav",`data-tab="gym"`)+b("study","study",T("nav_study"),"nav",`data-tab="study"`)+b("more","more",T("mb_more"),"mb-more"); }
+
+/* this week at a glance: one row per plan, one cell per day (done / part / not done / later / paused) */
+function wgPlans(){
+  const gd=new Set(gymEntries().filter(real).map(e=>e.date)), pg=program();
+  const pl=i=>i.tc||i.sp||i.jp||i.cf||i.cr, dls=dlList().filter(x=>x.k!=="hr");
+  return [
+    {k:"todo", n:T("wg_todo"), go:"day", f:ds=>{ const d=day(ds), its=[...(d.items||[]).filter(i=>!i.k&&!pl(i)), ...(d.projects||[]).flatMap(p=>(p.items||[]).filter(i=>!i.k&&!i.dl))]; return [its.length, its.filter(i=>i.d).length, false]; }},
+    {k:"dl", n:T("wg_dl"), go:"day", f:ds=>[dls.length, dls.filter(x=>dlDone(ds,x.id)).length, false]},
+    {k:"gym", n:T("nav_gym"), go:"gym", f:ds=>{ const s=pg&&progPlanned(pg,ds)?1:0, d=gd.has(ds)?1:0; return [Math.max(s,d), d, false]; }},
+    {k:"toeic", n:T("nav_toeic"), go:"toeic", f:ds=>{ const c=tcCfg(); if (!c) return [0,0,false]; return [tcTask(ds)?1:0, tcItem(ds)?1:0, !!tcOff(c,ds) && !(c.moves||{})[ds]]; }},
+    {k:"speak", n:T("nav_speak"), go:"speak", f:ds=>{ const c=spCfg(); if (!c) return [0,0,false]; return [spTask(ds)?1:0, spItem(ds)?1:0, !!spOff(c,ds) && ds>=c.start]; }},
+    {k:"consult", n:T("wg_consult"), go:"speak", f:ds=>{ const c=cnCfg(); if (!c) return [0,0,false]; return [cnKind(ds)?1:0, cnDone(ds)?1:0, !!spOff(c,ds) && ds>=c.start && (!c.end||ds<=c.end)]; }},
+    {k:"write", n:T("nav_write"), go:"write", f:ds=>{ if (wrStop()) return [0,0,false]; const c=wrCfg(); return [wrKind(ds)?1:0, wrDone(ds)?1:0, !!wrOff(ds) && ds>=c.start && ds<=c.end]; }},
+    {k:"japan", n:T("nav_japan"), go:"japan", f:ds=>{ const c=jpCfg(); if (!c) return [0,0,false]; return [jpTask(ds)?1:0, jpItem(ds)?1:0, !!jpOff(c,ds) && ds>=c.start]; }},
+    {k:"certs", n:T("nav_certs"), go:"certs", f:ds=>{ const l=cfAll().list.filter(x=>cfTask(x,ds)), on=cfAll().list.some(x=>cfOn(x)&&ds>=x.start&&ds<=x.date); return [l.length, l.filter(x=>cfItem(ds,x.id)).length, on && !!cfOff(ds)]; }},
+    {k:"break", n:T("nav_break"), go:"break", f:ds=>{ const l=crTasks(ds), w=crCfg().wb; return [l.length, l.filter(x=>crItem(ds,x.key)).length, !!crOff(ds) && ds>=w.start && ds<=w.end]; }},
+  ]; }
+function wgCell(p, ds, t){ let n=0, k=0, off=false; try{ [n,k,off]=p.f(ds); }catch(e){} n=Math.max(n,k);
+  const s = off && !k ? "off" : !n ? "none" : k>=n ? "done" : k>0 ? "part" : ds>t ? "fut" : ds===t ? "todo" : "miss"; return {s,n,k}; }
+function wgData(mon){ const t=today(), days=Array.from({length:7},(_,i)=>addDays(mon,i));
+  return wgPlans().map(p=>({...p, cells:days.map(ds=>({ds, ...wgCell(p,ds,t)}))})).filter(r=>r.cells.some(c=>c.s!=="none")); }
+function viewWeekGrid(){ const t=today(), mon=addDays(mondayOf(new Date()), 7*(S.wgOff||0)), days=Array.from({length:7},(_,i)=>addDays(mon,i)), rows=wgData(mon);
+  const head=`<tr><th scope="col"><span class="sr">${T("wg_plan")}</span></th>${days.map(ds=>`<th scope="col" class="${ds===t?"on":""}">${T("wd")[parse(ds).getDay()]} <b>${parse(ds).getDate()}</b></th>`).join("")}<th scope="col" class="wg-sum">${T("wg_sum")}</th></tr>`;
+  const body=rows.map(r=>{ const past=r.cells.filter(c=>c.ds<=t && c.s!=="off" && c.n), dn=past.filter(c=>c.s==="done").length;
+    return `<tr><th scope="row">${esc(r.n)}</th>${r.cells.map(c=>`<td><button class="wg-c s-${c.s}" data-act="wg-go" data-go="${r.go}" data-date="${c.ds}" title="${esc(`${md(c.ds)} ${dow(c.ds)} · ${r.n} · ${T("wg_s_"+c.s)}${c.n>1?` (${c.k}/${c.n})`:""}`)}" aria-label="${esc(`${md(c.ds)} ${r.n} ${T("wg_s_"+c.s)}`)}"></button></td>`).join("")}<td class="wg-sum">${past.length?`${dn} / ${past.length}`:"—"}</td></tr>`; }).join("");
+  const key=["done","part","miss","fut","off"].map(s=>`<span><i class="wg-c s-${s}"></i>${T("wg_s_"+s)}</span>`).join("");
+  return `<section class="block" id="s-grid" data-hb="grid"><div class="sec-h" data-lpm="hb:grid"><h2>${T("hb_grid")}</h2><span class="sub">${md(mon)}–${md(days[6])}</span><span class="sp"></span>
+    <button class="ghost" data-act="wg-wk" data-n="-1" aria-label="${T("wg_prev")}">←</button><button class="ghost" data-act="wg-wk" data-n="0">${T("wg_this")}</button><button class="ghost" data-act="wg-wk" data-n="1" aria-label="${T("wg_next")}">→</button></div>
+    <div class="card wg">${rows.length?`<table class="wg-t"><thead>${head}</thead><tbody>${body}</tbody></table><div class="wg-key">${key}</div><p class="sub wg-how">${T("wg_how")}</p>`:`<p class="empty mini">${T("wg_none")}</p>`}</div></section>`; }
+
+/* 學習 hub: one tab bar over the study pages + an overview with today's queue, every plan's state, and one place to pause them all */
+function studyPlans(){ const t=today(), r=[];
+  const add=(k,n,on,from,to,offs)=>{ if (!on) return; const off=(offs||[]).find(o=>o&&t>=o.from&&t<=o.to); r.push({k,n,from,to,off,st: t<from?"wait":to&&t>to?"end":off?"off":"on"}); };
+  const tc=tcCfg(); add("toeic",T("nav_toeic"),tc,tc?.start,tc?.date,tc?.off);
+  const sp=spCfg(); add("speak",T("nav_speak"),sp,sp?.start,sp?.end,sp?.off);
+  const cn=settings().consult; if (cn&&cn.start&&!cn.stop) add("consult",T("wg_consult"),true,cn.start,cn.end,cn.off);
+  const wr=wrCfg(); add("write",T("nav_write"),!wrStop(),wr.start,wr.end,wr.off);
+  const jp=jpCfg(); add("japan",T("nav_japan"),jp,jp?.start,jp?.date,jp?.off);
+  const cf=cfAll().list.filter(x=>cfOn(x)); if (cf.length) add("certs",T("nav_certs"),true,cf.map(x=>x.start).sort()[0],cf.map(x=>x.date).sort().pop(),cfAll().off);
+  const cr=crCfg(); add("break",T("nav_break"),true,cr.wb.start,cr.wb.end,cr.off);
+  return r; }
+const BZ_KEYS=["toeic","speak","consult","write","japan","certs","break"];
+function bzRanges(){ const st=settings(), seen={}, src={toeic:st.toeic?.off, speak:st.speak?.off, consult:st.consult?.off, write:st.write?.off, japan:st.jp?.off, certs:st.certs?.off, break:st.career?.off};
+  Object.entries(src).forEach(([k,l])=>(l||[]).forEach(o=>{ if (!o||!o.bz) return; const id=o.from+"|"+o.to; (seen[id]=seen[id]||{from:o.from,to:o.to,why:o.why,ks:[]}).ks.push(k); }));
+  return Object.values(seen).filter(x=>x.to>=addDays(today(),-1)).sort((a,b)=>a.from<b.from?-1:1); }
+function bzApply(from,to,why,keys,gym){ const st=clone(settings()), r={from,to,why:why||T("bz_why0"),bz:1}, put=l=>[...(l||[]).filter(o=>!(o&&o.bz&&o.from===from&&o.to===to)), r];
+  if (keys.includes("toeic") && st.toeic) st.toeic.off=put(st.toeic.off);
+  if (keys.includes("speak") && st.speak) st.speak.off=put(st.speak.off);
+  if (keys.includes("consult") && st.consult && st.consult.start) st.consult.off=put(st.consult.off);
+  if (keys.includes("write")) st.write={...(st.write||{}), off:put(wrCfg().off)};
+  if (keys.includes("japan") && st.jp) st.jp.off=put(st.jp.off);
+  if (keys.includes("certs")) st.certs={...clone(cfAll()), off:put(cfAll().off)};
+  if (keys.includes("break")) st.career={...(st.career||{}), off:put(crCfg().off)};
+  save("settings/main",st,0); if (gym) progShift(daysBetween(from,to)+1); }
+function bzDrop(from,to){ const st=clone(settings()), cut=l=>(l||[]).filter(o=>!(o&&o.bz&&o.from===from&&o.to===to));
+  ["toeic","speak","consult","jp"].forEach(k=>{ if (st[k]&&st[k].off) st[k].off=cut(st[k].off); });
+  if (st.write&&st.write.off) st.write.off=cut(st.write.off); if (st.certs&&st.certs.off) st.certs.off=cut(st.certs.off); if (st.career&&st.career.off) st.career.off=cut(st.career.off);
+  save("settings/main",st,0); }
+function busyPanel(){ const t=today(), pl=studyPlans(), rs=bzRanges();
+  return `<section class="card bz" id="bz-panel"><div class="bz-h"><h2>${T("bz_title")}</h2><span class="sub">${T("bz_sub")}</span></div>
+    <form class="bz-f" data-act="bz-apply">
+      <label>${T("bz_from")}<input type="date" name="from" value="${addDays(t,1)}" required></label>
+      <label>${T("bz_to")}<input type="date" name="to" value="${addDays(t,3)}" required></label>
+      <label class="bz-why">${T("bz_why")}<input type="text" name="why" placeholder="${T("bz_why_ph")}" autocomplete="off"></label>
+      <fieldset class="bz-ks"><legend>${T("bz_apply_to")}</legend>${pl.filter(p=>p.st!=="end").map(p=>`<label><input type="checkbox" name="k" value="${p.k}" checked> ${esc(p.n)}</label>`).join("")}
+        ${program()?`<label><input type="checkbox" name="gym" value="1"> ${T("bz_gym")}</label>`:""}</fieldset>
+      <p class="sub bz-note">${T("bz_note")}</p>
+      <div class="bz-btns"><button class="primary" type="submit">${T("bz_go")}</button><button class="ghost" type="button" data-act="bz-open">${T("tc_cancel")}</button></div>
+    </form>
+    ${rs.length?`<div class="bz-list"><h3>${T("bz_list")}</h3><ul class="bz-rows">${rs.map(x=>`<li><span><b>${md(x.from)} ${dow(x.from)} – ${md(x.to)} ${dow(x.to)}</b> ${esc(x.why||"")} <span class="sub">${esc(x.ks.map(k=>pl.find(p=>p.k===k)?.n||k).join("、"))}</span></span><button class="ghost mini" data-act="bz-drop" data-from="${x.from}" data-to="${x.to}">${T("bz_drop")}</button></li>`).join("")}</ul></div>`:""}
+  </section>`; }
+function studyBar(){ return `<nav class="st-bar" aria-label="${esc(T("nav_study"))}">${["study",...STUDY_TABS].map(k=>`<button class="st-tab" data-act="nav" data-tab="${k}" ${S.tab===k?'aria-current="page"':""}>${k==="study"?T("st_home"):L("nav_"+k)}</button>`).join("")}
+    <span class="sp"></span><button class="ghost st-bz ${S.bzOpen?"on":""}" data-act="bz-open" aria-expanded="${!!S.bzOpen}">${T("bz_btn")}</button></nav>${S.bzOpen?busyPanel():""}`; }
+function viewStudy(){ const t=today(), mon=mondayOf(new Date()), wg=wgData(mon), pl=studyPlans();
+  const rows=tcVirtualLi(t)+spVirtualLi(t)+cnVirtualLi(t)+wrVirtualLi(t)+jpVirtualLi(t)+cfVirtualLi(t)+crVirtualLi(t);
+  const fm=freeMin(t);
+  const doneT=wg.filter(r=>r.k!=="todo"&&r.k!=="dl"&&r.k!=="gym").filter(r=>{ const c=r.cells.find(c=>c.ds===t); return c && c.k>0; });
+  const stTxt=p=>p.st==="wait"?T("st_wait",md(p.from)):p.st==="end"?T("st_end"):p.st==="off"?T("st_off",md(p.off.to)):T("st_on",p.to?md(p.to):"");
+  const wk=k=>{ const r=wg.find(r=>r.k===k); if (!r) return "—"; const past=r.cells.filter(c=>c.ds<=t&&c.s!=="off"&&c.n); return past.length?`${past.filter(c=>c.s==="done").length}/${past.length}`:"—"; };
+  return `<div class="st-home">
+    <section class="card st-q"><div class="st-qh"><h2>${T("st_q")}</h2><span class="sub">${md(t)} ${dow(t)}</span></div>
+      ${fm!=null&&dayFreeBadge(t)?`<p class="sub st-load">${T("st_free",hrs(fm))}</p>`:""}
+      <div class="day st-day" data-day="${t}"><ul class="list">${rows||`<li class="empty mini">${T("st_q_none")}</li>`}</ul></div>
+      ${doneT.length?`<p class="sub">${T("st_done", doneT.map(r=>r.n).join("、"))}</p>`:""}
+      <p class="sub">${T("st_q_how")}</p></section>
+    <section class="card st-pl"><h2>${T("st_plans")}</h2><table class="st-t"><thead><tr><th>${T("st_c_plan")}</th><th>${T("st_c_state")}</th><th class="n">${T("st_c_week")}</th></tr></thead><tbody>
+      ${pl.map(p=>`<tr class="st-${p.st}"><th scope="row"><button class="linklike" data-act="nav" data-tab="${p.k==="consult"?"speak":p.k}">${esc(p.n)}</button></th><td>${stTxt(p)}</td><td class="n">${wk(p.k)}</td></tr>`).join("")}
+    </tbody></table><p class="sub">${T("st_pl_how")}</p></section>
+  </div>`; }
 
 /* ---------- boot ---------- */
 PHONE.addEventListener?.("change", ()=>render());
