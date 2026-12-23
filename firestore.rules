@@ -1,0 +1,47 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Adam's own HOME (index.html + fb.js). Unchanged.
+    match /users/{uid}/{document=**} {
+      allow read, write: if request.auth != null && request.auth.uid == uid;
+    }
+
+    // Multi-user edition (app/). Every person has one folder, pu/<their uid>, and nobody else can
+    // read or write it. Only the four collections the app uses are allowed, with size limits.
+    match /pu/{uid}/{col}/{id} {
+      function own() { return request.auth != null && request.auth.uid == uid; }
+      function okCol() { return col in ['settings', 'tasks', 'days', 'events']; }
+      function d() { return request.resource.data; }
+      function str(k, max) { return d()[k] is string && d()[k].size() <= max; }
+      function optStr(k, max) { return !(k in d()) || d()[k] == null || str(k, max); }
+      function optDate(k) { return !(k in d()) || d()[k] == null || (d()[k] is string && d()[k].matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$')); }
+      function fits() { return d().keys().size() <= 20; }
+
+      function validSettings() {
+        return id == 'main' && fits() && optStr('name', 40) && optStr('lang', 2)
+          && (!('projects' in d()) || (d().projects is list && d().projects.size() <= 30));
+      }
+      function validTask() {
+        return fits() && str('title', 300) && d().bucket in ['hot', 'warm', 'cool']
+          && d().done is bool && optDate('due') && optDate('keepB') && optStr('note', 1000) && optStr('time', 5);
+      }
+      function validDay() {
+        return id.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$') && fits() && d().items is list && d().items.size() <= 200;
+      }
+      function validEvent() {
+        return fits() && str('title', 200) && d().kind in ['deadline', 'event'] && d().date is string
+          && d().date.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$');
+      }
+      function valid() {
+        return (col == 'settings' && validSettings()) || (col == 'tasks' && validTask())
+          || (col == 'days' && validDay()) || (col == 'events' && validEvent());
+      }
+
+      allow read, delete: if own() && okCol();
+      allow create, update: if own() && okCol() && valid();
+    }
+
+    // Anything else is closed.
+  }
+}

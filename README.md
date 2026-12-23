@@ -55,3 +55,23 @@ tasks_sub:"依急迫程度分類 · 可拖曳換欄",
 8. 回到 HOME，左側目錄點「Google 日曆」，把網址貼上，按「儲存並連接」。
 
 沒設定的話，HOME 照舊用 1 小時的連線（「先用舊方式連接」）。
+
+## 多人版（app/）
+
+給別人用的版本，網址 `https://everydaylife0424-creator.github.io/home-board/app/`，和 Adam 自己的 HOME 完全分開：
+
+- 程式在 `app/`：`index.html` 介紹頁、`privacy.html` 隱私權政策、`board.html` App 本體，`js/logic.js` 是所有規則（日期、快速加入、自動移欄、延續、匯出入），`js/store-fire.js` 接 Firebase，`js/store-local.js` 是不登入的試用模式。
+- 只有四個功能：今天（快速加入、截止倒數、日卡）、任務板、月曆、設定。多益、日文、健身等 Adam 專用的內容都不在裡面。
+- 資料放在 Firestore `pu/<uid>/{settings,tasks,days,events}`，Adam 的 `users/<uid>` 一個字都沒動。規則在 `firestore.rules`，只有本人能讀寫，並限制集合、欄位與大小。
+- 「刪除帳號」會刪掉 `pu/<uid>` 全部資料；如果同一個 Google 帳號也在用個人版（`users/<uid>/settings/main` 存在），只刪資料、保留登入，個人版不受影響。
+
+### 測試
+
+```
+npm install
+npm run test:unit    # 規則函式（node:test）
+npm run test:rules   # Firestore 規則，在本機模擬器跑（需要 Java）
+npm run test:e2e     # 瀏覽器測試：試用模式下的新手引導、任務板、日卡、月曆、匯出入、刪除、手機/平板/桌機版面
+```
+
+`firestore.rules` 改過之後要重新上線到 Firebase（Firebase 主控台 → Firestore → 規則，整份貼上），而且要保留 `users/{uid}` 那段。
