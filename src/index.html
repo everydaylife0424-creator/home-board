@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="zh-Hant">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Adam 的 HOME</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<script>
+/* Standalone app (GitHub Pages): sign in with Google, store data in Firestore (fb.js), installable with offline cache.
+   Inside claude.ai none of this runs and the page uses Claude's own storage. */
+if (/\.github\.io$|^localhost$|^127\.0\.0\.1$/.test(location.hostname)) {
+  window.HOME_READY = new Promise(r => { window.HOME_RESOLVE = r; });
+  const add = (tag, attrs) => { const e = document.createElement(tag); Object.assign(e, attrs); document.head.appendChild(e); };
+  add("link", { rel: "manifest", href: "manifest.webmanifest" });
+  add("link", { rel: "apple-touch-icon", href: "icons/180.png" });
+  add("meta", { name: "apple-mobile-web-app-capable", content: "yes" });
+  add("meta", { name: "mobile-web-app-capable", content: "yes" });
+  add("meta", { name: "apple-mobile-web-app-title", content: "HOME" });
+  add("meta", { name: "theme-color", content: "#1d2124" });
+  add("script", { type: "module", src: "fb.js" });
+  if ("serviceWorker" in navigator) addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
+}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/*@include css/base.css*/
+/*@include css/styles.css*/
+/*@include css/extras.css*/
+</style>
+
+<aside class="side" id="side" aria-label="目錄"><div class="side-scroll" id="sideInner"></div></aside>
+<button class="menu-btn" id="menuBtn" aria-label="目錄" aria-controls="side"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+<div class="scrim" id="scrim" hidden></div>
+<div class="hero" id="hero"><img id="heroImg" alt=""><div class="hero-btns" id="heroBtns"></div></div>
+<div class="wp-modal" id="wpModal" hidden></div>
+<div class="wrap">
+  <header class="top">
+    <h1 id="pageTitle">HOME</h1>
+    <div class="sub" id="todayLabel"></div>
+    <div class="hx" id="hdrX"></div>
+    <div class="hx-tools" id="hdrTools"></div>
+  </header>
+  <div id="editBar" class="banner edit-bar" hidden></div>
+  <div id="banner" class="banner" hidden></div>
+  <main id="view"><p class="empty">…</p></main>
+</div>
+<nav class="mbar" id="mbar" aria-label="分頁"></nav>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(() => {
+/*@include js/00-text.js*/
+/*@include js/01-state.js*/
+/*@include js/02-helpers.js*/
+/*@include js/03-data.js*/
+/*@include js/04-render.js*/
+/*@include js/10-home.js*/
+/*@include js/11-classes.js*/
+/*@include js/20-papers.js*/
+/*@include js/21-toeic.js*/
+/*@include js/22-speak.js*/
+/*@include js/23-consult.js*/
+/*@include js/24-japan.js*/
+/*@include js/25-certs.js*/
+/*@include js/26-notes.js*/
+/*@include js/27-write.js*/
+/*@include js/28-winter.js*/
+/*@include js/29-news.js*/
+/*@include js/30-daily-questions.js*/
+/*@include js/31-error-review.js*/
+/*@include js/40-review.js*/
+/*@include js/41-gcal.js*/
+/*@include js/50-gym.js*/
+/*@include js/60-covers.js*/
+/*@include js/61-money.js*/
+/*@include js/70-actions.js*/
+/*@include js/71-slash-menu.js*/
+/*@include js/80-quick-add.js*/
+/*@include js/81-header.js*/
+/*@include js/82-layout.js*/
+/*@include js/83-radar.js*/
+/*@include js/99-boot.js*/
+})();
+</script>

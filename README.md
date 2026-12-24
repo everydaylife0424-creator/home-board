@@ -2,14 +2,40 @@
 
 Adam 的個人效率網站，包含待辦、健身計劃、每日檢討和記帳。
 
-- 線上版本：https://claude.ai/artifact/5hwVWihuHWRrGUc7G9tLpP （只有本人登入後看得到）
-- 所有程式都在 `index.html` 這一個檔案裡。
+- 線上版本：https://everydaylife0424-creator.github.io/home-board/ （GitHub Pages，Google 登入，資料在 Firestore）
+- 網頁只有 `index.html` 一個檔，但它是**建置出來的**：程式寫在 `src/`，改完執行 `npm run build` 合成 `index.html`，兩個一起 commit。不要直接改 `index.html`，自動測試會擋。
+
+## 程式結構（src/）
+
+`src/index.html` 是頁面外殼，裡面每一行 `/*@include …*/` 換成對應檔案。所有 `src/js/*.js` 照檔名順序接成同一段程式、共用同一個範圍，所以任何檔案裡的函式都能直接呼叫別的檔案的函式，跟以前一個大檔時一樣。合成結果和拆檔前的 `index.html` 一個位元組都不差。
+
+| 檔案 | 內容 |
+| --- | --- |
+| `css/base.css`、`css/styles.css`、`css/extras.css` | 版面、8 套風格（Atelier 和木頭系列）、之後加的區塊 |
+| `js/00-text.js` | `I18N`：畫面上所有中英文字 |
+| `js/01-state.js` … `04-render.js` | 狀態 `S`、小工具、資料讀寫（未送出的修改優先）、最近刪除、整頁重畫、左側目錄 |
+| `js/10-home.js`、`11-classes.js` | 首頁日卡、課表 |
+| `js/20-papers.js` … `31-error-review.js` | 文獻、多益、口說、管顧、日文、證照、筆記庫、寫作、寒假課表、財經快報、每日題目、錯題本 |
+| `js/40-review.js`、`41-gcal.js` | 拆解大任務、每週回顧、Google 日曆 |
+| `js/50-gym.js` | 健身頁、數字、10 週課表 |
+| `js/60-covers.js`、`61-money.js` | 桌布與色調、記帳和訂閱 |
+| `js/70-actions.js`、`71-slash-menu.js` | 所有按鈕和右鍵動作、「/」選單 |
+| `js/80-quick-add.js` … `83-radar.js` | 快速加入、截止倒數、時間軸、標頭、⌘K 搜尋、7 天負載、版面、機會雷達 |
+| `js/99-boot.js` | 開啟時接上資料庫 |
+
+`lib/` 放不碰畫面和資料庫的純函式（ES module，node 測試可以直接 import）。在 `src/index.html` 寫一行 `/*@module lib/x.js as X*/`，建置時會把它包成一個物件 `X`（例如 `X.addDays`），它自己的變數名不會跟頁面撞名。
+
+## 測試
+
+- `npm run test:unit`：純函式，還有檢查 `index.html` 是不是 `src/` 的最新建置。
+- `npm run test:e2e`：用假的資料庫（`tests/fixtures/home-sample.json`，真實資料的結構但文字都換掉）在 iPhone、iPad、Mac 寬度、中英文打開每一頁，檢查沒有錯誤、沒有左右捲動、只是看頁面不會寫資料，以及開 app 和打勾的重畫次數。
+- 每個 PR 都會在 GitHub Actions 自動跑。
 
 ## 改網頁上的文字
 
 方法一：在網頁上直接改。打開左側目錄的「編輯文字」，點任何標題或灰色小字就能修改，按 Enter 儲存，清空會恢復預設。這樣改的內容存在資料庫，不會動到程式碼。
 
-方法二：改程式碼。打開 `index.html`，搜尋 `const I18N`，裡面的 `zh` 是中文、`en` 是英文，每一行是一段文字，例如：
+方法二：改程式碼。打開 `src/js/00-text.js`（`const I18N`），裡面的 `zh` 是中文、`en` 是英文，每一行是一段文字，例如：
 
 ```js
 tasks_sub:"依急迫程度分類 · 可拖曳換欄",
@@ -19,11 +45,11 @@ tasks_sub:"依急迫程度分類 · 可拖曳換欄",
 
 ## 更新線上版本
 
-線上版本是 Claude 的 Artifact，用到 Claude 提供的雲端資料庫，所以不能直接放到 GitHub Pages 上跑。改完 `index.html` 後，請 Claude 依照這個 repo 的最新版本重新發布到同一個連結。
+合併到 `main` 後 GitHub Pages 幾分鐘內更新。手機和電腦上的 app 要完全關掉再打開才會換新版。
 
 ## 桌布
 
-`bg/` 裡是 Adam 提供的 Pexels 照片（原圖畫質，`bg/t/` 是圖庫縮圖），網頁上方可以換，也可以上傳自己的照片。每張圖的主色寫在 `index.html` 的 `WPS` 清單裡（hue、sat），整頁淡色調就是從這裡算出來的。
+`bg/` 裡是 Adam 提供的 Pexels 照片（原圖畫質，`bg/t/` 是圖庫縮圖，`bg/r/` 是給手機、平板、電腦的 1200／2000／3400px 版本，加新桌布後跑 `python3 tools/wp-sizes.py`），網頁上方可以換，也可以上傳自己的照片。每張圖的主色寫在 `src/js/60-covers.js` 的 `WPS` 清單裡（hue、sat），整頁淡色調就是從這裡算出來的。
 
 ## 資料存在哪裡
 
