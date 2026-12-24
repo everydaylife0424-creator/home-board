@@ -138,7 +138,9 @@ def tc_task(c, d):
     elif tc_off(c, d): return None
     first_sat = start + dt.timedelta(days=(5 - start.weekday()) % 7)
     while tc_off(c, first_sat): first_sat += dt.timedelta(days=7)
+    if c.get("diag"): first_sat = dt.date.fromisoformat(c["diag"])  # settings.toeic.diag fixes the diagnostic mock's date
     if d == first_sat: return TC_T["diag"]
+    if c.get("diag") and d.weekday() == 5 and d < first_sat: return TC_T["base"][5]  # Saturdays before it: free YouTube listening test
     if c.get("fullSat") and d.weekday() == 5: return TC_T["mock"][5]  # settings.toeic.fullSat: every Saturday is a full official mock
     W = max(1, -(-(date - start).days // 7) - tc_off_n(c, date) // 7); w = (d - start).days // 7 - tc_off_n(c, d) // 7; mock_w = min(4, W // 2) if W >= 6 else 1; base_w = max(1, (W - mock_w + 1) // 2)
     ph = "mock" if w >= W - mock_w else "base" if w < base_w else "strat"
