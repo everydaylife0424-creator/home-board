@@ -1010,16 +1010,16 @@ const I18N = {
     nav_news:"財經快報", nw_open:"看今天的快報", nw_intro:"每天早上 7 點前，Claude 整理台股重大訊息、央行和金控新聞，每則附一句授信和理財業務會怎麼看。挑一則用自己的話寫一句，星號收進面試素材。",
     nw_none:"這天沒有快報。", nw_wait:"今天的快報還沒寫好，早上 7 點左右會出現。", nw_made:t=>`${t} 寫好`, nw_today:"今天", nw_prev:"前一天", nw_next:"後一天",
     nw_what:"發生什麼", nw_credit:"授信怎麼看", nw_wealth:"理財怎麼看", nw_star:"收進面試素材", nw_unstar:"取消收藏", nw_ask:"面試可能這樣問", nw_ans:"回答方向",
-    nw_mine:"用自己的話寫一句", nw_mine_sub:"不要照抄上面，寫「發生什麼＋對銀行有什麼影響」。寫完今天的每日金融新聞就打勾。", nw_mine_off:"寒假課表的每日新聞從 12/28 開始，先看快報就好。",
+    nw_mine:"用自己的話寫一句", nw_mine_sub:"不要照抄上面，寫「發生什麼＋對銀行有什麼影響」。寫完今天的每日金融新聞就打勾。", nw_mine_off:"寒假課表的每日新聞從 12/25 開始，先看快報就好。",
     nw_bank:"面試素材", nw_bank_sub:"你收藏的新聞，面試前照標籤翻。", nw_bank_none:"還沒有收藏。看到能拿來回答「最近有什麼金融新聞」的就按 ☆。", nw_all:"全部", nw_n:n=>`${n} 則`,
     nw_tags:{tw:"台股重訊",cbc:"央行",fhc:"金控銀行",macro:"總經",fx:"匯市",policy:"金管會"}, nw_src:"來源",
     nav_break:"寒假課表", cr_go:"打開", cr_edit:"改日期", cr_starts:d=>`${d} 開始`, wb_hm:(h,m)=>`${h} 小時 ${m} 分`, wb_h:h=>`${h} 小時`, wb_m:m=>`${m} 分`, wb_min:" 分",
     wb_today_is:k=>`今天是「${k}」`, wb_preview:d=>`寒假還沒開始，下面先看 ${d} 那天`, wb_today:"今天照這個順序做", wb_first:d=>`寒假第一天（${d}）照這個順序做`, wb_today_sub:"時間是建議，順序照著做就好。每一項都會出現在首頁的日卡片，做完在那裡打勾。",
     wb_over:"寒假結束了", wb_over_sub:"下面是今天的求職準備；寒假時段留著參考", wb_today_job:"今天的求職準備", wb_none:"今天沒有排。", wb_week:"每週課表", wb_week_sub:"每天屬於哪一種，HOME 會自己判斷。點開看每一種的時段。",
-    wb_ty:{wk:"寒假一般日",feb:"2 月一般日",sat:"週六",sun:"週日",comp:"清大管顧競賽",mock:"多益補考日",off:"過年休息",eve:"多益考前一天",exam:"多益考試"},
-    wb_ty_when:{wk:"12/28–1/5、1/18–1/29 週一到五",feb:"2/1–2/19 週一到五（多益變 90 分）",sat:"每週六都是多益整份模考",sun:"每週日（1/10 除外）",comp:"1/6–1/15，每天"},
+    wb_ty:{lite:"輕量日",sat0:"第一個週六",wk:"寒假一般日",feb:"2 月一般日",sat:"週六",sun:"週日",comp:"清大管顧競賽",mock:"多益補考日",off:"過年休息",eve:"多益考前一天",exam:"多益考試"},
+    wb_ty_when:{wk:"12/28–1/5、1/18–1/29 週一到五（12/25 爬山只排輕量）",feb:"2/1–2/19 週一到五（多益變 90 分）",sat:"1/2 起每週六都是多益整份模考（12/26 是 YouTube 聽力測驗）",sun:"每週日（1/10 除外）",comp:"1/6–1/15，每天"},
     wb_special:"特別的日子：1/16 比賽檢討 30 分、1/17 中文履歷 3 小時、1/24 英文履歷 3 小時、1/31 SPSS 重做 90 分、2/7 多益補考（週日）、2/14 SPSS 補做＋履歷 STAR 各 20 分、2/5–2/6 過年全休、2/20 只看錯題早點睡、2/21 考多益。這些會自動加進當天的時段。",
-    wb_b:{tcL:"多益聽力（YouTube，照多益頁）",tcM:"多益單字或 Part 5＋錯題複習",tcE:"多益晚上：聽寫跟讀或閱讀",jpA:"日文 Anki（含昨天的新字）",jpN:"日文新課：寫一頁自己的筆記，最後闔書小考",jpP:"日文練習：不看筆記重做前 3 課",jpL:"日文聽力：課本音檔跟讀",jpQ:"日文累積小考（第 1 課到目前抽考）",jpR:"日文訂正＋最弱一課不看筆記重做",jpSun:"日文 Anki",jpComp:"日文 Anki（假名＋10 個漢字）",
+    wb_b:{ytL:"多益 YouTube 完整聽力測驗一回（計時 45 分，照多益頁）",ytR:"檢討聽力錯題、記分數",tcL:"多益聽力（YouTube，照多益頁）",tcM:"多益單字或 Part 5＋錯題複習",tcE:"多益晚上：聽寫跟讀或閱讀",jpA:"日文 Anki（含昨天的新字）",jpN:"日文新課：寫一頁自己的筆記，最後闔書小考",jpP:"日文練習：不看筆記重做前 3 課",jpL:"日文聽力：課本音檔跟讀",jpQ:"日文累積小考（第 1 課到目前抽考）",jpR:"日文訂正＋最弱一課不看筆記重做",jpSun:"日文 Anki",jpComp:"日文 Anki（假名＋10 個漢字）",
       brk:"休息",lunch:"午餐、休息",free:"自由時間（健身、休息）",cf:"金常道：先重做昨天錯的題，再做今天的題號",sk:"口說：今天的稿子，錄音比對",skSat:"口說：重練本週最弱的一篇",cm:"管顧速算 5 題",cs:"管顧英文個案 2 分鐘",
       mock:"多益整份模考（計時 2 小時）",mockR:"多益模考檢討：錯題進錯題本，寫下錯的原因",tcW:"多益本週單字複習",news:"金融新聞：挑 1 則，寫一句「發生什麼＋對銀行有什麼影響」",newsSat:"金融新聞本週回顧：先不看紀錄說出 3 則",
       rev:"週日複習：先不看筆記混做，再寫本週筆記",comp:"比賽（其他科目全停）",off:"全部休息",eve:"只看錯題本和單字",sleep:"早點睡",exam:"多益考試 💪"},
@@ -1264,16 +1264,16 @@ const I18N = {
     nav_news:"Finance brief", nw_open:"Today's brief", nw_intro:"Before 7 am each day Claude sums up Taiwan listed-company announcements, central-bank and financial-holding news, each with one line on how a lending and a wealth-management banker would read it. Pick one, write a line in your own words, star the ones worth keeping for interviews.",
     nw_none:"No brief for this day.", nw_wait:"Today's brief isn't ready yet; it shows up around 7 am.", nw_made:t=>`Written ${t}`, nw_today:"Today", nw_prev:"Previous day", nw_next:"Next day",
     nw_what:"What happened", nw_credit:"Lending view", nw_wealth:"Wealth view", nw_star:"Keep for interviews", nw_unstar:"Remove from interview notes", nw_ask:"How an interviewer might ask", nw_ans:"How to answer",
-    nw_mine:"One line in your own words", nw_mine_sub:"Don't copy the brief: write 'what happened + what it means for banks'. Saving ticks today's finance-news task.", nw_mine_off:"The daily news task in the winter plan starts 12/28; just read the brief for now.",
+    nw_mine:"One line in your own words", nw_mine_sub:"Don't copy the brief: write 'what happened + what it means for banks'. Saving ticks today's finance-news task.", nw_mine_off:"The daily news task in the winter plan starts 12/25; just read the brief for now.",
     nw_bank:"Interview notes", nw_bank_sub:"News you starred, by tag, to flip through before interviews.", nw_bank_none:"Nothing starred yet. Tap ☆ on stories you could use for 'any recent finance news?'.", nw_all:"All", nw_n:n=>`${n} stories`,
     nw_tags:{tw:"TW filings",cbc:"Central bank",fhc:"Banks & FHCs",macro:"Macro",fx:"FX",policy:"FSC"}, nw_src:"Source",
     nav_break:"Winter plan", cr_go:"Open", cr_edit:"Change dates", cr_starts:d=>`Starts ${d}`, wb_hm:(h,m)=>`${h} h ${m} min`, wb_h:h=>`${h} h`, wb_m:m=>`${m} min`, wb_min:" min",
     wb_today_is:k=>`Today is a "${k}"`, wb_preview:d=>`The break hasn't started; here is ${d}`, wb_today:"Do today in this order", wb_first:d=>`First day of the break (${d}), in this order`, wb_today_sub:"Times are suggestions; keep the order. Every item also shows on the home day card; tick it there.",
     wb_over:"Break is over", wb_over_sub:"Below is today's job prep; the break timetable stays for reference", wb_today_job:"Today's job prep", wb_none:"Nothing today.", wb_week:"Weekly timetable", wb_week_sub:"HOME decides which kind each day is. Open one to see its blocks.",
-    wb_ty:{wk:"Break weekday",feb:"February weekday",sat:"Saturday",sun:"Sunday",comp:"Consulting competition",mock:"TOEIC make-up day",off:"New Year break",eve:"Day before TOEIC",exam:"TOEIC test"},
-    wb_ty_when:{wk:"12/28–1/5, 1/18–1/29, Mon–Fri",feb:"2/1–2/19 Mon–Fri (TOEIC 90 min)",sat:"Every Saturday is a full TOEIC mock",sun:"Every Sunday (not 1/10)",comp:"1/6–1/15, every day"},
+    wb_ty:{lite:"Light day",sat0:"First Saturday",wk:"Break weekday",feb:"February weekday",sat:"Saturday",sun:"Sunday",comp:"Consulting competition",mock:"TOEIC make-up day",off:"New Year break",eve:"Day before TOEIC",exam:"TOEIC test"},
+    wb_ty_when:{wk:"12/28–1/5, 1/18–1/29, Mon–Fri (12/25 is a light day)",feb:"2/1–2/19 Mon–Fri (TOEIC 90 min)",sat:"From 1/2 every Saturday is a full TOEIC mock (12/26: YouTube listening test)",sun:"Every Sunday (not 1/10)",comp:"1/6–1/15, every day"},
     wb_special:"Special days: 1/16 competition review 30 min, 1/17 Chinese résumé 3 h, 1/24 English résumé 3 h, 1/31 SPSS redo 90 min, 2/7 TOEIC make-up mock (Sunday), 2/14 SPSS follow-up + résumé STAR 20 min each, 2/5–2/6 off, 2/20 misses only and sleep early, 2/21 TOEIC. These are added to that day's blocks.",
-    wb_b:{tcL:"TOEIC listening (YouTube, see TOEIC page)",tcM:"TOEIC words or Part 5 + error review",tcE:"TOEIC evening: dictation & shadowing or reading",jpA:"Japanese Anki (incl. yesterday's words)",jpN:"Japanese new lesson: write one page of your own notes, closed-book quiz",jpP:"Japanese practice: redo the last 3 lessons without notes",jpL:"Japanese listening: shadow the audio",jpQ:"Japanese cumulative quiz",jpR:"Japanese corrections + redo the weakest lesson without notes",jpSun:"Japanese Anki",jpComp:"Japanese Anki (kana + 10 kanji)",
+    wb_b:{ytL:"TOEIC YouTube full listening test (45 min, see TOEIC page)",ytR:"Review listening misses, note the score",tcL:"TOEIC listening (YouTube, see TOEIC page)",tcM:"TOEIC words or Part 5 + error review",tcE:"TOEIC evening: dictation & shadowing or reading",jpA:"Japanese Anki (incl. yesterday's words)",jpN:"Japanese new lesson: write one page of your own notes, closed-book quiz",jpP:"Japanese practice: redo the last 3 lessons without notes",jpL:"Japanese listening: shadow the audio",jpQ:"Japanese cumulative quiz",jpR:"Japanese corrections + redo the weakest lesson without notes",jpSun:"Japanese Anki",jpComp:"Japanese Anki (kana + 10 kanji)",
       brk:"Break",lunch:"Lunch & rest",free:"Free (gym, rest)",cf:"Ethics test: first redo yesterday's misses, then today's questions",sk:"Speaking: today's script, record & compare",skSat:"Speaking: redo the week's weakest script",cm:"Case math, 5 questions",cs:"2-minute English case",
       mock:"Full TOEIC mock (2 h timed)",mockR:"Mock review: misses into the error log with the reason",tcW:"TOEIC weekly word review",news:"Finance news: pick 1 story, write one line 'what happened + what it means for banks'",newsSat:"Finance news weekly recall: name 3 stories before looking",
       rev:"Sunday review: mixed redo without notes, then write the week's notes",comp:"Competition (everything else paused)",off:"Rest",eve:"Error log and words only",sleep:"Sleep early",exam:"TOEIC test 💪"},
@@ -2037,8 +2037,10 @@ function tcPhase(c, ds){ const pf=c.phaseFrom; if (pf && pf.strat && pf.mock) re
 function tcTask(ds){ const c=tcCfg(); if (!c || ds<c.start || ds>c.date) return null; const t=T("tc_t");
   if (ds===c.date) return t.exam; if (ds===addDays(c.date,-1)) return t.eve;
   const d0=ds, mv=(c.moves||{})[ds]; if (mv) ds=mv; else if (tcOff(c,ds)) return null;  // moves {to: from}: a paused day's task done on another day
-  const wd=(parse(ds).getDay()+6)%7, firstSat=(()=>{ let d=c.start; while (parse(d).getDay()!==6 || tcOff(c,d)) d=addDays(d,1); return d; })();
+  const wd=(parse(ds).getDay()+6)%7, firstSat=c.diag || (()=>{ let d=c.start; while (parse(d).getDay()!==6 || tcOff(c,d)) d=addDays(d,1); return d; })();
   if (ds===firstSat) return t.diag;
+  // settings.toeic.diag fixes the diagnostic mock's date; Saturdays before it are the free YouTube listening test
+  if (wd===5 && c.diag && ds<c.diag) return t.base[5];
   // settings.toeic.fullSat: every Saturday is a full official mock; settings.toeic.mins [{from,m}]: weekday minutes shown in front (latest from ≤ date wins)
   if (wd===5 && c.fullSat) return t.mock[5];
   const mm=wd<5 ? (c.mins||[]).filter(x=>x && x.from<=d0).sort((a,b)=>a.from<b.from?-1:1).pop() : null;
@@ -2294,7 +2296,7 @@ const CN_CASES=[
    minutes: minL a day up to lightTo (winter break), minF after; Sunday 15 (Anki only); anki ranges = Anki-only days (e.g. a competition), off = no task.
    a study day is split into blocks (jpBlocks): Anki → new lesson (ends with a self-quiz) → break → mixed practice of earlier lessons → listening. Saturday = cumulative quiz.
    a day's task becomes a real item {jp:date} on that day's card only when it is ticked ---------- */
-const JP_DEF={start:"2026-12-28", date:"2027-07-04", target:"N3", regFrom:"2027-03-15", regTo:"2027-03-31", lightTo:"2027-02-21", minL:180, minF:120,
+const JP_DEF={start:"2026-12-25", date:"2027-07-04", target:"N3", regFrom:"2027-03-15", regTo:"2027-03-31", lightTo:"2027-02-21", minL:180, minF:120,
   ph:{kanji:"2027-01-06", n5:"2027-01-16", n4:"2027-02-22", n3:"2027-05-03", mock:"2027-06-14"}, off:[], anki:[], mocks:[]};
 const JP_PASS={N3:{max:[60,60,60], min:[19,19,19], tot:95}, N4:{max:[120,60], min:[38,19], tot:90}};
 function jpCfg(){ const c=settings().jp; return c && c.start && c.date ? c : null; }
@@ -2306,6 +2308,8 @@ function jpPhRange(c, n){ const L=jpPhases(c), i=L.findIndex(x=>x[0]===n); if (i
 const JP_MEMO=new Map();
 function jpDays(c, n, wds){ const r=jpPhRange(c,n); if (!r) return []; const key=JSON.stringify([c.start,c.date,c.ph,c.off,c.anki,n,wds]); if (JP_MEMO.has(key)) return JP_MEMO.get(key);
   const out=[]; for (let d=r[0]; d<=r[1]; d=addDays(d,1)){ if (wds.includes(parse(d).getDay()) && !jpOff(c,d) && !jpAnki(c,d)) out.push(d); } JP_MEMO.set(key,out); return out; }
+/* kana lesson days: weekdays, plus a Saturday that comes before any weekday lesson (a plan starting on a weekend) */
+function jpKanaDays(c){ const L=jpDays(c,"kana",[1,2,3,4,5,6]); return L.filter(d=>parse(d).getDay()!==6 || !L.some(x=>x<d && parse(x).getDay()!==6)); }
 function jpMins(c, ds){ const a=jpAnki(c,ds); if (a) return +a.m||30; return parse(ds).getDay()===0 ? 15 : (c.lightTo && ds<=c.lightTo ? (+c.minL||180) : (+c.minF||120)); }
 /* blocks [Anki, new, break, practice, listening] scaled from the 3-hour day 30/60/15/45/30, in 5-minute steps; the new-lesson block takes the rounding */
 function jpBlocks(m){ m=+m||0; const base=m>=90?[30,60,15,45,30]:[30,60,0,45,30], s=base.reduce((x,y)=>x+y,0), b=base.map(x=>Math.round(x*m/s/5)*5); b[1]+=m-b.reduce((x,y)=>x+y,0); return b; }
@@ -2321,7 +2325,7 @@ function jpTask(ds){ const c=jpCfg(); if (!c || ds<c.start || ds>c.date) return 
   if (jpAnki(c,ds)) return T("jp_mins", jpMins(c,ds))+(ph==="kana"||ph==="kanji" ? t.ankiKanji : t.ankiOnly);
   if (w===0) return t.sun;
   const quiz=(x,p,l)=>jpDayTxt(c, ds, t.quiz(x), p, l, "");
-  if (ph==="kana"){ if (w===6) return quiz(t.kanaQuiz, t.kanaQuizP, t.kanaL); const i=jpDays(c,"kana",[1,2,3,4,5]).indexOf(ds);
+  if (ph==="kana"){ const K=jpKanaDays(c), i=K.indexOf(ds); if (w===6 && i<0) return quiz(t.kanaQuiz, t.kanaQuizP, t.kanaL);
     return jpDayTxt(c, ds, t.newL(i>=0 && i<t.kana.length ? t.kana[i] : t.kanaRev), i>0?t.kanaP:t.kanaP0, t.kanaL, i===0?t.ankiSetup:""); }
   if (ph==="kanji"){ if (w===6) return quiz(t.kanjiQuiz, t.kanaQuizP, t.kanjiL); return jpDayTxt(c, ds, t.newL(t.kanji), t.kanjiP, t.kanjiL, t.ankiAdd); }
   if (ph==="n5" || ph==="n4"){ const N=jpLessonAt(c,ds);
@@ -2397,7 +2401,7 @@ function viewJapan(){ const c=jpCfg(), t=today(); if (!c || S.jpEdit) return jpF
 const CF_SRC="https://www.tabf.org.tw/StaticPage.aspx?id=18";
 const CF_DEF={off:[{from:"2027-01-06",to:"2027-01-15",why:"清大管顧競賽"},{from:"2027-02-05",to:"2027-02-06",why:"過年"},{from:"2027-02-20",to:"2027-02-21",why:"多益"}], list:[
   {id:"fmk", name:"金融市場常識與職業道德", nameEn:"Financial Market Knowledge & Ethics", short:"金常道", shortEn:"Ethics", org:"台灣金融研訓院（每月筆試）", orgEn:"TABF (monthly paper test)",
-    date:"2027-02-27", tbd:true, regFrom:null, regTo:null, start:"2026-12-28", mins:20, plan:true, rev:4,
+    date:"2027-02-27", tbd:true, regFrom:null, regTo:null, start:"2026-12-25", mins:20, plan:true, rev:4,
     parts:[{n:"常識",nEn:"Knowledge",c:558,u:"題"},{n:"道德",nEn:"Ethics",c:616,u:"題"}],
     note:"銀行新人幾乎都要（金融從業人員的基本門檻），100 題 60 分鐘、70 分及格，116 年版題庫 1,174 題（常識 558、道德 616），2027 起適用。研訓院每月都有筆試場次，2 月場次 1/22 公告；考試日先填 2/27（待公告），公告後按 ✎ 改。若 2 月場在 2/21 以前，改報 3 月場，避免和多益撞。",
     noteEn:"Almost every bank asks new hires for it. 100 questions, 60 min, pass at 70; the 2027 bank has 1,174 questions. TABF holds it monthly; the February date is announced 1/22. 2/27 is a placeholder: edit it with ✎ once announced. If February falls before 2/21, take the March one.",
@@ -2822,10 +2826,10 @@ function wrSubmit(ds){ const el=document.querySelector(`.wr-ta[data-d="${ds}"][d
    Day-card rows: résumé days, daily finance news (one-line note), Sunday notes + mixed no-notes redo, SPSS redo, competition retro,
    Excel/SQL project from March (spaced redo next day / 1 week / ~1 month), interview reviews. A ticked row becomes a real item {cr:key, dc:date}. ---------- */
 const CR_DEF={
-  wb:{start:"2026-12-28", end:"2027-02-21", comp:{from:"2027-01-06", to:"2027-01-15"}, retro:"2027-01-16", feb:"2027-02-01"},
+  wb:{start:"2026-12-25", end:"2027-02-21", comp:{from:"2027-01-06", to:"2027-01-15"}, retro:"2027-01-16", feb:"2027-02-01"},
   off:[{from:"2027-02-05",to:"2027-02-06",why:"過年"},{from:"2027-02-20",to:"2027-02-21",why:"多益"}],
   cv:[{id:"zh",date:"2027-01-17",mins:180},{id:"en",date:"2027-01-24",mins:180},{id:"star",date:"2027-02-14",mins:20},{id:"toeic",date:"2027-03-08",mins:15}],
-  news:{start:"2026-12-28", end:"2027-08-31"},
+  news:{start:"2026-12-25", end:"2027-08-31"},
   spss:["2027-01-31","2027-02-14"],
   xs:{start:"2027-03-01", wd:[3,6], mins:{3:50,6:80}, off:[{from:"2027-04-10",to:"2027-04-11",why:"信託考試"}], until:"2027-12-31"},
   iv:[], cheat:{}};
@@ -2886,7 +2890,8 @@ function crSave(fn){ const st=clone(settings()), o=clone(st.career||{}); fn(o); 
 /* the timetable: type of a break day and its blocks [time, minutes, icon, text, tab] */
 function wbType(ds){ const c=crCfg(), w=c.wb; if (ds<w.start || ds>w.end) return null; const tc=settings().toeic||{};
   if (tc.date===ds) return "exam"; if (addDays(tc.date||"",-1)===ds) return "eve"; if (crOff(ds)) return "off"; if (crComp(ds)) return "comp";
-  const wd=parse(ds).getDay(); if ((tc.moves||{})[ds]) return "mock"; if (wd===6) return "sat"; if (wd===0) return "sun"; return ds>=w.feb ? "feb" : "wk"; }
+  if ((c.lite||[]).some(x=>x && x.date===ds)) return "lite";
+  const wd=parse(ds).getDay(); if ((tc.moves||{})[ds]) return "mock"; if (wd===6) return tc.diag && ds<tc.diag ? "sat0" : "sat"; if (wd===0) return "sun"; return ds>=w.feb ? "feb" : "wk"; }
 function wbBlocks(type, ds){ const B=T("wb_b"), fe=type==="feb", tm=fe?30:20, extra=[];
   if (ds){ crTasks(ds).forEach(x=>{ if (x.key.startsWith("cv_")||x.key.startsWith("spss")||x.key==="retro") extra.push(["15:00", x.key==="retro"?30:x.key.startsWith("spss")?(x.key==="spss0"?90:20):(crCfg().cv.find(v=>"cv_"+v.id===x.key)||{}).mins||60, x.ic, x.t, "wb-more"]); }); }
   const wk=[["08:30",tm,"🎧",B.tcL,"toeic"],["08:50",30,"🇯🇵",B.jpA,"japan"],["09:20",60,"🇯🇵",B.jpN,"japan"],["10:20",15,"☕",B.brk,""],["10:35",45,"🇯🇵",B.jpP,"japan"],["11:20",20,"🏦",B.cf,"certs"],["11:40",0,"🍱",B.lunch,""],
@@ -2894,6 +2899,9 @@ function wbBlocks(type, ds){ const B=T("wb_b"), fe=type==="feb", tm=fe?30:20, ex
   const R={
     wk, feb:wk,
     sat:[["08:30",120,"📝",B.mock,"toeic"],["10:30",15,"☕",B.brk,""],["10:45",30,"🇯🇵",B.jpA,"japan"],["11:15",60,"🇯🇵",B.jpQ,"japan"],["12:15",0,"🍱",B.lunch,""],["13:30",60,"📝",B.mockR,"toeic"],["14:30",45,"🇯🇵",B.jpR,"japan"],["15:15",15,"☕",B.brk,""],["15:30",30,"🇯🇵",B.jpL,"japan"],["16:00",20,"🏦",B.cf,"certs"],["16:20",20,"🗣",B.skSat,"speak"],["20:30",15,"📰",B.newsSat,"news"]],
+    lite:[["20:00",20,"🏦",B.cf,"certs"],["20:20",20,"🗣",B.sk,"speak"],["20:40",5,"🧮",B.cm,"speak"],["20:45",15,"📰",B.news,"news"]],
+    sat0:[["08:30",45,"🎧",B.ytL,"toeic"],["09:15",45,"🎧",B.ytR,"toeic"],["10:00",15,"☕",B.brk,""],["10:15",30,"🇯🇵",B.jpA,"japan"],["10:45",60,"🇯🇵",B.jpN,"japan"],["11:45",0,"🍱",B.lunch,""],
+      ["13:30",45,"🇯🇵",B.jpP,"japan"],["14:15",15,"☕",B.brk,""],["14:30",30,"🇯🇵",B.jpL,"japan"],["15:00",20,"🏦",B.cf,"certs"],["15:20",20,"🗣",B.skSat,"speak"],["20:30",15,"📰",B.newsSat,"news"]],
     mock:[["08:30",120,"📝",B.mock,"toeic"],["10:30",0,"🍱",B.lunch,""],["13:30",60,"📝",B.mockR,"toeic"],["14:30",15,"🇯🇵",B.jpSun,"japan"],["15:00",0,"🏃",B.free,""]],
     sun:[["10:00",15,"🇯🇵",B.jpSun,"japan"],["10:15",30,"📚",B.tcW,"toeic"],["10:45",15,"💼",B.cs,"speak"],["11:00",45,"🔁",B.rev,"wb-rev"],["11:45",0,"🏃",B.free,""]],
     comp:[["08:00",30,"🇯🇵",B.jpComp,"japan"],["09:00",0,"🏆",B.comp,""],["22:00",15,"📰",B.news,"news"]],
@@ -2902,7 +2910,7 @@ function wbBlocks(type, ds){ const B=T("wb_b"), fe=type==="feb", tm=fe?30:20, ex
   if ((type==="wk"||type==="feb") && !wrStop()){ const k=ds?wrKind(ds):"new", f=L.findIndex(b=>b[2]==="🏃"); if (k && f>=0) L.splice(f,0,["14:20",ds?wrMins(ds):wrCfg().mins,"✍️",ds?wrTaskText(ds):T("wb_wr"),"write"]); }
   if (type==="sun" && ds && !crSunRev(ds)) L.splice(L.findIndex(b=>b[4]==="wb-rev"),1);
   if (type==="sun" && ds && !cnKind(ds)) { const k=L.findIndex(b=>b[2]==="💼"); if (k>=0) L.splice(k,1); }
-  if (type==="sat" && ds && parse(ds).getDay()===6 && !crNewsOn(ds)) L.pop();
+  if ((type==="sat"||type==="sat0") && ds && parse(ds).getDay()===6 && !crNewsOn(ds)) L.pop();
   return L.concat(extra).sort((a,b)=>a[0]<b[0]?-1:a[0]>b[0]?1:0); }
 function wbMins(L){ return L.reduce((s,b)=>s+(+b[1]||0),0); }
 function wbHm(m){ const h=Math.floor(m/60), r=m%60; return h ? (r?T("wb_hm",h,r):T("wb_h",h)) : T("wb_m",r); }
@@ -2971,7 +2979,7 @@ function viewBreak(){ const c=crCfg(), t=today(), w=c.wb, ty=wbType(t), after=t>
   const XS=crSessions(), xsDone=XS.filter(d=>crItem(d,"xs")).length;
   const cvRow=v=>{ const it=crItem(v.date,"cv_"+v.id); return `<li class="tc-day ${v.date===t?"today":""} ${it?"done":v.date<t?"miss":""}"><span class="tc-dd">${md(v.date)} ${dow(v.date)}</span><label><input type="checkbox" data-act="cr-toggle" data-key="cv_${v.id}" data-date="${v.date}" ${it?"checked":""}> <span>${esc(T("cr_t").cv[v.id](v.mins))}</span></label></li>`; };
   return `<section class="block brk">
-    <div class="tc-head card"><div class="tc-big"><b>${after?T("wb_over"):ty?wbHm(wbMins(L)):T("cr_starts",md(w.start))}</b><span class="sub">${after?T("wb_over_sub"):ty?T("wb_today_is",T("wb_ty")[ty]):T("wb_preview",md(first))}</span></div>
+    <div class="tc-head card"><div class="tc-big"><b>${after?T("wb_over"):ty?wbHm(wbMins(L)):T("cr_starts",md(w.start))}</b><span class="sub">${after?T("wb_over_sub"):ty?T("wb_today_is",T("wb_ty")[ty]+(ty==="lite"?"（"+((c.lite||[]).find(x=>x&&x.date===t)||{}).why+"）":"")):T("wb_preview",md(first))}</span></div>
       <div class="tc-st"><span class="sub">${T("wb_ty").wk}</span><b>${wbHm(tot.wk)}</b></div><div class="tc-st"><span class="sub">${T("wb_ty").feb}</span><b>${wbHm(tot.feb)}</b></div>
       <div class="tc-st"><span class="sub">${T("wb_ty").sat}</span><b>${wbHm(tot.sat)}</b></div><div class="tc-st"><span class="sub">${T("wb_ty").sun}</span><b>${wbHm(tot.sun)}</b></div></div>
     <div class="cf-grid">
