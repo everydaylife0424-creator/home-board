@@ -1180,7 +1180,8 @@ const I18N = {
     fit_m:{toeic:"單字 20 個或 Part 5 10 題",japan:"Anki 到期卡",certs:"重做昨天錯的題",speak:"跟著音檔把稿子唸一次",news:"看 3 則標題"},
     fit_only:(t,m)=>`今天只做：${t}（${m} 分）`, fit_part:m=>`今天做 ${m} 分就好`, fit_skip:x=>`今天先跳過：${x}`,
     fit_b_fit:(a,b)=>`今天照你最近做得完的量排：約 ${a}（原本 ${b}）`, fit_b_free:(a,b)=>`今天行程多，只排得下約 ${a}（原本 ${b}）`, fit_b_ramp:(a,b)=>`剛回來，先排約 ${a}，之後慢慢加回原本的 ${b}`,
-    fit_b_min_miss:a=>`最近兩次都沒做到，今天每個計畫只做一小份（約 ${a}），做完就算數`, fit_b_min_busy:a=>`這幾天很忙，每個計畫只做一小份（約 ${a}）`, fit_b_min_me:a=>`今天很忙：每個計畫只做一小份（約 ${a}）`, fit_b_me_full:a=>`今天照原計畫（約 ${a}）`,
+    fit_b_min_miss:a=>`最近兩次都沒做到，今天每個計畫只做一小份（約 ${a}），做完就算數`, fit_b_min_low:a=>`最近做得比較少，今天每個計畫先做一小份（約 ${a}），做了就會慢慢加回來`, fit_b_min_busy:a=>`這幾天很忙，每個計畫只做一小份（約 ${a}）`, fit_b_min_me:a=>`今天很忙：每個計畫只做一小份（約 ${a}）`, fit_b_me_full:a=>`今天照原計畫（約 ${a}）`,
+    fit_c:(d,t)=>`補 ${d}：${t}`, fit_c_jp:d=>`補 ${d} 的日文新課（打開日文頁看那天的內容）`, fit_c_more:n=>`之後還有 ${n} 份沒補，每天補一份`,
     fit_full:"照原計畫", fit_busy:"今天很忙", fit_auto:"改回自動",
     fit_title:"配合忙碌程度", fit_on:"開著", fit_off:"關著", fit_how:"HOME 記下每天排了多少、做完多少（照寒假課表的分鐘數），再照你最近真正做得完的量排今天。考試、模考和截止日不會被動。",
     fit_none:"還沒有紀錄。寒假課表開始後，每天做完勾起來，這裡就會出現每天排了和做了多少。", fit_cap:m=>`最近平均每天做完約 ${m}，明天會照這個量多排一點點。`, fit_cap_zero:"最近幾天都還沒勾完成，先從每個計畫一小份開始，做了就會慢慢加回來。", fit_cap_none:"再記幾天（至少 3 天），就會照你的實際量排。",
@@ -1446,7 +1447,8 @@ const I18N = {
     fit_m:{toeic:"20 words or 10 Part 5 questions",japan:"Due Anki cards",certs:"Redo yesterday's misses",speak:"Read the script once with the audio",news:"Skim 3 headlines"},
     fit_only:(t,m)=>`Today just: ${t} (${m} min)`, fit_part:m=>`Today ${m} min is enough`, fit_skip:x=>`Skipped today: ${x}`,
     fit_b_fit:(a,b)=>`Planned from what you've been finishing: about ${a} (was ${b})`, fit_b_free:(a,b)=>`A full calendar today: about ${a} fits (was ${b})`, fit_b_ramp:(a,b)=>`Easing back in: about ${a} today, building back to ${b}`,
-    fit_b_min_miss:a=>`The last two days didn't happen, so today every plan is one small piece (about ${a}). Doing it counts.`, fit_b_min_busy:a=>`Busy days: every plan is one small piece (about ${a})`, fit_b_min_me:a=>`Busy today: every plan is one small piece (about ${a})`, fit_b_me_full:a=>`Full plan today (about ${a})`,
+    fit_b_min_miss:a=>`The last two days didn't happen, so today every plan is one small piece (about ${a}). Doing it counts.`, fit_b_min_low:a=>`Not much got done lately, so today every plan starts with one small piece (about ${a}); it grows back as you do them`, fit_b_min_busy:a=>`Busy days: every plan is one small piece (about ${a})`, fit_b_min_me:a=>`Busy today: every plan is one small piece (about ${a})`, fit_b_me_full:a=>`Full plan today (about ${a})`,
+    fit_c:(d,t)=>`Catch up ${d}: ${t}`, fit_c_jp:d=>`Catch up the Japanese lesson from ${d} (see the Japanese page)`, fit_c_more:n=>`${n} more to catch up, one a day`,
     fit_full:"Full plan", fit_busy:"Busy today", fit_auto:"Back to auto",
     fit_title:"Fit to how busy you are", fit_on:"On", fit_off:"Off", fit_how:"HOME records what each day planned and what got done (from the winter timetable's minutes), then plans today from what you really finish. Exams, mocks and deadlines never move.",
     fit_none:"No record yet. Once the winter timetable starts, tick what you finish and each day's planned vs done shows here.", fit_cap:m=>`Lately you finish about ${m} a day; tomorrow plans a little above that.`, fit_cap_zero:"Nothing ticked lately, so plans start from one small piece each and grow back as you do them.", fit_cap_none:"After a few more days (at least 3), plans follow what you actually do.",
@@ -1619,7 +1621,7 @@ const median = a => { const s = [...a].sort((x, y) => x - y), n = s.length; retu
 /* what you actually finish on a day like ds: median done minutes of recent planned days in the same group (null = not enough history) */
 function capacity(log, ds, cfg = FIT_DEF) {
   const g = group(ds), xs = [];
-  for (let i = 1; i <= cfg.look; i++) { const d = addDays(ds, -i), r = log[d]; if (r && r.pm > 0 && r.mode !== "off" && group(d) === g) xs.push(r.dm); }
+  for (let i = 1; i <= cfg.look; i++) { const d = addDays(ds, -i), r = log[d]; if (r && r.pm > 0 && r.mode !== "off" && r.mode !== "min" && group(d) === g) xs.push(r.dm); } // minimum days are a choice, not a measure
   return xs.length >= cfg.need ? median(xs) : null;
 }
 
@@ -1642,17 +1644,18 @@ function rampStep(log, ds, cfg = FIT_DEF) {
 }
 
 /* the day's budget in minutes, and why (shown to the person) */
-function budget(log, ds, { free = null, busy = false, cfg = FIT_DEF } = {}) {
+function budget(log, ds, { free = null, busy = false, cfg = FIT_DEF, load = null } = {}) {
   if (busy) return { m: 0, mode: "min", why: "busy" };
   if (missRun(log, ds) >= cfg.missMin) return { m: 0, mode: "min", why: "missed" };
   const cap = capacity(log, ds, cfg), r = rampStep(log, ds, cfg);
+  if (cap === 0 && !r) return { m: 0, mode: "min", why: "low" }; // nothing finished lately: start small, not from zero
   let m = cap == null ? Infinity : Math.round(cap * cfg.stretch), why = cap == null ? "new" : "log";
-  if (r) { const full = planLoad(log, ds, cfg); m = Math.min(m, Math.round(full * cfg.ramp[r - 1])); why = "ramp"; }
+  if (r) { const full = planLoad(log, ds, cfg) || load || 0; m = Math.round(full * cfg.ramp[r - 1]); why = "ramp"; } // the ramp sets the day, so coming back doesn't crawl up from the minimum
   if (free != null && free < m) { m = free; why = "free"; }
   return { m, mode: "fit", why };
 }
 /* typical planned load of recent same-group days (used to scale the ramp) */
-function planLoad(log, ds, cfg) { const xs = []; for (let i = 1; i <= cfg.look; i++) { const d = addDays(ds, -i), r = log[d]; if (r && r.pm > 0 && group(d) === group(ds)) xs.push(r.pm); } return median(xs) || 0; }
+function planLoad(log, ds, cfg) { const xs = []; for (let i = 1; i <= cfg.look; i++) { const d = addDays(ds, -i), r = log[d]; if (r && r.pm > 0 && r.mode !== "min" && group(d) === group(ds)) xs.push(r.full || r.pm); } return median(xs) || 0; }
 
 const rank = (cfg, plan) => { const i = cfg.prio.indexOf(plan); return i < 0 ? cfg.prio.length : i; };
 const fullMin = bs => bs.reduce((s, b) => s + (b.v === "skip" ? 0 : b.v === "min" ? b.minV.min : b.min), 0);
@@ -1704,7 +1707,7 @@ function fitDay(blocks, bud, cfg = FIT_DEF) {
 function freeze(fit, doneKeys) {
   const done = new Set(doneKeys); let dm = 0;
   fit.blocks.forEach(b => { if (b.v === "skip" || !done.has(b.key)) return; dm += b.v === "min" ? b.minV.min : b.min; });
-  return { pm: fit.fm, dm, mode: fit.mode === "min" ? "min" : "full" };
+  return { pm: fit.fm, dm, mode: fit.mode === "min" ? "min" : "full", full: fit.pm };
 }
 
 /* re-place a sequence after misses.
@@ -3395,7 +3398,7 @@ function fitFree(ds){ if (!classesOn(ds).length && !gcTimedOn(ds).length) return
 function fitBusy(ds, c){ return (c.busy||[]).find(o=>o && ds>=o.from && ds<=o.to) || null; }
 function fitPlanDay(ds, log, c){ const bs=fitBlocks(ds); if (!bs) return null; const by=day(ds).fitBy;
   const bud = by==="full" ? {m:Infinity, mode:"fit", why:"me"} : by==="min" ? {m:0, mode:"min", why:"me"} : fitBusy(ds,c) ? {m:0, mode:"min", why:"busy"}
-    : FIT.budget(log, ds, {free: ds>=today()?fitFree(ds):null, cfg:c});
+    : FIT.budget(log, ds, {free: ds>=today()?fitFree(ds):null, cfg:c, load:bs.reduce((a,b)=>a+b.min,0)});
   return FIT.fitDay(bs, bud, c); }
 /* the log of finished days before upTo, replayed oldest first */
 function fitLog(upTo){ const k="log|"+upTo; if (FIT_MEMO.has(k)) return FIT_MEMO.get(k);
@@ -3416,11 +3419,11 @@ function fitWrap(ds, plan, html){ if (!html || ds!==today()) return html; const 
     if (plan==="news"||plan==="break"){ const k=(li.match(/data-key="([^"]+)"/)||[])[1]; if ((plan==="news")!==(k==="news") || (plan==="break" && k!=="rev")) return li; }
     if (st.v==="skip") return "";
     return li.replace(/(<span class="t">[^<]*)(<\/span>)/, `$1<span class="fit-min">${esc(st.v==="min"?T("fit_only", st.t, st.m):T("fit_part", st.m))}</span>$2`); }).join(""); }
-function fitRows(ds){ return fitBanner(ds)+fitWrap(ds,"toeic",tcVirtualLi(ds))+fitWrap(ds,"speak",spVirtualLi(ds))+fitWrap(ds,"consult",cnVirtualLi(ds))+fitWrap(ds,"write",wrVirtualLi(ds))
-  +fitWrap(ds,"japan",jpVirtualLi(ds))+fitWrap(ds,"certs",cfVirtualLi(ds))+fitWrap(ds,"news",fitWrap(ds,"break",crVirtualLi(ds))); }
+function fitRows(ds){ return fitBanner(ds)+fitWrap(ds,"toeic",tcVirtualLi(ds))+fitWrap(ds,"speak",spVirtualLi(ds))+fitCatch(ds,"speak")+fitWrap(ds,"consult",cnVirtualLi(ds))+fitWrap(ds,"write",wrVirtualLi(ds))
+  +fitWrap(ds,"japan",jpVirtualLi(ds))+fitCatch(ds,"japan")+fitWrap(ds,"certs",cfVirtualLi(ds))+fitWrap(ds,"news",fitWrap(ds,"break",crVirtualLi(ds))); }
 function fitBanner(ds){ if (ds!==today()) return ""; const f=fitNow(ds); if (!f) return ""; const r=f.r, by=day(ds).fitBy;
   const skip=FIT_PLANS.filter(k=>f.st[k]&&f.st[k].v==="skip").map(fitName).join("、");
-  const msg = by==="full" ? T("fit_b_me_full", hrs(r.pm)) : r.mode==="min" ? T("fit_b_min_"+(r.why==="missed"?"miss":r.why==="busy"?"busy":"me"), hrs(r.fm))
+  const msg = by==="full" ? T("fit_b_me_full", hrs(r.pm)) : r.mode==="min" ? T("fit_b_min_"+({missed:"miss",low:"low",busy:"busy"}[r.why]||"me"), hrs(r.fm))
     : r.mode==="fit" ? T(r.why==="free"?"fit_b_free":r.why==="ramp"?"fit_b_ramp":"fit_b_fit", hrs(r.fm), hrs(r.pm)) : "";
   const btn=(v,l)=>`<button class="ghost mini" data-act="fit-set" data-date="${ds}" data-v="${v}">${l}</button>`;
   const acts = by ? btn("",T("fit_auto")) : (r.mode!=="full"?btn("full",T("fit_full")):"")+(r.mode!=="min"?btn("min",T("fit_busy")):"");
@@ -3446,6 +3449,22 @@ function fitAct(act, b){
   if (act==="fit-busy-drop"){ fitSave(o=>{ o.busy=(o.busy||[]).filter(x=>!(x && x.from===b.dataset.from && x.to===b.dataset.to)); }); toast(T("bz_dropped")); return true; }
   return false; }
 function fitBusyAdd(from, to, why){ fitSave(o=>{ o.busy=[...(o.busy||[]).filter(x=>!(x&&x.from===from&&x.to===to)), {from,to,why:why||T("bz_why0")}]; }); }
+/* missed new material comes back: today's card gets one 「補」 row per plan (oldest missed day of the last 14 first),
+   ticked on that old day's own date, so the plan's order stays and nothing else is re-dated.
+   Only when today's fit keeps that plan whole and the extra minutes still fit the day; drills are never carried. */
+const FIT_CATCH={
+  speak:{min:25, miss:d=>{ const c=spCfg(); return !!c && parse(d).getDay()>=1 && parse(d).getDay()<=5 && !!spTask(d) && !spItem(d) && !((spDoc(d)||{}).tries||[]).length; },
+    li:(d,n)=>`<li class="item tc-v fit-c"><input type="checkbox" data-act="sk-toggle" data-date="${d}" aria-label="${T("done")}"><span class="t">🗣 ${esc(T("fit_c", md(d), spTask(d)))}${n?`<span class="fit-min">${esc(T("fit_c_more", n))}</span>`:""}</span><span class="acts"><button class="ghost mini" data-act="sk-go" data-date="${d}">${T("sk_go")}</button></span></li>`},
+  japan:{min:60, miss:d=>{ const c=jpCfg(); if (!c) return false; const w=parse(d).getDay(); return w>=1 && w<=5 && !!jpTask(d) && !jpAnki(c,d) && !jpItem(d) && d!==c.date && d!==addDays(c.date,-1); },
+    li:(d,n)=>`<li class="item tc-v fit-c"><input type="checkbox" data-act="jp-toggle" data-date="${d}" aria-label="${T("done")}"><span class="t">🇯🇵 ${esc(T("fit_c_jp", md(d)))}${n?`<span class="fit-min">${esc(T("fit_c_more", n))}</span>`:""}</span><span class="acts"><button class="ghost mini" data-act="jp-go">${T("jp_go")}</button></span></li>`},
+};
+function fitMissed(plan, ds){ const f=FIT_CATCH[plan], out=[]; for (let i=14; i>=1; i--){ const d=addDays(ds,-i); try{ if (f.miss(d)) out.push(d); }catch(e){} } return out; }
+function fitCatch(ds, plan){ if (ds!==today() || !FIT_CATCH[plan]) return ""; const f=fitNow(ds); if (!f) return "";
+  const st=f.st[plan]; if (!st || st.v!=="full") return "";
+  const room = !isFinite(f.r.fm) || f.r.mode==="full" && f.r.why==="new" ? Infinity : (fitBud(ds) - f.r.fm);
+  if (room < FIT_CATCH[plan].min) return "";
+  const L=fitMissed(plan, ds); return L.length ? FIT_CATCH[plan].li(L[0], L.length-1) : ""; }
+function fitBud(ds){ const c=fitCfg(), by=day(ds).fitBy; if (by==="full") return Infinity; const b=FIT.budget(fitLog(ds), ds, {free:fitFree(ds), cfg:c, load:(fitBlocks(ds)||[]).reduce((a,x)=>a+x.min,0)}); return b.mode==="min"?0:b.m; }
 /* ---------- plan a big task backwards ---------- */
 function splitDates(n, start, due){
   let last=addDays(due,-1); if (last<start) last=start;

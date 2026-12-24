@@ -54,7 +54,7 @@ test("after two missed days today's card is the minimum, and the buttons switch 
   await banner.locator('[data-act=fit-set][data-v=full]').click(); await page.waitForTimeout(300);
   assert.deepEqual(await page.evaluate(() => window.__writes), ["set days/" + today]);
   assert.match(await card.locator(".fit-b").innerText(), /照原計畫/);
-  assert.equal(await card.locator(".fit-min").count(), 0);
+  assert.equal(await card.locator("li:not(.fit-c) .fit-min").count(), 0); // nothing shrunk (catch-up rows may show)
   await card.locator('.fit-b [data-act=fit-set][data-v=""]').click(); await page.waitForTimeout(300);
   assert.match(await card.locator(".fit-b").innerText(), /一小份/);
   assert.deepEqual(errors, []);
@@ -81,6 +81,23 @@ test("doing yesterday's plan keeps today normal", async () => {
   const { ctx, page, errors } = await open({ viewport: { width: 1600, height: 1000 } }, "zh", data);
   const t = await page.locator(".day.today .fit-b, .day[data-day='2027-01-05'] .fit-b").first().innerText().catch(() => "");
   assert.doesNotMatch(t, /最近兩次都沒做到/);
+  assert.deepEqual(errors, []);
+  await ctx.close();
+});
+
+test("with room today, missed speaking and Japanese lessons come back one a day", async () => {
+  const data = structuredClone(DATA); data.days = data.days || {};
+  data.days[today] = { date: today, items: [], projects: [], review: {}, fitBy: "full" };
+  const { ctx, page, errors } = await open({ viewport: { width: 1600, height: 1000 } }, "zh", data);
+  const rows = await page.locator(".day.today .fit-c .t").allInnerTexts();
+  assert.ok(rows.some(t => /^🗣 補 /.test(t)), JSON.stringify(rows));
+  assert.ok(rows.some(t => /^🇯🇵 補 /.test(t)), JSON.stringify(rows));
+  await page.evaluate(() => { window.__writes.length = 0; });
+  const box = page.locator(".day.today .fit-c input[data-act=sk-toggle]").first(), d = await box.getAttribute("data-date");
+  await box.click(); await page.waitForTimeout(300);
+  assert.deepEqual(await page.evaluate(() => window.__writes), ["set days/" + d]); // ticked on the old day's own date
+  const after = await page.locator(".day.today .fit-c input[data-act=sk-toggle]").first().getAttribute("data-date");
+  assert.ok(!after || after > d, "the next missed one moves up");
   assert.deepEqual(errors, []);
   await ctx.close();
 });

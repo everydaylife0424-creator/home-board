@@ -39,7 +39,7 @@ function fitFree(ds){ if (!classesOn(ds).length && !gcTimedOn(ds).length) return
 function fitBusy(ds, c){ return (c.busy||[]).find(o=>o && ds>=o.from && ds<=o.to) || null; }
 function fitPlanDay(ds, log, c){ const bs=fitBlocks(ds); if (!bs) return null; const by=day(ds).fitBy;
   const bud = by==="full" ? {m:Infinity, mode:"fit", why:"me"} : by==="min" ? {m:0, mode:"min", why:"me"} : fitBusy(ds,c) ? {m:0, mode:"min", why:"busy"}
-    : FIT.budget(log, ds, {free: ds>=today()?fitFree(ds):null, cfg:c});
+    : FIT.budget(log, ds, {free: ds>=today()?fitFree(ds):null, cfg:c, load:bs.reduce((a,b)=>a+b.min,0)});
   return FIT.fitDay(bs, bud, c); }
 /* the log of finished days before upTo, replayed oldest first */
 function fitLog(upTo){ const k="log|"+upTo; if (FIT_MEMO.has(k)) return FIT_MEMO.get(k);
@@ -60,11 +60,11 @@ function fitWrap(ds, plan, html){ if (!html || ds!==today()) return html; const 
     if (plan==="news"||plan==="break"){ const k=(li.match(/data-key="([^"]+)"/)||[])[1]; if ((plan==="news")!==(k==="news") || (plan==="break" && k!=="rev")) return li; }
     if (st.v==="skip") return "";
     return li.replace(/(<span class="t">[^<]*)(<\/span>)/, `$1<span class="fit-min">${esc(st.v==="min"?T("fit_only", st.t, st.m):T("fit_part", st.m))}</span>$2`); }).join(""); }
-function fitRows(ds){ return fitBanner(ds)+fitWrap(ds,"toeic",tcVirtualLi(ds))+fitWrap(ds,"speak",spVirtualLi(ds))+fitWrap(ds,"consult",cnVirtualLi(ds))+fitWrap(ds,"write",wrVirtualLi(ds))
-  +fitWrap(ds,"japan",jpVirtualLi(ds))+fitWrap(ds,"certs",cfVirtualLi(ds))+fitWrap(ds,"news",fitWrap(ds,"break",crVirtualLi(ds))); }
+function fitRows(ds){ return fitBanner(ds)+fitWrap(ds,"toeic",tcVirtualLi(ds))+fitWrap(ds,"speak",spVirtualLi(ds))+fitCatch(ds,"speak")+fitWrap(ds,"consult",cnVirtualLi(ds))+fitWrap(ds,"write",wrVirtualLi(ds))
+  +fitWrap(ds,"japan",jpVirtualLi(ds))+fitCatch(ds,"japan")+fitWrap(ds,"certs",cfVirtualLi(ds))+fitWrap(ds,"news",fitWrap(ds,"break",crVirtualLi(ds))); }
 function fitBanner(ds){ if (ds!==today()) return ""; const f=fitNow(ds); if (!f) return ""; const r=f.r, by=day(ds).fitBy;
   const skip=FIT_PLANS.filter(k=>f.st[k]&&f.st[k].v==="skip").map(fitName).join("、");
-  const msg = by==="full" ? T("fit_b_me_full", hrs(r.pm)) : r.mode==="min" ? T("fit_b_min_"+(r.why==="missed"?"miss":r.why==="busy"?"busy":"me"), hrs(r.fm))
+  const msg = by==="full" ? T("fit_b_me_full", hrs(r.pm)) : r.mode==="min" ? T("fit_b_min_"+({missed:"miss",low:"low",busy:"busy"}[r.why]||"me"), hrs(r.fm))
     : r.mode==="fit" ? T(r.why==="free"?"fit_b_free":r.why==="ramp"?"fit_b_ramp":"fit_b_fit", hrs(r.fm), hrs(r.pm)) : "";
   const btn=(v,l)=>`<button class="ghost mini" data-act="fit-set" data-date="${ds}" data-v="${v}">${l}</button>`;
   const acts = by ? btn("",T("fit_auto")) : (r.mode!=="full"?btn("full",T("fit_full")):"")+(r.mode!=="min"?btn("min",T("fit_busy")):"");
@@ -90,3 +90,19 @@ function fitAct(act, b){
   if (act==="fit-busy-drop"){ fitSave(o=>{ o.busy=(o.busy||[]).filter(x=>!(x && x.from===b.dataset.from && x.to===b.dataset.to)); }); toast(T("bz_dropped")); return true; }
   return false; }
 function fitBusyAdd(from, to, why){ fitSave(o=>{ o.busy=[...(o.busy||[]).filter(x=>!(x&&x.from===from&&x.to===to)), {from,to,why:why||T("bz_why0")}]; }); }
+/* missed new material comes back: today's card gets one 「補」 row per plan (oldest missed day of the last 14 first),
+   ticked on that old day's own date, so the plan's order stays and nothing else is re-dated.
+   Only when today's fit keeps that plan whole and the extra minutes still fit the day; drills are never carried. */
+const FIT_CATCH={
+  speak:{min:25, miss:d=>{ const c=spCfg(); return !!c && parse(d).getDay()>=1 && parse(d).getDay()<=5 && !!spTask(d) && !spItem(d) && !((spDoc(d)||{}).tries||[]).length; },
+    li:(d,n)=>`<li class="item tc-v fit-c"><input type="checkbox" data-act="sk-toggle" data-date="${d}" aria-label="${T("done")}"><span class="t">🗣 ${esc(T("fit_c", md(d), spTask(d)))}${n?`<span class="fit-min">${esc(T("fit_c_more", n))}</span>`:""}</span><span class="acts"><button class="ghost mini" data-act="sk-go" data-date="${d}">${T("sk_go")}</button></span></li>`},
+  japan:{min:60, miss:d=>{ const c=jpCfg(); if (!c) return false; const w=parse(d).getDay(); return w>=1 && w<=5 && !!jpTask(d) && !jpAnki(c,d) && !jpItem(d) && d!==c.date && d!==addDays(c.date,-1); },
+    li:(d,n)=>`<li class="item tc-v fit-c"><input type="checkbox" data-act="jp-toggle" data-date="${d}" aria-label="${T("done")}"><span class="t">🇯🇵 ${esc(T("fit_c_jp", md(d)))}${n?`<span class="fit-min">${esc(T("fit_c_more", n))}</span>`:""}</span><span class="acts"><button class="ghost mini" data-act="jp-go">${T("jp_go")}</button></span></li>`},
+};
+function fitMissed(plan, ds){ const f=FIT_CATCH[plan], out=[]; for (let i=14; i>=1; i--){ const d=addDays(ds,-i); try{ if (f.miss(d)) out.push(d); }catch(e){} } return out; }
+function fitCatch(ds, plan){ if (ds!==today() || !FIT_CATCH[plan]) return ""; const f=fitNow(ds); if (!f) return "";
+  const st=f.st[plan]; if (!st || st.v!=="full") return "";
+  const room = !isFinite(f.r.fm) || f.r.mode==="full" && f.r.why==="new" ? Infinity : (fitBud(ds) - f.r.fm);
+  if (room < FIT_CATCH[plan].min) return "";
+  const L=fitMissed(plan, ds); return L.length ? FIT_CATCH[plan].li(L[0], L.length-1) : ""; }
+function fitBud(ds){ const c=fitCfg(), by=day(ds).fitBy; if (by==="full") return Infinity; const b=FIT.budget(fitLog(ds), ds, {free:fitFree(ds), cfg:c, load:(fitBlocks(ds)||[]).reduce((a,x)=>a+x.min,0)}); return b.mode==="min"?0:b.m; }
