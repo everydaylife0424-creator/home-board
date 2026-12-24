@@ -158,6 +158,7 @@ ul.list{list-style:none;margin:0;padding:0}
 .item{display:flex;align-items:flex-start;gap:8px;padding:4px 2px;border-radius:6px;min-width:0}
 .item:hover{background:var(--bg)}
 .item[draggable="true"]{cursor:grab}
+.list>.item.ins-t{box-shadow:0 -2px 0 var(--accent)}.list>.item.ins-b{box-shadow:0 2px 0 var(--accent)}
 .item input[type=checkbox]{width:16px;height:16px;margin-top:4px;accent-color:var(--accent);flex:none;cursor:pointer}
 .item .t{flex:1;min-width:0;overflow-wrap:anywhere}
 .item.done .t{color:var(--muted);text-decoration:line-through}
@@ -1174,8 +1175,8 @@ const I18N = {
     mv_urgent:"↑急", mv_nagging:"→卡", mv_later:"↓緩", note_tog:"點一下展開／收起備註",
     wd:["日","一","二","三","四","五","六"], dow:w=>"週"+w, wd_mon_first:["一","二","三","四","五","六","日"],
     today_label:(y,m,d,w)=>`${y}/${m}/${d} 週${w}`,
-    tasks_sub:"依急迫程度分類 · 可拖曳換欄",
-    empty_col:"沒有項目，拖曳或在下方新增", dl_title:"每日進度", dl_sub:p=>`每天自動放進日卡的「${p}」，在日卡上勾選不會影響這裡。輸入 / 可選清單類型`, dl_turn:"轉換成", dl_empty:"還沒有每日項目，在下方新增", dl_up:"往上移", dl_down:"往下移", moved_to:n=>`已移到「${n}」`,
+    tasks_sub:"依急迫程度分類 · 可拖曳換欄或排順序",
+    empty_col:"沒有項目，拖曳或在下方新增", dl_title:"每日進度", dl_sub:p=>`每天自動放進日卡的「${p}」，在日卡上勾選不會影響這裡。輸入 / 可選清單類型`, dl_turn:"轉換成", dl_empty:"還沒有每日項目，在下方新增", dl_up:"往上移", dl_down:"往下移", t_sortdate:"改回依截止日排序", t_sorted:"已改回依截止日排序", moved_to:n=>`已移到「${n}」`,
     add_enter:"＋ 新增（Enter）", due_title:"截止日（可留空）",
     show_done:(show,n)=>`${show?"隱藏":"顯示"}已完成 ${n} 項`,
     late:"過期 ", move_to:n=>`移到「${n}」`, del:"刪除", done:"完成",
@@ -1428,8 +1429,8 @@ const I18N = {
     mv_urgent:"↑Urgent", mv_nagging:"→Nag", mv_later:"↓Later", note_tog:"Click to show or hide the note",
     wd:["Sun","Mon","Tue","Wed","Thu","Fri","Sat"], dow:w=>w, wd_mon_first:["Mon","Tue","Wed","Thu","Fri","Sat","Sun"],
     today_label:(y,m,d,w)=>`${w}, ${m}/${d}/${y}`,
-    tasks_sub:"Sorted by urgency · drag to move",
-    empty_col:"Nothing here. Drag a task in or add one below.", dl_title:"Daily updates", dl_sub:p=>`Added to the "${p}" section of each day card; ticking it there doesn't change this list. Type / to pick a list type.`, dl_turn:"Turn into", dl_empty:"No daily items yet. Add one below.", dl_up:"Move up", dl_down:"Move down", moved_to:n=>`Moved to "${n}"`,
+    tasks_sub:"Sorted by urgency · drag to move or reorder",
+    empty_col:"Nothing here. Drag a task in or add one below.", dl_title:"Daily updates", dl_sub:p=>`Added to the "${p}" section of each day card; ticking it there doesn't change this list. Type / to pick a list type.`, dl_turn:"Turn into", dl_empty:"No daily items yet. Add one below.", dl_up:"Move up", dl_down:"Move down", t_sortdate:"Sort by due date again", t_sorted:"Sorted by due date again", moved_to:n=>`Moved to "${n}"`,
     add_enter:"+ Add (Enter)", due_title:"Due date (optional)",
     show_done:(show,n)=>`${show?"Hide":"Show"} ${n} done`,
     late:"Late ", move_to:n=>`Move to “${n}”`, del:"Delete", done:"Done",
@@ -1818,7 +1819,7 @@ function viewHome(){
   const tasks = every.filter(t=>!t.k);
   const bl=bucketList(), ids=new Set(bl.map(b=>b.id)), home=bl[0].id;
   const cols = bl.map(B=>{ const bk=B.id;
-    const mine=every.filter(t=>(ids.has(t.bucket)?t.bucket:home)===bk), open=mine.filter(t=>!t.done), done=mine.filter(t=>t.done), show=S.showDone[bk];
+    const mine=every.filter(t=>(ids.has(t.bucket)?t.bucket:home)===bk), open=tOrd(mine.filter(t=>!t.done)), done=mine.filter(t=>t.done), show=S.showDone[bk];
     const nums=olNums(open), moveBtns=t=>bl.filter(b=>b.id!==bk).map(b=>`<button class="icon-btn" data-act="task-move" data-id="${t.id}" data-to="${b.id}" title="${esc(T("move_to",bName(b)))}">${b.name?esc("→"+b.name.slice(0,2)):T("mv_"+b.id)}</button>`).join("");
     const li = (t,i) => t.k ? blkLi(t,{task:t.id},nums[i],`<span class="acts">${moveBtns(t)}<button class="icon-btn" data-act="task-del" data-id="${t.id}" title="${T("del")}">✕</button></span>`,`draggable="true" data-task="${t.id}"`) : `<li class="item ${t.done?"done":""}" draggable="true" data-task="${t.id}">
         <input type="checkbox" ${t.done?"checked":""} data-act="task-toggle" data-id="${t.id}" aria-label="${T("done")}">
@@ -4522,7 +4523,7 @@ document.addEventListener("click", e=>{
   else if (act==="cm-ov-add"){ const st=clone(settings()); st.ovCards=[...ovCards().filter(x=>x!==b.dataset.id), b.dataset.id]; S.cm=null; save("settings/main",st,50); render(); }
   else if (act==="cm-ov-reset"){ const st=clone(settings()); delete st.ovCards; S.cm=null; save("settings/main",st,50); render(); }
   else if (act==="cm-col-del"){ const bl=bucketList(); if (bl.length<=1){ toast(T("cm_last_col")); return; }
-    const rest=bl.filter(x=>x.id!==b.dataset.id), to=rest[0].id; allTasks().filter(t=>t.bucket===b.dataset.id).forEach(t=>save("tasks/"+t.id,{...t,bucket:to},50));
+    const rest=bl.filter(x=>x.id!==b.dataset.id), to=rest[0].id; allTasks().filter(t=>t.bucket===b.dataset.id).forEach(t=>{ const x={...t,bucket:to}; delete x.ord; save("tasks/"+t.id,x,50); });
     const st=clone(settings()); st.buckets=rest; S.cm=null; save("settings/main",st,50); render(); toast(T("cm_col_deleted", bName(rest[0]))); }
   else if (act==="cm-day-del"){ const list=dayCards(), d=b.dataset.date; let next=list.filter(x=>x!==d); if (d===list[0] && list.length) next.push(addDays(list[list.length-1],1)); S.cm=null; saveDayCards(next.length?next:dayDefault()); }
   else if (act==="cm-sec-add"){ addProj(b.dataset.date, b.dataset.name); }
@@ -4550,6 +4551,8 @@ document.addEventListener("click", e=>{
   else if (act==="style-set"){ const v=b.dataset.v; if (STYLES.includes(v) && v!==S.style){ S.style=v; lsSet("home.style",S.style); fxTheme(b, ()=>{ applyStyle(); render(); }); } }
   else if (act==="theme"){ S.theme = {system:"light", light:"dark", dark:"system"}[S.theme]; lsSet("home.theme",S.theme); fxTheme(b, ()=>{ applyTheme(); render(); }); }
   else if (act==="toggle-settings"){ S.showSettings=!S.showSettings; if (S.tab!=="home"){ S.showSettings=true; S.tab="home"; lsSet("home.tab","home"); } render(); if (S.showSettings){ const el=document.getElementById("s-settings"); el && el.scrollIntoView({block:"start"}); } }
+  else if (act==="task-ord"){ const t=task(b.dataset.id); if (t){ const i=colOpen(t.bucket).indexOf(t.id); if (i>=0){ tPlace(t.id, t.bucket, i+(+b.dataset.n)); render(); } } }
+  else if (act==="task-sortdate"){ tSortDate(b.dataset.id); toast(T("t_sorted")); render(); }
   else if (act==="task-move"){ const t=mvB(task(b.dataset.id), b.dataset.to); save("tasks/"+t.id,t,50); render(); }
   else if (act==="task-del"){ remove("tasks/"+b.dataset.id); render(); toast(T("deleted")); }
   else if (act==="show-done"){ S.showDone[b.dataset.bucket]=!S.showDone[b.dataset.bucket]; render(); }
@@ -4841,8 +4844,10 @@ function renderCm(){ const c=S.cm; if(!c){ cmEl.hidden=true; cmEl.innerHTML=""; 
   else if (c.row==="col"){
     if (c.task){ const tk=task(c.task); if (tk && tk.k!=="hr") h+=fmBar({k:"task",id:tk.id}); if (tk) h+=btn("cm-edit",`✎ ${T("cm_edit_item", esc(tk.title))}`,`data-task="${tk.id}"`); }
     if (c.task){ const tk=task(c.task); if (tk && tk.k!=="tb") h+=`<div class="ctx-h">${T("dl_turn")}</div>`+[["","☐ "+T("sl_todo")],["ul","• "+T("sl_bullet")],["ol","1. "+T("sl_numbered")],["tg","▸ "+T("sl_toggle")]].filter(([k])=>k!==(tk.k||"")).map(([k,l])=>btn("task-kind",l,`data-id="${tk.id}" data-k="${k}"`)).join("")+`<div class="ctx-sep"></div>`; }
+    if (c.task){ const tk=task(c.task), L_=tk&&!tk.done ? colOpen(tk.bucket) : [], i=L_.indexOf(c.task); if (i>0) h+=btn("task-ord",`↑ ${T("dl_up")}`,`data-id="${c.task}" data-n="-1"`); if (i>=0 && i<L_.length-1) h+=btn("task-ord",`↓ ${T("dl_down")}`,`data-id="${c.task}" data-n="1"`); if (i>=0 && (i>0||i<L_.length-1)) h+=`<div class="ctx-sep"></div>`; }
     if (c.task){ const r=remBtn(task(c.task), btn); if (r) h+=r+`<div class="ctx-sep"></div>`; }
     if (c.task){ const tk=task(c.task); if (tk) h+=btn("task-del",`✕ ${T("cm_del_item", esc(tk.title))}`,`data-id="${tk.id}"`); }
+    if (c.id && allTasks().some(t=>t.bucket===c.id && typeof t.ord==="number")) h+=btn("task-sortdate",`⇅ ${T("t_sortdate")}`,`data-id="${esc(c.id)}"`)+`<div class="ctx-sep"></div>`;
     if (c.id) h+=`<div class="ctx-h">${T("cm_add_item")}</div><form class="add" data-act="task-add" data-bucket="${esc(c.id)}"><input type="text" id="cm-task" placeholder="${T("add_enter")}" autocomplete="off"><input type="date" id="cm-task-due" title="${T("due_title")}"></form><div class="ctx-sep"></div>`;
     if (c.id){ const b=bucketList().find(x=>x.id===c.id); h+=btn("cm-col-del",`✕ ${T("cm_del_col", b?bName(b):"")}`,`data-id="${esc(c.id)}"`); }
     h+=`<div class="ctx-h">${T("cm_add_col")}</div><form class="add" data-act="cm-col-add"><input type="text" id="cm-col-name" placeholder="${T("cm_col_ph")}" autocomplete="off"></form>`; }
@@ -4958,7 +4963,10 @@ document.addEventListener("dragend", ()=>{ rtDrag=null; rtClear(); });
 let dlDrag=null;
 document.addEventListener("dragstart", e=>{ const li=e.target.closest&&e.target.closest("[data-dl]"); if(!li) return; dlDrag=li.dataset.dl; e.dataTransfer.effectAllowed="move"; try{e.dataTransfer.setData("text/plain",dlDrag);}catch(_){} });
 document.addEventListener("dragstart", e=>{ const li=e.target.closest&&e.target.closest("[data-task]"); if(!li) return; dragId=li.dataset.task; e.dataTransfer.effectAllowed="move"; try{e.dataTransfer.setData("text/plain",dragId);}catch(_){} });
-document.addEventListener("dragover", e=>{ const c=e.target.closest&&e.target.closest(".col"); if(!c||!(dragId||dlDrag)) return; e.preventDefault(); document.querySelectorAll(".col.drop").forEach(x=>x!==c&&x.classList.remove("drop")); c.classList.add("drop"); });
+const tInsClear=()=>document.querySelectorAll(".ins-t,.ins-b").forEach(x=>x.classList.remove("ins-t","ins-b"));
+const tOver=(c,e)=>{ const li=e.target.closest("li[data-task]"); return li && c.contains(li) && li.parentElement===c.querySelector(".list") ? li : null; };
+document.addEventListener("dragover", e=>{ const c=e.target.closest&&e.target.closest(".col"); if(!c||!(dragId||dlDrag)) return; e.preventDefault(); document.querySelectorAll(".col.drop").forEach(x=>x!==c&&x.classList.remove("drop")); c.classList.add("drop");
+  if (dragId && c.dataset.bucket){ const li=tOver(c,e); tInsClear(); if (li && li.dataset.task!==dragId){ const r=li.getBoundingClientRect(); li.classList.add(e.clientY>r.top+r.height/2?"ins-b":"ins-t"); } } });
 document.addEventListener("dragleave", e=>{ const c=e.target.closest&&e.target.closest(".col"); if(c && !c.contains(e.relatedTarget)) c.classList.remove("drop"); });
 document.addEventListener("drop", e=>{ const c=e.target.closest&&e.target.closest(".col"); if(!c||!dlDrag) return; e.preventDefault(); const a=[...dlList()], x=a.find(i=>i.id===dlDrag); dlDrag=null; c.classList.remove("drop"); if (!x) return;
   if (c.classList.contains("daily")){ const over=e.target.closest("li[data-dl]"), rest=a.filter(i=>i.id!==x.id); let k=over?rest.findIndex(i=>i.id===over.dataset.dl):rest.length;
@@ -4967,8 +4975,11 @@ document.addEventListener("drop", e=>{ const c=e.target.closest&&e.target.closes
   render(); });
 document.addEventListener("drop", e=>{ const c=e.target.closest&&e.target.closest(".col"); if(!c||!dragId) return; e.preventDefault();
   if (c.classList.contains("daily")){ const t=task(dragId); dragId=null; c.classList.remove("drop"); if (t && !t.k){ dlSave([...dlList(), {id:uid(), t:t.title}]); remove("tasks/"+t.id); toast(T("moved_to",T("dl_title"))); } render(); return; }
-  if (!c.dataset.bucket){ dragId=null; return; } const t=task(dragId); if(t && t.bucket!==c.dataset.bucket) save("tasks/"+t.id,mvB(t,c.dataset.bucket),50); dragId=null; render(); });
-document.addEventListener("dragend", ()=>{ dragId=null; dlDrag=null; document.querySelectorAll(".col.drop").forEach(x=>x.classList.remove("drop")); });
+  if (!c.dataset.bucket){ dragId=null; return; } const t=task(dragId), bk=c.dataset.bucket, li=tOver(c,e); tInsClear();
+  if (t && !t.done && li && li.dataset.task!==t.id){ const L_=colOpen(bk).filter(x=>x!==t.id), r=li.getBoundingClientRect(); let k=L_.indexOf(li.dataset.task); if (e.clientY>r.top+r.height/2) k++; tPlace(t.id, bk, k); }
+  else if (t && t.bucket!==bk) save("tasks/"+t.id,mvB(t,bk),50);
+  dragId=null; render(); });
+document.addEventListener("dragend", ()=>{ dragId=null; dlDrag=null; tInsClear(); document.querySelectorAll(".col.drop").forEach(x=>x.classList.remove("drop")); });
 
 // double-click any named thing (group, routine, event, note…) to rename it in place, same as right-click → 編輯
 function dlDayEdit(el){ const li=el.closest("li[data-dlv]"); if (!li) return; startInlineEdit(el,{dlDay:el.dataset.dlday, dl:li.dataset.dlv}); const r=document.createRange(); r.selectNodeContents(el); r.collapse(false); const sel=getSelection(); sel.removeAllRanges(); sel.addRange(r); }
@@ -5064,14 +5075,21 @@ function urgBucket(){ const bl=bucketList(); return (bl.find(b=>b.id==="urgent")
 /* dated tasks in 如鯁在喉 move to 超級逼人 once the date is 10 days away or less (overdue too); moving one back by hand keeps it there until its date changes (keepB) */
 const URG_DAYS=10;
 function urgSoon(due){ return !!due && due<=addDays(today(),URG_DAYS); }
-function mvB(t,to){ const x={...t,bucket:to}; if (to===nagBucket() && urgSoon(t.due)) x.keepB=t.due; else delete x.keepB; return x; }
+function mvB(t,to){ const x={...t,bucket:to}; if (to===nagBucket() && urgSoon(t.due)) x.keepB=t.due; else delete x.keepB; if (to!==t.bucket) delete x.ord; return x; }
+/* hand order inside a column: tasks dragged into place carry ord and come first, in that order; the rest follow by due date as before */
+function tOrd(L_){ return L_.map((t,i)=>[t,i]).sort((a,b)=>{ const x=a[0].ord, y=b[0].ord, hx=typeof x==="number", hy=typeof y==="number"; return hx&&hy ? x-y||a[1]-b[1] : hx ? -1 : hy ? 1 : a[1]-b[1]; }).map(p=>p[0]); }
+function colOpen(bk){ const c=document.querySelector(`.col[data-bucket="${CSS.escape(bk)}"] .list`); return c ? [...c.querySelectorAll(":scope>li[data-task]")].map(li=>li.dataset.task) : []; }
+/* put task id at position k of column bk (in what's on screen) and number the whole column */
+function tPlace(id, bk, k){ const t=task(id); if (!t || t.done) return; const L_=colOpen(bk).filter(x=>x!==id); k=Math.max(0,Math.min(k,L_.length)); L_.splice(k,0,id);
+  L_.forEach((x,i)=>{ const o=x===id ? mvB(t,bk) : task(x); if (!o) return; if (o.ord!==i || x===id) save("tasks/"+x,{...o,ord:i},50); }); }
+function tSortDate(bk){ allTasks().forEach(t=>{ if (t.bucket===bk && typeof t.ord==="number"){ const x={...t}; delete x.ord; save("tasks/"+t.id,x,50); } }); }
 /* a date typed in a task's title (12/18, 12月18日, 2026/12/18) becomes its due date, so it shows under 截止倒數 and on the calendars */
 const TDATE=/\d{4}\s*[\/\-.年]\s*\d{1,2}\s*[\/\-.月]\s*\d{1,2}|(?<![\d:：.])\d{1,2}\s*(?:\/|月)\s*\d{1,2}(?![\d:：])/;
 function tAdopt(t){ if (!t || t.k || t.done || t.due || !TDATE.test(t.title||"")) return null; const r=qkParse(t.title, t.createdAt?ymd(new Date(t.createdAt)):undefined); if (!r.date || !r.title) return null;
   const x={...t, title:r.title.replace(/[\s.。,，、:：\-–—]+$/,"")||r.title, due:r.date, qk:true}; if (r.time) x.time=r.time; if (r.end) x.end=r.end; if (r.note) x.note=r.note; return x; }
 function autoAdopt(){ let n=0; allTasks().forEach(t=>{ const x=tAdopt(t); if (x){ save("tasks/"+t.id,x,300); n++; } }); return n>0; }
 function autoUrgent(){ const nag=nagBucket(), urg=urgBucket(); if (nag===urg) return false; let n=0;
-  allTasks().forEach(t=>{ if (t.done || t.k || t.bucket!==nag || !urgSoon(t.due) || t.keepB===t.due) return; const x={...t,bucket:urg}; delete x.keepB; save("tasks/"+t.id,x,300); n++; });
+  allTasks().forEach(t=>{ if (t.done || t.k || t.bucket!==nag || !urgSoon(t.due) || t.keepB===t.due) return; const x={...t,bucket:urg}; delete x.keepB; delete x.ord; save("tasks/"+t.id,x,300); n++; });
   return n>0; }
 function nagBucket(){ const bl=bucketList(); return (bl.find(b=>b.id==="nagging")||bl.find(b=>/如鯁/.test(b.name||""))||bl[1]||bl[0]).id; }
 // time left until the end of the due day, in words
