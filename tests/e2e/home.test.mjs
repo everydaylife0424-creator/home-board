@@ -1,0 +1,130 @@
+// Browser tests of Adam's own HOME (index.html) with a fake Firestore filled from tests/fixtures/home-sample.json
+// (the real data's shape with every text replaced, so nothing personal is in the repo).
+// Run: npm run test:e2e   (needs Playwright; CI installs it)
+import { test, before, after } from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync, existsSync } from "node:fs";
+import { extname, join } from "node:path";
+import { createRequire } from "node:module";
+const require = createRequire(import.meta.url);
+let chromium, devices; try { ({ chromium, devices } = require("playwright")); } catch (_) { ({ chromium, devices } = require(require.resolve("playwright", { paths: ["/usr/lib/node_modules", "/opt/node22/lib/node_modules"] }))); }
+
+const ROOT = new URL("../../", import.meta.url).pathname;
+const DATA = JSON.parse(readFileSync(join(ROOT, "tests/fixtures/home-sample.json"), "utf8"));
+const NOW = new Date("2026-12-24T21:00:00+08:00");
+const PAGES = ["home", "review", "gym", "papers", "news", "money", "study", "notes", "toeic", "speak", "write", "japan", "certs", "break"];
+const STUDY = new Set(["study", "notes", "toeic", "speak", "write", "japan", "certs", "break"]);
+const TYPES = { ".html": "text/html", ".js": "text/javascript", ".mjs": "text/javascript", ".css": "text/css", ".json": "application/json", ".jpg": "image/jpeg", ".png": "image/png", ".webmanifest": "application/manifest+json" };
+const DEVICES = { iphone: devices["iPhone 13"], ipad: devices["iPad Pro 11"], mac: { viewport: { width: 1600, height: 1000 } } };
+
+// The fake db behaves like fb.js over Firestore: each listener gets the cached copy first, then the server copy,
+// and every write is echoed back to the listeners twice the same way.
+function fakeDb(data) {
+  return `(() => {
+  const DATA = ${JSON.stringify(data)}, LAT = 120, L = []; window.__writes = [];
+  const col = (n, c) => ({ metadata: { fromCache: c }, docs: Object.keys(DATA[n] || {}).map(id => ({ id, data: () => structuredClone(DATA[n][id]) })) });
+  const one = (p, c) => { const [n, id] = p.split("/"), v = (DATA[n] || {})[id]; return { exists: v !== undefined, data: () => v === undefined ? undefined : structuredClone(v), metadata: { fromCache: c } }; };
+  const fire = (n, c) => { for (const l of L) if (l.col === n) l.cb(col(n, c)); else if (l.doc && l.doc.split("/")[0] === n) l.cb(one(l.doc, c)); };
+  const echo = n => { setTimeout(() => fire(n, true), 0); setTimeout(() => fire(n, false), LAT); };
+  const listen = (l, first) => { L.push(l); setTimeout(() => l.cb(first(true)), 5); setTimeout(() => l.cb(first(false)), LAT); return () => L.splice(L.indexOf(l), 1); };
+  const db = {
+    collection: n => ({ onSnapshot: cb => listen({ col: n, cb }, c => col(n, c)) }),
+    doc: p => ({
+      set: async b => { const [n, id] = p.split("/"); (DATA[n] = DATA[n] || {})[id] = structuredClone(b); __writes.push("set " + p); echo(n); },
+      delete: async () => { const [n, id] = p.split("/"); if (DATA[n]) delete DATA[n][id]; __writes.push("delete " + p); echo(n); },
+      onSnapshot: cb => listen({ doc: p, cb }, c => one(p, c)),
+    }),
+  };
+  window.claude = { use: async n => n === "db" ? db : null };
+})();`;
+}
+
+let browser;
+before(async () => { browser = await chromium.launch(); });
+after(async () => { await browser?.close(); });
+
+async function open(device = "mac", ls = {}) {
+  const ctx = await browser.newContext({ locale: "zh-TW", timezoneId: "Asia/Taipei", ...DEVICES[device] });
+  await ctx.route(/^https?:\/\/(?!home\.test)/, r => r.abort());
+  await ctx.route("http://home.test/**", r => {
+    let p = decodeURIComponent(new URL(r.request().url()).pathname); if (p.endsWith("/")) p += "index.html";
+    const f = join(ROOT, p); if (!existsSync(f)) return r.fulfill({ status: 404, body: "" });
+    let body = readFileSync(f);
+    // count full redraws
+    if (p === "/index.html") body = body.toString().replace("function render(){\n", "function render(){ window.__renders=(window.__renders||0)+1;\n");
+    return r.fulfill({ status: 200, contentType: TYPES[extname(f)] || "application/octet-stream", body });
+  });
+  await ctx.addInitScript(fakeDb(DATA));
+  await ctx.addInitScript(ls => { for (const [k, v] of Object.entries(ls)) localStorage.setItem(k, v); }, { "home.tab": "home", ...ls });
+  const page = await ctx.newPage(); const errors = [];
+  await page.clock.setFixedTime(NOW);
+  page.on("pageerror", e => errors.push(e.message));
+  page.on("console", m => m.type() === "error" && !/Failed to load resource|net::ERR/.test(m.text()) && errors.push(m.text()));
+  await page.goto("http://home.test/index.html");
+  await page.waitForSelector(".day");
+  await page.waitForTimeout(600);
+  return { ctx, page, errors };
+}
+async function go(page, tab) {
+  if (STUDY.has(tab) && tab !== "study") await go(page, "study");
+  await page.evaluate(t => { const b = document.querySelector(`[data-act=nav][data-tab="${t}"]`); if (!b) throw new Error("no nav button for " + t); b.click(); }, tab);
+  await page.waitForTimeout(150);
+}
+const overflow = page => page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
+
+test("opens with few redraws and no errors", async () => {
+  const { ctx, page, errors } = await open("iphone");
+  const n = await page.evaluate(() => window.__renders);
+  assert.ok(n <= 8, `opening HOME redrew the page ${n} times (each snapshot used to redraw everything)`);
+  assert.ok(await page.locator(".day").count() >= 1);
+  assert.deepEqual(errors, []);
+  await ctx.close();
+});
+
+test("ticking a day item saves once and redraws at most twice", async () => {
+  const { ctx, page, errors } = await open("mac");
+  const box = page.locator(".day.today input[type=checkbox]").first();
+  if (await box.count()) {
+    await page.evaluate(() => { window.__renders = 0; window.__writes.length = 0; });
+    await box.click(); await page.waitForTimeout(500);
+    const w = await page.evaluate(() => window.__writes);
+    assert.ok(w.length >= 1 && w.every(x => /^set days\//.test(x)), JSON.stringify(w));
+    const n = await page.evaluate(() => window.__renders);
+    assert.ok(n <= 2, `one tick redrew the page ${n} times`);
+  }
+  assert.deepEqual(errors, []);
+  await ctx.close();
+});
+
+test("phones load the small wallpaper copy", async () => {
+  const { ctx, page } = await open("iphone");
+  await page.waitForFunction(() => document.getElementById("heroImg").currentSrc, null, { timeout: 5000 }).catch(() => {});
+  const src = await page.evaluate(() => document.getElementById("heroImg").currentSrc);
+  assert.match(src, /bg\/r\/\d+-1200\.jpg$/);
+  await ctx.close();
+});
+
+for (const device of Object.keys(DEVICES)) for (const lang of ["zh", "en"]) {
+  test(`every page opens on ${device} (${lang}) without errors, writes or sideways scrolling`, async () => {
+    const { ctx, page, errors } = await open(device, { "home.lang": lang });
+    await page.evaluate(() => { window.__writes.length = 0; });
+    const bad = [];
+    for (const tab of PAGES) {
+      await go(page, tab);
+      const o = await overflow(page); if (o > 1) bad.push(`${tab} +${o}px`);
+    }
+    assert.deepEqual(bad, [], "pages wider than the screen");
+    assert.deepEqual(await page.evaluate(() => window.__writes), [], "just looking at pages must not change data");
+    assert.deepEqual(errors, []);
+    await ctx.close();
+  });
+}
+
+test("dark theme and every style open the home page cleanly", async () => {
+  for (const style of ["default", "atelier", "walnut", "oak", "hinoki", "teak", "charred", "birch"]) {
+    const { ctx, page, errors } = await open("ipad", { "home.style": style, "home.theme": "dark" });
+    assert.ok(await overflow(page) <= 1, style);
+    assert.deepEqual(errors, [], style);
+    await ctx.close();
+  }
+});

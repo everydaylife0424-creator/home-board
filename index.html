@@ -1704,9 +1704,15 @@ document.addEventListener("compositionstart", ()=>composing=true);
 document.addEventListener("compositionend", ()=>{ composing=false; if (dirty) softRender(); });
 function isTyping(){ const a=document.activeElement; return a && (a.isContentEditable || a.tagName==="TEXTAREA" || (a.tagName==="INPUT" && /text|search|number/.test(a.type))); }
 function softRender(){ if (composing || isTyping() || SP.rec) { dirty=true; return; } render(); }
+/* Snapshots arrive in bursts (cache copy, then server copy, one per collection), so batch them into one render
+   and skip a render when the data didn't change. Saves ~30 full redraws when the app opens and 2 per edit. */
+let qRenderT=0;
+function queueRender(){ if (!qRenderT) qRenderT=setTimeout(()=>{ qRenderT=0; softRender(); }, 24); }
+function snapPut(key, o){ const same = S[key] && JSON.stringify(S[key])===JSON.stringify(o); S[key]=o; return !same; }
 document.addEventListener("focusout", ()=>setTimeout(()=>{ if (dirty && !isTyping() && !composing) render(); },0));
 
 function render(){
+  if (qRenderT){ clearTimeout(qRenderT); qRenderT=0; }
   dirty=false; if (!render._au && Object.keys(S.tasks).length){ render._au=true; setTimeout(()=>{ render._au=false; const a=autoAdopt(), u=autoUrgent(); if ((a||u) && !isTyping()) render(); },0); }
   const a=document.activeElement, fid=a && a.id, sel=a && "selectionStart" in a ? [a.selectionStart,a.selectionEnd] : null;
   const sx={}; document.querySelectorAll("[data-keep-scroll]").forEach(el=>sx[el.dataset.keepScroll]=el.scrollLeft);
@@ -4127,10 +4133,12 @@ function planEdit(fn){ const pl=clone(gymPlan()); const r=pl.routines.find(x=>x.
 const WPS = [{"file": "bg/16.jpg", "name": "海峽電塔", "hue": 208, "sat": 34, "pos": 45}, {"file": "bg/17.jpg", "name": "海邊屋頂", "hue": 205, "sat": 28, "pos": 40}, {"file": "bg/18.jpg", "name": "紅燈塔", "hue": 210, "sat": 34, "pos": 50}, {"file": "bg/11.jpg", "name": "楓湖", "hue": 14, "sat": 40, "pos": 74}, {"file": "bg/19.jpg", "name": "逆光樹葉", "hue": 68, "sat": 28, "pos": 45}, {"file": "bg/20.jpg", "name": "葉間陽光", "hue": 73, "sat": 17, "pos": 45}, {"file": "bg/21.jpg", "name": "公園樹影", "hue": 69, "sat": 21, "pos": 60}, {"file": "bg/22.jpg", "name": "白楊光束", "hue": 52, "sat": 9, "pos": 40}].map(w=>({...w, thumb:w.file.replace("bg/","bg/t/")}));
 const WP_DEFAULT = {home:"bg/16.jpg", review:"bg/17.jpg", money:"bg/18.jpg", gym:"bg/11.jpg"};
 function wpList(){ return [...WPS.map(w=>({...w, src:w.file})), ...((settings().customWps)||[]).map(w=>({...w, src:w.url, file:w.url, custom:true}))]; }
+const WP_SIZES=[1200,2000,3400];
+function wpSrcset(src){ const m=/^bg\/(\d+)\.jpg$/.exec(src||""); return m && WPS.some(x=>x.file===src) ? WP_SIZES.map(n=>`bg/r/${m[1]}-${n}.jpg ${n}w`).join(", ") : ""; }
 function wpFor(tab){ const key=((settings().wp)||{})[tab] || WP_DEFAULT[tab] || WPS[0].file; return wpList().find(w=>w.file===key) || {...WPS[0], src:WPS[0].file}; }
 /* if a wallpaper fails to load (offline, slow host), try the copy on raw.githubusercontent, then hide the broken-image icon */
 document.getElementById("heroImg").addEventListener("error", e=>{ const img=e.target, want=img.dataset.want||"", n=+(img.dataset.try||0); img.dataset.try=String(n+1);
-  if (n===0 && /^bg\//.test(want)) { img.setAttribute("src", "https://raw.githubusercontent.com/everydaylife0424-creator/home-board/main/"+want); return; }
+  if (n===0 && /^bg\//.test(want)) { img.removeAttribute("srcset"); img.setAttribute("src", "https://raw.githubusercontent.com/everydaylife0424-creator/home-board/main/"+want); return; }
   img.style.visibility="hidden"; });
 document.getElementById("heroImg").addEventListener("load", e=>{ e.target.style.visibility=""; });
 const tintEl=document.createElement("style"); document.body.appendChild(tintEl);
@@ -4148,7 +4156,10 @@ function renderHero(){
   const img=document.getElementById("heroImg"); let w;
   if (S.settingsSeen || pending.has("settings/main")){ w=wpFor(S.tab); wpMemo(S.tab, w, wpPos(w)); }
   else { const m=wpMemo(S.tab); w = m ? {...m, memo:true} : wpFor(S.tab); }
-  if (img.dataset.want!==w.src){ img.dataset.want=w.src; img.dataset.try="0"; img.style.visibility=""; img.setAttribute("src", w.src); }
+  if (img.dataset.want!==w.src){ img.dataset.want=w.src; img.dataset.try="0"; img.style.visibility="";
+    // built-in wallpapers come in 1200/2000/3400px copies (bg/r/): a phone downloads ~200 KB instead of a 2–12 MB original
+    const rs=wpSrcset(w.src); if (rs){ img.setAttribute("sizes","100vw"); img.setAttribute("srcset", rs); } else { img.removeAttribute("srcset"); img.removeAttribute("sizes"); }
+    img.setAttribute("src", w.src); }
   const ps = S.wpAdj ? S.wpAdj.pos : w.memo ? w.pos : wpPos(w); img.style.objectPosition=`${ps[0]}% ${ps[1]}%`;
   document.getElementById("hero").classList.toggle("adjusting", !!S.wpAdj);
   applyTint(w.hue, w.sat);
@@ -5398,19 +5409,19 @@ function banner(msg){ const b=document.getElementById("banner"); b.textContent=m
   const timer=setTimeout(()=>{ if (waiting.size) banner(T("loading")); }, 10000);
   const done=(k,snap)=>{ if (!snap.metadata.fromCache){ waiting.delete(k); if (!waiting.size){ clearTimeout(timer); banner(""); migrateGym(); } } };
   const fail=k=>e=>{ waiting.delete(k); if (e.code!=="revoked") banner(T("disconnected",e.code)); };
-  const sub=(name)=>db.collection(name).onSnapshot(snap=>{ const o={}; snap.docs.forEach(d=>o[d.id]=d.data()); S[name]=o; done(name,snap); softRender(); }, fail(name));
+  const sub=(name)=>db.collection(name).onSnapshot(snap=>{ const o={}; snap.docs.forEach(d=>o[d.id]=d.data()); const ch=snapPut(name,o); done(name,snap); if (ch) queueRender(); }, fail(name));
   sub("tasks"); sub("days"); sub("expenses"); sub("events"); sub("gymlog");
-  db.collection("speak").onSnapshot(snap=>{ const o={}; snap.docs.forEach(d=>o[d.id]=d.data()); S.speak=o; softRender(); }, ()=>{});
-  db.collection("toeic").onSnapshot(snap=>{ const o={}; snap.docs.forEach(d=>o[d.id]=d.data()); S.toeic=o; softRender(); }, ()=>{});
-  db.collection("notes").onSnapshot(snap=>{ const o={}; snap.docs.forEach(d=>o[d.id]=d.data()); S.notes=o; softRender(); }, ()=>{});
-  db.collection("papers").onSnapshot(snap=>{ const o={}; snap.docs.forEach(d=>o[d.id]=d.data()); S.papers=o; softRender(); }, ()=>{});
+  db.collection("speak").onSnapshot(snap=>{ const o={}; snap.docs.forEach(d=>o[d.id]=d.data()); if (snapPut("speak",o)) queueRender(); }, ()=>{});
+  db.collection("toeic").onSnapshot(snap=>{ const o={}; snap.docs.forEach(d=>o[d.id]=d.data()); if (snapPut("toeic",o)) queueRender(); }, ()=>{});
+  db.collection("notes").onSnapshot(snap=>{ const o={}; snap.docs.forEach(d=>o[d.id]=d.data()); if (snapPut("notes",o)) queueRender(); }, ()=>{});
+  db.collection("papers").onSnapshot(snap=>{ const o={}; snap.docs.forEach(d=>o[d.id]=d.data()); if (snapPut("papers",o)) queueRender(); }, ()=>{});
   // Claude's Monday suggestions (written by the scheduled run, read-only here)
-  db.collection("trash").onSnapshot(snap=>{ const o={}; snap.docs.forEach(d=>o[d.id]=d.data()); S.trash=o; trSweep(); trDraw(); softRender(); }, ()=>{});
-  db.collection("radar").onSnapshot(snap=>{ const o={}; snap.docs.forEach(d=>o[d.id]=d.data()); S.radar=o; softRender(); }, ()=>{});
-  db.collection("news").onSnapshot(snap=>{ const o={}; snap.docs.forEach(d=>o[d.id]=d.data()); S.news=o; softRender(); }, ()=>{});
-  db.collection("weekly").onSnapshot(snap=>{ const o={}; snap.docs.forEach(d=>o[d.id]=d.data()); S.weekly=o; softRender(); }, ()=>{});
-  db.doc("gym/plan").onSnapshot(s=>{ S.gymPlan=s.exists?s.data():null; done("gym",s); softRender(); }, fail("gym"));
-  db.doc("settings/main").onSnapshot(s=>{ S.settings=s.exists?s.data():null; S.settingsSeen=true; done("settings",s); softRender(); }, fail("settings"));
+  db.collection("trash").onSnapshot(snap=>{ const o={}; snap.docs.forEach(d=>o[d.id]=d.data()); const ch=snapPut("trash",o); trSweep(); if (ch){ trDraw(); queueRender(); } }, ()=>{});
+  db.collection("radar").onSnapshot(snap=>{ const o={}; snap.docs.forEach(d=>o[d.id]=d.data()); if (snapPut("radar",o)) queueRender(); }, ()=>{});
+  db.collection("news").onSnapshot(snap=>{ const o={}; snap.docs.forEach(d=>o[d.id]=d.data()); if (snapPut("news",o)) queueRender(); }, ()=>{});
+  db.collection("weekly").onSnapshot(snap=>{ const o={}; snap.docs.forEach(d=>o[d.id]=d.data()); if (snapPut("weekly",o)) queueRender(); }, ()=>{});
+  db.doc("gym/plan").onSnapshot(s=>{ const ch=snapPut("gymPlan", s.exists?s.data():null); done("gym",s); if (ch) queueRender(); }, fail("gym"));
+  db.doc("settings/main").onSnapshot(s=>{ const ch=snapPut("settings", s.exists?s.data():null)||!S.settingsSeen; S.settingsSeen=true; done("settings",s); if (ch) queueRender(); }, fail("settings"));
 })();
 })();
 </script>
