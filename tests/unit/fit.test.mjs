@@ -81,8 +81,8 @@ test("minimum mode: one small block per plan, fixed dates untouched", () => {
 
 test("freezing a day records the fitted plan and what got done", () => {
   const r = F.fitDay(WK(), { m: 0, mode: "min" });
-  assert.deepEqual(F.freeze(r, ["tcM", "jpA", "sk"]), { pm: 55, dm: 40, mode: "min" });
-  assert.deepEqual(F.freeze(r, ["jpN"]), { pm: 55, dm: 0, mode: "min" }); // skipped blocks don't count
+  assert.deepEqual(F.freeze(r, ["tcM", "jpA", "sk"]), { pm: 55, dm: 40, mode: "min", full: 320 });
+  assert.deepEqual(F.freeze(r, ["jpN"]), { pm: 55, dm: 0, mode: "min", full: 320 }); // skipped blocks don't count
 });
 
 test("missed lessons slip forward, spread evenly, and the end date stays", () => {
@@ -121,4 +121,17 @@ test("November replay: the plan shrinks instead of being dropped", () => {
   assert.deepEqual(seen.slice(0, 5), [["11-16", "full", 115], ["11-17", "full", 115], ["11-18", "full", 115], ["11-19", "full", 115], ["11-20", "min", 25]]);
   assert.ok(seen.slice(5).every(([, m]) => m !== "min"), "doing the small version keeps him out of minimum mode");
   assert.ok(seen[5][2] < 115, "and the next days ramp back up instead of jumping to the full plan");
+});
+
+test("minimum days don't drag the budget down afterwards", () => {
+  const log = {};
+  for (let d = "2027-01-04"; d <= "2027-01-08"; d = F.addDays(d, 1)) log[d] = { pm: 300, dm: 200, mode: "full", full: 300 };
+  for (let d = "2027-01-11"; d <= "2027-01-13"; d = F.addDays(d, 1)) log[d] = { pm: 55, dm: 55, mode: "min", full: 300 };
+  assert.equal(F.budget(log, "2027-01-14").m, 180); // ramp: 60% of the real plan, not 115% of 55
+  log["2027-01-14"] = { pm: 180, dm: 180, mode: "full", full: 300 };
+  log["2027-01-15"] = { pm: 240, dm: 240, mode: "full", full: 300 };
+  assert.equal(F.capacity(log, "2027-01-18"), 200); // the min days are left out
+  assert.equal(F.budget({ "2027-01-11": { pm: 55, dm: 55, mode: "min" } }, "2027-01-12", { load: 300 }).m, 180); // only min days so far: scale from today's plan
+  assert.equal(F.budget({ "2027-01-11": { pm: 300, dm: 0 }, "2027-01-12": { pm: 300, dm: 30 }, "2027-01-13": { pm: 300, dm: 0 }, "2027-01-14": { pm: 300, dm: 0 }, "2027-01-08": { pm: 300, dm: 30 } }, "2027-01-15").why, "missed");
+  assert.deepEqual(F.budget({ "2027-01-08": { pm: 300, dm: 0 }, "2027-01-11": { pm: 300, dm: 10 }, "2027-01-12": { pm: 300, dm: 0 }, "2027-01-13": { pm: 300, dm: 10 }, "2027-01-14": { pm: 300, dm: 0 } }, "2027-01-15"), { m: 0, mode: "min", why: "low" }); // median 0 without two misses in a row
 });
