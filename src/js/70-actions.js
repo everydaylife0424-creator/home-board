@@ -96,7 +96,9 @@ document.addEventListener("submit", e=>{
     const v=f.querySelector("input").value; if(!v) return; S.cm=null; saveDayCards([...dayCards(), v]);
   } else if (act==="bz-apply"){
     const from=f.elements.from.value, to=f.elements.to.value, ks=[...f.querySelectorAll('input[name="k"]:checked')].map(x=>x.value), gym=!!f.querySelector('input[name="gym"]:checked');
-    if (!from || !to || to<from){ toast(T("bz_bad")); return; } if (!ks.length && !gym){ toast(T("bz_pick")); return; }
+    if (!from || !to || to<from){ toast(T("bz_bad")); return; }
+    if (f.querySelector('input[name="min"]:checked')){ fitBusyAdd(from, to, f.elements.why.value.trim()); if (gym) progShift(daysBetween(from,to)+1); S.bzOpen=false; render(); toast(T("fit_bz_done", md(from), md(to))); return; }
+    if (!ks.length && !gym){ toast(T("bz_pick")); return; }
     bzApply(from, to, f.elements.why.value.trim(), ks, gym); S.bzOpen=false; render(); toast(T("bz_done", md(from), md(to)));
   } else if (act==="busy-add"){
     const date=f.elements.date.value, title=f.elements.title.value.trim(); if (!date || !title) return;
@@ -160,6 +162,7 @@ document.addEventListener("click", e=>{
   else if (act==="wg-go"){ const g=b.dataset.go, ds=b.dataset.date; if (b.classList.contains("s-none")) return;
     if (g==="day"){ if (hbCfg().top && ds===today() && hbShown("today")){ document.getElementById("s-today")?.scrollIntoView({behavior:"smooth",block:"start"}); return; } const dc=dayCards(); if (!dc.includes(ds)){ const off=daysBetween(dc[Math.min(1,dc.length-1)], ds); saveDayCards(dc.map(d=>addDays(d,off))); } render._scrolled=true; render(); setTimeout(()=>{ const el=document.querySelector(`.week .day[data-day="${ds}"]`), w=document.querySelector(".week"); if (el&&w){ w.scrollLeft=Math.max(0,el.offsetLeft-w.offsetLeft-8); el.scrollIntoView({behavior:"smooth",block:"nearest"}); } },60); }
     else setTab(g); }
+  else if (act.startsWith("fit-") && fitAct(act, b)){}
   else if (act==="bz-open"){ S.bzOpen=!S.bzOpen; render(); }
   else if (act==="bz-drop"){ bzDrop(b.dataset.from, b.dataset.to); render(); toast(T("bz_dropped")); }
   else if (act==="jump"){ const el=document.getElementById(b.dataset.to); setSide(false); el && el.scrollIntoView({behavior: matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth", block:"start"}); }

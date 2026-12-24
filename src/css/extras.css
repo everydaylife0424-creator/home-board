@@ -132,3 +132,16 @@ i.wg-c{display:inline-block;width:18px;height:13px;border-radius:4px;vertical-al
   .mb-b[aria-current="page"]{color:var(--accent);font-weight:700}
   body{padding-bottom:calc(64px + env(safe-area-inset-bottom,0px))}
 }
+/* 配合忙碌程度 */
+.fit-b{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;padding:6px 0;border-bottom:1px solid var(--line);font-size:13.5px;line-height:1.5}
+.fit-b .t{flex:1 1 200px;min-width:0}.fit-b .t .sub{display:block;font-size:12.5px}
+.fit-b.quiet{padding:2px 0;border-bottom:0;justify-content:flex-end}.fit-b .acts{display:flex;gap:4px;flex:none}
+.fit-min{display:block;font-size:12.5px;color:var(--muted);line-height:1.45}
+.st-fit h3{font-size:13px;margin:14px 0 6px;color:var(--muted);font-weight:600}
+.fit-log{list-style:none;margin:8px 0 4px;padding:0;display:grid;gap:4px}
+.fit-log li{display:grid;grid-template-columns:76px 1fr auto;gap:8px;align-items:center;font-size:12.5px}
+.fit-bar{position:relative;height:10px;border-radius:5px;background:var(--line);overflow:hidden}
+.fit-bar i{position:absolute;left:0;top:0;bottom:0;border-radius:5px}.fit-bar .pm{background:var(--accent-soft)}.fit-bar .dm{background:var(--accent)}
+.fit-prio{margin:0;padding-left:22px;display:grid;gap:2px}.fit-prio li{display:flex;align-items:center;gap:6px}.fit-prio li span{flex:1}
+.fit-why summary{cursor:pointer;font-size:13px;margin-top:12px}
+.bz-min{display:flex;gap:6px;align-items:center;font-size:13.5px}

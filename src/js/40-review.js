@@ -243,7 +243,7 @@ function viewWeek(){
     const topCar=myCar.filter(c=>!c.proj);
     return `<div class="day ${td?"today":""}" data-day="${date}">
       <div class="day-h"><b>${md(date)}</b><span>${dow(date)}</span>${td?`<span class="badge">${L("today_badge")}</span>`:""}${dayFreeBadge(date)}</div>
-      ${dayClassChips(date)}<div class="day-body" data-keep-y="${date}"><ul class="list">${topCar.map(c=>itemLi(c.it,c.date,-1,true)).join("")}${(d.items||[]).filter(i=>i.tc||i.sp||i.jp||i.cf||i.cr||i.nb).map(it=>itemLi(it,date,-1,false)).join("")}${nbVirtualLi(date)}${tcVirtualLi(date)}${spVirtualLi(date)}${cnVirtualLi(date)}${wrVirtualLi(date)}${jpVirtualLi(date)}${cfVirtualLi(date)}${crVirtualLi(date)}${(own=>(nn=>own.map((it,i)=>itemLi(it,date,-1,false,nn[i])).join(""))(olNums(own)))((d.items||[]).filter(i=>!i.tc&&!i.sp&&!i.jp&&!i.cf&&!i.cr&&!i.nb))}</ul>${addForm(date)}
+      ${dayClassChips(date)}<div class="day-body" data-keep-y="${date}"><ul class="list">${topCar.map(c=>itemLi(c.it,c.date,-1,true)).join("")}${(d.items||[]).filter(i=>i.tc||i.sp||i.jp||i.cf||i.cr||i.nb).map(it=>itemLi(it,date,-1,false)).join("")}${nbVirtualLi(date)}${fitRows(date)}${(own=>(nn=>own.map((it,i)=>itemLi(it,date,-1,false,nn[i])).join(""))(olNums(own)))((d.items||[]).filter(i=>!i.tc&&!i.sp&&!i.jp&&!i.cf&&!i.cr&&!i.nb))}</ul>${addForm(date)}
       ${projs}</div>
       <div class="day-foot">
         <select data-act="proj-add" data-date="${date}" aria-label="${T("add_proj")}"><option value="">${T("add_proj")}</option>${projOpts.filter(p=>!names.has(p)).map(p=>`<option>${esc(p)}</option>`).join("")}<option value="__new">${T("new_proj")}</option></select>

@@ -13,7 +13,7 @@ document.addEventListener("focusout", ()=>setTimeout(()=>{ if (dirty && !isTypin
 
 function render(){
   if (qRenderT){ clearTimeout(qRenderT); qRenderT=0; }
-  dirty=false; if (!render._au && Object.keys(S.tasks).length){ render._au=true; setTimeout(()=>{ render._au=false; const a=autoAdopt(), u=autoUrgent(); if ((a||u) && !isTyping()) render(); },0); }
+  dirty=false; FIT_MEMO.clear(); if (!render._au && Object.keys(S.tasks).length){ render._au=true; setTimeout(()=>{ render._au=false; const a=autoAdopt(), u=autoUrgent(); if ((a||u) && !isTyping()) render(); },0); }
   const a=document.activeElement, fid=a && a.id, sel=a && "selectionStart" in a ? [a.selectionStart,a.selectionEnd] : null;
   const sx={}; document.querySelectorAll("[data-keep-scroll]").forEach(el=>sx[el.dataset.keepScroll]=el.scrollLeft);
   const sy={}; document.querySelectorAll("[data-keep-y]").forEach(el=>sy[el.dataset.keepY]=el.scrollTop);

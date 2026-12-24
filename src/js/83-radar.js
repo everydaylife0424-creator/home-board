@@ -112,6 +112,7 @@ function busyPanel(){ const t=today(), pl=studyPlans(), rs=bzRanges();
       <label class="bz-why">${T("bz_why")}<input type="text" name="why" placeholder="${T("bz_why_ph")}" autocomplete="off"></label>
       <fieldset class="bz-ks"><legend>${T("bz_apply_to")}</legend>${pl.filter(p=>p.st!=="end").map(p=>`<label><input type="checkbox" name="k" value="${p.k}" checked> ${esc(p.n)}</label>`).join("")}
         ${program()?`<label><input type="checkbox" name="gym" value="1"> ${T("bz_gym")}</label>`:""}</fieldset>
+      <label class="bz-min"><input type="checkbox" name="min" value="1"> ${T("fit_bz_min")}</label>
       <p class="sub bz-note">${T("bz_note")}</p>
       <div class="bz-btns"><button class="primary" type="submit">${T("bz_go")}</button><button class="ghost" type="button" data-act="bz-open">${T("tc_cancel")}</button></div>
     </form>
@@ -120,7 +121,7 @@ function busyPanel(){ const t=today(), pl=studyPlans(), rs=bzRanges();
 function studyBar(){ return `<nav class="st-bar" aria-label="${esc(T("nav_study"))}">${["study",...STUDY_TABS].map(k=>`<button class="st-tab" data-act="nav" data-tab="${k}" ${S.tab===k?'aria-current="page"':""}>${k==="study"?T("st_home"):L("nav_"+k)}</button>`).join("")}
     <span class="sp"></span><button class="ghost st-bz ${S.bzOpen?"on":""}" data-act="bz-open" aria-expanded="${!!S.bzOpen}">${T("bz_btn")}</button></nav>${S.bzOpen?busyPanel():""}`; }
 function viewStudy(){ const t=today(), mon=mondayOf(new Date()), wg=wgData(mon), pl=studyPlans();
-  const rows=nbVirtualLi(t)+tcVirtualLi(t)+spVirtualLi(t)+cnVirtualLi(t)+wrVirtualLi(t)+jpVirtualLi(t)+cfVirtualLi(t)+crVirtualLi(t);
+  const rows=nbVirtualLi(t)+fitRows(t);
   const fm=freeMin(t);
   const doneT=wg.filter(r=>r.k!=="todo"&&r.k!=="dl"&&r.k!=="gym").filter(r=>{ const c=r.cells.find(c=>c.ds===t); return c && c.k>0; });
   const stTxt=p=>p.st==="wait"?T("st_wait",md(p.from)):p.st==="end"?T("st_end"):p.st==="off"?T("st_off",md(p.off.to)):T("st_on",p.to?md(p.to):"");
@@ -134,6 +135,7 @@ function viewStudy(){ const t=today(), mon=mondayOf(new Date()), wg=wgData(mon),
     <section class="card st-pl"><h2>${T("st_plans")}</h2><table class="st-t"><thead><tr><th>${T("st_c_plan")}</th><th>${T("st_c_state")}</th><th class="n">${T("st_c_week")}</th></tr></thead><tbody>
       ${pl.map(p=>`<tr class="st-${p.st}"><th scope="row"><button class="linklike" data-act="nav" data-tab="${p.k==="consult"?"speak":p.k}">${esc(p.n)}</button></th><td>${stTxt(p)}</td><td class="n">${wk(p.k)}</td></tr>`).join("")}
     </tbody></table><p class="sub">${T("st_pl_how")}</p></section>
+    ${fitCard()}
   </div>`; }
 
 document.addEventListener("input", e=>{ const el=e.target; if (el.tagName!=="TEXTAREA" || !el.closest(".nb-form")) return; const p=el.closest("form").querySelector(".nb-prev"); if (p) p.textContent=T("nb_prev", nbParse(el.value).length); });
