@@ -127,6 +127,7 @@ i.wg-c{display:inline-block;width:18px;height:13px;border-radius:4px;vertical-al
 .mbar{display:none}
 @media (max-width:700px){
   .mbar{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));position:fixed;left:0;right:0;bottom:0;z-index:15;background:var(--surface);border-top:1px solid var(--line);padding:4px 4px calc(4px + env(safe-area-inset-bottom,0px))}
+  .toast{bottom:calc(72px + env(safe-area-inset-bottom,0px))}
   .mb-b{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:52px;border:0;background:none;color:var(--muted);font:inherit;font-size:11px;cursor:pointer}
   .mb-b svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
   .mb-b[aria-current="page"]{color:var(--accent);font-weight:700}
