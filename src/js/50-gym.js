@@ -235,8 +235,8 @@ function entryIssues(e, prev){
   else { if (!sr.sets || !sr.reps) out.push(T("chk_zero")); if (sr.sets>12) out.push(T("chk_sets_big",sr.sets)); if (sr.reps>50) out.push(T("chk_reps_big",sr.reps)); }
   if (!w) out.push(T("chk_no_w"));
   else if (w.bad) out.push(T("chk_no_w"));
-  else if (!w.bw){ if (!w.kg) out.push(T("chk_w_zero")); else if (w.kg>400) out.push(T("chk_w_big",Math.round(w.kg))); else if (!w.unit) out.push(T("chk_unit"));
-    const pw=prev && parseW(prev.weight); if (pw && !pw.bad && pw.kg && w.kg && (w.kg/pw.kg>2.5 || w.kg/pw.kg<0.4)) out.push(T("chk_jump",prev.weight,e.weight)); }
+  else if (!w.bw){ if (!w.kg) out.push(T("chk_w_zero")); else if (w.kg>400) out.push(T("chk_w_big",Math.round(w.kg))); 
+    const pw=prev && parseW(prev.weight); if (!w.unit && pw && pw.unit==="lb") out.push(T("chk_unit")); if (pw && !pw.bad && pw.kg && w.kg && (w.kg/pw.kg>2.5 || w.kg/pw.kg<0.4)) out.push(T("chk_jump",prev.weight,e.weight)); }
   if (r!=null && (isNaN(r) || r<1 || r>10)) out.push(T("chk_rpe"));
   if (rest!=null){ if (isNaN(rest)) out.push(T("chk_rest")); else if (rest>900) out.push(T("chk_rest_big")); }
   return out; }
