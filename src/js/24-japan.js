@@ -3,7 +3,7 @@
    minutes: minL a day up to lightTo (winter break), minF after; Sunday 15 (Anki only); anki ranges = Anki-only days (e.g. a competition), off = no task.
    a study day is split into blocks (jpBlocks): Anki → new lesson (ends with a self-quiz) → break → mixed practice of earlier lessons → listening. Saturday = cumulative quiz.
    a day's task becomes a real item {jp:date} on that day's card only when it is ticked ---------- */
-const JP_DEF={start:"2026-12-26", date:"2027-07-04", target:"N3", regFrom:"2027-03-15", regTo:"2027-03-31", lightTo:"2027-02-21", minL:180, minF:120,
+const JP_DEF={start:"2026-12-27", date:"2027-07-04", target:"N3", regFrom:"2027-03-15", regTo:"2027-03-31", lightTo:"2027-02-21", minL:180, minF:120,
   ph:{kanji:"2027-01-06", n5:"2027-01-16", n4:"2027-02-22", n3:"2027-05-03", mock:"2027-06-14"}, off:[], anki:[], mocks:[]};
 const JP_PASS={N3:{max:[60,60,60], min:[19,19,19], tot:95}, N4:{max:[120,60], min:[38,19], tot:90}};
 function jpCfg(){ const c=settings().jp; return c && c.start && c.date ? c : null; }
@@ -16,8 +16,8 @@ const JP_MEMO=new Map();
 function jpDays(c, n, wds){ const r=jpPhRange(c,n); if (!r) return []; const key=JSON.stringify([c.start,c.date,c.ph,c.off,c.anki,n,wds]); if (JP_MEMO.has(key)) return JP_MEMO.get(key);
   const out=[]; for (let d=r[0]; d<=r[1]; d=addDays(d,1)){ if (wds.includes(parse(d).getDay()) && !jpOff(c,d) && !jpAnki(c,d)) out.push(d); } JP_MEMO.set(key,out); return out; }
 /* kana lesson days: weekdays, plus a Saturday that comes before any weekday lesson (a plan starting on a weekend) */
-function jpKanaDays(c){ const L=jpDays(c,"kana",[1,2,3,4,5,6]); return L.filter(d=>parse(d).getDay()!==6 || !L.some(x=>x<d && parse(x).getDay()!==6)); }
-function jpMins(c, ds){ const a=jpAnki(c,ds); if (a) return +a.m||30; return parse(ds).getDay()===0 ? 15 : (c.lightTo && ds<=c.lightTo ? (+c.minL||180) : (+c.minF||120)); }
+function jpKanaDays(c){ const L=jpDays(c,"kana",[0,1,2,3,4,5,6]), we=d=>parse(d).getDay()%6===0; return L.filter(d=>!we(d) || !L.some(x=>x<d && !we(x))); }
+function jpMins(c, ds){ const a=jpAnki(c,ds); if (a) return +a.m||30; return parse(ds).getDay()===0 && !(jpPhase(c,ds)==="kana" && jpKanaDays(c).includes(ds)) ? 15 : (c.lightTo && ds<=c.lightTo ? (+c.minL||180) : (+c.minF||120)); }
 /* blocks [Anki, new, break, practice, listening] scaled from the 3-hour day 30/60/15/45/30, in 5-minute steps; the new-lesson block takes the rounding */
 function jpBlocks(m){ m=+m||0; const base=m>=90?[30,60,15,45,30]:[30,60,0,45,30], s=base.reduce((x,y)=>x+y,0), b=base.map(x=>Math.round(x*m/s/5)*5); b[1]+=m-b.reduce((x,y)=>x+y,0); return b; }
 function jpRange(i, n, total){ const a=1+Math.floor(i*total/n), b=Math.max(a, Math.floor((i+1)*total/n)); return [a,b]; }
@@ -30,7 +30,7 @@ function jpTask(ds){ const c=jpCfg(); if (!c || ds<c.start || ds>c.date) return 
   if (ds===c.date) return t.exam; if (ds===addDays(c.date,-1)) return t.eve; if (jpOff(c,ds)) return null;
   const w=parse(ds).getDay(), ph=jpPhase(c,ds); if (!ph) return null;
   if (jpAnki(c,ds)) return T("jp_mins", jpMins(c,ds))+(ph==="kana"||ph==="kanji" ? t.ankiKanji : t.ankiOnly);
-  if (w===0) return t.sun;
+  if (w===0 && !(ph==="kana" && jpKanaDays(c).includes(ds))) return t.sun;
   const quiz=(x,p,l)=>jpDayTxt(c, ds, t.quiz(x), p, l, "");
   if (ph==="kana"){ const K=jpKanaDays(c), i=K.indexOf(ds); if (w===6 && i<0) return quiz(t.kanaQuiz, t.kanaQuizP, t.kanaL);
     return jpDayTxt(c, ds, t.newL(i>=0 && i<t.kana.length ? t.kana[i] : t.kanaRev), i>0?t.kanaP:t.kanaP0, t.kanaL, i===0?t.ankiSetup:""); }
