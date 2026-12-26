@@ -31,7 +31,7 @@ function renderHero(){
     img.setAttribute("src", w.src); }
   const ps = S.wpAdj ? S.wpAdj.pos : w.memo ? w.pos : wpPos(w); img.style.objectPosition=`${ps[0]}% ${ps[1]}%`;
   document.getElementById("hero").classList.toggle("adjusting", !!S.wpAdj);
-  applyTint(w.hue, w.sat);
+  applyTint(w.hue, w.sat); glassWall(w);
   document.getElementById("heroBtns").innerHTML = S.wpAdj
     ? `<span class="hero-hint">${T("wp_adjust_hint")}</span><button data-act="wp-adj-cancel">${T("wp_adjust_cancel")}</button><button class="on" data-act="wp-adj-save">${T("wp_adjust_done")}</button>`
     : `<button data-act="wp-adj">${T("wp_adjust")}</button><button data-act="wp-open">${T("wp_change")}</button><button data-act="wp-next">${T("wp_random")}</button>`;

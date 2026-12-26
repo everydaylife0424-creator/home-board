@@ -155,7 +155,7 @@ document.addEventListener("click", e=>{
   else if (hbAct(act,b)) {}
   else if (rdAct(act,b)) {}
   else if (act==="pg-hid"){ S.pgHid=!S.pgHid; renderSide(); }
-  else if (act==="pg-hide"||act==="pg-show"){ const k=b.dataset.k, st=clone(settings()), l=(st.hidePages||[]).filter(x=>x!==k); if (act==="pg-hide") l.push(k); st.hidePages=l; save("settings/main",st,50); render(); if (act==="pg-hide") toast(T("pg_hidden", T("nav_"+k))); }
+  else if (act==="pg-hide"||act==="pg-show"){ const k=b.dataset.k, st=clone(settings()), l=(st.hidePages||PG_HIDE0).filter(x=>x!==k); if (act==="pg-hide") l.push(k); st.hidePages=l; save("settings/main",st,50); render(); if (act==="pg-hide") toast(T("pg_hidden", T("nav_"+k))); }
   else if (act==="mb-go"){ const to=b.dataset.to; if (S.tab!=="home") setTab("home"); if (to==="s-tasks" && !hbShown("tasks")) hbSave(c=>{ c.hide=c.hide.filter(x=>x!=="tasks"); c.mhide=c.mhide.filter(x=>x!=="tasks"); }); setTimeout(()=>{ const el=document.getElementById(to); el && el.scrollIntoView({behavior: matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth", block:"start"}); },60); }
   else if (act==="mb-more") setSide(true);
   else if (act==="wg-wk"){ const n=+b.dataset.n; S.wgOff = n===0 ? 0 : (S.wgOff||0)+n; render(); }
@@ -296,6 +296,8 @@ document.addEventListener("click", e=>{
   else if (act==="lang"){ S.lang = S.lang==="zh"?"en":"zh"; lsSet("home.lang",S.lang); render(); }
   else if (act==="style"){ S.styleOpen=!S.styleOpen; if (S.styleOpen && !side.classList.contains("open") && !matchMedia("(hover:hover)").matches) setSide(true); render(); }
   else if (act==="style-set"){ const v=b.dataset.v; if (STYLES.includes(v) && v!==S.style){ S.style=v; lsSet("home.style",S.style); fxTheme(b, ()=>{ applyStyle(); render(); }); } }
+  else if (act==="hb-hid"){ S.hbHid=!S.hbHid; render(); }
+  else if (act==="glass"){ lsSet("home.glass", glassOn()?"0":"1"); fxTheme(b, ()=>{ applyGlass(); if (!glassOn()) S.insp=null; render(); }); }
   else if (act==="theme"){ S.theme = {system:"light", light:"dark", dark:"system"}[S.theme]; lsSet("home.theme",S.theme); fxTheme(b, ()=>{ applyTheme(); render(); }); }
   else if (act==="toggle-settings"){ S.showSettings=!S.showSettings; if (S.tab!=="home"){ S.showSettings=true; S.tab="home"; lsSet("home.tab","home"); } render(); if (S.showSettings){ const el=document.getElementById("s-settings"); el && el.scrollIntoView({block:"start"}); } }
   else if (act==="task-ord"){ const t=task(b.dataset.id); if (t){ const i=colOpen(t.bucket).indexOf(t.id); if (i>=0){ tPlace(t.id, t.bucket, i+(+b.dataset.n)); render(); } } }

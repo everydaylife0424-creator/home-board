@@ -24,10 +24,10 @@ function render(){
   const eb=document.getElementById("editBar"); eb.hidden=!S.edit; eb.textContent=T("edit_hint");
   document.getElementById("pageTitle").innerHTML = S.tab==="home" ? L("app_title") : L("nav_"+S.tab);
   const n=new Date(); document.getElementById("todayLabel").textContent = T("today_label", n.getFullYear(), n.getMonth()+1, n.getDate(), T("wd")[n.getDay()]);
-  v.innerHTML = (isStudy(S.tab)?studyBar():"") + (S.tab==="study" ? viewStudy() : S.tab==="home" ? viewHome() : S.tab==="review" ? viewReview() : S.tab==="gym" ? viewGym() : S.tab==="papers" ? viewPapers() : S.tab==="toeic" ? viewToeic() : S.tab==="speak" ? viewSpeak() : S.tab==="japan" ? viewJapan() : S.tab==="certs" ? viewCerts() : S.tab==="break" ? viewBreak() : S.tab==="write" ? viewWrite() : S.tab==="notes" ? viewNotes() : S.tab==="news" ? viewNews() : viewMoney());
+  v.innerHTML = (isStudy(S.tab)?studyBar():"") + (S.tab==="study" ? viewStudy() : S.tab==="home" ? viewHome() : S.tab==="review" ? viewWeekGrid()+viewReview() : S.tab==="gym" ? viewGym() : S.tab==="papers" ? viewPapers() : S.tab==="toeic" ? viewToeic() : S.tab==="speak" ? viewSpeak() : S.tab==="japan" ? viewJapan() : S.tab==="certs" ? viewCerts() : S.tab==="break" ? viewBreak() : S.tab==="write" ? viewWrite() : S.tab==="notes" ? viewNotes() : S.tab==="news" ? viewNews()+viewRadar() : S.tab==="cal" ? viewCal() : viewMoney());
   if (S.tab==="write") wrRestore();
   injectNotes(v);
-  renderHero(); renderHdr();
+  renderHero(); renderHdr(); renderPageIc(); renderInsp();
   if (S.tab==="home") positionPop();
   if (!S.cm) renderCm();
   document.querySelectorAll("[data-keep-scroll]").forEach(el=>{ if (sx[el.dataset.keepScroll]!=null) el.scrollLeft=sx[el.dataset.keepScroll]; });
@@ -52,6 +52,7 @@ function renderSide(){
     <button class="navb" data-act="tr-open">${svg("trash")}<span class="lbl">${T("tr_title")}</span><span class="val lbl">${trList().length||""}</span></button>
     <div class="grp"><span class="lbl">${L("grp_switch")}</span></div>
     <button class="navb" data-act="lang">${svg("lang")}<span class="lbl">${L("lang_btn")}</span></button>
+    <button class="navb" data-act="glass" aria-pressed="${glassOn()}">${svg("overview")}<span class="lbl">${L("glass_btn")}</span><span class="val lbl">${T(glassOn()?"glass_on":"glass_off")}</span></button>
     <button class="navb" data-act="theme">${svg("theme")}<span class="lbl">${L("theme_btn")}</span><span class="val lbl">${themeName}</span></button>
     <button class="navb" data-act="style" aria-expanded="${!!S.styleOpen}">${svg("style")}<span class="lbl">${L("style_btn")}</span><span class="val lbl">${T("style_"+S.style)} ${S.styleOpen?"▴":"▾"}</span></button>
     ${S.styleOpen?`<div class="stl-sub" role="group" aria-label="${T("style_btn")}">${STYLES.map(k=>`<button class="navb" data-act="style-set" data-v="${k}" aria-pressed="${S.style===k}"><span class="stl-dot"><i style="background:linear-gradient(135deg,${STYLE_DOT[k][0]} 50%,${STYLE_DOT[k][1]} 50%)"></i></span><span class="lbl">${T("style_"+k)}</span>${S.style===k?`<span class="val lbl">✓</span>`:""}</button>`).join("")}</div>`:""}
