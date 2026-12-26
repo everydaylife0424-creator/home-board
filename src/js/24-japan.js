@@ -3,7 +3,7 @@
    minutes: minL a day up to lightTo (winter break), minF after; Sunday 15 (Anki only); anki ranges = Anki-only days (e.g. a competition), off = no task.
    a study day is split into blocks (jpBlocks): Anki → new lesson (ends with a self-quiz) → break → mixed practice of earlier lessons → listening. Saturday = cumulative quiz.
    a day's task becomes a real item {jp:date} on that day's card only when it is ticked ---------- */
-const JP_DEF={start:"2026-12-25", date:"2027-07-04", target:"N3", regFrom:"2027-03-15", regTo:"2027-03-31", lightTo:"2027-02-21", minL:180, minF:120,
+const JP_DEF={start:"2026-12-26", date:"2027-07-04", target:"N3", regFrom:"2027-03-15", regTo:"2027-03-31", lightTo:"2027-02-21", minL:180, minF:120,
   ph:{kanji:"2027-01-06", n5:"2027-01-16", n4:"2027-02-22", n3:"2027-05-03", mock:"2027-06-14"}, off:[], anki:[], mocks:[]};
 const JP_PASS={N3:{max:[60,60,60], min:[19,19,19], tot:95}, N4:{max:[120,60], min:[38,19], tot:90}};
 function jpCfg(){ const c=settings().jp; return c && c.start && c.date ? c : null; }

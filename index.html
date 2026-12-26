@@ -1025,14 +1025,14 @@ const I18N = {
     nav_news:"財經快報", nw_open:"看今天的快報", nw_intro:"每天早上 7 點前，Claude 整理台股重大訊息、央行和金控新聞，每則附一句授信和理財業務會怎麼看。挑一則用自己的話寫一句，星號收進面試素材。",
     nw_none:"這天沒有快報。", nw_wait:"今天的快報還沒寫好，早上 7 點左右會出現。", nw_made:t=>`${t} 寫好`, nw_today:"今天", nw_prev:"前一天", nw_next:"後一天",
     nw_what:"發生什麼", nw_credit:"授信怎麼看", nw_wealth:"理財怎麼看", nw_star:"收進面試素材", nw_unstar:"取消收藏", nw_ask:"面試可能這樣問", nw_ans:"回答方向",
-    nw_mine:"用自己的話寫一句", nw_mine_sub:"不要照抄上面，寫「發生什麼＋對銀行有什麼影響」。寫完今天的每日金融新聞就打勾。", nw_mine_off:"寒假課表的每日新聞從 12/25 開始，先看快報就好。",
+    nw_mine:"用自己的話寫一句", nw_mine_sub:"不要照抄上面，寫「發生什麼＋對銀行有什麼影響」。寫完今天的每日金融新聞就打勾。", nw_mine_off:"寒假課表的每日新聞從 12/26 開始，先看快報就好。",
     nw_bank:"面試素材", nw_bank_sub:"你收藏的新聞，面試前照標籤翻。", nw_bank_none:"還沒有收藏。看到能拿來回答「最近有什麼金融新聞」的就按 ☆。", nw_all:"全部", nw_n:n=>`${n} 則`,
     nw_tags:{tw:"台股重訊",cbc:"央行",fhc:"金控銀行",macro:"總經",fx:"匯市",policy:"金管會"}, nw_src:"來源",
     nav_break:"寒假課表", cr_go:"打開", cr_edit:"改日期", cr_starts:d=>`${d} 開始`, wb_hm:(h,m)=>`${h} 小時 ${m} 分`, wb_h:h=>`${h} 小時`, wb_m:m=>`${m} 分`, wb_min:" 分",
     wb_today_is:k=>`今天是「${k}」`, wb_preview:d=>`寒假還沒開始，下面先看 ${d} 那天`, wb_today:"今天照這個順序做", wb_first:d=>`寒假第一天（${d}）照這個順序做`, wb_today_sub:"時間是建議，順序照著做就好。每一項都會出現在首頁的日卡片，做完在那裡打勾。",
     wb_over:"寒假結束了", wb_over_sub:"下面是今天的求職準備；寒假時段留著參考", wb_today_job:"今天的求職準備", wb_none:"今天沒有排。", wb_week:"每週課表", wb_week_sub:"每天屬於哪一種，HOME 會自己判斷。點開看每一種的時段。",
     wb_ty:{lite:"輕量日",sat0:"第一個週六",wk:"寒假一般日",feb:"2 月一般日",sat:"週六",sun:"週日",comp:"清大管顧競賽",mock:"多益補考日",off:"過年休息",eve:"多益考前一天",exam:"多益考試"},
-    wb_ty_when:{wk:"12/28–1/5、1/18–1/29 週一到五（12/25 爬山只排輕量）",feb:"2/1–2/19 週一到五（多益變 90 分）",sat:"1/2 起每週六都是多益整份模考（12/26 是 YouTube 聽力測驗）",sun:"每週日（1/10 除外）",comp:"1/6–1/15，每天"},
+    wb_ty_when:{wk:"12/28–1/5、1/18–1/29 週一到五",feb:"2/1–2/19 週一到五（多益變 90 分）",sat:"1/2 起每週六都是多益整份模考（12/26 是 YouTube 聽力測驗）",sun:"每週日（1/10 除外）",comp:"1/6–1/15，每天"},
     wb_special:"特別的日子：1/16 比賽檢討 30 分、1/17 中文履歷 3 小時、1/24 英文履歷 3 小時、1/31 SPSS 重做 90 分、2/7 多益補考（週日）、2/14 SPSS 補做＋履歷 STAR 各 20 分、2/5–2/6 過年全休、2/20 只看錯題早點睡、2/21 考多益。這些會自動加進當天的時段。",
     wb_b:{ytL:"多益 YouTube 完整聽力測驗一回（計時 45 分，照多益頁）",ytR:"檢討聽力錯題、記分數",tcL:"多益聽力（YouTube，照多益頁）",tcM:"多益單字或 Part 5＋錯題複習",tcE:"多益晚上：聽寫跟讀或閱讀",jpA:"日文 Anki（含昨天的新字）",jpN:"日文新課：寫一頁自己的筆記，最後闔書小考",jpP:"日文練習：不看筆記重做前 3 課",jpL:"日文聽力：課本音檔跟讀",jpQ:"日文累積小考（第 1 課到目前抽考）",jpR:"日文訂正＋最弱一課不看筆記重做",jpSun:"日文 Anki",jpComp:"日文 Anki（假名＋10 個漢字）",
       brk:"休息",lunch:"午餐、休息",free:"自由時間（健身、休息）",cf:"金常道：先重做昨天錯的題，再做今天的題號",sk:"口說：今天的稿子，錄音比對",skSat:"口說：重練本週最弱的一篇",cm:"管顧速算 5 題",cs:"管顧英文個案 2 分鐘",
@@ -1292,14 +1292,14 @@ const I18N = {
     nav_news:"Finance brief", nw_open:"Today's brief", nw_intro:"Before 7 am each day Claude sums up Taiwan listed-company announcements, central-bank and financial-holding news, each with one line on how a lending and a wealth-management banker would read it. Pick one, write a line in your own words, star the ones worth keeping for interviews.",
     nw_none:"No brief for this day.", nw_wait:"Today's brief isn't ready yet; it shows up around 7 am.", nw_made:t=>`Written ${t}`, nw_today:"Today", nw_prev:"Previous day", nw_next:"Next day",
     nw_what:"What happened", nw_credit:"Lending view", nw_wealth:"Wealth view", nw_star:"Keep for interviews", nw_unstar:"Remove from interview notes", nw_ask:"How an interviewer might ask", nw_ans:"How to answer",
-    nw_mine:"One line in your own words", nw_mine_sub:"Don't copy the brief: write 'what happened + what it means for banks'. Saving ticks today's finance-news task.", nw_mine_off:"The daily news task in the winter plan starts 12/25; just read the brief for now.",
+    nw_mine:"One line in your own words", nw_mine_sub:"Don't copy the brief: write 'what happened + what it means for banks'. Saving ticks today's finance-news task.", nw_mine_off:"The daily news task in the winter plan starts 12/26; just read the brief for now.",
     nw_bank:"Interview notes", nw_bank_sub:"News you starred, by tag, to flip through before interviews.", nw_bank_none:"Nothing starred yet. Tap ☆ on stories you could use for 'any recent finance news?'.", nw_all:"All", nw_n:n=>`${n} stories`,
     nw_tags:{tw:"TW filings",cbc:"Central bank",fhc:"Banks & FHCs",macro:"Macro",fx:"FX",policy:"FSC"}, nw_src:"Source",
     nav_break:"Winter plan", cr_go:"Open", cr_edit:"Change dates", cr_starts:d=>`Starts ${d}`, wb_hm:(h,m)=>`${h} h ${m} min`, wb_h:h=>`${h} h`, wb_m:m=>`${m} min`, wb_min:" min",
     wb_today_is:k=>`Today is a "${k}"`, wb_preview:d=>`The break hasn't started; here is ${d}`, wb_today:"Do today in this order", wb_first:d=>`First day of the break (${d}), in this order`, wb_today_sub:"Times are suggestions; keep the order. Every item also shows on the home day card; tick it there.",
     wb_over:"Break is over", wb_over_sub:"Below is today's job prep; the break timetable stays for reference", wb_today_job:"Today's job prep", wb_none:"Nothing today.", wb_week:"Weekly timetable", wb_week_sub:"HOME decides which kind each day is. Open one to see its blocks.",
     wb_ty:{lite:"Light day",sat0:"First Saturday",wk:"Break weekday",feb:"February weekday",sat:"Saturday",sun:"Sunday",comp:"Consulting competition",mock:"TOEIC make-up day",off:"New Year break",eve:"Day before TOEIC",exam:"TOEIC test"},
-    wb_ty_when:{wk:"12/28–1/5, 1/18–1/29, Mon–Fri (12/25 is a light day)",feb:"2/1–2/19 Mon–Fri (TOEIC 90 min)",sat:"From 1/2 every Saturday is a full TOEIC mock (12/26: YouTube listening test)",sun:"Every Sunday (not 1/10)",comp:"1/6–1/15, every day"},
+    wb_ty_when:{wk:"12/28–1/5, 1/18–1/29, Mon–Fri",feb:"2/1–2/19 Mon–Fri (TOEIC 90 min)",sat:"From 1/2 every Saturday is a full TOEIC mock (12/26: YouTube listening test)",sun:"Every Sunday (not 1/10)",comp:"1/6–1/15, every day"},
     wb_special:"Special days: 1/16 competition review 30 min, 1/17 Chinese résumé 3 h, 1/24 English résumé 3 h, 1/31 SPSS redo 90 min, 2/7 TOEIC make-up mock (Sunday), 2/14 SPSS follow-up + résumé STAR 20 min each, 2/5–2/6 off, 2/20 misses only and sleep early, 2/21 TOEIC. These are added to that day's blocks.",
     wb_b:{ytL:"TOEIC YouTube full listening test (45 min, see TOEIC page)",ytR:"Review listening misses, note the score",tcL:"TOEIC listening (YouTube, see TOEIC page)",tcM:"TOEIC words or Part 5 + error review",tcE:"TOEIC evening: dictation & shadowing or reading",jpA:"Japanese Anki (incl. yesterday's words)",jpN:"Japanese new lesson: write one page of your own notes, closed-book quiz",jpP:"Japanese practice: redo the last 3 lessons without notes",jpL:"Japanese listening: shadow the audio",jpQ:"Japanese cumulative quiz",jpR:"Japanese corrections + redo the weakest lesson without notes",jpSun:"Japanese Anki",jpComp:"Japanese Anki (kana + 10 kanji)",
       brk:"Break",lunch:"Lunch & rest",free:"Free (gym, rest)",cf:"Ethics test: first redo yesterday's misses, then today's questions",sk:"Speaking: today's script, record & compare",skSat:"Speaking: redo the week's weakest script",cm:"Case math, 5 questions",cs:"2-minute English case",
@@ -2510,7 +2510,7 @@ const CN_CASES=[
    minutes: minL a day up to lightTo (winter break), minF after; Sunday 15 (Anki only); anki ranges = Anki-only days (e.g. a competition), off = no task.
    a study day is split into blocks (jpBlocks): Anki → new lesson (ends with a self-quiz) → break → mixed practice of earlier lessons → listening. Saturday = cumulative quiz.
    a day's task becomes a real item {jp:date} on that day's card only when it is ticked ---------- */
-const JP_DEF={start:"2026-12-25", date:"2027-07-04", target:"N3", regFrom:"2027-03-15", regTo:"2027-03-31", lightTo:"2027-02-21", minL:180, minF:120,
+const JP_DEF={start:"2026-12-26", date:"2027-07-04", target:"N3", regFrom:"2027-03-15", regTo:"2027-03-31", lightTo:"2027-02-21", minL:180, minF:120,
   ph:{kanji:"2027-01-06", n5:"2027-01-16", n4:"2027-02-22", n3:"2027-05-03", mock:"2027-06-14"}, off:[], anki:[], mocks:[]};
 const JP_PASS={N3:{max:[60,60,60], min:[19,19,19], tot:95}, N4:{max:[120,60], min:[38,19], tot:90}};
 function jpCfg(){ const c=settings().jp; return c && c.start && c.date ? c : null; }
@@ -2615,7 +2615,7 @@ function viewJapan(){ const c=jpCfg(), t=today(); if (!c || S.jpEdit) return jpF
 const CF_SRC="https://www.tabf.org.tw/StaticPage.aspx?id=18";
 const CF_DEF={off:[{from:"2027-01-06",to:"2027-01-15",why:"清大管顧競賽"},{from:"2027-02-05",to:"2027-02-06",why:"過年"},{from:"2027-02-20",to:"2027-02-21",why:"多益"}], list:[
   {id:"fmk", name:"金融市場常識與職業道德", nameEn:"Financial Market Knowledge & Ethics", short:"金常道", shortEn:"Ethics", org:"台灣金融研訓院（每月筆試）", orgEn:"TABF (monthly paper test)",
-    date:"2027-02-27", tbd:true, regFrom:null, regTo:null, start:"2026-12-25", mins:20, plan:true, rev:4,
+    date:"2027-02-27", tbd:true, regFrom:null, regTo:null, start:"2026-12-26", mins:20, plan:true, rev:4,
     parts:[{n:"常識",nEn:"Knowledge",c:558,u:"題"},{n:"道德",nEn:"Ethics",c:616,u:"題"}],
     note:"銀行新人幾乎都要（金融從業人員的基本門檻），100 題 60 分鐘、70 分及格，116 年版題庫 1,174 題（常識 558、道德 616），2027 起適用。研訓院每月都有筆試場次，2 月場次 1/22 公告；考試日先填 2/27（待公告），公告後按 ✎ 改。若 2 月場在 2/21 以前，改報 3 月場，避免和多益撞。",
     noteEn:"Almost every bank asks new hires for it. 100 questions, 60 min, pass at 70; the 2027 bank has 1,174 questions. TABF holds it monthly; the February date is announced 1/22. 2/27 is a placeholder: edit it with ✎ once announced. If February falls before 2/21, take the March one.",
@@ -3040,10 +3040,10 @@ function wrSubmit(ds){ const el=document.querySelector(`.wr-ta[data-d="${ds}"][d
    Day-card rows: résumé days, daily finance news (one-line note), Sunday notes + mixed no-notes redo, SPSS redo, competition retro,
    Excel/SQL project from March (spaced redo next day / 1 week / ~1 month), interview reviews. A ticked row becomes a real item {cr:key, dc:date}. ---------- */
 const CR_DEF={
-  wb:{start:"2026-12-25", end:"2027-02-21", comp:{from:"2027-01-06", to:"2027-01-15"}, retro:"2027-01-16", feb:"2027-02-01"},
+  wb:{start:"2026-12-26", end:"2027-02-21", comp:{from:"2027-01-06", to:"2027-01-15"}, retro:"2027-01-16", feb:"2027-02-01"},
   off:[{from:"2027-02-05",to:"2027-02-06",why:"過年"},{from:"2027-02-20",to:"2027-02-21",why:"多益"}],
   cv:[{id:"zh",date:"2027-01-17",mins:180},{id:"en",date:"2027-01-24",mins:180},{id:"star",date:"2027-02-14",mins:20},{id:"toeic",date:"2027-03-08",mins:15}],
-  news:{start:"2026-12-25", end:"2027-08-31"},
+  news:{start:"2026-12-26", end:"2027-08-31"},
   spss:["2027-01-31","2027-02-14"],
   xs:{start:"2027-03-01", wd:[3,6], mins:{3:50,6:80}, off:[{from:"2027-04-10",to:"2027-04-11",why:"信託考試"}], until:"2027-12-31"},
   iv:[], cheat:{}};

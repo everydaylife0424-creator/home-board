@@ -3,7 +3,7 @@
 const CF_SRC="https://www.tabf.org.tw/StaticPage.aspx?id=18";
 const CF_DEF={off:[{from:"2027-01-06",to:"2027-01-15",why:"清大管顧競賽"},{from:"2027-02-05",to:"2027-02-06",why:"過年"},{from:"2027-02-20",to:"2027-02-21",why:"多益"}], list:[
   {id:"fmk", name:"金融市場常識與職業道德", nameEn:"Financial Market Knowledge & Ethics", short:"金常道", shortEn:"Ethics", org:"台灣金融研訓院（每月筆試）", orgEn:"TABF (monthly paper test)",
-    date:"2027-02-27", tbd:true, regFrom:null, regTo:null, start:"2026-12-25", mins:20, plan:true, rev:4,
+    date:"2027-02-27", tbd:true, regFrom:null, regTo:null, start:"2026-12-26", mins:20, plan:true, rev:4,
     parts:[{n:"常識",nEn:"Knowledge",c:558,u:"題"},{n:"道德",nEn:"Ethics",c:616,u:"題"}],
     note:"銀行新人幾乎都要（金融從業人員的基本門檻），100 題 60 分鐘、70 分及格，116 年版題庫 1,174 題（常識 558、道德 616），2027 起適用。研訓院每月都有筆試場次，2 月場次 1/22 公告；考試日先填 2/27（待公告），公告後按 ✎ 改。若 2 月場在 2/21 以前，改報 3 月場，避免和多益撞。",
     noteEn:"Almost every bank asks new hires for it. 100 questions, 60 min, pass at 70; the 2027 bank has 1,174 questions. TABF holds it monthly; the February date is announced 1/22. 2/27 is a placeholder: edit it with ✎ once announced. If February falls before 2/21, take the March one.",
