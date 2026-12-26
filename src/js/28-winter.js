@@ -2,10 +2,10 @@
    Day-card rows: résumé days, daily finance news (one-line note), Sunday notes + mixed no-notes redo, SPSS redo, competition retro,
    Excel/SQL project from March (spaced redo next day / 1 week / ~1 month), interview reviews. A ticked row becomes a real item {cr:key, dc:date}. ---------- */
 const CR_DEF={
-  wb:{start:"2026-12-25", end:"2027-02-21", comp:{from:"2027-01-06", to:"2027-01-15"}, retro:"2027-01-16", feb:"2027-02-01"},
+  wb:{start:"2026-12-26", end:"2027-02-21", comp:{from:"2027-01-06", to:"2027-01-15"}, retro:"2027-01-16", feb:"2027-02-01"},
   off:[{from:"2027-02-05",to:"2027-02-06",why:"過年"},{from:"2027-02-20",to:"2027-02-21",why:"多益"}],
   cv:[{id:"zh",date:"2027-01-17",mins:180},{id:"en",date:"2027-01-24",mins:180},{id:"star",date:"2027-02-14",mins:20},{id:"toeic",date:"2027-03-08",mins:15}],
-  news:{start:"2026-12-25", end:"2027-08-31"},
+  news:{start:"2026-12-26", end:"2027-08-31"},
   spss:["2027-01-31","2027-02-14"],
   xs:{start:"2027-03-01", wd:[3,6], mins:{3:50,6:80}, off:[{from:"2027-04-10",to:"2027-04-11",why:"信託考試"}], until:"2027-12-31"},
   iv:[], cheat:{}};
