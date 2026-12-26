@@ -52,7 +52,7 @@ function viewHome(){
   const every = allTasks().sort((a,b)=>(a.done-b.done)||((a.due||"9999")<(b.due||"9999")?-1:(a.due||"9999")>(b.due||"9999")?1:0)||(a.createdAt||0)-(b.createdAt||0));
   const tasks = every.filter(t=>!t.k);
   const bl=bucketList(), ids=new Set(bl.map(b=>b.id)), home=bl[0].id;
-  const cols = bl.map(B=>{ const bk=B.id;
+  const cols = bl.map((B,bi)=>{ const bk=B.id;
     const mine=every.filter(t=>(ids.has(t.bucket)?t.bucket:home)===bk), open=tOrd(mine.filter(t=>!t.done)), done=mine.filter(t=>t.done), show=S.showDone[bk];
     const nums=olNums(open), moveBtns=t=>bl.filter(b=>b.id!==bk).map(b=>`<button class="icon-btn" data-act="task-move" data-id="${t.id}" data-to="${b.id}" title="${esc(T("move_to",bName(b)))}">${b.name?esc("→"+b.name.slice(0,2)):T("mv_"+b.id)}</button>`).join("");
     const li = (t,i) => t.k ? blkLi(t,{task:t.id},nums[i],`<span class="acts">${moveBtns(t)}<button class="icon-btn" data-act="task-del" data-id="${t.id}" title="${T("del")}">✕</button></span>`,`draggable="true" data-task="${t.id}"`) : `<li class="item ${t.done?"done":""}" draggable="true" data-task="${t.id}">
@@ -62,7 +62,7 @@ function viewHome(){
           ${bl.filter(b=>b.id!==bk).map(b=>`<button class="icon-btn" data-act="task-move" data-id="${t.id}" data-to="${b.id}" title="${esc(T("move_to",bName(b)))}">${b.name?esc("→"+b.name.slice(0,2)):T("mv_"+b.id)}</button>`).join("")}
           <button class="icon-btn" data-act="task-del" data-id="${t.id}" title="${T("del")}">✕</button>
         </span></li>`;
-    return `<div class="col ${B.name?"custom":bk}" data-bucket="${bk}">
+    return `<div class="col ${B.name?"custom":bk} ${bi?"wide":"narrow"}" data-bucket="${bk}">
       <div class="col-h"><span class="dot"></span><b>${B.name?esc(B.name):L("b_"+bk)}</b><span class="n">${open.filter(t=>!t.k).length}</span></div>
       <ul class="list">${open.map(li).join("") || `<li class="empty mini">${T("empty_col")}</li>`}</ul>
       <form class="add" data-act="task-add" data-bucket="${bk}">
@@ -72,7 +72,9 @@ function viewHome(){
       ${done.length?`<button class="done-toggle" data-act="show-done" data-bucket="${bk}">${T("show_done",show,done.length)}</button>`:""}
       ${show?`<ul class="list">${done.map(li).join("")}</ul>`:""}
     </div>`;
-  }).join("");
+  });
+  // layout: the first (short) column sits next to 每日進度; every other column is a full-width banner whose items flow in columns
+  const board=cols[0]+viewDailyCol()+cols.slice(1).join("");
   const dw=new Date().getDay(), hc=hbCfg(), week=viewWeek(), top=viewWeek.top||"";
   const P={
     ov:()=>`<section class="block" id="s-overview" data-hb="ov" data-lpm="hb:ov">${overview(tasks)}</section>`,
@@ -81,7 +83,7 @@ function viewHome(){
     grid:()=>viewWeekGrid(),
     tasks:()=>`<section class="block" id="s-tasks" data-hb="tasks">
       <div class="sec-h" data-lpm="hb:tasks"><h2>${L("sec_tasks")}</h2><span class="sub">${L("tasks_sub")}</span></div>
-      <div class="board" style="--ncol:${bl.length+1}">${cols}${viewDailyCol()}</div>
+      <div class="board banners">${board}</div>
     </section>`,
     week:()=>week.replace('<section class="block" id="s-week">','<section class="block" id="s-week" data-hb="week">').replace('<div class="sec-h">','<div class="sec-h" data-lpm="hb:week">'),
     cal:()=>viewDoneCalendar(tasks).replace('<section class="block" id="s-cal">','<section class="block" id="s-cal" data-hb="cal">').replace('<div class="sec-h">','<div class="sec-h" data-lpm="hb:cal">'),
