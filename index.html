@@ -952,14 +952,143 @@ i.wg-c{display:inline-block;width:18px;height:13px;border-radius:4px;vertical-al
 .fit-prio{margin:0;padding-left:22px;display:grid;gap:2px}.fit-prio li{display:flex;align-items:center;gap:6px}.fit-prio li span{flex:1}
 .fit-why summary{cursor:pointer;font-size:13px;margin-top:12px}
 .bz-min{display:flex;gap:6px;align-items:center;font-size:13.5px}
+/* ===== 2026-12 new look「玻璃工作台」(html.glass): the page's wallpaper, blurred, fills the screen behind
+   translucent panels. No backdrop-filter on the big panel (the photo behind is already blurred, and a filter there
+   would also trap the page's fixed dialogs); only the small fixed bars blur what scrolls under them. ===== */
+html{--sf0:var(--surface);--bg0:var(--bg);--g-edge:color-mix(in srgb,var(--fg) 9%,transparent);--g-hi:rgb(255 255 255 / .38)}
+:root[data-theme="dark"]{--g-hi:rgb(255 255 255 / .07)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--g-hi:rgb(255 255 255 / .07)}}
+.bgwall,.pg-ic{display:none}
+
+html.glass .bgwall{display:block;position:fixed;inset:0;z-index:-1;overflow:hidden;background:var(--bg0);pointer-events:none}
+html.glass .bgwall img{position:absolute;inset:-80px;width:calc(100% + 160px);height:calc(100% + 160px);object-fit:cover;filter:blur(38px) saturate(1.25);transform:translateZ(0)}
+html.glass .bgwall::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,color-mix(in srgb,var(--bg0) 30%,transparent),color-mix(in srgb,var(--bg0) 58%,transparent) 60%,color-mix(in srgb,var(--bg0) 66%,transparent))}
+html.glass body{background:transparent}
+
+/* the main glass panel: cover on top, page content below */
+html.glass .stage{position:relative;isolation:isolate;margin:12px max(12px,env(safe-area-inset-right,0px)) 12px calc(var(--rail-w) + 24px + env(safe-area-inset-left,0px));
+  border-radius:26px;background:color-mix(in srgb,var(--sf0) 50%,transparent);border:1px solid var(--g-edge);
+  box-shadow:inset 0 1px 0 var(--g-hi),0 30px 80px -30px var(--shade),0 2px 8px -4px var(--shade);overflow:clip;min-height:calc(100vh - 24px);
+  --surface:color-mix(in srgb,var(--sf0) 72%,transparent);--bg:color-mix(in srgb,var(--bg0) 48%,transparent);--line:color-mix(in srgb,var(--fg) 11%,transparent);--rail:color-mix(in srgb,var(--sf0) 60%,transparent);--calm-soft:color-mix(in srgb,var(--fg) 6%,transparent)}
+/* things that float above the page keep solid colours */
+html.glass .stage :is(.dlg,.dlg-back,.ctx,.cal-pop,.nf-pop,.lp-ghost,.list>.item>.acts,select,option){--surface:var(--sf0);--bg:var(--bg0);--line:color-mix(in srgb,var(--fg) 14%,var(--sf0))}
+html.glass .hero{margin:0;height:clamp(170px,22vw,280px);border-radius:0;background:transparent}
+html.glass .hero img{-webkit-mask-image:linear-gradient(#000 62%,transparent);mask-image:linear-gradient(#000 62%,transparent)}
+html.glass .hero::after{display:none}
+html.glass .hero.adjusting img{-webkit-mask-image:none;mask-image:none}
+html.glass .hero-btns button{border:1px solid rgb(255 255 255 / .35);background:rgb(20 24 28 / .42);color:#fff;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-radius:999px;padding:6px 14px;font-size:13px;min-height:36px}
+html.glass .hero-btns button.on{background:rgb(255 255 255 / .9);color:#1d2124}
+html.glass .wrap{max-width:1320px;padding-left:max(28px,env(safe-area-inset-left,0px));padding-right:max(28px,env(safe-area-inset-right,0px));padding-top:0}
+html.glass .pg-ic{display:grid;place-items:center;width:68px;height:68px;margin-top:-46px;margin-bottom:12px;position:relative;z-index:1;border-radius:20px;
+  background:color-mix(in srgb,var(--sf0) 74%,transparent);border:1px solid var(--g-edge);box-shadow:inset 0 1px 0 var(--g-hi),0 10px 28px -10px var(--shade);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);color:var(--accent)}
+html.glass .pg-ic svg{width:32px;height:32px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+html.glass header.top{align-items:center;margin-bottom:22px}
+html.glass header.top h1{font-size:clamp(28px,2.6vw,36px);line-height:1.15;letter-spacing:.01em;margin:0}
+
+/* cards: softer, rounder, a thin light edge on top */
+html.glass .stage :is(.card,.col,.day,.stat,.nw-it){border-radius:18px;border-color:var(--g-edge);box-shadow:inset 0 1px 0 var(--g-hi),0 1px 2px color-mix(in srgb,var(--shade) 40%,transparent)}
+html.glass .stage .day.today{box-shadow:inset 0 1px 0 var(--g-hi),0 0 0 2px color-mix(in srgb,var(--accent) 55%,transparent),0 14px 34px -18px var(--shade)}
+html.glass .stage .item{border-radius:10px}
+html.glass .stage .item.insp-sel{background:color-mix(in srgb,var(--accent) 13%,transparent);box-shadow:inset 3px 0 0 var(--accent)}
+html.glass .stage li.item[data-task],html.glass .stage li.item[data-insp]{cursor:pointer}
+html.glass .stage .primary{border-radius:999px;padding:8px 18px}
+html.glass .stage :is(.ghost,.hx-search,.hx-bell){border-radius:999px;border-color:var(--g-edge)}
+html.glass .stage input[type=text],html.glass .stage input[type=date],html.glass .stage input[type=time],html.glass .stage textarea{border-color:var(--g-edge)}
+.cal-intro{margin:-8px 0 18px}
+
+/* sidebar: a floating glass column */
+html.glass .side{top:12px;bottom:12px;left:calc(12px + env(safe-area-inset-left,0px));width:var(--rail-open);border-radius:24px;
+  background:color-mix(in srgb,var(--sf0) 56%,transparent);border:1px solid var(--g-edge);box-shadow:inset 0 1px 0 var(--g-hi),0 20px 50px -24px var(--shade);
+  backdrop-filter:blur(22px) saturate(1.3);-webkit-backdrop-filter:blur(22px) saturate(1.3);
+  clip-path:inset(0 calc(var(--rail-open) - var(--rail-w)) 0 0 round 24px);-webkit-clip-path:inset(0 calc(var(--rail-open) - var(--rail-w)) 0 0 round 24px);
+  --line:color-mix(in srgb,var(--fg) 10%,transparent);--calm-soft:color-mix(in srgb,var(--fg) 7%,transparent)}
+html.glass .side::after{display:none}
+html.glass .side.open{clip-path:inset(0 0 0 0 round 24px);-webkit-clip-path:inset(0 0 0 0 round 24px);box-shadow:inset 0 1px 0 var(--g-hi),0 24px 60px -20px var(--shade);background:color-mix(in srgb,var(--sf0) 86%,transparent)}
+@media (hover:hover){html.glass .side:hover{clip-path:inset(0 0 0 0 round 24px);-webkit-clip-path:inset(0 0 0 0 round 24px);background:color-mix(in srgb,var(--sf0) 86%,transparent)}}
+html.glass .side-scroll{padding:14px 10px 18px}
+html.glass .brand .mark{border-radius:9px;background:var(--accent);color:var(--sf0)}
+html.glass .navb{border-radius:12px;min-height:40px}
+html.glass .navb[aria-current="page"]{background:color-mix(in srgb,var(--accent) 16%,transparent);color:var(--accent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--accent) 22%,transparent)}
+html.glass .grp{padding-top:18px}
+/* wide screens: the sidebar stays open (labels always shown) */
+@media (min-width:1280px) and (hover:hover){
+  html.glass{--rail-w:var(--rail-open)}
+  html.glass .side,html.glass .side:hover,html.glass .side.open{clip-path:none;-webkit-clip-path:none;background:color-mix(in srgb,var(--sf0) 56%,transparent);box-shadow:inset 0 1px 0 var(--g-hi),0 20px 50px -24px var(--shade)}
+  html.glass .side .lbl{opacity:1}
+}
+
+/* phone */
+@media (max-width:700px){
+  html.glass{--rail-w:0px}
+  html.glass .stage{margin:0;border-radius:0;border:0;min-height:100vh;background:color-mix(in srgb,var(--sf0) 34%,transparent);box-shadow:none}
+  html.glass .hero{height:200px}
+  html.glass .wrap{padding:0 max(14px,env(safe-area-inset-left,0px)) 24px}
+  html.glass .pg-ic{width:56px;height:56px;border-radius:17px;margin-top:-34px}
+  html.glass .pg-ic svg{width:26px;height:26px}
+  html.glass header.top h1{font-size:26px}
+  html.glass .side,html.glass .side:hover,html.glass .side.open{top:8px;bottom:8px;left:8px;border-radius:22px;clip-path:none;-webkit-clip-path:none;border:1px solid var(--g-edge);background:color-mix(in srgb,var(--sf0) 88%,transparent)}
+  html.glass .side,html.glass .side:hover{transform:translateX(calc(-100% - 12px))}
+  html.glass .side.open{transform:none}
+  html.glass .menu-btn{border-radius:14px;border-color:rgb(255 255 255 / .35);background:rgb(20 24 28 / .38);color:#fff;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+  html.glass .mbar{left:10px;right:10px;bottom:calc(8px + env(safe-area-inset-bottom,0px));padding:4px;border-radius:22px;border:1px solid var(--g-edge);
+    background:color-mix(in srgb,var(--sf0) 72%,transparent);backdrop-filter:blur(20px) saturate(1.4);-webkit-backdrop-filter:blur(20px) saturate(1.4);box-shadow:inset 0 1px 0 var(--g-hi),0 14px 36px -14px var(--shade)}
+  html.glass .mb-b{border-radius:16px}
+  html.glass .mb-b[aria-current="page"]{background:color-mix(in srgb,var(--accent) 14%,transparent)}
+  html.glass body{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+  html.glass .toast{bottom:calc(92px + env(safe-area-inset-bottom,0px))}
+}
+
+/* touch screens: wallpaper buttons appear only after a tap on the cover (they used to sit on the photo all the time) */
+@media (hover:none){.hero-btns{opacity:0;pointer-events:none}.hero.show-btns .hero-btns,.hero.adjusting .hero-btns{opacity:1;pointer-events:auto}}
+
+/* ---------- task inspector ---------- */
+.insp{position:fixed;z-index:30;top:12px;right:12px;bottom:12px;width:360px;display:flex;flex-direction:column;gap:14px;padding:18px 18px 20px;overflow-y:auto;
+  border-radius:24px;background:color-mix(in srgb,var(--surface) 86%,transparent);border:1px solid var(--g-edge);box-shadow:inset 0 1px 0 var(--g-hi),0 24px 60px -20px var(--shade);
+  backdrop-filter:blur(24px) saturate(1.3);-webkit-backdrop-filter:blur(24px) saturate(1.3);animation:insp-in .22s cubic-bezier(.2,.8,.2,1)}
+@keyframes insp-in{from{opacity:0;transform:translateX(16px)}}
+.insp-h{display:flex;align-items:center;gap:8px}.insp-h .sub{font-size:12.5px;color:var(--muted)}
+.insp-x{margin-left:auto;width:40px;height:40px;display:grid;place-items:center;border-radius:12px}
+.insp-x svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round}
+.insp-f{display:flex;flex-direction:column;gap:6px;min-width:0}.insp-f>span{font-size:12px;color:var(--muted);letter-spacing:.02em}
+.insp-f input,.insp-f textarea{font:inherit;font-size:16px;color:var(--fg);background:transparent;border:0;border-bottom:1px solid var(--g-edge);border-radius:0;padding:6px 2px;min-width:0;width:100%;resize:vertical}
+.insp-f input:focus,.insp-f textarea:focus{outline:none;border-bottom-color:var(--accent)}
+.insp-t textarea{font-size:19px;font-weight:600;line-height:1.4;min-height:0;border-bottom-color:transparent}
+.insp-2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.insp-seg{display:flex;flex-wrap:wrap;gap:4px;padding:4px;border-radius:14px;background:color-mix(in srgb,var(--fg) 6%,transparent)}
+.insp-seg button{flex:1 1 auto;border:0;background:none;border-radius:10px;padding:8px 10px;min-height:40px;font:inherit;font-size:13.5px;color:var(--muted);cursor:pointer}
+.insp-seg button[aria-pressed="true"]{background:var(--sf0);color:var(--fg);font-weight:600;box-shadow:0 1px 3px var(--shade)}
+.insp-acts{margin-top:auto;display:flex;gap:10px;align-items:center}.insp-acts .primary{border-radius:999px;min-height:44px;padding:8px 20px}
+.insp-del{margin-left:auto;color:var(--hot-ink);min-height:44px;border-radius:999px}
+@media (min-width:1100px){html.insp-on.glass .stage{margin-right:384px}}
+@media (max-width:700px){
+  .insp{top:auto;left:8px;right:8px;bottom:calc(8px + env(safe-area-inset-bottom,0px));width:auto;max-height:78vh;border-radius:26px;z-index:40;animation-name:insp-up;background:color-mix(in srgb,var(--sf0) 94%,transparent)}
+  @keyframes insp-up{from{opacity:0;transform:translateY(24px)}}
+}
+@media (prefers-reduced-motion:reduce){.insp{animation:none}}
+
+/* ---------- health-check fixes (2026-12-24 report): finger-sized targets on touch screens ---------- */
+@media (pointer:coarse){
+  #view input[type=checkbox]{min-width:22px;min-height:22px}
+  #view button.ghost,#view .linkish,#view .linklike,#view .done-toggle{min-height:40px}
+  #view summary{padding-block:9px}
+  #view a.cf-chip{display:inline-flex;align-items:center;min-height:36px}
+  #view a:not([class]){display:inline-block;padding-block:12px;margin-block:-12px}
+}
+@media (max-width:700px){.insp-acts{position:sticky;bottom:-20px;margin:0 -18px -20px;padding:12px 18px calc(14px + env(safe-area-inset-bottom,0px));background:var(--sf0);border-radius:0 0 26px 26px}.insp-f textarea#insp-note{min-height:72px}}
+/* contrast (report items 5–6): planned gym chips and source chips use the text colour; links get the accent */
+.gchip.plan{color:var(--fg)}
+.cf-chip,a.cf-chip{color:var(--fg)}
+#view a:not([class]){color:var(--accent)}
 </style>
 
+<div class="bgwall" aria-hidden="true"><img id="bgwallImg" alt=""></div>
 <aside class="side" id="side" aria-label="目錄"><div class="side-scroll" id="sideInner"></div></aside>
 <button class="menu-btn" id="menuBtn" aria-label="目錄" aria-controls="side"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
 <div class="scrim" id="scrim" hidden></div>
+<div class="stage" id="stage">
 <div class="hero" id="hero"><img id="heroImg" alt=""><div class="hero-btns" id="heroBtns"></div></div>
-<div class="wp-modal" id="wpModal" hidden></div>
 <div class="wrap">
+  <div class="pg-ic" id="pageIc" aria-hidden="true"></div>
   <header class="top">
     <h1 id="pageTitle">HOME</h1>
     <div class="sub" id="todayLabel"></div>
@@ -970,6 +1099,8 @@ i.wg-c{display:inline-block;width:18px;height:13px;border-radius:4px;vertical-al
   <div id="banner" class="banner" hidden></div>
   <main id="view"><p class="empty">…</p></main>
 </div>
+</div>
+<div class="wp-modal" id="wpModal" hidden></div>
 <nav class="mbar" id="mbar" aria-label="分頁"></nav>
 <div class="toast" id="toast" role="status"></div>
 
@@ -1931,10 +2062,10 @@ function render(){
   const eb=document.getElementById("editBar"); eb.hidden=!S.edit; eb.textContent=T("edit_hint");
   document.getElementById("pageTitle").innerHTML = S.tab==="home" ? L("app_title") : L("nav_"+S.tab);
   const n=new Date(); document.getElementById("todayLabel").textContent = T("today_label", n.getFullYear(), n.getMonth()+1, n.getDate(), T("wd")[n.getDay()]);
-  v.innerHTML = (isStudy(S.tab)?studyBar():"") + (S.tab==="study" ? viewStudy() : S.tab==="home" ? viewHome() : S.tab==="review" ? viewReview() : S.tab==="gym" ? viewGym() : S.tab==="papers" ? viewPapers() : S.tab==="toeic" ? viewToeic() : S.tab==="speak" ? viewSpeak() : S.tab==="japan" ? viewJapan() : S.tab==="certs" ? viewCerts() : S.tab==="break" ? viewBreak() : S.tab==="write" ? viewWrite() : S.tab==="notes" ? viewNotes() : S.tab==="news" ? viewNews() : viewMoney());
+  v.innerHTML = (isStudy(S.tab)?studyBar():"") + (S.tab==="study" ? viewStudy() : S.tab==="home" ? viewHome() : S.tab==="review" ? viewWeekGrid()+viewReview() : S.tab==="gym" ? viewGym() : S.tab==="papers" ? viewPapers() : S.tab==="toeic" ? viewToeic() : S.tab==="speak" ? viewSpeak() : S.tab==="japan" ? viewJapan() : S.tab==="certs" ? viewCerts() : S.tab==="break" ? viewBreak() : S.tab==="write" ? viewWrite() : S.tab==="notes" ? viewNotes() : S.tab==="news" ? viewNews()+viewRadar() : S.tab==="cal" ? viewCal() : viewMoney());
   if (S.tab==="write") wrRestore();
   injectNotes(v);
-  renderHero(); renderHdr();
+  renderHero(); renderHdr(); renderPageIc(); renderInsp();
   if (S.tab==="home") positionPop();
   if (!S.cm) renderCm();
   document.querySelectorAll("[data-keep-scroll]").forEach(el=>{ if (sx[el.dataset.keepScroll]!=null) el.scrollLeft=sx[el.dataset.keepScroll]; });
@@ -1959,6 +2090,7 @@ function renderSide(){
     <button class="navb" data-act="tr-open">${svg("trash")}<span class="lbl">${T("tr_title")}</span><span class="val lbl">${trList().length||""}</span></button>
     <div class="grp"><span class="lbl">${L("grp_switch")}</span></div>
     <button class="navb" data-act="lang">${svg("lang")}<span class="lbl">${L("lang_btn")}</span></button>
+    <button class="navb" data-act="glass" aria-pressed="${glassOn()}">${svg("overview")}<span class="lbl">${L("glass_btn")}</span><span class="val lbl">${T(glassOn()?"glass_on":"glass_off")}</span></button>
     <button class="navb" data-act="theme">${svg("theme")}<span class="lbl">${L("theme_btn")}</span><span class="val lbl">${themeName}</span></button>
     <button class="navb" data-act="style" aria-expanded="${!!S.styleOpen}">${svg("style")}<span class="lbl">${L("style_btn")}</span><span class="val lbl">${T("style_"+S.style)} ${S.styleOpen?"▴":"▾"}</span></button>
     ${S.styleOpen?`<div class="stl-sub" role="group" aria-label="${T("style_btn")}">${STYLES.map(k=>`<button class="navb" data-act="style-set" data-v="${k}" aria-pressed="${S.style===k}"><span class="stl-dot"><i style="background:linear-gradient(135deg,${STYLE_DOT[k][0]} 50%,${STYLE_DOT[k][1]} 50%)"></i></span><span class="lbl">${T("style_"+k)}</span>${S.style===k?`<span class="val lbl">✓</span>`:""}</button>`).join("")}</div>`:""}
@@ -4477,7 +4609,7 @@ function renderHero(){
     img.setAttribute("src", w.src); }
   const ps = S.wpAdj ? S.wpAdj.pos : w.memo ? w.pos : wpPos(w); img.style.objectPosition=`${ps[0]}% ${ps[1]}%`;
   document.getElementById("hero").classList.toggle("adjusting", !!S.wpAdj);
-  applyTint(w.hue, w.sat);
+  applyTint(w.hue, w.sat); glassWall(w);
   document.getElementById("heroBtns").innerHTML = S.wpAdj
     ? `<span class="hero-hint">${T("wp_adjust_hint")}</span><button data-act="wp-adj-cancel">${T("wp_adjust_cancel")}</button><button class="on" data-act="wp-adj-save">${T("wp_adjust_done")}</button>`
     : `<button data-act="wp-adj">${T("wp_adjust")}</button><button data-act="wp-open">${T("wp_change")}</button><button data-act="wp-next">${T("wp_random")}</button>`;
@@ -4745,7 +4877,7 @@ document.addEventListener("click", e=>{
   else if (hbAct(act,b)) {}
   else if (rdAct(act,b)) {}
   else if (act==="pg-hid"){ S.pgHid=!S.pgHid; renderSide(); }
-  else if (act==="pg-hide"||act==="pg-show"){ const k=b.dataset.k, st=clone(settings()), l=(st.hidePages||[]).filter(x=>x!==k); if (act==="pg-hide") l.push(k); st.hidePages=l; save("settings/main",st,50); render(); if (act==="pg-hide") toast(T("pg_hidden", T("nav_"+k))); }
+  else if (act==="pg-hide"||act==="pg-show"){ const k=b.dataset.k, st=clone(settings()), l=(st.hidePages||PG_HIDE0).filter(x=>x!==k); if (act==="pg-hide") l.push(k); st.hidePages=l; save("settings/main",st,50); render(); if (act==="pg-hide") toast(T("pg_hidden", T("nav_"+k))); }
   else if (act==="mb-go"){ const to=b.dataset.to; if (S.tab!=="home") setTab("home"); if (to==="s-tasks" && !hbShown("tasks")) hbSave(c=>{ c.hide=c.hide.filter(x=>x!=="tasks"); c.mhide=c.mhide.filter(x=>x!=="tasks"); }); setTimeout(()=>{ const el=document.getElementById(to); el && el.scrollIntoView({behavior: matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth", block:"start"}); },60); }
   else if (act==="mb-more") setSide(true);
   else if (act==="wg-wk"){ const n=+b.dataset.n; S.wgOff = n===0 ? 0 : (S.wgOff||0)+n; render(); }
@@ -4886,6 +5018,8 @@ document.addEventListener("click", e=>{
   else if (act==="lang"){ S.lang = S.lang==="zh"?"en":"zh"; lsSet("home.lang",S.lang); render(); }
   else if (act==="style"){ S.styleOpen=!S.styleOpen; if (S.styleOpen && !side.classList.contains("open") && !matchMedia("(hover:hover)").matches) setSide(true); render(); }
   else if (act==="style-set"){ const v=b.dataset.v; if (STYLES.includes(v) && v!==S.style){ S.style=v; lsSet("home.style",S.style); fxTheme(b, ()=>{ applyStyle(); render(); }); } }
+  else if (act==="hb-hid"){ S.hbHid=!S.hbHid; render(); }
+  else if (act==="glass"){ lsSet("home.glass", glassOn()?"0":"1"); fxTheme(b, ()=>{ applyGlass(); if (!glassOn()) S.insp=null; render(); }); }
   else if (act==="theme"){ S.theme = {system:"light", light:"dark", dark:"system"}[S.theme]; lsSet("home.theme",S.theme); fxTheme(b, ()=>{ applyTheme(); render(); }); }
   else if (act==="toggle-settings"){ S.showSettings=!S.showSettings; if (S.tab!=="home"){ S.showSettings=true; S.tab="home"; lsSet("home.tab","home"); } render(); if (S.showSettings){ const el=document.getElementById("s-settings"); el && el.scrollIntoView({block:"start"}); } }
   else if (act==="task-ord"){ const t=task(b.dataset.id); if (t){ const i=colOpen(t.bucket).indexOf(t.id); if (i>=0){ tPlace(t.id, t.bucket, i+(+b.dataset.n)); render(); } } }
@@ -5435,7 +5569,7 @@ function cdText(ds){ const end=parse(addDays(ds,1)), ms=end-new Date(); if (ms<=
 function viewDeadlineCard(){ const list=deadlines(), t=today(), over=list.filter(x=>x.date<t), up=list.filter(x=>x.date>=t);
   const cmr=x=>x.task?` data-cmr="${esc(JSON.stringify({k:"task",id:x.task}))}"`:x.ev?` data-cmr="${esc(JSON.stringify({k:"ev",id:x.ev}))}"`:"";
   const tk=x=>x.task&&task(x.task), sub=x=>{ const k=tk(x); if (!k||!(k.time||k.note)) return ""; const w=qkWhen(k); return k.note ? noteHtml("cd"+k.id,(w?w+" · ":"")+k.note) : `<small class="qk-sub">${esc(w)}</small>`; };
-  const row=x=>`<li class="item">${x.task?`<input type="checkbox" data-act="task-toggle" data-id="${x.task}" aria-label="${T("done")}">`:""}<span class="cd-dt">${md(x.date)} ${dow(x.date)}</span><span class="t"${cmr(x)}>${esc(x.t)}${sub(x)}</span><span class="cd-n ${x.date<t?"over":""}" data-cd="${x.date}">${cdText(x.date)}</span></li>`;
+  const row=x=>`<li class="item"${x.task?` data-insp="${x.task}"`:""}>${x.task?`<input type="checkbox" data-act="task-toggle" data-id="${x.task}" aria-label="${T("done")}">`:""}<span class="cd-dt">${md(x.date)} ${dow(x.date)}</span><span class="t"${cmr(x)}>${esc(x.t)}${sub(x)}</span><span class="cd-n ${x.date<t?"over":""}" data-cd="${x.date}">${cdText(x.date)}</span></li>`;
   return `<div class="card cd-card">
     <div class="sec-h"><h2>${L("cd_title")}</h2><span class="sub">${list.length?T("cd_n",list.length):""}</span></div>
     <form class="cd-add" data-act="cd-add"><input type="text" id="cd-t" placeholder="${T("cd_ph")}" autocomplete="off" aria-label="${T("cd_ph")}"><input type="date" id="cd-d" aria-label="${T("due_title")}" title="${T("qk_date")}"><button class="primary mini" type="submit">${T("cd_add")}</button>
@@ -5552,7 +5686,8 @@ ICON.eye='<path d="M2.5 12s3.5-6 9.5-6 9.5 6 9.5 6-3.5 6-9.5 6-9.5-6-9.5-6z"/><c
 const STUDY_TABS=["notes","toeic","speak","write","japan","certs","break"];
 const isStudy=t=>t==="study"||STUDY_TABS.includes(t);
 /* home blocks: settings.homeBlocks {order, hide, mhide (phone only), top (today's day card in the 今天 block)} */
-const HB_ALL=["today","radar","grid","tasks","week","cal","ov"], HB_HIDE0=["ov"], HB_MHIDE0=["ov","week","cal"];
+// 2026-12-26: home shows only today + the task board by default; week cards and the done calendar live on 行事曆, the radar on 財經快報, the week grid and overview on 每週回顧
+const HB_ALL=["today","radar","grid","tasks","week","cal","ov"], HB_HIDE0=["ov","radar","grid","week","cal"], HB_MHIDE0=["ov","radar","grid","week","cal"];
 const HB_ID={today:"s-today",grid:"s-grid",tasks:"s-tasks",week:"s-week",cal:"s-cal",ov:"s-overview",radar:"s-radar"}, HB_IC={radar:"radar",today:"today",grid:"grid",tasks:"tasks",week:"week",cal:"cal",ov:"overview"};
 function hbCfg(){ const h=settings().homeBlocks||{}, ok=x=>HB_ALL.includes(x); const order=(h.order||[]).filter(ok); HB_ALL.forEach((x,i)=>{ if (order.includes(x)) return; const prev=HB_ALL[i-1], j=prev?order.indexOf(prev):-1; order.splice(j+1,0,x); });
   return {order, hide:(h.hide||HB_HIDE0).filter(ok), mhide:(h.mhide||HB_MHIDE0).filter(ok), top:h.top!==false}; }
@@ -5607,17 +5742,20 @@ function viewRadar(){ const t=today(), all=rdAll(), last=all.map(x=>x.found||"")
   </section>`; }
 
 /* rail: pages in three groups; settings.hidePages tucks pages away (right-click / long-press a page) */
-const PG_GROUPS=[["grp_daily",["home","news","gym","money"]],["grp_study",["study","papers"]],["grp_look",["review"]]];
-function hidPages(){ return (settings().hidePages||[]).filter(k=>k!=="home"); }
+// 2026-12-26 new look: 行事曆 joins 每天; 財經快報 / 回顧 / 記帳 under 其他. Pages Adam barely used (記帳 2 entries, 文獻 1) start tucked away.
+const PG_GROUPS=[["grp_daily",["home","cal","gym"]],["grp_study",["study","papers"]],["grp_other",["news","review","money"]]], PG_HIDE0=["money","papers"];
+function hidPages(){ return (settings().hidePages||PG_HIDE0).filter(k=>k!=="home"); }
 function railPages(page){ const hid=hidPages(); let h="";
   PG_GROUPS.forEach(([g,ks])=>{ const l=ks.filter(k=>!hid.includes(k)); if (!l.length) return; h+=`<div class="grp"><span class="lbl">${T(g)}</span></div>`+l.map(page).join(""); });
   if (hid.length){ h+=`<button class="navb sec" data-act="pg-hid" aria-expanded="${!!S.pgHid}">${svg("eye")}<span class="lbl">${T("pg_hid_n", hid.length)}</span><span class="val lbl">${S.pgHid?"▴":"▾"}</span></button>`; if (S.pgHid) h+=hid.map(page).join(""); }
   return h; }
-function railSections(){ if (S.tab!=="home") return ""; const c=hbCfg();
-  return `<div class="grp"><span class="lbl">${L("grp_sections")}</span></div>`+c.order.map(k=>{
+function railSections(){ if (S.tab!=="home") return ""; const c=hbCfg(), off=k=>c.hide.includes(k)||(PHONE.matches && c.mhide.includes(k)), nOff=c.order.filter(off).length;
+  // hidden sections fold under one row, so the sidebar doesn't fill up with greyed-out names
+  return `<div class="grp"><span class="lbl">${L("grp_sections")}</span></div>`+c.order.filter(k=>!off(k)||S.hbHid).map(k=>{
     if (c.hide.includes(k)) return `<button class="navb sec off" data-act="hb-show" data-k="${k}" title="${esc(T("hb_show_tip"))}">${svg(HB_IC[k])}<span class="lbl">${hbName(k)}</span><span class="val lbl">${T("hb_off")}</span></button>`;
     if (PHONE.matches && c.mhide.includes(k)) return `<button class="navb sec off" data-act="hb-show" data-k="${k}">${svg(HB_IC[k])}<span class="lbl">${hbName(k)}</span><span class="val lbl">${T("hb_moff")}</span></button>`;
-    return `<button class="navb sec" data-act="jump" data-to="${HB_ID[k]}" data-lpm="hb:${k}">${svg(HB_IC[k])}<span class="lbl">${hbName(k)}</span></button>`; }).join(""); }
+    return `<button class="navb sec" data-act="jump" data-to="${HB_ID[k]}" data-lpm="hb:${k}">${svg(HB_IC[k])}<span class="lbl">${hbName(k)}</span></button>`; }).join("")
+    + (nOff?`<button class="navb sec" data-act="hb-hid" aria-expanded="${!!S.hbHid}">${svg("eye")}<span class="lbl">${T("hb_hid_n", nOff)}</span><span class="val lbl">${S.hbHid?"▴":"▾"}</span></button>`:""); }
 function mbarHtml(){ const on=k=>k==="study"?isStudy(S.tab):k==="tasks"?false:S.tab===k&&k!=="home";
   const b=(k,ic,lab,act,extra="")=>`<button class="mb-b" data-act="${act}" ${extra} ${on(k)||(k==="today"&&S.tab==="home")?'aria-current="page"':""}>${svg(ic)}<span>${lab}</span></button>`;
   return b("today","today",T("hb_today"),"mb-go",`data-tab="home" data-to="s-today"`)+b("tasks","tasks",T("mb_tasks"),"mb-go",`data-tab="home" data-to="s-tasks"`)+b("gym","gym",T("nav_gym"),"nav",`data-tab="gym"`)+b("study","study",T("nav_study"),"nav",`data-tab="study"`)+b("more","more",T("mb_more"),"mb-more"); }
@@ -5716,6 +5854,86 @@ function viewStudy(){ const t=today(), mon=mondayOf(new Date()), wg=wgData(mon),
 
 document.addEventListener("input", e=>{ const el=e.target; if (el.tagName!=="TEXTAREA" || !el.closest(".nb-form")) return; const p=el.closest("form").querySelector(".nb-prev"); if (p) p.textContent=T("nb_prev", nbParse(el.value).length); });
 document.addEventListener("toggle", e=>{ const d=e.target; if (d.classList && d.classList.contains("nb-note")) (S.nbOpen=S.nbOpen||{})[d.dataset.id]=d.open; if (d.classList && d.classList.contains("nb-add")) S.nbAdd=d.open; }, true);
+/* ---------- 2026-12 new look「玻璃工作台」: blurred wallpaper behind glass panels, grouped sidebar, page icon,
+   行事曆 page (week cards + done calendar moved off home), task inspector panel. Adam picked it 2026-12-26.
+   The look is per device (localStorage home.glass, default on); sidebar「玻璃外觀」turns it off. ---------- */
+Object.assign(I18N.zh, { nav_cal:"行事曆", grp_other:"其他", glass_btn:"玻璃外觀", glass_on:"開", glass_off:"關",
+  cal_sub:"每天的卡片和完成月曆，從首頁移過來", in_title:"標題", in_due:"日期", in_time:"時間", in_note:"備註", in_bucket:"放在哪一欄",
+  in_done:"標成完成", in_undone:"改回未完成", in_close:"關閉", in_del:"刪除", in_hint:"點任一件待辦就會在這裡打開",
+  rd_here:"機會雷達", wp_btns:"桌布", hb_hid_n:n=>`收起來的段落 ${n} 個` });
+Object.assign(I18N.en, { nav_cal:"Calendar", grp_other:"OTHER", glass_btn:"Glass look", glass_on:"On", glass_off:"Off",
+  cal_sub:"Day cards and the done calendar, moved here from home", in_title:"Title", in_due:"Date", in_time:"Time", in_note:"Note", in_bucket:"Column",
+  in_done:"Mark done", in_undone:"Mark not done", in_close:"Close", in_del:"Delete", in_hint:"Click any to-do to open it here",
+  rd_here:"Opportunity radar", wp_btns:"Wallpaper", hb_hid_n:n=>`${n} hidden section${n===1?"":"s"}` });
+ICON.cal2='<rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/><path d="M7.5 14h2M11 14h2M14.5 14h2M7.5 17h2M11 17h2"/>';
+ICON.x='<path d="M6 6l12 12M18 6L6 18"/>';
+
+const glassOn=()=>lsGet("home.glass")!=="0";
+function applyGlass(){ document.documentElement.classList.toggle("glass", glassOn()); }
+applyGlass();
+
+/* the blurred copy of this page's wallpaper behind everything (smallest built-in copy: it is blurred anyway) */
+function glassWall(w){ const img=document.getElementById("bgwallImg"); if (!img || !w) return;
+  const m=/^bg\/(\d+)\.jpg$/.exec(w.src||""), src=m && WPS.some(x=>x.file===w.src) ? `bg/r/${m[1]}-1200.jpg` : w.src;
+  if (img.dataset.want!==src){ img.dataset.want=src; img.src=src; } }
+document.getElementById("bgwallImg")?.addEventListener("error", e=>{ e.target.style.visibility="hidden"; });
+document.getElementById("bgwallImg")?.addEventListener("load", e=>{ e.target.style.visibility=""; });
+
+/* page icon over the cover, like a Notion page */
+const PG_IC={home:"home", cal:"cal2", gym:"gym", study:"study", papers:"papers", news:"news", review:"review", money:"money",
+  notes:"study", toeic:"study", speak:"study", write:"study", japan:"study", certs:"study", break:"break"};
+function renderPageIc(){ const el=document.getElementById("pageIc"); if (!el) return; const k=PG_IC[S.tab]||"home"; el.innerHTML=svg(ICON[k]?k:"home"); }
+
+/* 行事曆: the day cards and the done calendar used to sit on home */
+function viewCal(){ const tasks=allTasks().filter(t=>!t.k);
+  return `<p class="sub cal-intro">${T("cal_sub")}</p>${viewWeek()}${viewDoneCalendar(tasks)}`; }
+
+/* touch screens have no hover: the wallpaper buttons stay hidden until the cover is tapped (they used to cover the photo all the time) */
+document.getElementById("hero")?.addEventListener("click", e=>{ if (matchMedia("(hover:hover)").matches || e.target.closest("button")) return;
+  const h=e.currentTarget; h.classList.add("show-btns"); clearTimeout(h._t); h._t=setTimeout(()=>h.classList.remove("show-btns"), 5000); });
+
+/* ---------- task inspector: click a to-do (board or deadline list) and edit it on the right (phone: bottom sheet) ---------- */
+function inspHtml(){ const t=S.insp && task(S.insp); if (!t) return "";
+  const bl=bucketList(), cur=bl.some(b=>b.id===t.bucket)?t.bucket:bl[0].id;
+  return `<div class="insp-h"><span class="sub">${esc(bName(bl.find(b=>b.id===cur)||{id:cur}))}</span><button class="icon-btn insp-x" data-act="insp-close" aria-label="${T("in_close")}">${svg("x")}</button></div>
+    <label class="insp-f insp-t"><span>${T("in_title")}</span><textarea id="insp-title" rows="2" data-in="title">${esc(t.title||"")}</textarea></label>
+    <div class="insp-2"><label class="insp-f"><span>${T("in_due")}</span><input type="date" id="insp-due" data-in="due" value="${t.due||""}"></label>
+      <label class="insp-f"><span>${T("in_time")}</span><input type="time" id="insp-time" data-in="time" value="${t.time||""}"></label></div>
+    <div class="insp-f"><span>${T("in_bucket")}</span><div class="insp-seg" role="group">${bl.map(b=>`<button data-act="insp-bucket" data-to="${b.id}" aria-pressed="${b.id===cur}">${esc(bName(b))}</button>`).join("")}</div></div>
+    <label class="insp-f"><span>${T("in_note")}</span><textarea id="insp-note" rows="4" data-in="note">${esc(t.note||"")}</textarea></label>
+    <div class="insp-acts"><button class="primary" data-act="insp-done">${t.done?T("in_undone"):T("in_done")}</button><button class="ghost insp-del" data-act="insp-del">${T("in_del")}</button></div>`; }
+function renderInsp(){ let el=document.getElementById("insp"); const on=!!(S.insp && task(S.insp));
+  if (!on){ if (el) el.remove(); document.documentElement.classList.remove("insp-on"); return; }
+  if (!el){ el=document.createElement("aside"); el.id="insp"; el.className="insp"; el.setAttribute("aria-label", T("in_title")); document.body.appendChild(el); }
+  if (el.dataset.id===S.insp && el.contains(document.activeElement)) return; // don't wipe a field while it is being typed in
+  el.dataset.id=S.insp; el.innerHTML=inspHtml(); document.documentElement.classList.add("insp-on");
+  document.querySelectorAll(".insp-sel").forEach(x=>x.classList.remove("insp-sel"));
+  document.querySelectorAll(`[data-task="${S.insp}"],[data-insp="${S.insp}"]`).forEach(x=>x.classList.add("insp-sel")); }
+function inspOpen(id){ S.insp=id; renderInsp(); }
+function inspSave(f){ const t=task(S.insp); if (!t) return; const n={...t}; f(n); save("tasks/"+n.id, n, 300); }
+document.addEventListener("click", e=>{
+  const b=e.target.closest("[data-act^=insp-]");
+  if (b){ const t=task(S.insp); e.preventDefault(); e.stopPropagation();
+    if (b.dataset.act==="insp-close"){ S.insp=null; renderInsp(); return; }
+    if (!t) return;
+    if (b.dataset.act==="insp-bucket"){ const n=mvB(task(t.id), b.dataset.to); save("tasks/"+n.id, n, 50); render(); }
+    else if (b.dataset.act==="insp-done"){ const n={...t, done:!t.done, doneAt:!t.done?Date.now():null}; save("tasks/"+n.id, n, 50); render(); }
+    else if (b.dataset.act==="insp-del"){ S.insp=null; remove("tasks/"+t.id); render(); toast(T("deleted")); }
+    return; }
+  if (!glassOn() || e.defaultPrevented) return;
+  const li=e.target.closest("li.item[data-task],li.item[data-insp]");
+  if (!li || e.target.closest("input,button,a,select,textarea,[contenteditable=true],[contenteditable=plaintext-only],.acts,.cmr-in,.inline-edit")) return;
+  if (S.edit || window.getSelection()?.toString()) return;
+  const id=li.dataset.task||li.dataset.insp; if (!task(id) || task(id).k) return;
+  // wait a moment: a double-click still renames in place, as everywhere else
+  clearTimeout(inspOpen.t); if (e.detail>1) return;
+  inspOpen.t=setTimeout(()=>{ if (S.insp===id){ S.insp=null; renderInsp(); } else inspOpen(id); }, 240);
+});
+document.addEventListener("dblclick", ()=>clearTimeout(inspOpen.t), true);
+document.addEventListener("input", e=>{ const f=e.target.closest?.("#insp [data-in]"); if (!f) return; const k=f.dataset.in, v=f.value;
+  inspSave(n=>{ if (v) n[k]=v; else if (k==="title") n.title=""; else { if (k==="due") n.due=null; else delete n[k]; } }); });
+document.addEventListener("change", e=>{ if (e.target.closest?.("#insp [data-in]")) { const t=task(S.insp); if (t){ clearTimeout(timers.get("tasks/"+t.id)); flush("tasks/"+t.id); } setTimeout(render, 0); } });
+document.addEventListener("keydown", e=>{ if (e.key==="Escape" && S.insp && !document.querySelector(".dlg,.ctx")){ S.insp=null; renderInsp(); } });
 /* ---------- boot ---------- */
 PHONE.addEventListener?.("change", ()=>render());
 render();

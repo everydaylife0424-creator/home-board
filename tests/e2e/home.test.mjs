@@ -12,7 +12,7 @@ let chromium, devices; try { ({ chromium, devices } = require("playwright")); } 
 const ROOT = new URL("../../", import.meta.url).pathname;
 const DATA = JSON.parse(readFileSync(join(ROOT, "tests/fixtures/home-sample.json"), "utf8"));
 const NOW = new Date("2026-12-24T21:00:00+08:00");
-const PAGES = ["home", "review", "gym", "papers", "news", "money", "study", "notes", "toeic", "speak", "write", "japan", "certs", "break"];
+const PAGES = ["home", "cal", "review", "gym", "papers", "news", "money", "study", "notes", "toeic", "speak", "write", "japan", "certs", "break"];
 const STUDY = new Set(["study", "notes", "toeic", "speak", "write", "japan", "certs", "break"]);
 const TYPES = { ".html": "text/html", ".js": "text/javascript", ".mjs": "text/javascript", ".css": "text/css", ".json": "application/json", ".jpg": "image/jpeg", ".png": "image/png", ".webmanifest": "application/manifest+json" };
 const DEVICES = { iphone: devices["iPhone 13"], ipad: devices["iPad Pro 11"], mac: { viewport: { width: 1600, height: 1000 } } };
@@ -67,6 +67,8 @@ async function open(device = "mac", ls = {}) {
 }
 async function go(page, tab) {
   if (STUDY.has(tab) && tab !== "study") await go(page, "study");
+  // pages tucked away (記帳 and 文獻 by default) sit under「收起來的頁面」: open that first
+  if (await page.evaluate(t => !document.querySelector(`[data-act=nav][data-tab="${t}"]`), tab)) { await page.evaluate(() => document.querySelector("[data-act=pg-hid]")?.click()); await page.waitForTimeout(100); }
   await page.evaluate(t => { const b = document.querySelector(`[data-act=nav][data-tab="${t}"]`); if (!b) throw new Error("no nav button for " + t); b.click(); }, tab);
   await page.waitForTimeout(150);
 }

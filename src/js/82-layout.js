@@ -7,7 +7,8 @@ ICON.eye='<path d="M2.5 12s3.5-6 9.5-6 9.5 6 9.5 6-3.5 6-9.5 6-9.5-6-9.5-6z"/><c
 const STUDY_TABS=["notes","toeic","speak","write","japan","certs","break"];
 const isStudy=t=>t==="study"||STUDY_TABS.includes(t);
 /* home blocks: settings.homeBlocks {order, hide, mhide (phone only), top (today's day card in the 今天 block)} */
-const HB_ALL=["today","radar","grid","tasks","week","cal","ov"], HB_HIDE0=["ov"], HB_MHIDE0=["ov","week","cal"];
+// 2026-12-26: home shows only today + the task board by default; week cards and the done calendar live on 行事曆, the radar on 財經快報, the week grid and overview on 每週回顧
+const HB_ALL=["today","radar","grid","tasks","week","cal","ov"], HB_HIDE0=["ov","radar","grid","week","cal"], HB_MHIDE0=["ov","radar","grid","week","cal"];
 const HB_ID={today:"s-today",grid:"s-grid",tasks:"s-tasks",week:"s-week",cal:"s-cal",ov:"s-overview",radar:"s-radar"}, HB_IC={radar:"radar",today:"today",grid:"grid",tasks:"tasks",week:"week",cal:"cal",ov:"overview"};
 function hbCfg(){ const h=settings().homeBlocks||{}, ok=x=>HB_ALL.includes(x); const order=(h.order||[]).filter(ok); HB_ALL.forEach((x,i)=>{ if (order.includes(x)) return; const prev=HB_ALL[i-1], j=prev?order.indexOf(prev):-1; order.splice(j+1,0,x); });
   return {order, hide:(h.hide||HB_HIDE0).filter(ok), mhide:(h.mhide||HB_MHIDE0).filter(ok), top:h.top!==false}; }

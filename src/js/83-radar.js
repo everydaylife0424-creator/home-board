@@ -31,17 +31,20 @@ function viewRadar(){ const t=today(), all=rdAll(), last=all.map(x=>x.found||"")
   </section>`; }
 
 /* rail: pages in three groups; settings.hidePages tucks pages away (right-click / long-press a page) */
-const PG_GROUPS=[["grp_daily",["home","news","gym","money"]],["grp_study",["study","papers"]],["grp_look",["review"]]];
-function hidPages(){ return (settings().hidePages||[]).filter(k=>k!=="home"); }
+// 2026-12-26 new look: 行事曆 joins 每天; 財經快報 / 回顧 / 記帳 under 其他. Pages Adam barely used (記帳 2 entries, 文獻 1) start tucked away.
+const PG_GROUPS=[["grp_daily",["home","cal","gym"]],["grp_study",["study","papers"]],["grp_other",["news","review","money"]]], PG_HIDE0=["money","papers"];
+function hidPages(){ return (settings().hidePages||PG_HIDE0).filter(k=>k!=="home"); }
 function railPages(page){ const hid=hidPages(); let h="";
   PG_GROUPS.forEach(([g,ks])=>{ const l=ks.filter(k=>!hid.includes(k)); if (!l.length) return; h+=`<div class="grp"><span class="lbl">${T(g)}</span></div>`+l.map(page).join(""); });
   if (hid.length){ h+=`<button class="navb sec" data-act="pg-hid" aria-expanded="${!!S.pgHid}">${svg("eye")}<span class="lbl">${T("pg_hid_n", hid.length)}</span><span class="val lbl">${S.pgHid?"▴":"▾"}</span></button>`; if (S.pgHid) h+=hid.map(page).join(""); }
   return h; }
-function railSections(){ if (S.tab!=="home") return ""; const c=hbCfg();
-  return `<div class="grp"><span class="lbl">${L("grp_sections")}</span></div>`+c.order.map(k=>{
+function railSections(){ if (S.tab!=="home") return ""; const c=hbCfg(), off=k=>c.hide.includes(k)||(PHONE.matches && c.mhide.includes(k)), nOff=c.order.filter(off).length;
+  // hidden sections fold under one row, so the sidebar doesn't fill up with greyed-out names
+  return `<div class="grp"><span class="lbl">${L("grp_sections")}</span></div>`+c.order.filter(k=>!off(k)||S.hbHid).map(k=>{
     if (c.hide.includes(k)) return `<button class="navb sec off" data-act="hb-show" data-k="${k}" title="${esc(T("hb_show_tip"))}">${svg(HB_IC[k])}<span class="lbl">${hbName(k)}</span><span class="val lbl">${T("hb_off")}</span></button>`;
     if (PHONE.matches && c.mhide.includes(k)) return `<button class="navb sec off" data-act="hb-show" data-k="${k}">${svg(HB_IC[k])}<span class="lbl">${hbName(k)}</span><span class="val lbl">${T("hb_moff")}</span></button>`;
-    return `<button class="navb sec" data-act="jump" data-to="${HB_ID[k]}" data-lpm="hb:${k}">${svg(HB_IC[k])}<span class="lbl">${hbName(k)}</span></button>`; }).join(""); }
+    return `<button class="navb sec" data-act="jump" data-to="${HB_ID[k]}" data-lpm="hb:${k}">${svg(HB_IC[k])}<span class="lbl">${hbName(k)}</span></button>`; }).join("")
+    + (nOff?`<button class="navb sec" data-act="hb-hid" aria-expanded="${!!S.hbHid}">${svg("eye")}<span class="lbl">${T("hb_hid_n", nOff)}</span><span class="val lbl">${S.hbHid?"▴":"▾"}</span></button>`:""); }
 function mbarHtml(){ const on=k=>k==="study"?isStudy(S.tab):k==="tasks"?false:S.tab===k&&k!=="home";
   const b=(k,ic,lab,act,extra="")=>`<button class="mb-b" data-act="${act}" ${extra} ${on(k)||(k==="today"&&S.tab==="home")?'aria-current="page"':""}>${svg(ic)}<span>${lab}</span></button>`;
   return b("today","today",T("hb_today"),"mb-go",`data-tab="home" data-to="s-today"`)+b("tasks","tasks",T("mb_tasks"),"mb-go",`data-tab="home" data-to="s-tasks"`)+b("gym","gym",T("nav_gym"),"nav",`data-tab="gym"`)+b("study","study",T("nav_study"),"nav",`data-tab="study"`)+b("more","more",T("mb_more"),"mb-more"); }
