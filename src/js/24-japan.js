@@ -1,5 +1,5 @@
 /* ---------- Japanese (JLPT): settings.jp {start,date,target:"N3",regFrom,regTo,regDone,lightTo,minL,minF,ph:{kanji,n5,n4,n3,mock},off:[{from,to,why}],anki:[{from,to,why,m}],mocks:[{id,date,lv,s:[..]}]}
-   phases: kana (from start) → kanji (Anki only) → n5 (大家的日本語 1–25) → n4 (26–50) → n3 (総まとめ N3) → mock. Target is fixed at N3 (Adam, 2026-12-17).
+   phases: kana (from start) → kanji (Anki only) → n5 (Japan Society Japanese Language Lessons 1–24 grammar + Waku Waku Japanese 1–50 phrases, Adam 2026-12-27) → n4 (総まとめ N4, 42 days) → n3 (総まとめ N3) → mock. Target is fixed at N3 (Adam, 2026-12-17).
    minutes: minL a day up to lightTo (winter break), minF after; Sunday 15 (Anki only); anki ranges = Anki-only days (e.g. a competition), off = no task.
    a study day is split into blocks (jpBlocks): Anki → new lesson (ends with a self-quiz) → break → mixed practice of earlier lessons → listening. Saturday = cumulative quiz.
    a day's task becomes a real item {jp:date} on that day's card only when it is ticked ---------- */
@@ -21,9 +21,12 @@ function jpMins(c, ds){ const a=jpAnki(c,ds); if (a) return +a.m||30; return par
 /* blocks [Anki, new, break, practice, listening] scaled from the 3-hour day 30/60/15/45/30, in 5-minute steps; the new-lesson block takes the rounding */
 function jpBlocks(m){ m=+m||0; const base=m>=90?[30,60,15,45,30]:[30,60,0,45,30], s=base.reduce((x,y)=>x+y,0), b=base.map(x=>Math.round(x*m/s/5)*5); b[1]+=m-b.reduce((x,y)=>x+y,0); return b; }
 function jpRange(i, n, total){ const a=1+Math.floor(i*total/n), b=Math.max(a, Math.floor((i+1)*total/n)); return [a,b]; }
-/* last textbook lesson finished before ds (0 = none yet, 50 = all of 大家的日本語) */
-function jpLessonAt(c, ds){ const ph=jpPhase(c,ds); if (!ph || ph==="kana" || ph==="kanji") return 0; if (ph==="n3" || ph==="mock") return 50;
-  const L=jpDays(c,ph,[1,2,3,4,5]), k=L.filter(d=>d<ds).length, l0=ph==="n5"?0:25; return k ? l0+jpRange(k-1, L.length, 25)[1] : l0; }
+/* progress before ds: n5 = last Japan Society lesson done (of 24), n4 = last 総まとめ N4 day done (of 42); JP_LES/JP_WW/JP_N4 are the unit counts */
+const JP_LES=24, JP_WW=50, JP_N4=42;
+function jpUnit(ph){ return ph==="n5" ? JP_LES : JP_N4; }
+function jpLessonAt(c, ds){ const ph=jpPhase(c,ds); if (ph!=="n5" && ph!=="n4") return 0;
+  const L=jpDays(c,ph,[1,2,3,4,5]), k=L.filter(d=>d<ds).length; return k ? jpRange(k-1, L.length, jpUnit(ph))[1] : 0; }
+function jpPosAt(c, ds){ const ph=jpPhase(c,ds), n=jpLessonAt(c,ds); return T("jp_pos")[ph==="n5"||ph==="n4"?ph:ph==="n3"||ph==="mock"?"n3":"pre"](n); }
 function jpDayTxt(c, ds, n, p, l, a){ const m=jpMins(c,ds), b=jpBlocks(m), k=T("jp_blk");
   return T("jp_mins",m)+[b[0]&&k.a(b[0],a), b[1]&&k.n(b[1],n), b[2]&&k.r(b[2]), b[3]&&k.p(b[3],p), b[4]&&k.l(b[4],l)].filter(Boolean).join(" "); }
 function jpTask(ds){ const c=jpCfg(); if (!c || ds<c.start || ds>c.date) return null; const t=T("jp_t");
@@ -35,12 +38,13 @@ function jpTask(ds){ const c=jpCfg(); if (!c || ds<c.start || ds>c.date) return 
   if (ph==="kana"){ const K=jpKanaDays(c), i=K.indexOf(ds); if (w===6 && i<0) return quiz(t.kanaQuiz, t.kanaQuizP, t.kanaL);
     return jpDayTxt(c, ds, t.newL(i>=0 && i<t.kana.length ? t.kana[i] : t.kanaRev), i>0?t.kanaP:t.kanaP0, t.kanaL, i===0?t.ankiSetup:""); }
   if (ph==="kanji"){ if (w===6) return quiz(t.kanjiQuiz, t.kanaQuizP, t.kanjiL); return jpDayTxt(c, ds, t.newL(t.kanji), t.kanjiP, t.kanjiL, t.ankiAdd); }
-  if (ph==="n5" || ph==="n4"){ const N=jpLessonAt(c,ds);
-    if (w===6) return quiz(N ? t.lesQuiz(N) : t.kanjiQuiz, t.lesQuizP, t.lesQuizL);
+  if (ph==="n5" || ph==="n4"){ const N=jpLessonAt(c,ds), U=jpUnit(ph);
+    if (w===6) return quiz(N ? t[ph==="n5"?"lesQuiz":"n4Quiz"](N) : t.kanjiQuiz, t.lesQuizP, ph==="n5"?t.lesQuizL:t.n4L);
     const L=jpDays(c,ph,[1,2,3,4,5]), i=L.indexOf(ds); if (i<0) return null;
-    const l0=ph==="n5"?0:25, [a,b]=jpRange(i, L.length, 25), [,pb]=i>0?jpRange(i-1, L.length, 25):[0,0], A=l0+a, B=l0+b, cur=a===b?A:A+"–"+B;
-    const first=a>pb ? A : B, mix=first<=1 ? t.mix0 : t.mix(Math.max(1,first-3), first-1);
-    return jpDayTxt(c, ds, t.newL(a>pb ? t.lesA(cur) : t.lesB(B)), mix, t.lesL(a>pb?cur:B), t.ankiAdd); }
+    const [a,b]=jpRange(i, L.length, U), [,pb]=i>0?jpRange(i-1, L.length, U):[0,0], cur=a===b?a:a+"–"+b;
+    if (ph==="n4") return jpDayTxt(c, ds, t.newL(a>pb ? t.n4(cur) : t.n4b(b)), t.n4P, t.n4L, t.ankiAdd);
+    const [wa,wb]=jpRange(i, L.length, JP_WW), ww=wa===wb?wa:wa+"–"+wb, first=a>pb ? a : b, mix=first<=1 ? t.mix0 : t.mix(Math.max(1,first-3), first-1);
+    return jpDayTxt(c, ds, t.newL(a>pb ? t.lesA(cur, ww) : t.lesB(b, ww)), mix, t.lesL(ww), t.ankiAdd); }
   if (ph==="n3"){ if (w===6){ const S6=jpDays(c,"n3",[6]), j=S6.indexOf(ds); return quiz(t.n3sat(jpRange(Math.max(0,j), S6.length||1, 6)[0]), t.lesQuizP, t.n3L); }
     const L=jpDays(c,"n3",[1,2,3,4,5]), i=L.indexOf(ds); if (i<0) return null; const [a,b]=jpRange(i, L.length, 42);
     return jpDayTxt(c, ds, t.newL(t.n3(a===b?a:a+"–"+b)), t.n3P, t.n3L, t.ankiAdd); }
@@ -74,7 +78,7 @@ function viewJapan(){ const c=jpCfg(), t=today(); if (!c || S.jpEdit) return jpF
   const weeks=Array.from({length:W},(_,i)=>{ const a=addDays(w0,i*7), b=addDays(a,6), k=jpCount(c,a,b), p=jpPhase(c,a<c.start?c.start:a);
     return `<li class="${t>=a&&t<=b?"cur":""}"><b>${md(a<c.start?c.start:a)}–${md(b>c.date?c.date:b)}</b>${k.b?`<span class="tc-ph">${p?T("jp_ph_"+p):""}</span>`:`<span class="sub">${esc((jpOff(c,a)||jpOff(c,addDays(a,1))||{}).why||T("tc_rest"))}</span>`}<span class="tc-wn">${k.a}/${k.b}</span></li>`; }).join("");
   const pct=rec.b?Math.round(rec.a/rec.b*100):null, h=m=>Math.round(m/60);
-  const regL=c.regTo?jpLessonAt(c,addDays(c.regTo,1)):0, bl=m=>{ const b=jpBlocks(m), k=T("jp_blk_l"); return b.map((x,i)=>x?`<li class="tc-day"><span class="tc-dd">${x} ${T("jp_min_u")}</span><span><b>${k[i][0]}</b> <span class="sub">${esc(k[i][1])}</span></span></li>`:"").join(""); };
+  const regL=c.regTo?jpPosAt(c,addDays(c.regTo,1)):"", bl=m=>{ const b=jpBlocks(m), k=T("jp_blk_l"); return b.map((x,i)=>x?`<li class="tc-day"><span class="tc-dd">${x} ${T("jp_min_u")}</span><span><b>${k[i][0]}</b> <span class="sub">${esc(k[i][1])}</span></span></li>`:"").join(""); };
   const lv=S.jpLv||c.target||"N3", P=JP_PASS[lv], secs=T("jp_secs")[lv], mocks=[...(c.mocks||[])].sort((a,b)=>a.date<b.date?1:-1);
   return `<section class="block japan">
     <div class="tc-head card"><div class="tc-big"><b>${T("tc_d",left)}</b><span class="sub">${T("jp_exam_on",md(c.date)+" "+dow(c.date))}</span></div>
