@@ -39,6 +39,7 @@ const CMR={
   nbn:{get:a=>nbNote(a.id)?.title, set:(a,v)=>{ const x=nbNote(a.id); if (x) save("notes/"+a.id,{...x,title:v},50); }, del:a=>remove("notes/"+a.id)},
   tcerr:{get:a=>tcDocs("err").find(e=>e.id===a.id)?.note||"", set:(a,v)=>{ const e=tcDocs("err").find(e=>e.id===a.id); if (e) save("toeic/"+e.id,{...e,note:v},50); }, del:a=>remove("toeic/"+a.id), empty:true},
 };
+CMR.jcw=JC_CMR;
 /* one group's real gym entries on one day (a row of the 訓練量 table) */
 function volDay(a){ const g=gymPlan().routines.flatMap(r=>r.groups).find(g=>g.id===a.g), exs=new Set((g?.ex||[]).map(x=>x.id)); return gymMonth(a.d.slice(0,7)).entries.filter(e=>real(e) && exs.has(e.exId) && e.date===a.d); }
 const cmrSame=key=>[...document.querySelectorAll("[data-cmr]")].filter(e=>e.dataset.cmr===key);

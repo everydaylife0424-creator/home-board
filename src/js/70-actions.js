@@ -11,6 +11,9 @@ let imeEnd=0; window.addEventListener("compositionend", ()=>{ imeEnd=performance
 window.addEventListener("keydown", e=>{ if (e.key!=="Enter" && e.keyCode!==229) return; if (e.key==="Enter" && (e.isComposing || e.keyCode===229 || performance.now()-imeEnd<80)){ e.stopImmediatePropagation(); if (!e.isComposing) e.preventDefault(); } }, true);
 document.addEventListener("submit", e=>{
   const f=e.target; e.preventDefault(); const act=f.dataset.act;
+  if (act==="jc-ans"){ jcAnswer(String(new FormData(f).get("a")||"").trim(), null); return; }
+  if (act==="jc-add"){ const fd=new FormData(f), tag=String(fd.get("tag")||"").trim(), n=jcAdd(fd.get("txt"), tag); if (n){ S.jcTag=tag; S.jcOpen="mine"; toast(T("jc_added", n)); render(); } return; }
+  if (act==="jc-set"){ const fd=new FormData(f), st=clone(settings()); st.jpc={...jcCfg(), newDay:Math.max(0,Math.min(200,+fd.get("newDay")||0)), newKana:Math.max(0,Math.min(208,+fd.get("newKana")||0)), ret:+fd.get("ret")||0.9, auto:!!fd.get("auto")}; save("settings/main",st,50); toast(T("jc_saved")); render(); return; }
   if (act==="dl-add"){ const inp=f.querySelector("input"); if (QK_HR.test(inp.value)){ dlSave([...dlList(), {id:uid(), t:"", k:"hr"}]); inp.value=""; clearSlash(f); render(); setTimeout(()=>document.getElementById(inp.id)?.focus(),0); return; } const sc=[[/^\[\s?\]\s+/,"td"],[/^[-*•]\s+/,"ul"],[/^\d+[.)]\s+/,"ol"]].find(([re])=>re.test(inp.value)); if (sc) inp.value=inp.value.replace(sc[0],"");
     const m=slashMode(f), v=inp.value.trim(); if (!v) return; const k=sc?sc[1]:(m.k||"ul");
     S.dlLast=k; dlSave([...dlList(), {id:uid(), t:v, ...(k!=="ul"?{k}:{})}]); inp.value=""; render(); if (inp.id==="add-dl") setTimeout(()=>{ const i=document.getElementById("add-dl"); if (!i) return; const L={ol:"1. "+T("sl_numbered"),td:"☐ "+T("sl_todo")}; if (L[S.dlLast]) setSlash(i.form,{k:S.dlLast},L[S.dlLast]); i.focus(); },0); else { S.cm=null; renderCm(); } return; }
@@ -211,6 +214,15 @@ document.addEventListener("click", e=>{
   else if (act==="cm-redo"){ const x=cnSaved("cm_"+b.dataset.date); if (x){ save("speak/cm_"+b.dataset.date, {...x, ans:null}, 200); delete CN.t0[b.dataset.date]; render(); } }
   else if (act==="jp-go"){ setTab("japan"); }
   else if (act==="cf-go"){ setTab("certs"); }
+  else if (act==="jc-start"){ jcStart(b.dataset.m||null); }
+  else if (act==="jc-quit"){ S.jc=null; render(); }
+  else if (act==="jc-intro"){ jcIntroDone(); }
+  else if (act==="jc-show"){ jcAnswer("", null); }
+  else if (act==="jc-pick"){ jcAnswer("", b.dataset.k); }
+  else if (act==="jc-g"){ jcGrade(+b.dataset.g); }
+  else if (act==="jc-say"){ jcSay(b.dataset.t); }
+  else if (act==="jc-unl"){ const st=clone(settings()); st.jpc={...jcCfg(), unl:jcLessons(today())}; save("settings/main",st,50); render(); }
+  else if (act==="jc-wdel"){ const k="jcw:"+b.dataset.id; if (S.confirmDel===k){ S.confirmDel=null; jcWordEdit(b.dataset.id,(L_,i)=>{ L_.splice(i,1); }); } else { S.confirmDel=k; toast(T("confirm_del")); setTimeout(()=>{ if (S.confirmDel===k){ S.confirmDel=null; render(); } },3000); } render(); }
   else if (act==="nb-start"){ nbStart(b.dataset.id||null); }
   else if (act==="nb-quit"){ S.nbRev=null; render(); }
   else if (act==="nb-show"){ if (S.nbRev){ S.nbRev.show=true; render(); } }

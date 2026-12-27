@@ -124,7 +124,7 @@ function busyPanel(){ const t=today(), pl=studyPlans(), rs=bzRanges();
 function studyBar(){ return `<nav class="st-bar" aria-label="${esc(T("nav_study"))}">${["study",...STUDY_TABS].map(k=>`<button class="st-tab" data-act="nav" data-tab="${k}" ${S.tab===k?'aria-current="page"':""}>${k==="study"?T("st_home"):L("nav_"+k)}</button>`).join("")}
     <span class="sp"></span><button class="ghost st-bz ${S.bzOpen?"on":""}" data-act="bz-open" aria-expanded="${!!S.bzOpen}">${T("bz_btn")}</button></nav>${S.bzOpen?busyPanel():""}`; }
 function viewStudy(){ const t=today(), mon=mondayOf(new Date()), wg=wgData(mon), pl=studyPlans();
-  const rows=nbVirtualLi(t)+fitRows(t);
+  const rows=nbVirtualLi(t)+jcLi(t)+fitRows(t);
   const fm=freeMin(t);
   const doneT=wg.filter(r=>r.k!=="todo"&&r.k!=="dl"&&r.k!=="gym").filter(r=>{ const c=r.cells.find(c=>c.ds===t); return c && c.k>0; });
   const stTxt=p=>p.st==="wait"?T("st_wait",md(p.from)):p.st==="end"?T("st_end"):p.st==="off"?T("st_off",md(p.off.to)):T("st_on",p.to?md(p.to):"");

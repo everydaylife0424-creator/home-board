@@ -82,7 +82,7 @@ function viewJapan(){ const c=jpCfg(), t=today(); if (!c || S.jpEdit) return jpF
   const pct=rec.b?Math.round(rec.a/rec.b*100):null, h=m=>Math.round(m/60);
   const regL=c.regTo?jpPosAt(c,addDays(c.regTo,1)):"", bl=m=>{ const b=jpBlocks(m), k=T("jp_blk_l"); return b.map((x,i)=>x?`<li class="tc-day"><span class="tc-dd">${x} ${T("jp_min_u")}</span><span><b>${k[i][0]}</b> <span class="sub">${esc(k[i][1])}</span></span></li>`:"").join(""); };
   const lv=S.jpLv||c.target||"N3", P=JP_PASS[lv], secs=T("jp_secs")[lv], mocks=[...(c.mocks||[])].sort((a,b)=>a.date<b.date?1:-1);
-  return `<section class="block japan">
+  return `<section class="block japan">${jcView()}
     <div class="tc-head card"><div class="tc-big"><b>${T("tc_d",left)}</b><span class="sub">${T("jp_exam_on",md(c.date)+" "+dow(c.date))}</span></div>
       <div class="tc-st"><span class="sub">${T("jp_target")}</span><b>${esc(c.target||"N3")}</b><span class="sub">${T("jp_target_sub")}</span></div>
       <div class="tc-st"><span class="sub">${T("jp_now")}</span><b>${ph?T("jp_ph_"+ph):t<c.start?T("jp_not_yet",md(c.start)):"—"}</b></div>
