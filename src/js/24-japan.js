@@ -1,5 +1,5 @@
 /* ---------- Japanese (JLPT): settings.jp {start,date,target:"N3",regFrom,regTo,regDone,lightTo,minL,minF,ph:{kanji,n5,n4,n3,mock},off:[{from,to,why}],anki:[{from,to,why,m}],mocks:[{id,date,lv,s:[..]}]}
-   phases: kana (from start) → kanji (Anki only) → n5 (Japan Society Japanese Language Lessons 1–24 grammar + Waku Waku Japanese 1–50 phrases, Adam 2026-12-27) → n4 (総まとめ N4, 42 days) → n3 (総まとめ N3) → mock. Target is fixed at N3 (Adam, 2026-12-17).
+   phases: kana (from start) → kanji (Anki only) → n5 (Japan Society Japanese Language Lessons 1–24 grammar + Waku Waku Japanese 1–50 phrases; Higacchi vocab + 出口日語 grammar videos follow 大家的日本語 1–25, 26–50 in n4; Adam 2026-12-27) → n4 (総まとめ N4, 42 days) → n3 (総まとめ N3) → mock. Target is fixed at N3 (Adam, 2026-12-17).
    minutes: minL a day up to lightTo (winter break), minF after; Sunday 15 (Anki only); anki ranges = Anki-only days (e.g. a competition), off = no task.
    a study day is split into blocks (jpBlocks): Anki → new lesson (ends with a self-quiz) → break → mixed practice of earlier lessons → listening. Saturday = cumulative quiz.
    a day's task becomes a real item {jp:date} on that day's card only when it is ticked ---------- */
@@ -42,9 +42,11 @@ function jpTask(ds){ const c=jpCfg(); if (!c || ds<c.start || ds>c.date) return 
     if (w===6) return quiz(N ? t[ph==="n5"?"lesQuiz":"n4Quiz"](N) : t.kanjiQuiz, t.lesQuizP, ph==="n5"?t.lesQuizL:t.n4L);
     const L=jpDays(c,ph,[1,2,3,4,5]), i=L.indexOf(ds); if (i<0) return null;
     const [a,b]=jpRange(i, L.length, U), [,pb]=i>0?jpRange(i-1, L.length, U):[0,0], cur=a===b?a:a+"–"+b;
-    if (ph==="n4") return jpDayTxt(c, ds, t.newL(a>pb ? t.n4(cur) : t.n4b(b)), t.n4P, t.n4L, t.ankiAdd);
+    const [ma,mb]=jpRange(i, L.length, 25), [,mpb]=i>0?jpRange(i-1, L.length, 25):[0,0], m0=ph==="n5"?0:25, mm=ma>mpb ? (ma===mb?m0+ma:(m0+ma)+"–"+(m0+mb)) : "";  // 大家的日本語 lesson for Higacchi (vocab) + 出口日語 (grammar) videos
+    const ank=mm ? t.ankiHig(mm) : t.ankiAdd;
+    if (ph==="n4") return jpDayTxt(c, ds, t.newL(a>pb ? t.n4(cur, mm) : t.n4b(b)), t.n4P, t.n4L, ank);
     const [wa,wb]=jpRange(i, L.length, JP_WW), ww=wa===wb?wa:wa+"–"+wb, first=a>pb ? a : b, mix=first<=1 ? t.mix0 : t.mix(Math.max(1,first-3), first-1);
-    return jpDayTxt(c, ds, t.newL(a>pb ? t.lesA(cur, ww) : t.lesB(b, ww)), mix, t.lesL(ww), t.ankiAdd); }
+    return jpDayTxt(c, ds, t.newL(a>pb ? t.lesA(cur, ww, mm) : t.lesB(b, ww)), mix, t.lesL(ww), ank); }
   if (ph==="n3"){ if (w===6){ const S6=jpDays(c,"n3",[6]), j=S6.indexOf(ds); return quiz(t.n3sat(jpRange(Math.max(0,j), S6.length||1, 6)[0]), t.lesQuizP, t.n3L); }
     const L=jpDays(c,"n3",[1,2,3,4,5]), i=L.indexOf(ds); if (i<0) return null; const [a,b]=jpRange(i, L.length, 42);
     return jpDayTxt(c, ds, t.newL(t.n3(a===b?a:a+"–"+b)), t.n3P, t.n3L, t.ankiAdd); }
