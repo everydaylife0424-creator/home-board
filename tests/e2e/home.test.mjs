@@ -53,7 +53,7 @@ async function open(device = "mac", ls = {}, now = NOW) {
     // count full redraws
     if (p === "/index.html") body = body.toString().replace("function render(){\n", "function render(){ window.__renders=(window.__renders||0)+1;\n");
     // let tests read the page's internals (everything runs inside one closure)
-    if (p === "/index.html") { const i = body.lastIndexOf("})();\n</script>"); body = body.slice(0, i) + "window.__T={S,today,jcToday,jcLessons,jcCard,jcMode,jcProg,jcProgAll,jcMine,JC};\n" + body.slice(i); }
+    if (p === "/index.html") { const i = body.lastIndexOf("})();\n</script>"); body = body.slice(0, i) + "window.__T={S,today,jcToday,jcLessons,jcCard,jcMode,jcProg,jcProgAll,jcMine,JC,tvToday,tvWord,tvMode,tvProg,tcDocs,erSrs};\n" + body.slice(i); }
     return r.fulfill({ status: 200, contentType: TYPES[extname(f)] || "application/octet-stream", body });
   });
   await ctx.addInitScript(fakeDb(DATA));
@@ -193,6 +193,46 @@ test("日文單字卡 fits a phone and shows on today's card", async () => {
   if (await page.locator("#jc-run input.jc-in").count()) { await page.fill("#jc-run input.jc-in", "zzz"); await page.press("#jc-run input.jc-in", "Enter"); await page.waitForTimeout(100); }
   assert.ok(await overflow(page) <= 1, "no sideways scroll");
   if (process.env.SHOT) await page.locator("#jc").screenshot({ path: "/tmp/claude-0/jc-phone.png" });
+  assert.deepEqual(errors, []);
+  await ctx.close();
+});
+
+test("多益: word cards from the daily sets, error review asks how sure, retries misses and reshuffles options", async () => {
+  const { ctx, page, errors } = await open("mac", {}, new Date("2026-12-28T10:00:00+08:00"));
+  await go(page, "toeic");
+  assert.ok(await page.locator("#tv").count(), "word cards on the TOEIC page");
+  const n0 = await page.evaluate(() => __T.tvToday(__T.today()).fresh.length); assert.equal(n0, 30, "30 new words a day");
+  if (process.env.SHOT) await page.locator("#tv").screenshot({ path: "/tmp/claude-0/tv-0.png" });
+  await page.evaluate(() => document.querySelector('[data-act="tv-start"]').click()); await page.waitForTimeout(80);
+  if (process.env.SHOT) await page.locator("#tv").screenshot({ path: "/tmp/claude-0/tv-1.png" });
+  let miss = false;
+  for (let step = 0; step < 200; step++) {
+    const st = await page.evaluate(() => { const R = __T.S.tv, it = R && R.q[R.i]; if (!it) return null; const w = __T.tvWord(it.id); return { k: it.k, zh: w.zh, mode: __T.tvMode(it, (__T.tvProg().p || {})[w.k]), res: !!R.res }; });
+    if (!st) break;
+    if (st.res) await page.evaluate(() => document.querySelector("#tv-run .jc-def").click());
+    else if (st.mode === "mcq") { const pick = !miss && st.k === "test" ? await page.evaluate(zh => [...document.querySelectorAll('[data-act="tv-pick"]')].find(b => b.dataset.k !== zh).dataset.k, st.zh) : st.zh; if (pick !== st.zh) miss = true; await page.evaluate(k => [...document.querySelectorAll('[data-act="tv-pick"]')].find(b => b.dataset.k === k).click(), pick); }
+    else await page.evaluate(() => document.querySelector('[data-act="tv-show"]').click());
+    await page.waitForTimeout(10);
+  }
+  await page.waitForTimeout(700);
+  const w = await page.evaluate(() => window.__writes.join(" "));
+  assert.match(w, /set toeic\/vw_prog/); assert.match(w, /set toeic\/vw_err/);
+  await page.evaluate(() => document.querySelector('[data-act="tv-quit"]').click()); await page.waitForTimeout(80);
+  // error review
+  const due = await page.evaluate(() => document.querySelectorAll('#er input[data-act="er-pick"]').length); assert.ok(due >= 4, "due errors shown");
+  const first = await page.evaluate(() => { const e = __T.tcDocs("err").find(x => document.querySelector(`#er input[data-act="er-pick"][data-id="${x.id}"]`)); return { id: e.id, a: e.qd.a }; });
+  await page.evaluate(({ id, a }) => { const el = document.querySelector(`#er input[data-act="er-pick"][data-id="${id}"][value="${a}"]`); el.checked = true; el.dispatchEvent(new Event("change", { bubbles: true })); }, first); await page.waitForTimeout(80);
+  assert.ok(await page.locator(`[data-act="er-conf"][data-id="${first.id}"]`).count(), "a right answer asks how sure");
+  await page.evaluate(id => document.querySelector(`[data-act="er-conf"][data-id="${id}"][data-g="2"]`).click(), first.id); await page.waitForTimeout(80);
+  const s1 = await page.evaluate(id => __T.erSrs(__T.tcDocs("err").find(x => x.id === id)), first.id);
+  assert.ok(s1.next > "2026-12-28" && s1.step >= 1);
+  const second = await page.evaluate(id => { const e = __T.tcDocs("err").find(x => x.id !== id && document.querySelector(`#er input[data-act="er-pick"][data-id="${x.id}"]`)); return { id: e.id, a: e.qd.a, n: e.qd.opts.length }; }, first.id);
+  await page.evaluate(({ id, a, n }) => { const el = document.querySelector(`#er input[data-act="er-pick"][data-id="${id}"][value="${(a + 1) % n}"]`); el.checked = true; el.dispatchEvent(new Event("change", { bubbles: true })); }, second); await page.waitForTimeout(80);
+  const s2 = await page.evaluate(id => __T.erSrs(__T.tcDocs("err").find(x => x.id === id)), second.id);
+  assert.equal(s2.next, "2026-12-29", "a miss is back tomorrow");
+  assert.ok(await page.locator(`.er-again input[data-act="er-repick"][data-id="${second.id}"]`).count(), "and asked again at the bottom today");
+  if (process.env.SHOT) await page.locator("#er").screenshot({ path: "/tmp/claude-0/er.png" });
+  assert.ok(await page.locator(`input[data-act="er-note"][data-id="${second.id}"]`).count(), "with a box for why it was missed");
   assert.deepEqual(errors, []);
   await ctx.close();
 });

@@ -1157,7 +1157,7 @@ const I18N = {
     proj_rename:"點一下改名稱", proj_up:"往上移", proj_down:"往下移", proj_dup:"已經有同名的專案了", proj_renamed:n=>`已改名為「${n}」，每天的進度區塊也一起改了`,
     tq_title:d=>`${d} 的題目`, tq_none:"這天還沒有題目。每週一早上會自動出好整週的題。", tq_official:"這天用你的官方題本：計時做完，整份模考的話把分數記到下面的「模考成績」。", tq_rest:"這天休息。",
     tq_vocab:"今天的單字", tq_yt:"今天的聽力影片", tq_yt_how:"先暫停看題目和選項再播，每組只聽一次就作答。任務寫「聽寫」的那一段：一句一句暫停寫下來，再對影片的逐字稿標出聽錯的字，重聽注意連音，最後跟著唸三遍。", tq_jump:"跳到題目 ↓", tq_play:"▶ 播放", tq_stop:"■ 停止", tq_script:"看原文", tq_submit:"交卷", tq_score:(a,b)=>`答對 ${a} / ${b}`, tq_done:"已完成", tq_left:n=>`還有 ${n} 題沒作答`, tq_redo:"重做一次",
-    tq_ans:"正解", tq_why:"解析", tq_zh:"中譯", tq_pzh:"全文中譯", er_title:"錯題複習", er_pass:"看原文", er_due:n=>`今天 ${n} 題`, er_none:"今天沒有要複習的錯題。", er_paused:d=>`多益計畫暫停中，錯題複習從 ${d} 開始。`, er_next:(a,b)=>`明天 ${a} 題，7 天內 ${b} 題`, er_master:n=>`已記熟 ${n} 題`, er_total:n=>`錯題本共 ${n} 題`, er_how:"答錯的題目會照記憶曲線在第 1、3、7、14、30 天再出現；答對就往下一關，答錯就從明天重來，五關都過算記熟。", er_yes:"記得", er_no:"忘了", er_right:"答對了，下次", er_wrong:"答錯了，明天再來一次", er_in:n=>n<=0?"明天":`${n} 天後`, er_done_all:"記熟了，不會再出現", er_li:n=>`錯題複習 ${n} 題`, er_from:(d,p)=>`${d} 的題目 · Part ${p}`, er_lapse:n=>`錯過 ${n} 次`, tq_review:"本週單字複習：選出正確的中文意思", tq_no_voice:"這台裝置沒有英文語音，請到系統設定加一個英文（美國）語音。", tq_listen_hint:"先看題目和選項，再按播放。只能聽一次最接近考試。", tq_part2:"聽完問句和三個回答，選最適合的一個。",
+    tq_ans:"正解", tq_why:"解析", tq_zh:"中譯", tq_pzh:"全文中譯", er_title:"錯題複習", er_pass:"看原文", er_due:n=>`今天 ${n} 題`, er_none:"今天沒有要複習的錯題。", er_paused:d=>`多益計畫暫停中，錯題複習從 ${d} 開始。`, er_next:(a,b)=>`明天 ${a} 題，7 天內 ${b} 題`, er_master:n=>`已記熟 ${n} 題`, er_total:n=>`錯題本共 ${n} 題`, er_how:"錯題會在你快忘的時候再出現：答對又有把握就隔久一點，用猜的隔短一點，答錯明天重來。今天答錯的會在最下面再考一次，直到答對；選項順序每次都會打亂，不能靠記位置。", er_conf:"答對了，你有把握嗎？", er_sure:"有把握", er_guess:"用猜的", er_mine:"用一句話寫下你錯在哪（選填，下次會顯示）", er_mine_ph:"例如：看到 should 開頭以為是問句", er_mine_was:x=>`你上次寫：${x}`, er_again_tag:"剛剛錯的，再考一次", er_again_ok:"這次對了 ✓", er_again_no:"還是錯，看完解析再試一次", er_again_btn:"再試一次", er_yes:"記得", er_no:"忘了", er_right:"答對了，下次", er_wrong:"答錯了，明天再來一次", er_in:n=>n<=0?"明天":`${n} 天後`, er_done_all:"記熟了，不會再出現", er_li:n=>`錯題複習 ${n} 題`, er_from:(d,p)=>`${d} 的題目 · Part ${p}`, er_lapse:n=>`錯過 ${n} 次`, tq_review:"本週單字複習：選出正確的中文意思", tq_no_voice:"這台裝置沒有英文語音，請到系統設定加一個英文（美國）語音。", tq_listen_hint:"先看題目和選項，再按播放。只能聽一次最接近考試。", tq_part2:"聽完問句和三個回答，選最適合的一個。",
     tq_go:"做題 →", tq_hide_zh:"遮住中文", tq_show_zh:"顯示中文",
     nav_speak:"口說", sk_intro:"每天約 15 分鐘，從對稿唸開始熟悉英語口說，主題輪流是求職和日常對話。稿子由 Claude 每週一寫好，週一到週五各一篇，週六重練本週最弱的一篇，週日休息。", sk_start:"開始練口說",
     nav_write:"寫作", wr_task_new:(n,t,m)=>`寫作 S${n}：${t}（${m} 分）`, wr_task_redo:(n,m)=>`寫作重寫：不看筆記把 S${n} 的 3 句中翻英（${m} 分）`,
@@ -1240,6 +1240,7 @@ const I18N = {
     cf_goal:"目標", cf_goal_v:"銀行 MA", cf_order:"順序", cf_reg_opens:(n,d)=>`${n}今天開放報名（${d} 截止）`, cf_reg_closing:(n,d)=>`${n}報名 ${d} 截止，還沒報名`, nf_cf_reg:(n,d,dd)=>`${n}報名剩 ${d} 天（${dd} 截止）`,
     cf_redo:"先重做昨天錯的題，再做 ", cf_t:{q:(n,r)=>`${n} 第 ${r} 題`, sec:(n,r,c)=>`${n} 第 ${r} / ${c} 段：講義＋該段題目`, cont:(n,a,c)=>`${n} 第 ${a} / ${c} 段（續）＋錯題重做`, rev:(i,n)=>`總複習 ${i}/${n}：歷屆試題一回（計時）＋錯題`, last:"考前一天：只看錯題和易混淆的數字、期限", exam:"考試日：帶身分證和准考證"},
     cf_basis:["優先順序照銀行 MA 常見的要求：金常道幾乎每家都要，所以寒假先考；信託和洗防是銀行最常列的加分證照；理財規劃、初階授信看分到哪個部門再考。","寒假已經排了多益、口說、管顧和日文，所以多益考完前只放每天 20 分的金常道題庫，信託等多益考完（2/22）才開始。","每天一點、分散在很多天，比考前幾天集中讀記得久（分散練習效果，Cepeda 等 2006）。","最後幾天做計時的歷屆試題，而不是重讀講義：用考的方式複習比重讀記得更牢（測驗效果，Roediger & Karpicke 2006）。","日期來源：台灣金融研訓院 116 年度筆試預定時程（2026/12/17 查）。金常道每月的筆試場次約前一個月才公告，所以標「待公告」。"],
+    tv_title:"多益單字卡", tv_back:"回到多益頁", tv_from:d=>`${d} 的單字`, tv_q_mcq:"選出中文意思", tv_q_mean:"先說出中文意思，再看答案", tv_q_make:"英文怎麼拼？打出來", tv_count:(n,s,m)=>`共 ${n} 個字 · 練過 ${s} · 記牢 ${m}`, tv_how:"每天題目裡的單字都會自動進來。前兩次選中文，之後輪流「看中文和例句拼英文」和「看英文說中文」；照你記得的程度排下次，錯的當場再考。", tv_err_h:"最常錯的單字", tv_row:(d,n)=>`多益單字卡：複習 ${d}、新字 ${n}`,
     jc_title:"單字卡", jc_go:"開始練", jc_nothing:"現在沒有要練的卡", jc_saved:"已儲存", jc_added:n=>`加了 ${n} 張卡`, jc_add_bad:"看不懂格式，請一行一個：日文｜讀音｜中文",
     jc_due:(d,n,m)=>`今天 ${d} 張複習、${n} 張新卡，約 ${m} 分`, jc_done_today:(n,ok)=>`今天練完了 ✓ ${n} 張，答對 ${ok}`, jc_none_today:"今天沒有到期的卡", jc_next7:(a,b)=>`明天 ${a} 張、7 天內 ${b} 張`, jc_rate:r=>`近 30 天答對 ${r}%`, jc_streak:n=>`連續 ${n} 天`,
     jc_new_kana:n=>`新假名 ${n} 個`, jc_new_mine:n=>`新單字 ${n} 個`, jc_row:(d,n,m)=>`日文單字卡：複習 ${d}、新卡 ${n}（約 ${m} 分）`,
@@ -1443,7 +1444,7 @@ const I18N = {
     proj_rename:"Click to rename", proj_up:"Move up", proj_down:"Move down", proj_dup:"A project with that name already exists", proj_renamed:n=>`Renamed to “${n}”, on every day too`,
     tq_title:d=>`Questions for ${d}`, tq_none:"No questions for this day yet. A full week is written every Monday morning.", tq_official:"Use the official test book today: do it timed, then log the score under Mock scores.", tq_rest:"Rest day.",
     tq_vocab:"Today's words", tq_yt:"Today's listening videos", tq_yt_how:"Pause to read the questions first, listen once per set, then answer. For dictation blocks: pause after each sentence and write it down, check against the video script, relisten for linking, then shadow three times.", tq_jump:"Go to questions ↓", tq_play:"▶ Play", tq_stop:"■ Stop", tq_script:"Show script", tq_submit:"Submit", tq_score:(a,b)=>`${a} of ${b} correct`, tq_done:"Done", tq_left:n=>`${n} still unanswered`, tq_redo:"Redo",
-    tq_ans:"Answer", tq_why:"Why", tq_zh:"Chinese", tq_pzh:"Full translation", er_title:"Error review", er_pass:"Show passage", er_due:n=>`${n} due today`, er_none:"Nothing to review today.", er_paused:d=>`The TOEIC plan is paused; error review resumes on ${d}.`, er_next:(a,b)=>`${a} tomorrow, ${b} within 7 days`, er_master:n=>`${n} mastered`, er_total:n=>`${n} in the log`, er_how:"Missed questions come back on day 1, 3, 7, 14 and 30. Right moves it up a step; wrong sends it back to tomorrow. Pass all five to master it.", er_yes:"Got it", er_no:"Forgot", er_right:"Right. Next time", er_wrong:"Wrong. Again tomorrow", er_in:n=>n<=0?"tomorrow":`in ${n} days`, er_done_all:"Mastered, it won't come back", er_li:n=>`Review ${n} missed questions`, er_from:(d,p)=>`From ${d} · Part ${p}`, er_lapse:n=>`missed ${n}×`, tq_review:"Week review: pick the right meaning", tq_no_voice:"No English voice on this device. Add an English (US) voice in system settings.", tq_listen_hint:"Read the questions and options first, then press play. Listening once is closest to the real test.", tq_part2:"Listen to the question and three responses, then pick the best one.",
+    tq_ans:"Answer", tq_why:"Why", tq_zh:"Chinese", tq_pzh:"Full translation", er_title:"Error review", er_pass:"Show passage", er_due:n=>`${n} due today`, er_none:"Nothing to review today.", er_paused:d=>`The TOEIC plan is paused; error review resumes on ${d}.`, er_next:(a,b)=>`${a} tomorrow, ${b} within 7 days`, er_master:n=>`${n} mastered`, er_total:n=>`${n} in the log`, er_how:"Missed questions come back just before you would forget them: right and sure waits longer, a guess comes back sooner, wrong is tomorrow. Today's misses are asked again at the bottom until right, and options are reshuffled every time.", er_conf:"Right. Were you sure?", er_sure:"Sure", er_guess:"Guessed", er_mine:"One line on why you missed it (optional, shown next time)", er_mine_ph:"e.g. took Should at the start for a question", er_mine_was:x=>`Last time you wrote: ${x}`, er_again_tag:"Missed just now, again", er_again_ok:"Right this time ✓", er_again_no:"Still wrong; read the explanation and try again", er_again_btn:"Try again", er_yes:"Got it", er_no:"Forgot", er_right:"Right. Next time", er_wrong:"Wrong. Again tomorrow", er_in:n=>n<=0?"tomorrow":`in ${n} days`, er_done_all:"Mastered, it won't come back", er_li:n=>`Review ${n} missed questions`, er_from:(d,p)=>`From ${d} · Part ${p}`, er_lapse:n=>`missed ${n}×`, tq_review:"Week review: pick the right meaning", tq_no_voice:"No English voice on this device. Add an English (US) voice in system settings.", tq_listen_hint:"Read the questions and options first, then press play. Listening once is closest to the real test.", tq_part2:"Listen to the question and three responses, then pick the best one.",
     tq_go:"Questions →", tq_hide_zh:"Hide meanings", tq_show_zh:"Show meanings",
     nav_speak:"Speaking", sk_intro:"About 15 minutes a day, starting with reading a script aloud. Claude writes the scripts every Monday: one for each weekday, Saturday redoes the week's weakest one, Sunday is off.", sk_start:"Start speaking practice",
     nav_write:"Writing", wr_task_new:(n,t,m)=>`Writing S${n}: ${t} (${m} min)`, wr_task_redo:(n,m)=>`Writing redo: S${n}'s 3 sentences, no notes (${m} min)`,
@@ -1526,6 +1527,7 @@ const I18N = {
     cf_goal:"Goal", cf_goal_v:"Bank MA", cf_order:"Order", cf_reg_opens:(n,d)=>`${n} registration opens today (closes ${d})`, cf_reg_closing:(n,d)=>`${n} registration closes ${d}`, nf_cf_reg:(n,d,dd)=>`${n} registration: ${d} days left (closes ${dd})`,
     cf_redo:"redo yesterday's misses first, then ", cf_t:{q:(n,r)=>`${n} questions ${r}`, sec:(n,r,c)=>`${n} part ${r} of ${c}: guide + questions`, cont:(n,a,c)=>`${n} part ${a} of ${c} (cont.) + redo misses`, rev:(i,n)=>`Review ${i}/${n}: one timed past paper + misses`, last:"Day before: only misses and easily confused numbers and deadlines", exam:"Test day: bring ID and admission ticket"},
     cf_basis:["Order follows what banks ask MA hires for: the ethics test is nearly universal, so it goes first; Trust and AML are the most listed extras; Planning and Credit depend on the department.","Winter break already holds TOEIC, speaking, consulting and Japanese, so before the TOEIC test only 20 min a day of ethics questions; Trust starts after TOEIC (2/22).","A little every day over many days beats cramming (spacing effect, Cepeda et al. 2006).","The last days are timed past papers rather than rereading: testing yourself beats rereading (testing effect, Roediger & Karpicke 2006).","Dates: TABF 2027 schedule (checked 2026-12-17). Monthly ethics test dates are announced about a month ahead, so they are marked TBA."],
+    tv_title:"TOEIC word cards", tv_back:"Back to TOEIC", tv_from:d=>`word from ${d}`, tv_q_mcq:"Pick the meaning", tv_q_mean:"Say the meaning, then check", tv_q_make:"How is it spelled? Type it", tv_count:(n,s,m)=>`${n} words · ${s} practised · ${m} solid`, tv_how:"Words from the daily sets come in by themselves. First two goes pick the meaning, then spell it from the Chinese and an example, or say the meaning; next review depends on how well you knew it.", tv_err_h:"Missed most", tv_row:(d,n)=>`TOEIC word cards: ${d} reviews, ${n} new`,
     jc_title:"Flashcards", jc_go:"Start", jc_nothing:"Nothing to practise right now", jc_saved:"Saved", jc_added:n=>`Added ${n} cards`, jc_add_bad:"Couldn't read that. One per line: word | reading | meaning",
     jc_due:(d,n,m)=>`${d} reviews and ${n} new today, about ${m} min`, jc_done_today:(n,ok)=>`Done for today ✓ ${n} cards, ${ok} right`, jc_none_today:"No cards due today", jc_next7:(a,b)=>`${a} tomorrow, ${b} within 7 days`, jc_rate:r=>`${r}% right (30 days)`, jc_streak:n=>`${n}-day streak`,
     jc_new_kana:n=>`${n} new kana (today's lesson)`, jc_new_mine:n=>`${n} new words`, jc_row:(d,n,m)=>`Japanese flashcards: ${d} reviews, ${n} new (about ${m} min)`,
@@ -2067,7 +2069,8 @@ function readOk(reading, typed) { const a = canon(reading), b = canon(typed); re
 
 /* ---------- session ---------- */
 /* deterministic shuffle so a re-render keeps the order */
-function hash(s) { let h = 0; for (const c of String(s)) h = (Math.imul(h, 31) + c.charCodeAt(0)) | 0; return h >>> 0; }
+function hash(s) { let h = 0; for (const c of String(s)) h = (Math.imul(h, 31) + c.charCodeAt(0)) | 0;
+  h ^= h >>> 16; h = Math.imul(h, 0x85ebca6b); h ^= h >>> 13; h = Math.imul(h, 0xc2b2ae35); h ^= h >>> 16; return h >>> 0; }
 const shuffle = (list, seed) => [...list].sort((a, b) => hash(seed + a) - hash(seed + b));
 /* due reviews mixed across decks (interleaved), most overdue kept near the front, new cards spread between them */
 function buildQueue(due, fresh, seed) {
@@ -3780,27 +3783,42 @@ function viewQuiz(ds){ const tk=tcTask(ds), set=tqSet(ds), c=tcCfg(), W=T("wd");
         return `<div class="tq-q ${done?(ok?"ok":"bad"):""}"><p><b>${k}.</b> ${esc(q.q||"")}</p><div class="tq-opts">${q.opts.map((o,oi)=>`<label class="${done&&oi===q.a?"right":""} ${done&&oi===my&&!ok?"wrong":""}"><input type="radio" name="tq-${ds}-${key}" data-act="tq-pick" data-date="${ds}" data-k="${key}" value="${oi}" ${my===oi?"checked":""} ${done?"disabled":""}> <span>${"ABCD"[oi]}. ${esc(o)}</span></label>`).join("")}</div>
           ${done&&q.why?`<p class="tq-why"><b>${T("tq_why")}</b> ${esc(q.why)}</p>`:""}${done&&q.zh?`<p class="tq-zh"><b>${T("tq_zh")}</b> ${esc(q.zh)}</p>`:""}</div>`; }).join("")}</div>`; }).join("");
   return head+lis+voc+(set.review?`<p class="sub">${T("tq_review")}</p>`:"")+blocks+`<div class="tq-foot">${done?`<b class="tq-sc">${T("tq_score",set.score,n)}</b><button class="ghost mini" data-act="tq-redo" data-date="${ds}">${T("tq_redo")}</button>`:`<button class="primary" data-act="tq-submit" data-date="${ds}">${T("tq_submit")}</button>${got<n?`<span class="sub">${T("tq_left",n-got)}</span>`:""}`}</div>`; }
-/* ---------- error review: err docs carry qd (full question) and srs {step,next,lapse,done}; steps come back after 1,3,7,14,30 days ---------- */
+/* ---------- error review: err docs carry qd (full question), srs {step,next,lapse,done,last} (what other code and the weekly dump read)
+   and fs (FSRS memory state from lib/cards.js, which now decides srs.next). Old docs without fs start from their srs step.
+   Rules: a right answer asks how sure you were (sure = 記得, guessed = 模糊); a miss comes back tomorrow and again at the end
+   of today's list until it is right (that second go doesn't move the schedule); options are reshuffled each time; due
+   questions are mixed across Parts; after a miss you can write one line on why, shown next time. Mastered = stability ≥ 90 days. ---------- */
 const ER_INT=[1,3,7,14,30];
 function erSrs(e){ return e.srs || {step:0, next:addDays(e.date||today(),1), lapse:0}; }
+function erFs(e){ if (e.fs) return e.fs; const s=erSrs(e); if (!s.step) return null; return {s:ER_INT[Math.min(s.step,ER_INT.length-1)], d:5, n:s.step, last:s.last||e.date, due:s.next, lapse:s.lapse||0}; }
 /* error review rests while the TOEIC plan is paused (before start, or on a paused day) */
 function erPaused(t){ const c=tcCfg(); return !!c && (t<c.start || (!!tcOff(c,t) && !(c.moves||{})[t])); }
-function erDue(t){ if (erPaused(t)) return []; return tcDocs("err").filter(e=>{ const s=erSrs(e); return !s.done && s.next<=t; }).sort((a,b)=>(a.at||0)-(b.at||0)); }
-function erGrade(id, ok, my){ const e=clone(tcDocs("err").find(x=>x.id===id)); if (!e) return; const s={...erSrs(e)}, t=today();
-  if (ok){ s.step++; if (s.step>=ER_INT.length){ s.done=true; s.next=null; } else s.next=addDays(t,ER_INT[s.step]); } else { s.step=0; s.next=addDays(t,1); s.lapse=(s.lapse||0)+1; }
-  s.last=t; e.srs=s; (S.erRes=S.erRes||{})[id]={ok, my, e}; save("toeic/"+id,e,50); }
-function viewErrReview(){ const t=today(), due=erDue(t), all=tcDocs("err"), res=S.erRes||{};
-  const shown=[...due.filter(e=>!res[e.id]), ...Object.values(res).map(r=>r.e)].sort((a,b)=>(a.at||0)-(b.at||0)), seen=new Set();
+function erDue(t){ if (erPaused(t)) return []; return JC.shuffle(tcDocs("err").filter(e=>{ const s=erSrs(e); return !s.done && s.next<=t; }).map(e=>e.id), t).map(id=>tcDocs("err").find(e=>e.id===id)); }
+/* g: 1 wrong, 2 right but guessed, 3 right and sure */
+function erGrade(id, g, my){ const e=clone(tcDocs("err").find(x=>x.id===id)); if (!e) return; const s={...erSrs(e)}, t=today(), fs=JC.review(erFs(e), g, t);
+  e.fs=fs; s.next=fs.due; s.last=t; if (g===1){ s.step=0; s.lapse=(s.lapse||0)+1; } else s.step=(s.step||0)+1; s.done=fs.s>=90; if (s.done) s.next=null;
+  e.srs=s; (S.erRes=S.erRes||{})[id]={ok:g>1, my, e, g}; if (g===1) (S.erRe=S.erRe||{})[id]={n:0}; save("toeic/"+id,e,50); }
+/* the option order shown for a question (value = index in q.opts) */
+function erPerm(e, salt){ return JC.shuffle(e.qd.opts.map((_,i)=>String(i)), e.id+today()+(salt||"")).map(Number); }
+function erQ(e, r, re){ const q=e.qd, perm=erPerm(e, re?"r"+(re.n||0):""), nm=re?"err-"+e.id:"er-"+e.id;
+  return `<div class="tq-q ${r?(r.ok?"ok":"bad"):""}"><p>${esc(q.q)}</p><div class="tq-opts">${perm.map((oi,k)=>`<label class="${r&&oi===q.a?"right":""} ${r&&oi===r.my&&!r.ok?"wrong":""}"><input type="radio" name="${nm}" data-act="${re?"er-repick":"er-pick"}" data-id="${e.id}" value="${oi}" ${r&&r.my===oi?"checked":""} ${r?"disabled":""}> <span>${"ABCD"[k]}. ${esc(q.opts[oi])}</span></label>`).join("")}</div>`; }
+function erWhy(q){ return (q.why?`<p class="tq-why"><b>${T("tq_why")}</b> ${esc(q.why)}</p>`:"")+(q.zh?`<p class="tq-zh"><b>${T("tq_zh")}</b> ${esc(q.zh)}</p>`:""); }
+function viewErrReview(){ const t=today(), due=erDue(t), all=tcDocs("err"), res=S.erRes||{}, reS=S.erRe||{};
+  const shown=[...due.filter(e=>!res[e.id]), ...Object.values(res).map(r=>r.e)], seen=new Set();
   const live=all.filter(e=>!erSrs(e).done), tom=live.filter(e=>erSrs(e).next===addDays(t,1)).length, wk=live.filter(e=>erSrs(e).next>t && erSrs(e).next<=addDays(t,7)).length, mast=all.length-live.length;
-  const items=shown.filter(e=>!seen.has(e.id)&&seen.add(e.id)).map(e=>{ const r=res[e.id], q=e.qd, s=erSrs(r?r.e:e);
-    const meta=`<div class="er-meta">${T("er_from", md(e.src||e.date), e.part)}${s.lapse?` · ${T("er_lapse",s.lapse)}`:""}</div>`;
-    const after=r?`<p class="${r.ok?"er-ok":"er-bad"}"><b>${r.ok?(s.done?T("er_done_all"):T("er_right")+" "+T("er_in",daysBetween(t,s.next))):T("er_wrong")}</b></p>`:"";
+  const items=shown.filter(e=>!seen.has(e.id)&&seen.add(e.id)).map(e=>{ const r=res[e.id], q=e.qd, s=erSrs(r?r.e:e), cur=r?r.e:e;
+    const meta=`<div class="er-meta">${T("er_from", md(e.src||e.date), e.part)}${s.lapse?` · ${T("er_lapse",s.lapse)}`:""}</div>${e.self&&!r?`<p class="sub er-mine">${T("er_mine_was", esc(e.self))}</p>`:""}`;
+    const after=r?(r.g==null?"":`<p class="${r.ok?"er-ok":"er-bad"}"><b>${r.ok?(s.done?T("er_done_all"):T("er_right")+" "+T("er_in",daysBetween(t,s.next))):T("er_wrong")}</b></p>`):"";
     if (!q) return `<div class="er-item">${meta}<p>${esc(e.note||"")}</p>${r?after:`<div class="er-self"><button class="ghost mini" data-act="er-self" data-id="${e.id}" data-ok="1">${T("er_yes")}</button><button class="ghost mini" data-act="er-self" data-id="${e.id}" data-ok="0">${T("er_no")}</button></div>`}</div>`;
+    const conf=r&&r.g==null?`<div class="er-self"><span class="sub">${T("er_conf")}</span><button class="primary mini" data-act="er-conf" data-id="${e.id}" data-g="3">${T("er_sure")}</button><button class="ghost mini" data-act="er-conf" data-id="${e.id}" data-g="2">${T("er_guess")}</button></div>`:"";
+    const mine=r&&!r.ok?`<label class="er-note"><span class="sub">${T("er_mine")}</span><input type="text" data-act="er-note" data-id="${e.id}" value="${esc(cur.self||"")}" placeholder="${T("er_mine_ph")}"></label>`:"";
     return `<div class="er-item">${meta}${q.passage?`<details class="tq-scr"><summary>${T("er_pass")}</summary><div class="tq-pass">${esc(q.passage)}</div>${r&&q.pzh?`<div class="tq-pzh">${esc(q.pzh)}</div>`:""}</details>`:""}
-      <div class="tq-q ${r?(r.ok?"ok":"bad"):""}"><p>${esc(q.q)}</p><div class="tq-opts">${q.opts.map((o,oi)=>`<label class="${r&&oi===q.a?"right":""} ${r&&oi===r.my&&!r.ok?"wrong":""}"><input type="radio" name="er-${e.id}" data-act="er-pick" data-id="${e.id}" value="${oi}" ${r&&r.my===oi?"checked":""} ${r?"disabled":""}> <span>${"ABCD"[oi]}. ${esc(o)}</span></label>`).join("")}</div>
-      ${r?after+(q.why?`<p class="tq-why"><b>${T("tq_why")}</b> ${esc(q.why)}</p>`:"")+(q.zh?`<p class="tq-zh"><b>${T("tq_zh")}</b> ${esc(q.zh)}</p>`:""):""}</div></div>`; }).join("");
+      ${erQ(e, r)}${r?conf+after+(r.g!=null||!r.ok?erWhy(q):"")+mine:""}</div></div>`; }).join("");
+  /* today's misses again, at the end, until right */
+  const again=Object.entries(reS).map(([id,x])=>{ const e=all.find(y=>y.id===id); if (!e||!e.qd||!res[id]||res[id].ok) return ""; const r=x.r;
+    return `<div class="er-item er-again"><div class="er-meta"><span class="nb-chip warn">${T("er_again_tag")}</span></div>${erQ(e, r, x)}${r?`<p class="${r.ok?"er-ok":"er-bad"}"><b>${r.ok?T("er_again_ok"):T("er_again_no")}</b></p>${r.ok?"":erWhy(e.qd)+`<button class="ghost mini" data-act="er-again" data-id="${id}">${T("er_again_btn")}</button>`}`:""}</div></div>`; }).join("");
   return `<div class="card er" id="er"><div class="er-h"><h3>${T("er_title")}</h3><b>${T("er_due",due.length)}</b><span class="er-sched">${T("er_next",tom,wk)} · ${T("er_master",mast)} · ${T("er_total",all.length)}</span></div>
-    <p class="sub">${T("er_how")}</p>${items||`<p class="empty mini">${erPaused(t)?T("er_paused", md(tcCfg().start)):T("er_none")}</p>`}</div>`; }
+    <p class="sub">${T("er_how")}</p>${items||`<p class="empty mini">${erPaused(t)?T("er_paused", md(tcCfg().start)):T("er_none")}</p>`}${again}</div>`; }
 function erLi(ds){ if (ds!==today()) return ""; const n=erDue(ds).length; if (!n) return "";
   return `<li class="item tc-v"><span class="t">📕 ${esc(T("er_li",n))}</span><span class="acts"><button class="ghost mini" data-act="er-go">${T("tq_go")}</button></span></li>`; }
 function tqSubmit(ds){ const set=clone(tqSet(ds)); if (!set) return; const ans=set.ans||{}; let sc=0;
@@ -3843,7 +3861,7 @@ function viewToeic(){
       <div class="tc-st"><span class="sub">${wk>=1&&wk<=W?T("tc_wk",wk,W):""}</span><b>${T("tc_done",da,db)}</b></div>
       ${c.regTo?`<div class="tc-st"><span class="sub">${T("tc_reg")} ${md(c.regFrom||t)}–${md(c.regTo)}</span><b class="${!c.regDone&&t>=(c.regFrom||t)&&t<=c.regTo?"tc-reg-open":""}">${c.regDone?T("tc_reg_done"):t<(c.regFrom||t)?T("tc_reg_soon",daysBetween(t,c.regFrom)):t<=c.regTo?T("tc_reg_left",daysBetween(t,c.regTo)):T("tc_reg_closed")}</b><label class="sub"><input type="checkbox" data-act="tc-reg-done" ${c.regDone?"checked":""}> ${T("tc_reg_mark")}</label></div>`:""}
       <button class="icon-btn tc-edit" data-act="tc-edit" title="${T("tc_edit")}">✎</button></div>
-    ${viewErrReview()}
+    ${viewToeicWords()}${viewErrReview()}
     <div class="card tq" id="tq">${viewQuiz(S.tcDay||t)}</div>
     <div class="tc-grid">
       <div class="card"><h3>${T("tc_week")}</h3><ul class="tc-week">${week.map(wkRow).join("")}</ul></div>
@@ -3863,6 +3881,73 @@ function viewToeic(){
 }
 
 
+/* ---------- 多益單字卡: every word from the daily sets (toeic/set_<date>.vocab), scheduled with FSRS (lib/cards.js)
+   toeic/vw_prog {type:"vwprog", p:{key:{s,d,due,last,n,lapse}}, st:{date:{n,ok,nw}}}   key = the word in lower case
+   toeic/vw_err  {type:"vwerr", l:[{k,d,m,typed}]}                                       misses, newest last
+   A word starts on the day its set is dated. First two goes are English → pick the Chinese; then it alternates
+   Chinese + example with a blank → type the English, and English → say the Chinese. Misses come back later in the session. ---------- */
+const TV_NEW=30;
+function tvDoc(id){ return pending.get("toeic/"+id) || S.toeic[id] || null; }
+function tvProg(){ return tvDoc("vw_prog") || {type:"vwprog", p:{}, st:{}}; }
+function tvKey(w){ return String(w||"").trim().toLowerCase(); }
+function tvWords(t){ const out=new Map(); tcDocs("set").filter(s=>!s.review && s.date && s.date<=t).sort((a,b)=>a.date<b.date?-1:1).forEach(s=>(s.vocab||[]).forEach(v=>{ const k=tvKey(v.w); if (k && v.zh && !out.has(k)) out.set(k, {...v, k, from:s.date}); })); return [...out.values()]; }
+function tvOn(t){ const c=tcCfg(); return !!c && !erPaused(t); }
+function tvToday(t){ const P=tvProg().p||{}, W=tvWords(t), due=W.filter(w=>P[w.k]&&P[w.k].n&&P[w.k].due<=t), left=Math.max(0, TV_NEW-(((tvProg().st||{})[t]||{}).nw||0));
+  const fresh=W.filter(w=>!(P[w.k]&&P[w.k].n)).slice(0, left); return {due, fresh, n:due.length+fresh.length}; }
+function tvMode(it, P){ const n=(P&&P.n)||0; if (it.k==="re" || n<2) return "mcq"; return n%2===0 ? "make" : "mean"; }
+function tvOpts(w, all){ const others=JC.shuffle([...new Set(all.filter(o=>o.k!==w.k && o.zh!==w.zh).map(o=>o.zh))], w.k+today()).slice(0,3); return JC.shuffle([w.zh, ...others], w.k+"o"+today()); }
+function tvBlank(w){ const ex=String(w.ex||""); if (!ex) return ""; const stem=w.w.trim().replace(/(e|y|ing|ed|s)$/i,"").replace(/[.*+?^${}()|[\]\\]/g,"\\$&"); return stem.length>=3 ? ex.replace(new RegExp("\\b"+stem+"[a-z]*","ig"),"_____") : ex; }
+function tvStart(){ const t=today(), k=tvToday(t); if (!k.n){ toast(T("jc_nothing")); return; } const q=JC.buildQueue(k.due, k.fresh.map(w=>({id:w.k})), t).map(id=>({id, k:"test"}));
+  S.tv={q, i:0, res:null, done:0, ok:0, t0:Date.now()}; if (S.tab!=="toeic") setTab("toeic"); else render(); tvFocus(); }
+function tvFocus(){ setTimeout(()=>{ const el=document.getElementById("tv"); if (!el) return; el.scrollIntoView({block:"start", behavior:"smooth"}); el.querySelector("input.jc-in")?.focus({preventScroll:true}); }, 30); }
+function tvWord(k){ return tvWords(today()).find(w=>w.k===k) || null; }
+function tvAnswer(typed, pick){ const R=S.tv, it=R&&R.q[R.i]; if (!it || R.res) return; const w=tvWord(it.id); if (!w) return; const m=tvMode(it, (tvProg().p||{})[w.k]); let ok=false;
+  if (m==="mcq") ok=pick===w.zh; else if (m==="make") ok=tvKey(typed).replace(/[^a-z]/g,"")===w.k.replace(/[^a-z]/g,"");
+  R.res={ok, typed:typed||pick||"", self:m==="mean"}; if (!ok && !R.res.self) tvErr(w, m, typed||pick||""); if (m!=="mean" && ttsVoices().length) ttsPlay([["W", w.w]]); render(); }
+function tvErr(w, m, typed){ const e=clone(tvDoc("vw_err")||{type:"vwerr", l:[]}); e.type="vwerr"; e.l=[...(e.l||[]), {k:w.k, d:today(), m, typed:String(typed||"").slice(0,60)}].slice(-400); save("toeic/vw_err", e, 600); }
+function tvGrade(g){ const R=S.tv, it=R&&R.q[R.i]; if (!it) return; const w=tvWord(it.id), t=today();
+  if (w && it.k==="test"){ const pr=clone(tvProg()); pr.type="vwprog"; pr.p=pr.p||{}; pr.st=pr.st||{}; const was=!(pr.p[w.k]&&pr.p[w.k].n); pr.p[w.k]=JC.review(pr.p[w.k], g, t);
+    const s=pr.st[t]||{n:0,ok:0,nw:0}; s.n++; if (g>1) s.ok++; if (was) s.nw++; pr.st[t]=s; Object.keys(pr.st).sort().slice(0,-120).forEach(d=>delete pr.st[d]); save("toeic/vw_prog", pr, 400);
+    R.done++; if (g>1) R.ok++; }
+  if (w && R.res && R.res.self && g===1) tvErr(w, "mean", "");
+  if (g===1 && w){ const tries=(it.tries||0)+1; if (tries<=3) R.q.splice(JC.relearnAt(R.i+1, R.q.length), 0, {id:w.k, k:"re", tries}); }
+  R.i++; R.res=null; render(); tvFocus(); }
+function tvErrTop(n){ const by=new Map(); ((tvDoc("vw_err")||{}).l||[]).forEach(e=>{ const x=by.get(e.k)||{k:e.k, n:0, last:""}; x.n++; if (e.d>x.last) x.last=e.d; by.set(e.k,x); }); return [...by.values()].sort((a,b)=>b.n-a.n || (a.last<b.last?1:-1)).slice(0,n); }
+function tvSession(){ const R=S.tv, t=today(); let it=R.q[R.i]; while (it && !tvWord(it.id)){ R.i++; it=R.q[R.i]; }
+  if (!it) return `<div class="jc-run jc-end"><h3>${T("jc_fin")}</h3><p>${T("jc_fin_n", R.done, R.ok, Math.round((Date.now()-R.t0)/60000))}</p><div class="jc-btns"><button class="primary jc-def" data-act="tv-quit">${T("tv_back")}</button></div></div>`;
+  const w=tvWord(it.id), P=(tvProg().p||{})[w.k], m=tvMode(it,P), r=R.res, iv=JC.intervals(P,t).iv, lab=g=>iv[g]===1?T("jc_tmr"):T("jc_days",iv[g]);
+  const say=`<button class="icon-btn jc-say" data-act="tq-say" data-w="${esc(w.w)}" title="${T("jc_play")}" aria-label="${T("jc_play")}">🔊</button>`;
+  const head=`<div class="nb-rh"><span class="sub">${T("jc_left", R.q.length-R.i)}</span>${it.k==="re"?`<span class="nb-chip warn">${T("jc_re")}</span>`:!P||!P.n?`<span class="nb-chip">${T("tv_from", md(w.from))}</span>`:""}<span class="sp"></span><button class="ghost mini" data-act="tv-quit">${T("jc_stop")}</button></div>`;
+  let q="", body="";
+  if (m==="mcq") q=`<p class="jc-face tv-face">${esc(w.w)} ${say}</p><p class="sub">${esc(w.pos||"")} · ${T("tv_q_mcq")}</p>`;
+  else if (m==="mean") q=`<p class="jc-face tv-face">${esc(w.w)} ${say}</p><p class="sub">${T("tv_q_mean")}</p>`;
+  else q=`<p class="jc-face jc-zh">${esc(w.zh)}</p><p class="sub">${esc(w.pos||"")}${tvBlank(w)?` · ${esc(tvBlank(w))}`:""}</p><p class="sub">${T("tv_q_make")}</p>`;
+  if (!r){ if (m==="mcq") body=`<div class="nb-opts">${tvOpts(w, tvWords(t)).map(o=>`<button class="nb-opt" data-act="tv-pick" data-k="${esc(o)}">${esc(o)}</button>`).join("")}</div>`;
+    else if (m==="make") body=`<form class="jc-form" data-act="tv-ans"><input class="jc-in" name="a" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="${T("tv_q_make")}"><button class="primary" type="submit">${T("jc_check")}</button></form>`;
+    else body=`<div class="jc-btns"><button class="primary jc-def" data-act="tv-show">${T("jc_show")}</button></div>`;
+    return `<div class="jc-run" id="tv-run">${head}${q}${body}</div>`; }
+  const opts=m==="mcq"?`<div class="nb-opts">${tvOpts(w, tvWords(t)).map(o=>`<button class="nb-opt ${o===w.zh?"right":o===r.typed?"wrong":""}" disabled>${esc(o)}</button>`).join("")}</div>`:"";
+  const res=r.self?"":`<p class="nb-res ${r.ok?"ok":"no"}">${r.ok?T("jc_right"):T("jc_wrong", r.typed||"—")}</p>`;
+  const ans=`<div class="nb-a"><p class="jc-a"><b>${esc(w.w)}</b> <span class="sub">${esc(w.pos||"")}</span> ${esc(w.zh)} ${say}</p>${w.ex?`<p class="sub">${esc(w.ex)}</p>`:""}</div>`;
+  let btns;
+  if (it.k==="re") btns=r.ok?`<button class="primary jc-def" data-act="tv-g" data-g="3">${T("jc_next")}</button>`:`<button class="primary jc-def" data-act="tv-g" data-g="1">${T("jc_next_again")}</button>`;
+  else if (r.self) btns=[1,2,3,4].map(g=>`<button class="nb-g${g===1?"0":g===2?"1":"2"} ${g===3?"primary jc-def":""}" data-act="tv-g" data-g="${g}">${T("jc_g"+g)}<small>${lab(g)}</small></button>`).join("");
+  else if (r.ok) btns=m==="mcq" ? `<button class="nb-g2 primary jc-def" data-act="tv-g" data-g="3">${T("er_sure")}<small>${lab(3)}</small></button><button class="nb-g1" data-act="tv-g" data-g="2">${T("er_guess")}<small>${lab(2)}</small></button>`
+    : [2,3,4].map(g=>`<button class="nb-g${g===2?"1":"2"} ${g===3?"primary jc-def":""}" data-act="tv-g" data-g="${g}">${T("jc_g"+g)}<small>${lab(g)}</small></button>`).join("");
+  else btns=`<button class="primary jc-def" data-act="tv-g" data-g="1">${T("jc_next")} · ${lab(1)}</button>${m==="make"?`<button class="ghost" data-act="tv-g" data-g="2">${T("jc_typo")}<small>${lab(2)}</small></button>`:""}`;
+  return `<div class="jc-run" id="tv-run">${head}${q}${opts}${res}${ans}<div class="jc-btns nb-btns">${btns}</div><p class="sub jc-keys">${T("jc_keys")}</p></div>`; }
+function viewToeicWords(){ const t=today(); if (S.tv) return `<div class="card jc tv" id="tv"><h3>🔤 ${T("tv_title")}</h3>${tvSession()}</div>`;
+  const W=tvWords(t); if (!W.length) return "";
+  const k=tvToday(t), P=tvProg().p||{}, st=(tvProg().st||{})[t], seen=W.filter(w=>P[w.k]&&P[w.k].n).length, mat=W.filter(w=>JC.mature(P[w.k])).length, top=tvErrTop(10);
+  return `<div class="card jc tv" id="tv"><div class="er-h"><h3>🔤 ${T("tv_title")}</h3><b>${k.n?T("jc_due", k.due.length, k.fresh.length, Math.max(1,Math.round(k.n*10/60))):st&&st.n?T("jc_done_today", st.n, st.ok):T("jc_none_today")}</b><span class="er-sched">${T("tv_count", W.length, seen, mat)}</span></div>
+    ${k.n?`<div class="jc-btns"><button class="primary" data-act="tv-start">${T("jc_go")}</button></div>`:""}<p class="sub">${T("tv_how")}</p>
+    ${top.length?`<details class="jc-sec"><summary><b>${T("tv_err_h")}</b> <span class="sub">${top.length}</span></summary><ul class="tc-week">${top.map(x=>{ const w=W.find(y=>y.k===x.k); return w?`<li class="tc-day"><span class="tc-dd"><b>${esc(w.w)}</b></span><span><b>${T("jc_err_n",x.n)}</b> <span class="sub">${esc(w.zh)}${P[w.k]&&P[w.k].due?` · ${T("jc_err_next", md(P[w.k].due))}`:""}</span></span></li>`:""; }).join("")}</ul></details>`:""}</div>`; }
+function tvLi(ds){ if (ds!==today() || !tvOn(ds)) return ""; const k=tvToday(ds); if (!k.n) return "";
+  return `<li class="item tc-v"><span class="t">🔤 ${esc(T("tv_row", k.due.length, k.fresh.length))}</span><span class="acts"><button class="ghost mini" data-act="tv-start">${T("jc_go")}</button></span></li>`; }
+document.addEventListener("keydown", e=>{ if (!S.tv || S.tab!=="toeic" || e.isComposing || e.metaKey || e.ctrlKey || e.altKey) return; const a=document.activeElement; if (a && /INPUT|TEXTAREA|SELECT/.test(a.tagName)) return;
+  const run=document.getElementById("tv-run"); if (!run) return;
+  if (e.key==="Enter"){ const b=run.querySelector(".jc-def"); if (b){ e.preventDefault(); b.click(); } }
+  else if (/^[1-4]$/.test(e.key)){ const b=run.querySelector(`[data-act="tv-g"][data-g="${e.key}"]`) || (S.tv.res?null:run.querySelectorAll('[data-act="tv-pick"]')[+e.key-1]); if (b){ e.preventDefault(); b.click(); } } });
 /* ---------- 配合忙碌程度: the rules in lib/fit.js (FIT) applied to the winter timetable ----------
    Nothing is stored for the log: each past day is replayed from its timetable and what got ticked, oldest first,
    so the record is always what the plans and ticks say. Only the person's own choices are saved:
@@ -4216,7 +4301,7 @@ function viewWeek(){
     const topCar=myCar.filter(c=>!c.proj);
     return `<div class="day ${td?"today":""}" data-day="${date}">
       <div class="day-h"><b>${md(date)}</b><span>${dow(date)}</span>${td?`<span class="badge">${L("today_badge")}</span>`:""}${dayFreeBadge(date)}</div>
-      ${dayClassChips(date)}<div class="day-body" data-keep-y="${date}"><ul class="list">${topCar.map(c=>itemLi(c.it,c.date,-1,true)).join("")}${(d.items||[]).filter(i=>i.tc||i.sp||i.jp||i.cf||i.cr||i.nb).map(it=>itemLi(it,date,-1,false)).join("")}${nbVirtualLi(date)}${jcLi(date)}${fitRows(date)}${(own=>(nn=>own.map((it,i)=>itemLi(it,date,-1,false,nn[i])).join(""))(olNums(own)))((d.items||[]).filter(i=>!i.tc&&!i.sp&&!i.jp&&!i.cf&&!i.cr&&!i.nb))}</ul>${addForm(date)}
+      ${dayClassChips(date)}<div class="day-body" data-keep-y="${date}"><ul class="list">${topCar.map(c=>itemLi(c.it,c.date,-1,true)).join("")}${(d.items||[]).filter(i=>i.tc||i.sp||i.jp||i.cf||i.cr||i.nb).map(it=>itemLi(it,date,-1,false)).join("")}${nbVirtualLi(date)}${jcLi(date)}${tvLi(date)}${fitRows(date)}${(own=>(nn=>own.map((it,i)=>itemLi(it,date,-1,false,nn[i])).join(""))(olNums(own)))((d.items||[]).filter(i=>!i.tc&&!i.sp&&!i.jp&&!i.cf&&!i.cr&&!i.nb))}</ul>${addForm(date)}
       ${projs}</div>
       <div class="day-foot">
         <select data-act="proj-add" data-date="${date}" aria-label="${T("add_proj")}"><option value="">${T("add_proj")}</option>${projOpts.filter(p=>!names.has(p)).map(p=>`<option>${esc(p)}</option>`).join("")}<option value="__new">${T("new_proj")}</option></select>
@@ -5107,6 +5192,7 @@ let imeEnd=0; window.addEventListener("compositionend", ()=>{ imeEnd=performance
 window.addEventListener("keydown", e=>{ if (e.key!=="Enter" && e.keyCode!==229) return; if (e.key==="Enter" && (e.isComposing || e.keyCode===229 || performance.now()-imeEnd<80)){ e.stopImmediatePropagation(); if (!e.isComposing) e.preventDefault(); } }, true);
 document.addEventListener("submit", e=>{
   const f=e.target; e.preventDefault(); const act=f.dataset.act;
+  if (act==="tv-ans"){ tvAnswer(String(new FormData(f).get("a")||"").trim(), null); return; }
   if (act==="jc-ans"){ jcAnswer(String(new FormData(f).get("a")||"").trim(), null); return; }
   if (act==="jc-add"){ const fd=new FormData(f), tag=String(fd.get("tag")||"").trim(), n=jcAdd(fd.get("txt"), tag); if (n){ S.jcTag=tag; S.jcOpen="mine"; toast(T("jc_added", n)); render(); } return; }
   if (act==="jc-set"){ const fd=new FormData(f), st=clone(settings()); st.jpc={...jcCfg(), newDay:Math.max(0,Math.min(200,+fd.get("newDay")||0)), newKana:Math.max(0,Math.min(208,+fd.get("newKana")||0)), ret:+fd.get("ret")||0.9, auto:!!fd.get("auto")}; save("settings/main",st,50); toast(T("jc_saved")); render(); return; }
@@ -5294,7 +5380,9 @@ document.addEventListener("click", e=>{
   else if (act==="dl-move"){ const a=[...dlList()], i=a.findIndex(x=>x.id===b.dataset.id), j=i+(+b.dataset.n); if (i<0||j<0||j>=a.length) return; [a[i],a[j]]=[a[j],a[i]]; dlSave(a); render(); }
   else if (act==="tc-go"){ S.tcDay=b.dataset.date; setTab("toeic"); }
   else if (act==="er-go"){ setTab("toeic"); setTimeout(()=>document.getElementById("er")?.scrollIntoView({block:"start",behavior:"smooth"}),50); }
-  else if (act==="er-self"){ erGrade(b.dataset.id, b.dataset.ok==="1", null); render(); }
+  else if (act==="er-self"){ erGrade(b.dataset.id, b.dataset.ok==="1"?3:1, null); render(); }
+  else if (act==="er-conf"){ const r=(S.erRes||{})[b.dataset.id]; if (r && r.g==null) erGrade(b.dataset.id, +b.dataset.g, r.my); render(); }
+  else if (act==="er-again"){ const x=(S.erRe||{})[b.dataset.id]; if (x){ x.n=(x.n||0)+1; x.r=null; render(); } }
   else if (act==="sk-go"){ S.spDay=b.dataset.date; setTab("speak"); }
   else if (act==="cn-go"){ S.cnDay=b.dataset.date; setTab("speak"); setTimeout(()=>document.getElementById("cnc")?.scrollIntoView({block:"start",behavior:"smooth"}),60); }
   else if (act==="cn-day"){ S.cnDay=b.dataset.date; render(); }
@@ -5310,6 +5398,11 @@ document.addEventListener("click", e=>{
   else if (act==="cm-redo"){ const x=cnSaved("cm_"+b.dataset.date); if (x){ save("speak/cm_"+b.dataset.date, {...x, ans:null}, 200); delete CN.t0[b.dataset.date]; render(); } }
   else if (act==="jp-go"){ setTab("japan"); }
   else if (act==="cf-go"){ setTab("certs"); }
+  else if (act==="tv-start"){ tvStart(); }
+  else if (act==="tv-quit"){ S.tv=null; render(); }
+  else if (act==="tv-pick"){ tvAnswer("", b.dataset.k); }
+  else if (act==="tv-show"){ tvAnswer("", null); }
+  else if (act==="tv-g"){ tvGrade(+b.dataset.g); }
   else if (act==="jc-start"){ jcStart(b.dataset.m||null); }
   else if (act==="jc-quit"){ S.jc=null; render(); }
   else if (act==="jc-intro"){ jcIntroDone(); }
@@ -5506,7 +5599,9 @@ document.addEventListener("change", e=>{
   else if (act==="it-toggle" && !el.checked && (listOf(dayCopy(el.dataset.date),+el.dataset.pi).find(i=>i.id===el.dataset.id)||{}).jp){ jpSet(el.dataset.date, false); render(); }
   else if (act==="it-toggle" && !el.checked && (listOf(dayCopy(el.dataset.date),+el.dataset.pi).find(i=>i.id===el.dataset.id)||{}).cf){ const it=listOf(dayCopy(el.dataset.date),+el.dataset.pi).find(i=>i.id===el.dataset.id); cfSet(el.dataset.date, it.cf, false); render(); }
   else if (act==="sk-step"){ const x=clone(spDoc(el.dataset.date)); if (!x) return; x.steps={...(x.steps||{}), [el.dataset.i]:el.checked}; spSave(x); if ([0,1,2,3].every(i=>x.steps[i]) && spTask(el.dataset.day)) spSet(el.dataset.day,true); render(); }
-  else if (act==="er-pick"){ const e=tcDocs("err").find(x=>x.id===el.dataset.id); if (!e||!e.qd||(S.erRes||{})[e.id]) return; const my=+el.value; erGrade(e.id, my===e.qd.a, my); render(); }
+  else if (act==="er-pick"){ const e=tcDocs("err").find(x=>x.id===el.dataset.id); if (!e||!e.qd||(S.erRes||{})[e.id]) return; const my=+el.value; if (my===e.qd.a) (S.erRes=S.erRes||{})[e.id]={ok:true, my, e, g:null}; else erGrade(e.id, 1, my); render(); }
+  else if (act==="er-repick"){ const e=tcDocs("err").find(x=>x.id===el.dataset.id), x=(S.erRe||{})[el.dataset.id]; if (!e||!e.qd||!x||x.r) return; const my=+el.value; x.r={ok:my===e.qd.a, my}; render(); }
+  else if (act==="er-note"){ const e=tcDocs("err").find(x=>x.id===el.dataset.id); if (e){ const v=el.value.trim().slice(0,200); save("toeic/"+e.id,{...e, self:v},300); const r=(S.erRes||{})[e.id]; if (r) r.e={...r.e, self:v}; } }
   else if (act==="tq-pick"){ const set=clone(tqSet(el.dataset.date)); if (!set || set.done) return; set.ans={...(set.ans||{}), [el.dataset.k]:+el.value}; tqSave(set); const f=document.querySelector(".tq-foot .sub"), n=tqCount(set)-Object.keys(set.ans).length; if (f) f.textContent=n?T("tq_left",n):""; }
   else if (act==="it-toggle" && !el.checked && (listOf(dayCopy(el.dataset.date),+el.dataset.pi).find(i=>i.id===el.dataset.id)||{}).cr){ const it=listOf(dayCopy(el.dataset.date),+el.dataset.pi).find(i=>i.id===el.dataset.id); crSet(el.dataset.date, it.cr, false); render(); }
   else if (act==="it-toggle" && !el.checked && (listOf(dayCopy(el.dataset.date),+el.dataset.pi).find(i=>i.id===el.dataset.id)||{}).tc){ tcSet(el.dataset.date, false); render(); }
@@ -6221,7 +6316,7 @@ function busyPanel(){ const t=today(), pl=studyPlans(), rs=bzRanges();
 function studyBar(){ return `<nav class="st-bar" aria-label="${esc(T("nav_study"))}">${["study",...STUDY_TABS].map(k=>`<button class="st-tab" data-act="nav" data-tab="${k}" ${S.tab===k?'aria-current="page"':""}>${k==="study"?T("st_home"):L("nav_"+k)}</button>`).join("")}
     <span class="sp"></span><button class="ghost st-bz ${S.bzOpen?"on":""}" data-act="bz-open" aria-expanded="${!!S.bzOpen}">${T("bz_btn")}</button></nav>${S.bzOpen?busyPanel():""}`; }
 function viewStudy(){ const t=today(), mon=mondayOf(new Date()), wg=wgData(mon), pl=studyPlans();
-  const rows=nbVirtualLi(t)+jcLi(t)+fitRows(t);
+  const rows=nbVirtualLi(t)+jcLi(t)+tvLi(t)+fitRows(t);
   const fm=freeMin(t);
   const doneT=wg.filter(r=>r.k!=="todo"&&r.k!=="dl"&&r.k!=="gym").filter(r=>{ const c=r.cells.find(c=>c.ds===t); return c && c.k>0; });
   const stTxt=p=>p.st==="wait"?T("st_wait",md(p.from)):p.st==="end"?T("st_end"):p.st==="off"?T("st_off",md(p.off.to)):T("st_on",p.to?md(p.to):"");

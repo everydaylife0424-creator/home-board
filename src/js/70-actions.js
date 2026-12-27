@@ -11,6 +11,7 @@ let imeEnd=0; window.addEventListener("compositionend", ()=>{ imeEnd=performance
 window.addEventListener("keydown", e=>{ if (e.key!=="Enter" && e.keyCode!==229) return; if (e.key==="Enter" && (e.isComposing || e.keyCode===229 || performance.now()-imeEnd<80)){ e.stopImmediatePropagation(); if (!e.isComposing) e.preventDefault(); } }, true);
 document.addEventListener("submit", e=>{
   const f=e.target; e.preventDefault(); const act=f.dataset.act;
+  if (act==="tv-ans"){ tvAnswer(String(new FormData(f).get("a")||"").trim(), null); return; }
   if (act==="jc-ans"){ jcAnswer(String(new FormData(f).get("a")||"").trim(), null); return; }
   if (act==="jc-add"){ const fd=new FormData(f), tag=String(fd.get("tag")||"").trim(), n=jcAdd(fd.get("txt"), tag); if (n){ S.jcTag=tag; S.jcOpen="mine"; toast(T("jc_added", n)); render(); } return; }
   if (act==="jc-set"){ const fd=new FormData(f), st=clone(settings()); st.jpc={...jcCfg(), newDay:Math.max(0,Math.min(200,+fd.get("newDay")||0)), newKana:Math.max(0,Math.min(208,+fd.get("newKana")||0)), ret:+fd.get("ret")||0.9, auto:!!fd.get("auto")}; save("settings/main",st,50); toast(T("jc_saved")); render(); return; }
@@ -198,7 +199,9 @@ document.addEventListener("click", e=>{
   else if (act==="dl-move"){ const a=[...dlList()], i=a.findIndex(x=>x.id===b.dataset.id), j=i+(+b.dataset.n); if (i<0||j<0||j>=a.length) return; [a[i],a[j]]=[a[j],a[i]]; dlSave(a); render(); }
   else if (act==="tc-go"){ S.tcDay=b.dataset.date; setTab("toeic"); }
   else if (act==="er-go"){ setTab("toeic"); setTimeout(()=>document.getElementById("er")?.scrollIntoView({block:"start",behavior:"smooth"}),50); }
-  else if (act==="er-self"){ erGrade(b.dataset.id, b.dataset.ok==="1", null); render(); }
+  else if (act==="er-self"){ erGrade(b.dataset.id, b.dataset.ok==="1"?3:1, null); render(); }
+  else if (act==="er-conf"){ const r=(S.erRes||{})[b.dataset.id]; if (r && r.g==null) erGrade(b.dataset.id, +b.dataset.g, r.my); render(); }
+  else if (act==="er-again"){ const x=(S.erRe||{})[b.dataset.id]; if (x){ x.n=(x.n||0)+1; x.r=null; render(); } }
   else if (act==="sk-go"){ S.spDay=b.dataset.date; setTab("speak"); }
   else if (act==="cn-go"){ S.cnDay=b.dataset.date; setTab("speak"); setTimeout(()=>document.getElementById("cnc")?.scrollIntoView({block:"start",behavior:"smooth"}),60); }
   else if (act==="cn-day"){ S.cnDay=b.dataset.date; render(); }
@@ -214,6 +217,11 @@ document.addEventListener("click", e=>{
   else if (act==="cm-redo"){ const x=cnSaved("cm_"+b.dataset.date); if (x){ save("speak/cm_"+b.dataset.date, {...x, ans:null}, 200); delete CN.t0[b.dataset.date]; render(); } }
   else if (act==="jp-go"){ setTab("japan"); }
   else if (act==="cf-go"){ setTab("certs"); }
+  else if (act==="tv-start"){ tvStart(); }
+  else if (act==="tv-quit"){ S.tv=null; render(); }
+  else if (act==="tv-pick"){ tvAnswer("", b.dataset.k); }
+  else if (act==="tv-show"){ tvAnswer("", null); }
+  else if (act==="tv-g"){ tvGrade(+b.dataset.g); }
   else if (act==="jc-start"){ jcStart(b.dataset.m||null); }
   else if (act==="jc-quit"){ S.jc=null; render(); }
   else if (act==="jc-intro"){ jcIntroDone(); }
@@ -410,7 +418,9 @@ document.addEventListener("change", e=>{
   else if (act==="it-toggle" && !el.checked && (listOf(dayCopy(el.dataset.date),+el.dataset.pi).find(i=>i.id===el.dataset.id)||{}).jp){ jpSet(el.dataset.date, false); render(); }
   else if (act==="it-toggle" && !el.checked && (listOf(dayCopy(el.dataset.date),+el.dataset.pi).find(i=>i.id===el.dataset.id)||{}).cf){ const it=listOf(dayCopy(el.dataset.date),+el.dataset.pi).find(i=>i.id===el.dataset.id); cfSet(el.dataset.date, it.cf, false); render(); }
   else if (act==="sk-step"){ const x=clone(spDoc(el.dataset.date)); if (!x) return; x.steps={...(x.steps||{}), [el.dataset.i]:el.checked}; spSave(x); if ([0,1,2,3].every(i=>x.steps[i]) && spTask(el.dataset.day)) spSet(el.dataset.day,true); render(); }
-  else if (act==="er-pick"){ const e=tcDocs("err").find(x=>x.id===el.dataset.id); if (!e||!e.qd||(S.erRes||{})[e.id]) return; const my=+el.value; erGrade(e.id, my===e.qd.a, my); render(); }
+  else if (act==="er-pick"){ const e=tcDocs("err").find(x=>x.id===el.dataset.id); if (!e||!e.qd||(S.erRes||{})[e.id]) return; const my=+el.value; if (my===e.qd.a) (S.erRes=S.erRes||{})[e.id]={ok:true, my, e, g:null}; else erGrade(e.id, 1, my); render(); }
+  else if (act==="er-repick"){ const e=tcDocs("err").find(x=>x.id===el.dataset.id), x=(S.erRe||{})[el.dataset.id]; if (!e||!e.qd||!x||x.r) return; const my=+el.value; x.r={ok:my===e.qd.a, my}; render(); }
+  else if (act==="er-note"){ const e=tcDocs("err").find(x=>x.id===el.dataset.id); if (e){ const v=el.value.trim().slice(0,200); save("toeic/"+e.id,{...e, self:v},300); const r=(S.erRes||{})[e.id]; if (r) r.e={...r.e, self:v}; } }
   else if (act==="tq-pick"){ const set=clone(tqSet(el.dataset.date)); if (!set || set.done) return; set.ans={...(set.ans||{}), [el.dataset.k]:+el.value}; tqSave(set); const f=document.querySelector(".tq-foot .sub"), n=tqCount(set)-Object.keys(set.ans).length; if (f) f.textContent=n?T("tq_left",n):""; }
   else if (act==="it-toggle" && !el.checked && (listOf(dayCopy(el.dataset.date),+el.dataset.pi).find(i=>i.id===el.dataset.id)||{}).cr){ const it=listOf(dayCopy(el.dataset.date),+el.dataset.pi).find(i=>i.id===el.dataset.id); crSet(el.dataset.date, it.cr, false); render(); }
   else if (act==="it-toggle" && !el.checked && (listOf(dayCopy(el.dataset.date),+el.dataset.pi).find(i=>i.id===el.dataset.id)||{}).tc){ tcSet(el.dataset.date, false); render(); }
