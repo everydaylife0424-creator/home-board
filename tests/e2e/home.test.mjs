@@ -43,7 +43,7 @@ let browser;
 before(async () => { browser = await chromium.launch(); });
 after(async () => { await browser?.close(); });
 
-async function open(device = "mac", ls = {}) {
+async function open(device = "mac", ls = {}, now = NOW) {
   const ctx = await browser.newContext({ locale: "zh-TW", timezoneId: "Asia/Taipei", ...DEVICES[device] });
   await ctx.route(/^https?:\/\/(?!home\.test)/, r => r.abort());
   await ctx.route("http://home.test/**", r => {
@@ -52,12 +52,14 @@ async function open(device = "mac", ls = {}) {
     let body = readFileSync(f);
     // count full redraws
     if (p === "/index.html") body = body.toString().replace("function render(){\n", "function render(){ window.__renders=(window.__renders||0)+1;\n");
+    // let tests read the page's internals (everything runs inside one closure)
+    if (p === "/index.html") { const i = body.lastIndexOf("})();\n</script>"); body = body.slice(0, i) + "window.__T={S,today,jcToday,jcLessons,jcCard,jcMode,jcProg,jcProgAll,jcMine,JC};\n" + body.slice(i); }
     return r.fulfill({ status: 200, contentType: TYPES[extname(f)] || "application/octet-stream", body });
   });
   await ctx.addInitScript(fakeDb(DATA));
   await ctx.addInitScript(ls => { for (const [k, v] of Object.entries(ls)) localStorage.setItem(k, v); }, { "home.tab": "home", ...ls });
   const page = await ctx.newPage(); const errors = [];
-  await page.clock.setFixedTime(NOW);
+  await page.clock.setFixedTime(now);
   page.on("pageerror", e => errors.push(e.message));
   page.on("console", m => m.type() === "error" && !/Failed to load resource|net::ERR/.test(m.text()) && errors.push(m.text()));
   await page.goto("http://home.test/index.html");
@@ -129,4 +131,68 @@ test("dark theme and every style open the home page cleanly", async () => {
     assert.deepEqual(errors, [], style);
     await ctx.close();
   }
+});
+
+test("日文單字卡: kana unlock with the plan, typed answers, relearning, look-alike drill, mistakes log, own words", async () => {
+  const { ctx, page, errors } = await open("mac", {}, new Date("2026-12-28T10:00:00+08:00"));
+  await go(page, "japan");
+  assert.ok(await page.locator("#jc").count(), "flashcard block on the Japanese page");
+  const k = await page.evaluate(() => { const k = __T.jcToday(__T.today()); return { due: k.due.length, fresh: k.fresh.length, open: __T.jcLessons(__T.today()) }; });
+  assert.ok(k.open >= 1 && k.fresh >= 25, JSON.stringify(k));
+  await page.evaluate(() => document.querySelector('#jc [data-act="jc-start"]').click()); await page.waitForTimeout(80);
+  let missed = null, sawPair = false, sawRe = false;
+  for (let step = 0; step < 400; step++) {
+    const st = await page.evaluate(() => { const R = __T.S.jc, it = R && R.q[R.i]; if (!it) return null; const c = __T.jcCard(it.id); return { k: it.k, id: it.id, kana: c.k, r: c.r, sc: c.sc, mode: __T.jcMode(it, c), res: !!R.res, look: c.k ? __T.JC.lookAlikes(c.k) : [] }; });
+    if (!st) break;
+    if (st.k === "pair") sawPair = true; if (st.k === "re") sawRe = true;
+    if (st.res) { await page.evaluate(() => document.querySelector("#jc-run .jc-def").click()); }
+    else if (st.k === "intro") await page.evaluate(() => document.querySelector('[data-act="jc-intro"]').click());
+    else if (st.mode === "read") {
+      let ans = st.r;
+      if (!missed && st.k === "test" && st.look.length) { const o = await page.evaluate(k => __T.JC.KANA.find(x => x.k === k).r, st.look[0]); ans = o; missed = { id: st.id, mix: st.look[0] }; }
+      await page.fill("#jc-run input.jc-in", ans); await page.press("#jc-run input.jc-in", "Enter");
+    } else if (st.mode === "listen" || st.mode === "pair") await page.evaluate(k => document.querySelector(`[data-act="jc-pick"][data-k="${k}"]`).click(), st.kana);
+    else await page.evaluate(() => document.querySelector('[data-act="jc-show"]')?.click());
+    await page.waitForTimeout(15);
+  }
+  assert.ok(missed, "made one look-alike mistake on purpose");
+  assert.ok(sawPair && sawRe, "a miss brings a look-alike drill and a relearn in the same session");
+  assert.match(await page.locator("#jc").innerText(), /這輪練完了/);
+  await page.waitForTimeout(900);
+  const w = await page.evaluate(() => window.__writes.join(" "));
+  assert.match(w, /set jpc\/prog/); assert.match(w, /set jpc\/err/); assert.match(w, /set jpc\/stats/);
+  const p = await page.evaluate(id => __T.jcProg(id), missed.id);
+  assert.equal(p.due, "2026-12-29", "a missed card is due tomorrow"); assert.equal(p.lapse, 1);
+  const good = await page.evaluate(() => Object.values(__T.jcProgAll()).filter(x => x.lapse === 0).map(x => x.due));
+  assert.ok(good.length >= 25 && good.every(d => d > "2026-12-28"), "right answers move the card to a later day");
+  await page.evaluate(() => document.querySelector('[data-act="jc-quit"]').click()); await page.waitForTimeout(80);
+  if (process.env.SHOT) { await page.evaluate(() => { document.querySelector('details[data-jc="err"]').open = true; }); await page.locator("#jc").screenshot({ path: "/tmp/claude-0/jc-mac.png" }); }
+  await page.evaluate(() => { document.querySelector('details[data-jc="err"]').open = true; });
+  const err = await page.locator('details[data-jc="err"]').innerText();
+  assert.ok(err.includes(missed.mix), "the mistakes log shows what it was mixed up with");
+  // own words
+  await page.evaluate(() => { document.querySelector('details[data-jc="mine"]').open = true; });
+  await page.fill('.jc-add input[name=tag]', "第 1 課");
+  await page.fill('.jc-add textarea', "先生｜せんせい｜老師\nがくせい｜學生\n亂寫一行");
+  await page.evaluate(() => document.querySelector('.jc-add button[type=submit]').click()); await page.waitForTimeout(200);
+  assert.equal(await page.evaluate(() => __T.jcMine().length), 2);
+  assert.equal(await page.evaluate(() => __T.jcToday(__T.today()).fresh.filter(c => c.deck === "mine").length), 2);
+  // production check accepts kana or romaji, either spelling
+  assert.ok(await page.evaluate(() => __T.JC.readOk("せんせい", "sensei") && __T.JC.readOk("せんせい", "センセイ") && !__T.JC.readOk("せんせい", "sense")));
+  assert.deepEqual(errors, []);
+  await ctx.close();
+});
+
+test("日文單字卡 fits a phone and shows on today's card", async () => {
+  const { ctx, page, errors } = await open("iphone", {}, new Date("2026-12-28T10:00:00+08:00"));
+  assert.ok(await page.locator('.day.today [data-act="jc-start"]').count() || await page.locator('[data-act="jc-start"]').count(), "a start row on the home page");
+  await go(page, "japan");
+  await page.evaluate(() => document.querySelector('#jc [data-act="jc-start"]').click()); await page.waitForTimeout(100);
+  await page.evaluate(() => document.querySelector('[data-act="jc-intro"]').click()); await page.waitForTimeout(100);
+  for (let i = 0; i < 6; i++) { const t = await page.evaluate(() => { const R = __T.S.jc, it = R.q[R.i]; return it.k; }); if (t !== "intro") break; await page.evaluate(() => document.querySelector('[data-act="jc-intro"]').click()); await page.waitForTimeout(60); }
+  if (await page.locator("#jc-run input.jc-in").count()) { await page.fill("#jc-run input.jc-in", "zzz"); await page.press("#jc-run input.jc-in", "Enter"); await page.waitForTimeout(100); }
+  assert.ok(await overflow(page) <= 1, "no sideways scroll");
+  if (process.env.SHOT) await page.locator("#jc").screenshot({ path: "/tmp/claude-0/jc-phone.png" });
+  assert.deepEqual(errors, []);
+  await ctx.close();
 });

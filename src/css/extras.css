@@ -146,3 +146,20 @@ i.wg-c{display:inline-block;width:18px;height:13px;border-radius:4px;vertical-al
 .fit-prio{margin:0;padding-left:22px;display:grid;gap:2px}.fit-prio li{display:flex;align-items:center;gap:6px}.fit-prio li span{flex:1}
 .fit-why summary{cursor:pointer;font-size:13px;margin-top:12px}
 .bz-min{display:flex;gap:6px;align-items:center;font-size:13.5px}
+/* 日文單字卡 */
+.japan .jc{margin-bottom:14px;padding:16px 20px}.japan .jc h3{margin:0}
+.jc .jc-btns{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}.jc .jc-btns button{min-height:44px;padding:6px 16px;border-radius:10px;font:inherit;cursor:pointer;display:inline-flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.25}
+.jc .jc-btns .nb-g0,.jc .jc-btns .nb-g1,.jc .jc-btns .nb-g2:not(.primary),.jc .jc-btns .ghost{border:1px solid var(--line);background:var(--surface);color:var(--fg)}.jc .jc-btns small{font-size:11.5px;opacity:.8}
+.jc-run{border:1.5px solid var(--accent);border-radius:12px;padding:14px 16px;margin-top:10px}
+.jc-face,.jc-k,.jc-big,.jc-opt{font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic","PingFang TC",sans-serif}
+.jc-face{font-size:64px;line-height:1.2;text-align:center;margin:8px 0 4px;font-weight:500}.jc-face.jc-zh{font-size:30px;font-weight:600}.jc-face.jc-ear .jc-say{font-size:40px;min-width:88px;min-height:88px}
+.jc-run>.sub{text-align:center}.jc-big{font-size:26px;margin-right:6px}.jc-a{font-size:17px;line-height:1.6;text-align:center}.jc-a b{font-weight:600}
+.jc-form{display:flex;gap:8px;justify-content:center;margin:10px 0}.jc-form input{font:inherit;font-size:20px;width:min(260px,60vw);text-align:center;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--fg)}.jc-form button{min-height:44px;padding:6px 16px;border-radius:10px}
+.jc-opts{grid-template-columns:repeat(auto-fit,minmax(72px,1fr));max-width:420px;margin:10px auto}.jc-opts .nb-opt{text-align:center;font-size:30px;min-height:64px}
+.jc-keys{font-size:12px;opacity:.75}@media (pointer:coarse){.jc-keys{display:none}}
+.jc-decks{margin:8px 0}.jc-sec{border-top:1px solid var(--line);padding:8px 0}.jc-sec>summary{cursor:pointer;min-height:36px;display:flex;align-items:center;gap:8px}
+.jc-err{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));margin-top:8px}.jc-err h4{margin:0 0 4px;font-size:14px}.jc-err>.jc-btns,.jc-err>.sub{grid-column:1/-1}
+.jc-k{font-size:20px}.jc-add{display:flex;flex-direction:column;gap:8px;margin-top:8px}.jc-add label{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--muted)}
+.jc-add input,.jc-add textarea{font:inherit;font-size:15px;color:var(--fg);background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:7px 10px}.jc-add textarea{line-height:1.6;resize:vertical}.jc-add button{align-self:flex-start}
+.jc-tag{margin:6px 0}.jc-tag>summary{cursor:pointer}.jc-tag .tc-day{align-items:center}.jc-tag .icon-btn{margin-left:auto}.jc-chk{flex-direction:row!important;align-items:center;gap:6px}
+.jc-run .nb-res,.jc-run .nb-a .sub{text-align:center}.jc-run .jc-btns{justify-content:center}

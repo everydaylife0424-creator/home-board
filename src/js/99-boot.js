@@ -16,6 +16,7 @@ function banner(msg){ const b=document.getElementById("banner"); b.textContent=m
   db.collection("speak").onSnapshot(snap=>{ const o={}; snap.docs.forEach(d=>o[d.id]=d.data()); if (snapPut("speak",o)) queueRender(); }, ()=>{});
   db.collection("toeic").onSnapshot(snap=>{ const o={}; snap.docs.forEach(d=>o[d.id]=d.data()); if (snapPut("toeic",o)) queueRender(); }, ()=>{});
   db.collection("notes").onSnapshot(snap=>{ const o={}; snap.docs.forEach(d=>o[d.id]=d.data()); if (snapPut("notes",o)) queueRender(); }, ()=>{});
+  db.collection("jpc").onSnapshot(snap=>{ const o={}; snap.docs.forEach(d=>o[d.id]=d.data()); if (snapPut("jpc",o)) queueRender(); }, ()=>{});
   db.collection("papers").onSnapshot(snap=>{ const o={}; snap.docs.forEach(d=>o[d.id]=d.data()); if (snapPut("papers",o)) queueRender(); }, ()=>{});
   // Claude's Monday suggestions (written by the scheduled run, read-only here)
   db.collection("trash").onSnapshot(snap=>{ const o={}; snap.docs.forEach(d=>o[d.id]=d.data()); const ch=snapPut("trash",o); trSweep(); if (ch){ trDraw(); queueRender(); } }, ()=>{});
