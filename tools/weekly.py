@@ -173,6 +173,7 @@ def toeic_dump(arg=None):
                mocks=sorted([dict(date=x.get("date"), L=x.get("L"), R=x.get("R")) for x in docs if x.get("type") == "mock"], key=lambda x: x["date"]),
                setScores=[dict(date=d, score=s.get("score"), of=sum(len(b.get("qs", [])) for b in s.get("blocks", []))) for d, s in sorted(sets.items()) if s.get("done")],
                wordsUsed=sorted({v.get("w") for s in sets.values() for v in s.get("vocab", []) if v.get("w")}),
+               wordsMissed=sorted(((lambda l: {k: sum(1 for e in l if e.get("k") == k) for k in {e.get("k") for e in l}})(next((x.get("l") or [] for x in docs if x.get("type") == "vwerr"), []))).items(), key=lambda kv: -kv[1])[:20],
                listenUsed=[dict(date=d, **v) for d, s in sorted(sets.items()) for v in s.get("listen", [])])
     print(json.dumps(out, ensure_ascii=False, indent=1))
 

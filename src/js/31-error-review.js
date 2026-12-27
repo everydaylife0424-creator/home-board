@@ -1,24 +1,39 @@
-/* ---------- error review: err docs carry qd (full question) and srs {step,next,lapse,done}; steps come back after 1,3,7,14,30 days ---------- */
+/* ---------- error review: err docs carry qd (full question), srs {step,next,lapse,done,last} (what other code and the weekly dump read)
+   and fs (FSRS memory state from lib/cards.js, which now decides srs.next). Old docs without fs start from their srs step.
+   Rules: a right answer asks how sure you were (sure = 記得, guessed = 模糊); a miss comes back tomorrow and again at the end
+   of today's list until it is right (that second go doesn't move the schedule); options are reshuffled each time; due
+   questions are mixed across Parts; after a miss you can write one line on why, shown next time. Mastered = stability ≥ 90 days. ---------- */
 const ER_INT=[1,3,7,14,30];
 function erSrs(e){ return e.srs || {step:0, next:addDays(e.date||today(),1), lapse:0}; }
+function erFs(e){ if (e.fs) return e.fs; const s=erSrs(e); if (!s.step) return null; return {s:ER_INT[Math.min(s.step,ER_INT.length-1)], d:5, n:s.step, last:s.last||e.date, due:s.next, lapse:s.lapse||0}; }
 /* error review rests while the TOEIC plan is paused (before start, or on a paused day) */
 function erPaused(t){ const c=tcCfg(); return !!c && (t<c.start || (!!tcOff(c,t) && !(c.moves||{})[t])); }
-function erDue(t){ if (erPaused(t)) return []; return tcDocs("err").filter(e=>{ const s=erSrs(e); return !s.done && s.next<=t; }).sort((a,b)=>(a.at||0)-(b.at||0)); }
-function erGrade(id, ok, my){ const e=clone(tcDocs("err").find(x=>x.id===id)); if (!e) return; const s={...erSrs(e)}, t=today();
-  if (ok){ s.step++; if (s.step>=ER_INT.length){ s.done=true; s.next=null; } else s.next=addDays(t,ER_INT[s.step]); } else { s.step=0; s.next=addDays(t,1); s.lapse=(s.lapse||0)+1; }
-  s.last=t; e.srs=s; (S.erRes=S.erRes||{})[id]={ok, my, e}; save("toeic/"+id,e,50); }
-function viewErrReview(){ const t=today(), due=erDue(t), all=tcDocs("err"), res=S.erRes||{};
-  const shown=[...due.filter(e=>!res[e.id]), ...Object.values(res).map(r=>r.e)].sort((a,b)=>(a.at||0)-(b.at||0)), seen=new Set();
+function erDue(t){ if (erPaused(t)) return []; return JC.shuffle(tcDocs("err").filter(e=>{ const s=erSrs(e); return !s.done && s.next<=t; }).map(e=>e.id), t).map(id=>tcDocs("err").find(e=>e.id===id)); }
+/* g: 1 wrong, 2 right but guessed, 3 right and sure */
+function erGrade(id, g, my){ const e=clone(tcDocs("err").find(x=>x.id===id)); if (!e) return; const s={...erSrs(e)}, t=today(), fs=JC.review(erFs(e), g, t);
+  e.fs=fs; s.next=fs.due; s.last=t; if (g===1){ s.step=0; s.lapse=(s.lapse||0)+1; } else s.step=(s.step||0)+1; s.done=fs.s>=90; if (s.done) s.next=null;
+  e.srs=s; (S.erRes=S.erRes||{})[id]={ok:g>1, my, e, g}; if (g===1) (S.erRe=S.erRe||{})[id]={n:0}; save("toeic/"+id,e,50); }
+/* the option order shown for a question (value = index in q.opts) */
+function erPerm(e, salt){ return JC.shuffle(e.qd.opts.map((_,i)=>String(i)), e.id+today()+(salt||"")).map(Number); }
+function erQ(e, r, re){ const q=e.qd, perm=erPerm(e, re?"r"+(re.n||0):""), nm=re?"err-"+e.id:"er-"+e.id;
+  return `<div class="tq-q ${r?(r.ok?"ok":"bad"):""}"><p>${esc(q.q)}</p><div class="tq-opts">${perm.map((oi,k)=>`<label class="${r&&oi===q.a?"right":""} ${r&&oi===r.my&&!r.ok?"wrong":""}"><input type="radio" name="${nm}" data-act="${re?"er-repick":"er-pick"}" data-id="${e.id}" value="${oi}" ${r&&r.my===oi?"checked":""} ${r?"disabled":""}> <span>${"ABCD"[k]}. ${esc(q.opts[oi])}</span></label>`).join("")}</div>`; }
+function erWhy(q){ return (q.why?`<p class="tq-why"><b>${T("tq_why")}</b> ${esc(q.why)}</p>`:"")+(q.zh?`<p class="tq-zh"><b>${T("tq_zh")}</b> ${esc(q.zh)}</p>`:""); }
+function viewErrReview(){ const t=today(), due=erDue(t), all=tcDocs("err"), res=S.erRes||{}, reS=S.erRe||{};
+  const shown=[...due.filter(e=>!res[e.id]), ...Object.values(res).map(r=>r.e)], seen=new Set();
   const live=all.filter(e=>!erSrs(e).done), tom=live.filter(e=>erSrs(e).next===addDays(t,1)).length, wk=live.filter(e=>erSrs(e).next>t && erSrs(e).next<=addDays(t,7)).length, mast=all.length-live.length;
-  const items=shown.filter(e=>!seen.has(e.id)&&seen.add(e.id)).map(e=>{ const r=res[e.id], q=e.qd, s=erSrs(r?r.e:e);
-    const meta=`<div class="er-meta">${T("er_from", md(e.src||e.date), e.part)}${s.lapse?` · ${T("er_lapse",s.lapse)}`:""}</div>`;
-    const after=r?`<p class="${r.ok?"er-ok":"er-bad"}"><b>${r.ok?(s.done?T("er_done_all"):T("er_right")+" "+T("er_in",daysBetween(t,s.next))):T("er_wrong")}</b></p>`:"";
+  const items=shown.filter(e=>!seen.has(e.id)&&seen.add(e.id)).map(e=>{ const r=res[e.id], q=e.qd, s=erSrs(r?r.e:e), cur=r?r.e:e;
+    const meta=`<div class="er-meta">${T("er_from", md(e.src||e.date), e.part)}${s.lapse?` · ${T("er_lapse",s.lapse)}`:""}</div>${e.self&&!r?`<p class="sub er-mine">${T("er_mine_was", esc(e.self))}</p>`:""}`;
+    const after=r?(r.g==null?"":`<p class="${r.ok?"er-ok":"er-bad"}"><b>${r.ok?(s.done?T("er_done_all"):T("er_right")+" "+T("er_in",daysBetween(t,s.next))):T("er_wrong")}</b></p>`):"";
     if (!q) return `<div class="er-item">${meta}<p>${esc(e.note||"")}</p>${r?after:`<div class="er-self"><button class="ghost mini" data-act="er-self" data-id="${e.id}" data-ok="1">${T("er_yes")}</button><button class="ghost mini" data-act="er-self" data-id="${e.id}" data-ok="0">${T("er_no")}</button></div>`}</div>`;
+    const conf=r&&r.g==null?`<div class="er-self"><span class="sub">${T("er_conf")}</span><button class="primary mini" data-act="er-conf" data-id="${e.id}" data-g="3">${T("er_sure")}</button><button class="ghost mini" data-act="er-conf" data-id="${e.id}" data-g="2">${T("er_guess")}</button></div>`:"";
+    const mine=r&&!r.ok?`<label class="er-note"><span class="sub">${T("er_mine")}</span><input type="text" data-act="er-note" data-id="${e.id}" value="${esc(cur.self||"")}" placeholder="${T("er_mine_ph")}"></label>`:"";
     return `<div class="er-item">${meta}${q.passage?`<details class="tq-scr"><summary>${T("er_pass")}</summary><div class="tq-pass">${esc(q.passage)}</div>${r&&q.pzh?`<div class="tq-pzh">${esc(q.pzh)}</div>`:""}</details>`:""}
-      <div class="tq-q ${r?(r.ok?"ok":"bad"):""}"><p>${esc(q.q)}</p><div class="tq-opts">${q.opts.map((o,oi)=>`<label class="${r&&oi===q.a?"right":""} ${r&&oi===r.my&&!r.ok?"wrong":""}"><input type="radio" name="er-${e.id}" data-act="er-pick" data-id="${e.id}" value="${oi}" ${r&&r.my===oi?"checked":""} ${r?"disabled":""}> <span>${"ABCD"[oi]}. ${esc(o)}</span></label>`).join("")}</div>
-      ${r?after+(q.why?`<p class="tq-why"><b>${T("tq_why")}</b> ${esc(q.why)}</p>`:"")+(q.zh?`<p class="tq-zh"><b>${T("tq_zh")}</b> ${esc(q.zh)}</p>`:""):""}</div></div>`; }).join("");
+      ${erQ(e, r)}${r?conf+after+(r.g!=null||!r.ok?erWhy(q):"")+mine:""}</div></div>`; }).join("");
+  /* today's misses again, at the end, until right */
+  const again=Object.entries(reS).map(([id,x])=>{ const e=all.find(y=>y.id===id); if (!e||!e.qd||!res[id]||res[id].ok) return ""; const r=x.r;
+    return `<div class="er-item er-again"><div class="er-meta"><span class="nb-chip warn">${T("er_again_tag")}</span></div>${erQ(e, r, x)}${r?`<p class="${r.ok?"er-ok":"er-bad"}"><b>${r.ok?T("er_again_ok"):T("er_again_no")}</b></p>${r.ok?"":erWhy(e.qd)+`<button class="ghost mini" data-act="er-again" data-id="${id}">${T("er_again_btn")}</button>`}`:""}</div></div>`; }).join("");
   return `<div class="card er" id="er"><div class="er-h"><h3>${T("er_title")}</h3><b>${T("er_due",due.length)}</b><span class="er-sched">${T("er_next",tom,wk)} · ${T("er_master",mast)} · ${T("er_total",all.length)}</span></div>
-    <p class="sub">${T("er_how")}</p>${items||`<p class="empty mini">${erPaused(t)?T("er_paused", md(tcCfg().start)):T("er_none")}</p>`}</div>`; }
+    <p class="sub">${T("er_how")}</p>${items||`<p class="empty mini">${erPaused(t)?T("er_paused", md(tcCfg().start)):T("er_none")}</p>`}${again}</div>`; }
 function erLi(ds){ if (ds!==today()) return ""; const n=erDue(ds).length; if (!n) return "";
   return `<li class="item tc-v"><span class="t">📕 ${esc(T("er_li",n))}</span><span class="acts"><button class="ghost mini" data-act="er-go">${T("tq_go")}</button></span></li>`; }
 function tqSubmit(ds){ const set=clone(tqSet(ds)); if (!set) return; const ans=set.ans||{}; let sc=0;
@@ -61,7 +76,7 @@ function viewToeic(){
       <div class="tc-st"><span class="sub">${wk>=1&&wk<=W?T("tc_wk",wk,W):""}</span><b>${T("tc_done",da,db)}</b></div>
       ${c.regTo?`<div class="tc-st"><span class="sub">${T("tc_reg")} ${md(c.regFrom||t)}–${md(c.regTo)}</span><b class="${!c.regDone&&t>=(c.regFrom||t)&&t<=c.regTo?"tc-reg-open":""}">${c.regDone?T("tc_reg_done"):t<(c.regFrom||t)?T("tc_reg_soon",daysBetween(t,c.regFrom)):t<=c.regTo?T("tc_reg_left",daysBetween(t,c.regTo)):T("tc_reg_closed")}</b><label class="sub"><input type="checkbox" data-act="tc-reg-done" ${c.regDone?"checked":""}> ${T("tc_reg_mark")}</label></div>`:""}
       <button class="icon-btn tc-edit" data-act="tc-edit" title="${T("tc_edit")}">✎</button></div>
-    ${viewErrReview()}
+    ${viewToeicWords()}${viewErrReview()}
     <div class="card tq" id="tq">${viewQuiz(S.tcDay||t)}</div>
     <div class="tc-grid">
       <div class="card"><h3>${T("tc_week")}</h3><ul class="tc-week">${week.map(wkRow).join("")}</ul></div>

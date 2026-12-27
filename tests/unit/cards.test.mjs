@@ -41,3 +41,9 @@ test("session queue mixes reviews and spreads new cards", () => {
   assert.deepEqual(q.filter(x => x[0] === "n"), ["n0", "n1", "n2", "n3", "n4"], "new cards keep lesson order");
   assert.deepEqual(C.buildQueue([], fresh, "x"), ["n0", "n1", "n2", "n3", "n4"]);
 });
+
+test("shuffle really mixes, and differs by seed", () => {
+  const a = Array.from({ length: 8 }, (_, i) => String(i));
+  const x = C.shuffle(a, "2026-12-28"), y = C.shuffle(a, "2026-12-29");
+  assert.notDeepEqual(x, a); assert.notDeepEqual(x, y); assert.deepEqual([...x].sort(), a);
+});
