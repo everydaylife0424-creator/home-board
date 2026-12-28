@@ -10,6 +10,7 @@
   python3 tools/weekly.py speak-audio-write audio.json          # save tools/tts.py output to speakaudio/<date>
   python3 tools/weekly.py speak-write scripts.json  # save speak/<date> scripts, or {"date","fb"} feedback on past ones (practice records are kept)
   python3 tools/weekly.py write-dump              # writing page: submitted drafts (speak/wr_<date>) that still need Claude's feedback + past error tags
+  python3 tools/weekly.py backup DIR             # full copy of users/<uid> (all collections and subcollections) as DIR/<collection>.json + manifest.json
   python3 tools/weekly.py write-fb fb.json        # save [{"date","fb":{sum,score,fix,better,tags}}] onto speak/wr_<date>, or {"kind":"jr","date","fb":{line,note,rh:[{was,now,why}],try}} onto a shared speak/jr_<date> (text kept)
   python3 tools/weekly.py notes-dump              # 筆記庫: notes asking for Claude questions (ask true): text + existing cards
   python3 tools/weekly.py notes-write cards.json  # add [{"id","cards":[{t,q,a,opts,ans,why,src,ctx}],"drop":[card ids]}] to notes/<id> (review history kept)
@@ -394,6 +395,56 @@ def notes_write(path):
         ref.set(x); n += 1; print(f"notes/{it['id']}: +{add} cards, dropped {len(drop)}")
     print(f"{n} notes updated")
 
+def _plain(v):
+    import base64 as b64
+    if isinstance(v, dict): return {k: _plain(x) for k, x in v.items()}
+    if isinstance(v, list): return [_plain(x) for x in v]
+    if isinstance(v, bytes): return {"__bytes": b64.b64encode(v).decode()}
+    if hasattr(v, "isoformat"): return {"__time": v.isoformat()}
+    if hasattr(v, "latitude"): return {"__geo": [v.latitude, v.longitude]}
+    if hasattr(v, "path") and hasattr(v, "id"): return {"__ref": v.path}
+    return v
+
+def _walk(col):
+    out = {}
+    for d in col.stream():
+        x = {"data": _plain(d.to_dict())}
+        sub = {c.id: _walk(c) for c in d.reference.collections()}
+        if sub: x["sub"] = sub
+        out[d.id] = x
+    # documents that only hold subcollections
+    for ref in col.list_documents():
+        if ref.id not in out:
+            sub = {c.id: _walk(c) for c in ref.collections()}
+            if sub: out[ref.id] = {"sub": sub}
+    return out
+
+# speakaudio = recorded voice files (about 10 MB, tools/tts.py can make them again);
+# private = the Google Calendar bridge address, which stays only in Firestore.
+BACKUP_SKIP = {"speakaudio", "private"}
+
+def backup(outdir):
+    """Full copy of the user's HOME data: one JSON file per top-level collection, plus a manifest."""
+    u = connect()
+    os.makedirs(outdir, exist_ok=True)
+    keep = set()
+    counts = {}
+    for c in u.collections():
+        if c.id in BACKUP_SKIP:
+            continue
+        docs = _walk(c)
+        name = c.id + ".json"
+        keep.add(name)
+        with open(os.path.join(outdir, name), "w", encoding="utf-8") as f:
+            json.dump(docs, f, ensure_ascii=False, indent=1, sort_keys=True)
+        counts[c.id] = len(docs)
+    for f in os.listdir(outdir):  # a collection that no longer exists drops out of the backup
+        if f.endswith(".json") and f != "manifest.json" and f not in keep:
+            os.remove(os.path.join(outdir, f))
+    with open(os.path.join(outdir, "manifest.json"), "w", encoding="utf-8") as f:
+        json.dump({"at": dt.datetime.now(TZ).isoformat(timespec="seconds"), "collections": counts}, f, ensure_ascii=False, indent=1, sort_keys=True)
+    print(json.dumps(counts, ensure_ascii=False))
+
 if __name__ == "__main__":
     a = sys.argv[1:]
     if a[:1] == ["dump"]:
@@ -428,5 +479,7 @@ if __name__ == "__main__":
         notes_dump()
     elif a[:1] == ["notes-write"] and len(a) == 2:
         notes_write(a[1])
+    elif a[:1] == ["backup"] and len(a) == 2:
+        backup(a[1])
     else:
         sys.exit(__doc__)
