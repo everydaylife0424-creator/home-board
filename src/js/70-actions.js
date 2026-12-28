@@ -62,7 +62,7 @@ document.addEventListener("submit", e=>{
   } else if (act==="cr-news"){ const v=(document.getElementById("cr-news-in").value||"").trim(); if (!v) return; crSet(f.dataset.date, "news", true, v); render();
   } else if (act==="cr-iv"){ const d=document.getElementById("cr-iv-d").value, n=(document.getElementById("cr-iv-n").value||"").trim(); if (!d) return; crSave(o=>{ o.iv=[...(o.iv||[]), {id:uid(), date:d, name:n}]; }); render();
   } else if (act==="wr-save"){ const g=k=>f.querySelector(`[data-k="${k}"]`), st=clone(settings()), o=st.write||{};
-    st.write={...o, start:g("start").value||WR_DEF.start, end:g("end").value||null, mins:+g("mins").value||WR_DEF.mins, rmins:+g("rmins").value||WR_DEF.rmins, stop:g("stop").checked}; WR.memo.clear(); S.wrEdit=false; save("settings/main",st,50); render();
+    st.write={...o, start:g("start").value||WR_DEF.start, end:g("end").value||null, mins:+g("mins").value||WR_DEF.mins, rmins:+g("rmins").value||WR_DEF.rmins, jmins:+g("jmins").value||WR_DEF.jmins, zh:g("zh").checked, stop:g("stop").checked}; WR.memo.clear(); S.wrEdit=false; save("settings/main",st,50); render();
   } else if (act==="cr-save"){ const g=k=>(f.querySelector(`[data-k="${k}"]`)||{}).value||null, c=crCfg();
     crSave(o=>{ o.cv=c.cv.map(v=>({...v, date:g("cv_"+v.id)||v.date})); o.spss=[g("spss0"),g("spss1")].filter(Boolean); o.news={...c.news, start:g("news_start"), end:g("news_end")}; o.xs={...c.xs, start:g("xs_start")}; }); S.crEdit=false; render();
   } else if (act==="nb-save"){
@@ -402,6 +402,7 @@ document.addEventListener("change", e=>{
   else if (act==="sk-toggle"){ spSet(el.dataset.date, el.checked); render(); }
   else if (act==="cn-toggle"){ cnSetDone(el.dataset.date, el.checked); render(); }
   else if (act==="wr-toggle"){ wrSetDone(el.dataset.date, el.checked); render(); }
+  else if (act==="jr-share"){ const ds=el.dataset.d, id="jr_"+ds, ta=document.querySelector(`.jr-ta[data-d="${ds}"]`), d=wrDoc(id)||{}; wrSave({...d, id, type:"jr", date:ds, text:ta?ta.value:(d.text||""), share:el.checked}); render(); }
   else if (act==="wr-check"){ const ds=el.dataset.d, id="wr_"+ds, d=wrDoc(id)||{}; wrSave({...d, id, type:"wr", date:ds, k:wrIdx(ds), checks:{...(d.checks||{}), [el.dataset.i]:el.checked}}); }
   else if (act==="cn-check"){ const x=cnCaseDoc(el.dataset.date); if (!x) return; x.checks={...(x.checks||{}), [el.dataset.i]:el.checked}; spSave(x); render(); }
   else if (act==="jp-toggle"){ jpSet(el.dataset.date, el.checked); render(); }

@@ -323,6 +323,7 @@ details.proj .inner{padding-left:16px}
 .wr-step{margin:14px 0;padding-top:10px;border-top:1px solid var(--line)}.wr-step>p{margin:6px 0}.wr-pre{white-space:pre-wrap;font-size:15.5px;line-height:1.65}
 .wr-keys{margin:8px 0 4px 20px;display:grid;gap:10px}.wr-keys input{width:100%;box-sizing:border-box;font:inherit;font-size:15px;border:1px solid var(--line);border-radius:8px;padding:6px 9px;background:transparent;color:var(--fg);margin-top:4px}
 .wr-ans{font-size:14.5px;color:var(--accent);margin-top:4px}.wr-fix{margin:6px 0 6px 20px;display:grid;gap:6px;font-size:14.5px}.wr-fix s{color:var(--muted)}.wr-fb p{margin:6px 0}
+.jr-q{font-size:16px;margin:8px 0 2px;font-weight:600}.jr-line{font-style:italic;color:var(--muted)}.jr-ta{font-size:16px;line-height:1.75}.jr-list li{margin:4px 0}.jr-list summary{cursor:pointer}
 .wr-done{display:flex;gap:8px;align-items:center;margin-top:12px;min-height:36px;font-weight:600}.wr-stop{flex-direction:row!important;align-items:center;gap:6px}
 @media (pointer:coarse){.wr-keys input,.wr-ta{font-size:16px}.wr-keys input{min-height:44px}.wr-done{min-height:44px}}
 .cn-week{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.cn-week .done{color:var(--accent)}
