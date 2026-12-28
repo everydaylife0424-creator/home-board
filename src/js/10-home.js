@@ -44,7 +44,7 @@ function viewDailyCol(){ const L_=dlList(); let n=0;
     <form class="add" data-act="dl-add"><input type="text" id="add-dl" placeholder="${T("add_enter")}" autocomplete="off"></form></div>`; }
 function noteHtml(id, txt){ if (!txt) return ""; const parts=String(txt).split(/(https?:\/\/[^\s，。、）)]+)/);
   const h=parts.map((x,i)=>{ if (i%2===0) return esc(x); let d=x; try{ d=new URL(x).hostname.replace(/^www\./,""); }catch(_){}
-    return `<a class="nlink" href="${esc(x)}" target="_blank" rel="noopener" title="${esc(x)}">🔗 ${esc(d)}</a>`; }).join("");
+    return `<a class="nlink" href="${esc(safeUrl(x))}" target="_blank" rel="noopener" title="${esc(x)}">🔗 ${esc(d)}</a>`; }).join("");
   return `<small class="qk-sub nt${(S.noteOpen||new Set()).has(id)?" open":""}" data-note="${esc(id)}" title="${esc(T("note_tog"))}">${h}</small>`; }
 document.addEventListener("click", e=>{ const n=e.target.closest?.("[data-note]"); if (!n || e.target.closest("a")) return;
   e.stopPropagation(); S.noteOpen=S.noteOpen||new Set(); const id=n.dataset.note; n.classList.toggle("open") ? S.noteOpen.add(id) : S.noteOpen.delete(id); }, true);

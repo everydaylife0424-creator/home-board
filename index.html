@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="zh-Hant">
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="script-src 'self' 'unsafe-inline' https://www.gstatic.com https://apis.google.com; object-src 'none'; base-uri 'self'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Adam 的 HOME</title>
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -2186,6 +2187,8 @@ function md(s){ const d=parse(s); return (d.getMonth()+1)+"/"+d.getDate(); }
 function dow(s){ return T("dow", T("wd")[parse(s).getDay()]); }
 function uid(){ return Date.now().toString(36)+Math.random().toString(36).slice(2,7); }
 function esc(s){ return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
+// Links from data (Claude tasks, mail, the user) only open web or mail addresses, never javascript: and the like.
+function safeUrl(u){ const s=String(u??"").trim(); return /^(https?:\/\/|mailto:)/i.test(s) ? s : "#"; }
 function money(n){ return (n<0?"-$":"$")+Math.abs(Math.round(n)).toLocaleString("zh-TW"); }
 /* ---------- motion ---------- */
 const RM=matchMedia("(prefers-reduced-motion:reduce)"), EASE="cubic-bezier(.2,.75,.25,1)";
@@ -2454,7 +2457,7 @@ function viewDailyCol(){ const L_=dlList(); let n=0;
     <form class="add" data-act="dl-add"><input type="text" id="add-dl" placeholder="${T("add_enter")}" autocomplete="off"></form></div>`; }
 function noteHtml(id, txt){ if (!txt) return ""; const parts=String(txt).split(/(https?:\/\/[^\s，。、）)]+)/);
   const h=parts.map((x,i)=>{ if (i%2===0) return esc(x); let d=x; try{ d=new URL(x).hostname.replace(/^www\./,""); }catch(_){}
-    return `<a class="nlink" href="${esc(x)}" target="_blank" rel="noopener" title="${esc(x)}">🔗 ${esc(d)}</a>`; }).join("");
+    return `<a class="nlink" href="${esc(safeUrl(x))}" target="_blank" rel="noopener" title="${esc(x)}">🔗 ${esc(d)}</a>`; }).join("");
   return `<small class="qk-sub nt${(S.noteOpen||new Set()).has(id)?" open":""}" data-note="${esc(id)}" title="${esc(T("note_tog"))}">${h}</small>`; }
 document.addEventListener("click", e=>{ const n=e.target.closest?.("[data-note]"); if (!n || e.target.closest("a")) return;
   e.stopPropagation(); S.noteOpen=S.noteOpen||new Set(); const id=n.dataset.note; n.classList.toggle("open") ? S.noteOpen.add(id) : S.noteOpen.delete(id); }, true);
@@ -2623,7 +2626,7 @@ function viewPapers(){
       <div class="pp-r"><button class="pp-st ${st}" data-act="pp-st" data-id="${x.id}" title="${T("pp_st_tip")}">${T("pp_st_"+st)}</button>
         <button class="pp-t linkish" data-act="pp-open" data-id="${x.id}" aria-expanded="${op}"><b>${esc(x.title)}</b>${x.author?`<span class="sub"> · ${esc(x.author)}</span>`:""}${(x.pages||x.at)?`<span class="pp-pr">${ppProg(x)}</span>`:""}${x.bm&&!op?`<span class="pp-peek">🔖 ${esc(x.bm)}</span>`:x.note&&!op?`<span class="pp-peek">${esc(x.note.split("\n")[0].slice(0,80))}</span>`:""}</button>
         ${st==="read"||st==="noted"?"":ppOnDay(x.id,today())?`<span class="pp-today on" title="${T("pp_today_on")}">${T("pp_today_on")}</span>`:`<button class="ghost mini pp-today" data-act="pp-today" data-id="${x.id}">${T("pp_today")}</button>`}
-        ${url?`<a class="icon-btn" href="${esc(url)}" target="_blank" rel="noopener" title="${T("pp_open")}">↗</a>`:""}
+        ${url?`<a class="icon-btn" href="${esc(safeUrl(url))}" target="_blank" rel="noopener" title="${T("pp_open")}">↗</a>`:""}
         <button class="icon-btn" data-act="pp-del" data-id="${x.id}" title="${T("del")}">${S.confirmDel==="pp:"+x.id?T("confirm_del"):"✕"}</button></div>
       ${op?`<div class="pp-body">
         <div class="pp-meta"><input type="text" value="${esc(x.title)}" data-act="pp-field" data-f="title" data-id="${x.id}" aria-label="${T("pp_add_title")}" autocomplete="off">
@@ -3284,7 +3287,7 @@ function cfCard(x, t){ const on=cfOn(x), left=x.date?daysBetween(t,x.date):null,
       <button class="icon-btn" data-act="cf-edit" data-id="${x.id}" title="${T("cf_edit")}">✎</button></div>
     <div class="cf-meta">${reg}${on?`<span class="cf-chip">${T("cf_daily",+x.mins||30)}</span><span class="cf-chip">${T("cf_prog",sofar.a,all.b)}</span>`:`<span class="cf-chip">${x.done?T("cf_passed_b"):T("cf_not_planned")}</span>`}</div>
     ${S.cfEdit===x.id?cfForm(x):""}
-    <p class="cf-note">${esc(cfTx(x,"note")||"")} ${x.src?`<a href="${esc(x.src)}" target="_blank" rel="noopener">${T("cf_src")}</a>`:""}</p>
+    <p class="cf-note">${esc(cfTx(x,"note")||"")} ${x.src?`<a href="${esc(safeUrl(x.src))}" target="_blank" rel="noopener">${T("cf_src")}</a>`:""}</p>
     ${on?`<h4>${T("tc_week")}</h4>${week[6]<x.start?`<p class="sub">${T("cf_starts",md(x.start)+" "+dow(x.start))}</p>`:`<ul class="tc-week">${week.map(row).join("")}</ul>`}<details class="tc-plan"><summary><h4>${T("tc_plan")}</h4></summary><ul class="tc-wks">${weeks}</ul></details>`:""}</div>`; }
 function viewCerts(){ const c=cfAll(), t=today(), L=c.list, on=L.filter(cfOn), later=L.filter(x=>!cfOn(x));
   const mon=mondayOf(parse(t)), wk=on.reduce((s,x)=>{ const k=cfCount(x,mon,addDays(mon,6)); return {a:s.a+k.a,b:s.b+k.b}; },{a:0,b:0}), next=on.filter(x=>x.date>=t).sort((a,b)=>a.date<b.date?-1:1)[0];
@@ -3888,7 +3891,7 @@ function viewQuiz(ds){ const tk=tcTask(ds), set=tqSet(ds), c=tcCfg(), W=T("wd");
     <button class="ghost mini" data-act="tq-zh">${S.tqHideZh?T("tq_show_zh"):T("tq_hide_zh")}</button>
     <table><tbody>${set.vocab.map(v=>`<tr><td><button class="icon-btn" data-act="tq-say" data-w="${esc(v.w)}" title="🔊">🔊</button><b>${esc(v.w)}</b> <span class="sub">${esc(v.pos||"")}</span></td><td class="${S.tqHideZh?"tq-blur":""}">${esc(v.zh||"")}</td><td class="tq-ex">${esc(v.ex||"")}</td></tr>`).join("")}</tbody></table></details>`:"";
   const yt=(set.listen||[]).filter(v=>/^https:\/\/(www\.youtube\.com\/watch\?v=|youtu\.be\/)[\w-]{11}/.test(v.url||""));
-  const lis=yt.length?`<div class="tq-yt"><b>${T("tq_yt")}</b>${yt.map(v=>`<p><a href="${esc(v.url)}" target="_blank" rel="noopener">▶ ${esc(v.title||v.url)}</a>${v.note?`<span class="sub"> ${esc(v.note)}</span>`:""}</p>`).join("")}<p class="sub">${T("tq_yt_how")}</p></div>`:"";
+  const lis=yt.length?`<div class="tq-yt"><b>${T("tq_yt")}</b>${yt.map(v=>`<p><a href="${esc(safeUrl(v.url))}" target="_blank" rel="noopener">▶ ${esc(v.title||v.url)}</a>${v.note?`<span class="sub"> ${esc(v.note)}</span>`:""}</p>`).join("")}<p class="sub">${T("tq_yt_how")}</p></div>`:"";
   const blocks=(set.blocks||[]).map((b,bi)=>{ const listen=!!(b.script&&b.script.length);
     return `<div class="tq-b">${b.part!=="vocab"?`<div class="tq-part">Part ${esc(String(b.part))}</div>`:""}
       ${listen?`<div class="tq-listen"><button class="ghost mini" data-act="tq-play" data-b="${bi}">${T("tq_play")}</button><span class="sub">${String(b.part)==="2"?T("tq_part2"):T("tq_listen_hint")}</span></div>
@@ -4647,7 +4650,7 @@ function calDetail(sel, list, marks, gl=[], gk=null){
     <div class="pop-body">
       ${gk&&gk.by[sel]?`<div class="pop-gym">${Object.keys(gk.by[sel]).map(k=>`<h4>${gk.chip(k,gk.by[sel][k].length)}</h4><ul class="list">${gk.by[sel][k].map(e=>`<li class="item"><span class="t">${esc(e.exName||"")}</span><span class="src">${esc([e.sets,e.weight].filter(Boolean).join(" · "))}</span></li>`).join("")}</ul>`).join("")}</div>`:""}
       ${marks.length?`<ul class="list">${marks.map(x=>x.task?`<li class="item"><span class="mark ${x.kind}">${MARK_ICON[x.kind]||"★"}</span><span class="t">${esc(x.t)}</span><span class="src">${T("cd_src")}</span></li>`:`<li class="item"><span class="mark ${x.kind}">${MARK_ICON[x.kind]||"★"}</span><span class="t" ${x.id&&ev(x.id)?`data-cmr="${esc(JSON.stringify({k:"ev",id:x.id}))}"`:""}>${esc(x.t)}</span>${mv(x.drag)}<button class="icon-btn" data-act="ev-del" data-id="${x.id}" title="${T("del")}">✕</button></li>`).join("")}</ul>`:""}
-      ${gl.length?`<h4>${T("gc_title")}</h4><ul class="list">${gl.map(x=>`<li class="item"><span class="gev ${x.kind}">${x.tm||T("gc_allday")}</span><span class="t">${esc(x.t)}</span>${x.link?`<a class="src" href="${esc(x.link)}" target="_blank" rel="noopener">${T("gc_open")} ↗</a>`:""}</li>`).join("")}</ul>`:""}
+      ${gl.length?`<h4>${T("gc_title")}</h4><ul class="list">${gl.map(x=>`<li class="item"><span class="gev ${x.kind}">${x.tm||T("gc_allday")}</span><span class="t">${esc(x.t)}</span>${x.link?`<a class="src" href="${esc(safeUrl(x.link))}" target="_blank" rel="noopener">${T("gc_open")} ↗</a>`:""}</li>`).join("")}</ul>`:""}
       <h4>${T("cal_detail",md(sel))}${st.n?` <span class="sub">· ${T("day_done",st.k,st.n)}</span>`:""}</h4>
       ${list.length?`<ul class="list">${list.map(x=>`<li class="item"><span class="t">✓ ${esc(x.t)}</span><span class="src">${esc(x.src)}</span>${mv(x.drag)}</li>`).join("")}</ul>`:`<p class="empty mini">${T("cal_empty_day")}</p>`}
       ${snip.length?`<h4>${T("pop_old_review")}</h4>`+snip.map(([k,v])=>`<p class="pop-rv"><small>${T(k)}</small>${esc(v.length>120?v.slice(0,120)+"…":v)}</p>`).join(""):""}
@@ -6384,9 +6387,9 @@ function viewRadar(){ const t=today(), all=rdAll(), last=all.map(x=>x.found||"")
   const skip=all.filter(x=>x.st==="skip"), past=all.filter(x=>x.st!=="skip" && x.dl && !x.dlTbd && x.dl<t);
   const kinds=T("rd_k"), row=x=>{ const isNew=x.found && x.found>=addDays(last||t,-1) && x.st==="new";
     const when=x.dl&&!x.dlTbd ? `<span class="cd-dt">${md(x.dl)} ${dow(x.dl)}</span>` : `<span class="cd-dt rd-tbd">${T("rd_tbd")}</span>`;
-    const links=[x.url?`<a href="${esc(x.url)}" target="_blank" rel="noopener">${T("rd_link")}</a>`:"", x.mail?`<a href="${esc(x.mail)}" target="_blank" rel="noopener">✉ ${T("rd_mail")}</a>`:""].filter(Boolean).join(" · ");
-    const acts = x.st==="skip" ? `<button class="mini" data-act="rd-back" data-id="${x.id}">${T("rd_back")}</button>`
-      : `${x.st==="cal"?`<span class="rd-tag on">✓ ${T("rd_in")}</span>`:x.st==="task"?`<span class="rd-tag on">✓ ${T("rd_tasked")}</span>`:(rdEvents(x).length?`<button class="mini primary" data-act="rd-cal" data-id="${x.id}">${T("rd_cal")}</button>`:`<button class="mini primary" data-act="rd-task" data-id="${x.id}">${T("rd_task")}</button>`)}<button class="mini" data-act="rd-skip" data-id="${x.id}">${T("rd_skip")}</button>`;
+    const links=[x.url?`<a href="${esc(safeUrl(x.url))}" target="_blank" rel="noopener">${T("rd_link")}</a>`:"", x.mail?`<a href="${esc(safeUrl(x.mail))}" target="_blank" rel="noopener">✉ ${T("rd_mail")}</a>`:""].filter(Boolean).join(" · ");
+    const acts = x.st==="skip" ? `<button class="mini" data-act="rd-back" data-id="${esc(x.id)}">${T("rd_back")}</button>`
+      : `${x.st==="cal"?`<span class="rd-tag on">✓ ${T("rd_in")}</span>`:x.st==="task"?`<span class="rd-tag on">✓ ${T("rd_tasked")}</span>`:(rdEvents(x).length?`<button class="mini primary" data-act="rd-cal" data-id="${esc(x.id)}">${T("rd_cal")}</button>`:`<button class="mini primary" data-act="rd-task" data-id="${esc(x.id)}">${T("rd_task")}</button>`)}<button class="mini" data-act="rd-skip" data-id="${esc(x.id)}">${T("rd_skip")}</button>`;
     return `<li class="rd-row"><div class="rd-main"><div class="rd-top"><span class="rd-k k-${esc(x.kind||"other")}">${esc(kinds[x.kind]||kinds.other)}</span>${isNew?`<span class="rd-tag new">${T("rd_new")}</span>`:""}${when}<b class="rd-t">${esc(x.title)}</b>${x.dl&&!x.dlTbd&&x.dl>=t?`<span class="cd-n" data-cd="${x.dl}">${cdText(x.dl)}</span>`:""}</div>
       ${(sub=>sub?`<div class="rd-sub">${sub}</div>`:"")([x.org?esc(x.org):"", x.why?esc(x.why):"", x.date&&x.date!==x.dl?`${esc(x.dateT||"")} ${md(x.date)}`.trim():"", links].filter(Boolean).join(" · "))}
       </div><div class="rd-acts">${acts}</div></li>`; };
