@@ -411,6 +411,7 @@ document.addEventListener("change", e=>{
     nbReadFile(f).then(txt=>{ if (!txt){ toast(T("nb_pdf_fail")); return; } ta.value=(ta.value.trim()?ta.value.trim()+"\n\n":"")+txt; if (ti && !ti.value.trim()) ti.value=f.name.replace(/\.[^.]+$/,""); ta.dispatchEvent(new Event("input",{bubbles:true})); }).catch(()=>toast(T("nb_pdf_fail"))); el.value=""; }
   else if (act==="it-toggle" && !el.checked && (listOf(dayCopy(el.dataset.date),+el.dataset.pi).find(i=>i.id===el.dataset.id)||{}).nb){ nbSet(el.dataset.date, false); render(); }
   else if (act==="cf-toggle"){ cfSet(el.dataset.date, el.dataset.id, el.checked); render(); }
+  else if (act==="sg-tick"){ sgTick(el); render(); }
   else if (act==="cr-toggle"){ crSet(el.dataset.date, el.dataset.key, el.checked); render(); }
   else if (act==="cr-cheat"){ const k=el.dataset.k, v=el.value; crSave(o=>{ o.cheat={...(o.cheat||{}), [k]:v}; }); }
   else if (act==="cf-reg-done"){ const id=el.dataset.id, v=el.checked; cfSave(o=>{ const x=o.list.find(c=>c.id===id); if (x) x.regDone=v; }); }

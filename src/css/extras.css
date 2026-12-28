@@ -163,3 +163,13 @@ i.wg-c{display:inline-block;width:18px;height:13px;border-radius:4px;vertical-al
 .jc-add input,.jc-add textarea{font:inherit;font-size:15px;color:var(--fg);background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:7px 10px}.jc-add textarea{line-height:1.6;resize:vertical}.jc-add button{align-self:flex-start}
 .jc-tag{margin:6px 0}.jc-tag>summary{cursor:pointer}.jc-tag .tc-day{align-items:center}.jc-tag .icon-btn{margin-left:auto}.jc-chk{flex-direction:row!important;align-items:center;gap:6px}
 .jc-run .nb-res,.jc-run .nb-a .sub{text-align:center}.jc-run .jc-btns{justify-content:center}
+/* 今天的學習 grouped by kind (33-study-rows.js) */
+.list>.sg-h{list-style:none;margin:10px 2px 2px;font-size:12px;font-weight:600;letter-spacing:.04em;color:var(--muted)}
+.list>.fit-b+.sg-h,.list>.sg-h:first-child{margin-top:2px}
+.item.sg-r{align-items:center}.item.sg-r input[type=checkbox]{margin-top:0}
+.item.sg-r .t{line-height:1.45}
+.item.sg-r .sg-tag{font-size:12px;color:var(--muted);margin-right:6px}
+.list>.item.sg-r>.acts,.list>.item.tc-v>.acts{position:static;display:flex;align-items:center;gap:6px;flex:none;background:none;border:0;box-shadow:none;padding:0;margin-left:auto}
+.item.sg-r .sg-m{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+.item.sg-r .fit-min{display:block}
+@media (pointer:coarse){.item.sg-r{flex-wrap:nowrap}.item.sg-r .t{flex:1 1 auto}}

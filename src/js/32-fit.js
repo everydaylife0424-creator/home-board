@@ -54,14 +54,6 @@ function fitNow(ds){ const c=fitCfg(); if (!c.on) return null; const k="now|"+ds
       st[pl] = !kept.length ? {v:"skip"} : kept.every(b=>b.v==="full") && kept.length===bs.length ? {v:"full"} : kept.length===1 && kept[0].v==="min" ? {v:"min", m, t:kept[0].minV.t} : {v:"part", m}; });
     out={r, st}; }
   FIT_MEMO.set(k, out); return out; }
-/* day-card rows of one plan, cut down to what today's fit keeps */
-function fitWrap(ds, plan, html){ if (!html || ds!==today()) return html; const f=fitNow(ds); if (!f || f.r.mode==="full") return html; const st=f.st[plan]; if (!st || st.v==="full") return html;
-  return html.split(/(?=<li[ >])/).map(li=>{ if (!/data-act="(tc|sk|cn|jp|cf|cr|wr)-toggle"/.test(li)) return li;
-    if (plan==="news"||plan==="break"){ const k=(li.match(/data-key="([^"]+)"/)||[])[1]; if ((plan==="news")!==(k==="news") || (plan==="break" && k!=="rev")) return li; }
-    if (st.v==="skip") return "";
-    return li.replace(/(<span class="t">[^<]*)(<\/span>)/, `$1<span class="fit-min">${esc(st.v==="min"?T("fit_only", st.t, st.m):T("fit_part", st.m))}</span>$2`); }).join(""); }
-function fitRows(ds){ return fitBanner(ds)+fitWrap(ds,"toeic",tcVirtualLi(ds))+fitWrap(ds,"speak",spVirtualLi(ds))+fitCatch(ds,"speak")+fitWrap(ds,"consult",cnVirtualLi(ds))+fitWrap(ds,"write",wrVirtualLi(ds))
-  +fitWrap(ds,"japan",jpVirtualLi(ds))+fitCatch(ds,"japan")+fitWrap(ds,"certs",cfVirtualLi(ds))+fitWrap(ds,"news",fitWrap(ds,"break",crVirtualLi(ds))); }
 function fitBanner(ds){ if (ds!==today()) return ""; const f=fitNow(ds); if (!f) return ""; const r=f.r, by=day(ds).fitBy;
   const skip=FIT_PLANS.filter(k=>f.st[k]&&f.st[k].v==="skip").map(fitName).join("、");
   const msg = by==="full" ? T("fit_b_me_full", hrs(r.pm)) : r.mode==="min" ? T("fit_b_min_"+({missed:"miss",low:"low",busy:"busy"}[r.why]||"me"), hrs(r.fm))
