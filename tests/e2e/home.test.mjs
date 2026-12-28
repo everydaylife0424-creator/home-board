@@ -240,7 +240,7 @@ test("多益: word cards from the daily sets, error review asks how sure, retrie
 test("寫作: Tue/Thu is a Chinese journal (private unless shared), the English redo moves into Monday's warm-up", async () => {
   const { ctx, page, errors } = await open("mac", { "home.tab": "home" }, new Date("2026-12-29T21:00:00+08:00"));
   const day = await page.evaluate(() => document.querySelector(".day.today").textContent);
-  assert.match(day, /中文記事（10 分）/, "the day card shows a short journal row");
+  assert.match(day, /中文記事\s*10 分/, "the day card shows a short journal row");
   await go(page, "write");
   assert.ok(await page.locator("#wrc .jr-ta").count(), "today's journal box");
   await page.evaluate(() => { window.__writes.length = 0; const t = document.querySelector("#wrc .jr-ta"); t.value = "今天下午的光很好。"; t.dispatchEvent(new Event("input", { bubbles: true })); t.dispatchEvent(new Event("change", { bubbles: true })); });
