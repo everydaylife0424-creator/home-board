@@ -48,13 +48,12 @@ test("after two missed days today's card is the minimum, and the buttons switch 
   const card = page.locator(`.day[data-day="${today}"], .day.today`).first();
   const banner = card.locator(".fit-b");
   assert.match(await banner.innerText(), /每個計畫只做一小份/);
-  const small = await card.locator(".fit-min").allInnerTexts();
-  assert.ok(small.some(t => /今天只做/.test(t)), JSON.stringify(small));
+  assert.ok(await card.locator(".sg-r.fit-only").count() > 0, "busy day shows the small versions");
   await page.evaluate(() => { window.__writes.length = 0; });
   await banner.locator('[data-act=fit-set][data-v=full]').click(); await page.waitForTimeout(300);
   assert.deepEqual(await page.evaluate(() => window.__writes), ["set days/" + today]);
   assert.match(await card.locator(".fit-b").innerText(), /照原計畫/);
-  assert.equal(await card.locator("li:not(.fit-c) .fit-min").count(), 0); // nothing shrunk (catch-up rows may show)
+  assert.equal(await card.locator(".fit-only").count(), 0); // nothing shrunk (catch-up rows may show)
   await card.locator('.fit-b [data-act=fit-set][data-v=""]').click(); await page.waitForTimeout(300);
   assert.match(await card.locator(".fit-b").innerText(), /一小份/);
   assert.deepEqual(errors, []);
@@ -90,8 +89,8 @@ test("with room today, missed speaking and Japanese lessons come back one a day"
   data.days[today] = { date: today, items: [], projects: [], review: {}, fitBy: "full" };
   const { ctx, page, errors } = await open({ viewport: { width: 1600, height: 1000 } }, "zh", data);
   const rows = await page.locator(".day.today .fit-c .t").allInnerTexts();
-  assert.ok(rows.some(t => /^🗣 補 /.test(t)), JSON.stringify(rows));
-  assert.ok(rows.some(t => /^🇯🇵 補 /.test(t)), JSON.stringify(rows));
+  assert.ok(rows.some(t => /^補 .*口說/.test(t)), JSON.stringify(rows));
+  assert.ok(rows.some(t => /^補 .*日文新課/.test(t)), JSON.stringify(rows));
   await page.evaluate(() => { window.__writes.length = 0; });
   const box = page.locator(".day.today .fit-c input[data-act=sk-toggle]").first(), d = await box.getAttribute("data-date");
   await box.click(); await page.waitForTimeout(300);
