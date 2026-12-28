@@ -36,8 +36,11 @@ function studyRows(ds){
     const st=sgFit(ds, p.fit), pm=STEPS.planMinutes(p.text).m;
     if (st && st.v==="skip" && !p.done) return;
     const box=(on,attrs)=>`<input type="checkbox" ${attrs} ${on?"checked":""} aria-label="${T("done")}">`;
-    if (st && st.v==="min" && !p.done){
-      put(STEPS.kindOf(st.t, p.plan), sgRow({box:box(false,p.tog), tag:p.tag, t:st.t, title:p.text, note:`<span class="fit-min">${esc(T("fit_only", st.t, st.m))}</span>`, go:p.go, goL:p.goL})); return; }
+    if (st && st.v==="min" && !p.done){  // a busy day: just the small version, the whole plan's tick
+      const kind=STEPS.kindOf(st.t, p.plan); let t=st.t, tag=p.tag, go=p.go, goL=p.goL;
+      if (kind==="vocab" && p.k==="tc" && tvOnNow && !tvUsed){ tvUsed=true; const k=tvToday(ds); t=T("tv_row", k.due.length, k.fresh.length); tag=""; go=`data-act="tv-start"`; goL=T("jc_go"); }
+      else if (kind==="vocab" && p.k==="jp" && jcOnNow && !jcUsed){ jcUsed=true; const k=jcToday(ds); t=T("jc_row", k.due.length, k.fresh.length, jcMin(k)); tag=""; go=`data-act="jc-start"`; goL=T("jc_go"); }
+      put(kind, sgRow({cls:"fit-only", box:box(false,p.tog), tag, t, title:T("fit_only", st.t, st.m), m:st.m, go, goL})); return; }
     const L=STEPS.split(p.text, p.plan); if (!L.length) L.push({t:p.text, m:null, kind:STEPS.kindOf(p.text,p.plan)});
     const note=st && st.v==="part" && !p.done ? `<span class="fit-min">${esc(T("fit_part", st.m))}</span>` : "";
     if (!p.multi || L.length<2){

@@ -1371,7 +1371,7 @@ const I18N = {
     fit_only:(t,m)=>`今天只做：${t}（${m} 分）`, fit_part:m=>`今天做 ${m} 分就好`, fit_skip:x=>`今天先跳過：${x}`,
     fit_b_fit:(a,b)=>`今天照你最近做得完的量排：約 ${a}（原本 ${b}）`, fit_b_free:(a,b)=>`今天行程多，只排得下約 ${a}（原本 ${b}）`, fit_b_ramp:(a,b)=>`剛回來，先排約 ${a}，之後慢慢加回原本的 ${b}`,
     fit_b_min_miss:a=>`最近兩次都沒做到，今天每個計畫只做一小份（約 ${a}），做完就算數`, fit_b_min_low:a=>`最近做得比較少，今天每個計畫先做一小份（約 ${a}），做了就會慢慢加回來`, fit_b_min_busy:a=>`這幾天很忙，每個計畫只做一小份（約 ${a}）`, fit_b_min_me:a=>`今天很忙：每個計畫只做一小份（約 ${a}）`, fit_b_me_full:a=>`今天照原計畫（約 ${a}）`,
-    fit_c:(d,t)=>`補 ${d}：${t}`, fit_c_jp:d=>`補 ${d} 的日文新課（打開日文頁看那天的內容）`, fit_c_more:n=>`之後還有 ${n} 份沒補，每天補一份`,
+    fit_c:(d,t)=>`補 ${d} ${t}`, fit_c_jp:d=>`補 ${d} 日文新課`, fit_c_how:"之前沒做的那天，今天有空檔就補一份；內容在那一頁的那一天", fit_c_more:n=>`還有 ${n} 份`,
     fit_full:"照原計畫", fit_busy:"今天很忙", fit_auto:"改回自動",
     fit_title:"配合忙碌程度", fit_on:"開著", fit_off:"關著", fit_how:"HOME 記下每天排了多少、做完多少（照寒假課表的分鐘數），再照你最近真正做得完的量排今天。考試、模考和截止日不會被動。",
     fit_none:"還沒有紀錄。寒假課表開始後，每天做完勾起來，這裡就會出現每天排了和做了多少。", fit_cap:m=>`最近平均每天做完約 ${m}，明天會照這個量多排一點點。`, fit_cap_zero:"最近幾天都還沒勾完成，先從每個計畫一小份開始，做了就會慢慢加回來。", fit_cap_none:"再記幾天（至少 3 天），就會照你的實際量排。",
@@ -1662,7 +1662,7 @@ const I18N = {
     fit_only:(t,m)=>`Today just: ${t} (${m} min)`, fit_part:m=>`Today ${m} min is enough`, fit_skip:x=>`Skipped today: ${x}`,
     fit_b_fit:(a,b)=>`Planned from what you've been finishing: about ${a} (was ${b})`, fit_b_free:(a,b)=>`A full calendar today: about ${a} fits (was ${b})`, fit_b_ramp:(a,b)=>`Easing back in: about ${a} today, building back to ${b}`,
     fit_b_min_miss:a=>`The last two days didn't happen, so today every plan is one small piece (about ${a}). Doing it counts.`, fit_b_min_low:a=>`Not much got done lately, so today every plan starts with one small piece (about ${a}); it grows back as you do them`, fit_b_min_busy:a=>`Busy days: every plan is one small piece (about ${a})`, fit_b_min_me:a=>`Busy today: every plan is one small piece (about ${a})`, fit_b_me_full:a=>`Full plan today (about ${a})`,
-    fit_c:(d,t)=>`Catch up ${d}: ${t}`, fit_c_jp:d=>`Catch up the Japanese lesson from ${d} (see the Japanese page)`, fit_c_more:n=>`${n} more to catch up, one a day`,
+    fit_c:(d,t)=>`Catch up ${d}: ${t}`, fit_c_jp:d=>`Catch up ${d} Japanese lesson`, fit_c_how:"A day you missed: one a day when there's room; its content is on that page under that day", fit_c_more:n=>`${n} more`,
     fit_full:"Full plan", fit_busy:"Busy today", fit_auto:"Back to auto",
     fit_title:"Fit to how busy you are", fit_on:"On", fit_off:"Off", fit_how:"HOME records what each day planned and what got done (from the winter timetable's minutes), then plans today from what you really finish. Exams, mocks and deadlines never move.",
     fit_none:"No record yet. Once the winter timetable starts, tick what you finish and each day's planned vs done shows here.", fit_cap:m=>`Lately you finish about ${m} a day; tomorrow plans a little above that.`, fit_cap_zero:"Nothing ticked lately, so plans start from one small piece each and grow back as you do them.", fit_cap_none:"After a few more days (at least 3), plans follow what you actually do.",
@@ -4153,9 +4153,9 @@ function fitBusyAdd(from, to, why){ fitSave(o=>{ o.busy=[...(o.busy||[]).filter(
    Only when today's fit keeps that plan whole and the extra minutes still fit the day; drills are never carried. */
 const FIT_CATCH={
   speak:{min:25, miss:d=>{ const c=spCfg(); return !!c && parse(d).getDay()>=1 && parse(d).getDay()<=5 && !!spTask(d) && !spItem(d) && !((spDoc(d)||{}).tries||[]).length; },
-    li:(d,n)=>`<li class="item tc-v fit-c"><input type="checkbox" data-act="sk-toggle" data-date="${d}" aria-label="${T("done")}"><span class="t">🗣 ${esc(T("fit_c", md(d), spTask(d)))}${n?`<span class="fit-min">${esc(T("fit_c_more", n))}</span>`:""}</span><span class="acts"><button class="ghost mini" data-act="sk-go" data-date="${d}">${T("sk_go")}</button></span></li>`},
+    li:(d,n)=>`<li class="item tc-v sg-r fit-c" title="${esc(T("fit_c_how"))}"><input type="checkbox" data-act="sk-toggle" data-date="${d}" aria-label="${T("done")}"><span class="t">${esc(T("fit_c", md(d), spTask(d)))}</span><span class="acts">${n?`<span class="sg-m">${esc(T("fit_c_more", n))}</span>`:""}<button class="ghost mini" data-act="sk-go" data-date="${d}">${T("sk_go")}</button></span></li>`},
   japan:{min:60, miss:d=>{ const c=jpCfg(); if (!c) return false; const w=parse(d).getDay(); return w>=1 && w<=5 && !!jpTask(d) && !jpAnki(c,d) && !jpItem(d) && d!==c.date && d!==addDays(c.date,-1); },
-    li:(d,n)=>`<li class="item tc-v fit-c"><input type="checkbox" data-act="jp-toggle" data-date="${d}" aria-label="${T("done")}"><span class="t">🇯🇵 ${esc(T("fit_c_jp", md(d)))}${n?`<span class="fit-min">${esc(T("fit_c_more", n))}</span>`:""}</span><span class="acts"><button class="ghost mini" data-act="jp-go">${T("jp_go")}</button></span></li>`},
+    li:(d,n)=>`<li class="item tc-v sg-r fit-c" title="${esc(T("fit_c_how"))}"><input type="checkbox" data-act="jp-toggle" data-date="${d}" aria-label="${T("done")}"><span class="t">${esc(T("fit_c_jp", md(d)))}</span><span class="acts">${n?`<span class="sg-m">${esc(T("fit_c_more", n))}</span>`:""}<button class="ghost mini" data-act="jp-go">${T("jp_go")}</button></span></li>`},
 };
 function fitMissed(plan, ds){ const f=FIT_CATCH[plan], out=[]; for (let i=14; i>=1; i--){ const d=addDays(ds,-i); try{ if (f.miss(d)) out.push(d); }catch(e){} } return out; }
 function fitCatch(ds, plan){ if (ds!==today() || !FIT_CATCH[plan]) return ""; const f=fitNow(ds); if (!f) return "";
@@ -4202,8 +4202,11 @@ function studyRows(ds){
     const st=sgFit(ds, p.fit), pm=STEPS.planMinutes(p.text).m;
     if (st && st.v==="skip" && !p.done) return;
     const box=(on,attrs)=>`<input type="checkbox" ${attrs} ${on?"checked":""} aria-label="${T("done")}">`;
-    if (st && st.v==="min" && !p.done){
-      put(STEPS.kindOf(st.t, p.plan), sgRow({box:box(false,p.tog), tag:p.tag, t:st.t, title:p.text, note:`<span class="fit-min">${esc(T("fit_only", st.t, st.m))}</span>`, go:p.go, goL:p.goL})); return; }
+    if (st && st.v==="min" && !p.done){  // a busy day: just the small version, the whole plan's tick
+      const kind=STEPS.kindOf(st.t, p.plan); let t=st.t, tag=p.tag, go=p.go, goL=p.goL;
+      if (kind==="vocab" && p.k==="tc" && tvOnNow && !tvUsed){ tvUsed=true; const k=tvToday(ds); t=T("tv_row", k.due.length, k.fresh.length); tag=""; go=`data-act="tv-start"`; goL=T("jc_go"); }
+      else if (kind==="vocab" && p.k==="jp" && jcOnNow && !jcUsed){ jcUsed=true; const k=jcToday(ds); t=T("jc_row", k.due.length, k.fresh.length, jcMin(k)); tag=""; go=`data-act="jc-start"`; goL=T("jc_go"); }
+      put(kind, sgRow({cls:"fit-only", box:box(false,p.tog), tag, t, title:T("fit_only", st.t, st.m), m:st.m, go, goL})); return; }
     const L=STEPS.split(p.text, p.plan); if (!L.length) L.push({t:p.text, m:null, kind:STEPS.kindOf(p.text,p.plan)});
     const note=st && st.v==="part" && !p.done ? `<span class="fit-min">${esc(T("fit_part", st.m))}</span>` : "";
     if (!p.multi || L.length<2){
