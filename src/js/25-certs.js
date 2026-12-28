@@ -76,7 +76,7 @@ function cfCard(x, t){ const on=cfOn(x), left=x.date?daysBetween(t,x.date):null,
       <button class="icon-btn" data-act="cf-edit" data-id="${x.id}" title="${T("cf_edit")}">✎</button></div>
     <div class="cf-meta">${reg}${on?`<span class="cf-chip">${T("cf_daily",+x.mins||30)}</span><span class="cf-chip">${T("cf_prog",sofar.a,all.b)}</span>`:`<span class="cf-chip">${x.done?T("cf_passed_b"):T("cf_not_planned")}</span>`}</div>
     ${S.cfEdit===x.id?cfForm(x):""}
-    <p class="cf-note">${esc(cfTx(x,"note")||"")} ${x.src?`<a href="${esc(x.src)}" target="_blank" rel="noopener">${T("cf_src")}</a>`:""}</p>
+    <p class="cf-note">${esc(cfTx(x,"note")||"")} ${x.src?`<a href="${esc(safeUrl(x.src))}" target="_blank" rel="noopener">${T("cf_src")}</a>`:""}</p>
     ${on?`<h4>${T("tc_week")}</h4>${week[6]<x.start?`<p class="sub">${T("cf_starts",md(x.start)+" "+dow(x.start))}</p>`:`<ul class="tc-week">${week.map(row).join("")}</ul>`}<details class="tc-plan"><summary><h4>${T("tc_plan")}</h4></summary><ul class="tc-wks">${weeks}</ul></details>`:""}</div>`; }
 function viewCerts(){ const c=cfAll(), t=today(), L=c.list, on=L.filter(cfOn), later=L.filter(x=>!cfOn(x));
   const mon=mondayOf(parse(t)), wk=on.reduce((s,x)=>{ const k=cfCount(x,mon,addDays(mon,6)); return {a:s.a+k.a,b:s.b+k.b}; },{a:0,b:0}), next=on.filter(x=>x.date>=t).sort((a,b)=>a.date<b.date?-1:1)[0];

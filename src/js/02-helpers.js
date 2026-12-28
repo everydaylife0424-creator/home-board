@@ -8,6 +8,8 @@ function md(s){ const d=parse(s); return (d.getMonth()+1)+"/"+d.getDate(); }
 function dow(s){ return T("dow", T("wd")[parse(s).getDay()]); }
 function uid(){ return Date.now().toString(36)+Math.random().toString(36).slice(2,7); }
 function esc(s){ return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
+// Links from data (Claude tasks, mail, the user) only open web or mail addresses, never javascript: and the like.
+function safeUrl(u){ const s=String(u??"").trim(); return /^(https?:\/\/|mailto:)/i.test(s) ? s : "#"; }
 function money(n){ return (n<0?"-$":"$")+Math.abs(Math.round(n)).toLocaleString("zh-TW"); }
 /* ---------- motion ---------- */
 const RM=matchMedia("(prefers-reduced-motion:reduce)"), EASE="cubic-bezier(.2,.75,.25,1)";

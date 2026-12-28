@@ -36,7 +36,7 @@ function viewQuiz(ds){ const tk=tcTask(ds), set=tqSet(ds), c=tcCfg(), W=T("wd");
     <button class="ghost mini" data-act="tq-zh">${S.tqHideZh?T("tq_show_zh"):T("tq_hide_zh")}</button>
     <table><tbody>${set.vocab.map(v=>`<tr><td><button class="icon-btn" data-act="tq-say" data-w="${esc(v.w)}" title="🔊">🔊</button><b>${esc(v.w)}</b> <span class="sub">${esc(v.pos||"")}</span></td><td class="${S.tqHideZh?"tq-blur":""}">${esc(v.zh||"")}</td><td class="tq-ex">${esc(v.ex||"")}</td></tr>`).join("")}</tbody></table></details>`:"";
   const yt=(set.listen||[]).filter(v=>/^https:\/\/(www\.youtube\.com\/watch\?v=|youtu\.be\/)[\w-]{11}/.test(v.url||""));
-  const lis=yt.length?`<div class="tq-yt"><b>${T("tq_yt")}</b>${yt.map(v=>`<p><a href="${esc(v.url)}" target="_blank" rel="noopener">▶ ${esc(v.title||v.url)}</a>${v.note?`<span class="sub"> ${esc(v.note)}</span>`:""}</p>`).join("")}<p class="sub">${T("tq_yt_how")}</p></div>`:"";
+  const lis=yt.length?`<div class="tq-yt"><b>${T("tq_yt")}</b>${yt.map(v=>`<p><a href="${esc(safeUrl(v.url))}" target="_blank" rel="noopener">▶ ${esc(v.title||v.url)}</a>${v.note?`<span class="sub"> ${esc(v.note)}</span>`:""}</p>`).join("")}<p class="sub">${T("tq_yt_how")}</p></div>`:"";
   const blocks=(set.blocks||[]).map((b,bi)=>{ const listen=!!(b.script&&b.script.length);
     return `<div class="tq-b">${b.part!=="vocab"?`<div class="tq-part">Part ${esc(String(b.part))}</div>`:""}
       ${listen?`<div class="tq-listen"><button class="ghost mini" data-act="tq-play" data-b="${bi}">${T("tq_play")}</button><span class="sub">${String(b.part)==="2"?T("tq_part2"):T("tq_listen_hint")}</span></div>

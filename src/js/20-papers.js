@@ -15,7 +15,7 @@ function viewPapers(){
       <div class="pp-r"><button class="pp-st ${st}" data-act="pp-st" data-id="${x.id}" title="${T("pp_st_tip")}">${T("pp_st_"+st)}</button>
         <button class="pp-t linkish" data-act="pp-open" data-id="${x.id}" aria-expanded="${op}"><b>${esc(x.title)}</b>${x.author?`<span class="sub"> · ${esc(x.author)}</span>`:""}${(x.pages||x.at)?`<span class="pp-pr">${ppProg(x)}</span>`:""}${x.bm&&!op?`<span class="pp-peek">🔖 ${esc(x.bm)}</span>`:x.note&&!op?`<span class="pp-peek">${esc(x.note.split("\n")[0].slice(0,80))}</span>`:""}</button>
         ${st==="read"||st==="noted"?"":ppOnDay(x.id,today())?`<span class="pp-today on" title="${T("pp_today_on")}">${T("pp_today_on")}</span>`:`<button class="ghost mini pp-today" data-act="pp-today" data-id="${x.id}">${T("pp_today")}</button>`}
-        ${url?`<a class="icon-btn" href="${esc(url)}" target="_blank" rel="noopener" title="${T("pp_open")}">↗</a>`:""}
+        ${url?`<a class="icon-btn" href="${esc(safeUrl(url))}" target="_blank" rel="noopener" title="${T("pp_open")}">↗</a>`:""}
         <button class="icon-btn" data-act="pp-del" data-id="${x.id}" title="${T("del")}">${S.confirmDel==="pp:"+x.id?T("confirm_del"):"✕"}</button></div>
       ${op?`<div class="pp-body">
         <div class="pp-meta"><input type="text" value="${esc(x.title)}" data-act="pp-field" data-f="title" data-id="${x.id}" aria-label="${T("pp_add_title")}" autocomplete="off">
