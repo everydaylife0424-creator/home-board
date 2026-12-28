@@ -975,6 +975,16 @@ i.wg-c{display:inline-block;width:18px;height:13px;border-radius:4px;vertical-al
 .jc-add input,.jc-add textarea{font:inherit;font-size:15px;color:var(--fg);background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:7px 10px}.jc-add textarea{line-height:1.6;resize:vertical}.jc-add button{align-self:flex-start}
 .jc-tag{margin:6px 0}.jc-tag>summary{cursor:pointer}.jc-tag .tc-day{align-items:center}.jc-tag .icon-btn{margin-left:auto}.jc-chk{flex-direction:row!important;align-items:center;gap:6px}
 .jc-run .nb-res,.jc-run .nb-a .sub{text-align:center}.jc-run .jc-btns{justify-content:center}
+/* 今天的學習 grouped by kind (33-study-rows.js) */
+.list>.sg-h{list-style:none;margin:10px 2px 2px;font-size:12px;font-weight:600;letter-spacing:.04em;color:var(--muted)}
+.list>.fit-b+.sg-h,.list>.sg-h:first-child{margin-top:2px}
+.item.sg-r{align-items:center}.item.sg-r input[type=checkbox]{margin-top:0}
+.item.sg-r .t{line-height:1.45}
+.item.sg-r .sg-tag{font-size:12px;color:var(--muted);margin-right:6px}
+.list>.item.sg-r>.acts,.list>.item.tc-v>.acts{position:static;display:flex;align-items:center;gap:6px;flex:none;background:none;border:0;box-shadow:none;padding:0;margin-left:auto}
+.item.sg-r .sg-m{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+.item.sg-r .fit-min{display:block}
+@media (pointer:coarse){.item.sg-r{flex-wrap:nowrap}.item.sg-r .t{flex:1 1 auto}}
 /* ===== 2026-12 new look「玻璃工作台」(html.glass): the page's wallpaper, blurred, fills the screen behind
    translucent panels. No backdrop-filter on the big panel (the photo behind is already blurred, and a filter there
    would also trap the page's fixed dialogs); only the small fixed bars blur what scrolls under them. ===== */
@@ -1351,7 +1361,7 @@ const I18N = {
     hb_today:"今天", hb_radar:"機會雷達", rd_sub:"每週一 Claude 自動找符合你條件的競賽、獎學金、實習，也看 Gmail 的相關信", rd_empty:"還沒有發現。第一次掃描後會出現在這裡。", rd_k:{comp:"競賽",sch:"獎學金",intern:"實習",other:"其他"}, rd_new:"新", rd_cal:"排進行事曆", rd_task:"加到待辦", rd_skip:"略過", rd_back:"恢復", rd_in:"已排進", rd_tasked:"已加到待辦", rd_tbd:"日期待公告", rd_dl:d=>`截止 ${d}`, rd_mail:"看信", rd_link:"官網", rd_skipped:n=>`略過的 ${n} 筆`, rd_past:n=>`已截止 ${n} 筆`, rd_last:d=>`上次掃描 ${d}`, rd_ev_dl:t=>`截止：${t}`, rd_done_cal:"已排進 HOME 行事曆，開著 HOME 時會同步到 Google 日曆", rd_done_skip:"已略過，行事曆上的標記也拿掉了", hb_grid:"這週進度", hb_tasks:"Tasks", hb_week:"這週日卡", hb_cal:"月曆", hb_ov:"概況列", hb_menu_h:n=>`首頁區塊「${n}」`, hb_up:"往上移", hb_down:"往下移", hb_hide:"先藏起來", hb_mhide:"只在手機藏起來", hb_mshow:"手機上也顯示", hb_off:"已藏", hb_moff:"手機藏", hb_show_tip:"點一下叫回來", hb_hidden:n=>`已藏起「${n}」，側欄「本頁段落」點一下就回來`, hb_top_off:"今天的日卡放回這週日卡", hb_top_on:"今天的日卡放到最上面",
     mb_tasks:"待辦", mb_more:"更多",
     wg_plan:"計畫", wg_sum:"完成", wg_todo:"待辦", wg_dl:"每日進度", wg_consult:"管顧基本功", wg_prev:"上一週", wg_next:"下一週", wg_this:"本週", wg_none:"這週還沒有排任何東西。", wg_how:"每一格是一天，點格子到那個計畫的頁面（待辦、每日進度會跳到那天的日卡）。完成欄只算到今天、不算暫停日。", wg_s_done:"做完", wg_s_part:"做了一部分", wg_s_miss:"沒做", wg_s_todo:"今天還沒做", wg_s_fut:"還沒到", wg_s_off:"暫停", wg_s_none:"沒排",
-    st_home:"今天的學習", st_q:"今天的學習", st_q_none:"今天的學習都做完了，或今天沒有排。", st_q_how:"打勾會記到各自的頁面，和日卡上的同一列一樣。", st_mins:n=>`排了約 ${n} 分`, st_free:h=>`今天空檔 ${h}`, st_done:l=>`今天已完成：${l}`, st_plans:"所有計畫", st_c_plan:"計畫", st_c_state:"狀態", st_c_week:"本週", st_pl_how:"「本週」是這週到今天做完幾天。點計畫名稱到那一頁。", st_wait:d=>`${d} 開始`, st_end:"已結束", st_off:d=>`暫停中，到 ${d}`, st_on:d=>d?`進行中，到 ${d}`:"進行中",
+    st_home:"今天的學習", sg_min:m=>`${m} 分`, sg_k:{vocab:"單字",listen:"聽力",read:"閱讀",speak:"口說",write:"寫作",japan:"日文",test:"測驗",review:"複習",certs:"證照",news:"財經",consult:"管顧",other:"其他"}, st_q:"今天的學習", st_q_none:"今天的學習都做完了，或今天沒有排。", st_q_how:"打勾會記到各自的頁面，和日卡上的同一列一樣。", st_mins:n=>`排了約 ${n} 分`, st_free:h=>`今天空檔 ${h}`, st_done:l=>`今天已完成：${l}`, st_plans:"所有計畫", st_c_plan:"計畫", st_c_state:"狀態", st_c_week:"本週", st_pl_how:"「本週」是這週到今天做完幾天。點計畫名稱到那一頁。", st_wait:d=>`${d} 開始`, st_end:"已結束", st_off:d=>`暫停中，到 ${d}`, st_on:d=>d?`進行中，到 ${d}`:"進行中",
     fit_m:{toeic:"單字 20 個或 Part 5 10 題",japan:"到期的單字卡",certs:"重做昨天錯的題",speak:"跟著音檔把稿子唸一次",news:"看 3 則標題"},
     fit_only:(t,m)=>`今天只做：${t}（${m} 分）`, fit_part:m=>`今天做 ${m} 分就好`, fit_skip:x=>`今天先跳過：${x}`,
     fit_b_fit:(a,b)=>`今天照你最近做得完的量排：約 ${a}（原本 ${b}）`, fit_b_free:(a,b)=>`今天行程多，只排得下約 ${a}（原本 ${b}）`, fit_b_ramp:(a,b)=>`剛回來，先排約 ${a}，之後慢慢加回原本的 ${b}`,
@@ -1638,7 +1648,7 @@ const I18N = {
     hb_today:"Today", hb_radar:"Opportunity radar", rd_sub:"Every Monday Claude looks for competitions, scholarships and internships that fit you, and checks Gmail", rd_empty:"Nothing found yet. Finds show up here after the first scan.", rd_k:{comp:"Competition",sch:"Scholarship",intern:"Internship",other:"Other"}, rd_new:"New", rd_cal:"Add to calendar", rd_task:"Add to tasks", rd_skip:"Skip", rd_back:"Restore", rd_in:"In calendar", rd_tasked:"In tasks", rd_tbd:"Date TBA", rd_dl:d=>`Due ${d}`, rd_mail:"Email", rd_link:"Website", rd_skipped:n=>`${n} skipped`, rd_past:n=>`${n} closed`, rd_last:d=>`Last scan ${d}`, rd_ev_dl:t=>`Due: ${t}`, rd_done_cal:"Added to the HOME calendar; it syncs to Google while HOME is open", rd_done_skip:"Skipped, and its calendar marks are gone", hb_grid:"This week", hb_tasks:"Tasks", hb_week:"Day cards", hb_cal:"Calendar", hb_ov:"Overview strip", hb_menu_h:n=>`Home block "${n}"`, hb_up:"Move up", hb_down:"Move down", hb_hide:"Hide for now", hb_mhide:"Hide on phone only", hb_mshow:"Show on phone too", hb_off:"hidden", hb_moff:"phone", hb_show_tip:"Click to bring it back", hb_hidden:n=>`"${n}" hidden. Click it under "On this page" to bring it back`, hb_top_off:"Put today's card back with the day cards", hb_top_on:"Put today's card at the top",
     mb_tasks:"Tasks", mb_more:"More",
     wg_plan:"Plan", wg_sum:"Done", wg_todo:"To-dos", wg_dl:"Daily list", wg_consult:"Consulting basics", wg_prev:"Previous week", wg_next:"Next week", wg_this:"This week", wg_none:"Nothing planned this week yet.", wg_how:"Each cell is a day. Click one to open that plan's page (to-dos and the daily list jump to that day's card). Done counts days up to today, without paused days.", wg_s_done:"done", wg_s_part:"partly done", wg_s_miss:"not done", wg_s_todo:"not done yet today", wg_s_fut:"later", wg_s_off:"paused", wg_s_none:"nothing planned",
-    st_home:"Today's study", st_q:"Today's study", st_q_none:"All of today's study is done, or nothing is planned today.", st_q_how:"Ticking here is the same as ticking the row on the day card.", st_mins:n=>`About ${n} min planned`, st_free:h=>`Free today: ${h}`, st_done:l=>`Done today: ${l}`, st_plans:"All plans", st_c_plan:"Plan", st_c_state:"State", st_c_week:"This week", st_pl_how:"This week = days done so far this week. Click a plan to open its page.", st_wait:d=>`Starts ${d}`, st_end:"Finished", st_off:d=>`Paused until ${d}`, st_on:d=>d?`Running until ${d}`:"Running",
+    st_home:"Today's study", sg_min:m=>`${m} min`, sg_k:{vocab:"Words",listen:"Listening",read:"Reading",speak:"Speaking",write:"Writing",japan:"Japanese",test:"Tests",review:"Review",certs:"Certificates",news:"Finance",consult:"Consulting",other:"Other"}, st_q:"Today's study", st_q_none:"All of today's study is done, or nothing is planned today.", st_q_how:"Ticking here is the same as ticking the row on the day card.", st_mins:n=>`About ${n} min planned`, st_free:h=>`Free today: ${h}`, st_done:l=>`Done today: ${l}`, st_plans:"All plans", st_c_plan:"Plan", st_c_state:"State", st_c_week:"This week", st_pl_how:"This week = days done so far this week. Click a plan to open its page.", st_wait:d=>`Starts ${d}`, st_end:"Finished", st_off:d=>`Paused until ${d}`, st_on:d=>d?`Running until ${d}`:"Running",
     fit_m:{toeic:"20 words or 10 Part 5 questions",japan:"Due flashcards",certs:"Redo yesterday's misses",speak:"Read the script once with the audio",news:"Skim 3 headlines"},
     fit_only:(t,m)=>`Today just: ${t} (${m} min)`, fit_part:m=>`Today ${m} min is enough`, fit_skip:x=>`Skipped today: ${x}`,
     fit_b_fit:(a,b)=>`Planned from what you've been finishing: about ${a} (was ${b})`, fit_b_free:(a,b)=>`A full calendar today: about ${a} fits (was ${b})`, fit_b_ramp:(a,b)=>`Easing back in: about ${a} today, building back to ${b}`,
@@ -2085,6 +2095,77 @@ function buildQueue(due, fresh, seed) {
 /* where a missed card comes back in the same session: a few cards later, not straight away */
 const relearnAt = (pos, len) => Math.min(len, pos + 4);
 return { addDays, between, recall, isNew, intervals, review, mature, toKata, toHira, KANA, kanaCard, LOAN, LOOK, lookAlikes, romaji, canon, kanaOk, kanaMixed, readOk, shuffle, buildQueue, relearnAt };
+})();
+const STEPS = (() => {
+// 今天的學習: one study plan's row text cut into short steps, each sorted into a kind (聽力, 單字, 閱讀…).
+// The page shows the steps grouped by kind; the full text stays on each plan's own page.
+// Pure functions so node tests can import this file; the page gets it inlined as STEPS.
+
+const KINDS = ["vocab", "listen", "read", "speak", "write", "japan", "test", "review", "certs", "news", "consult", "other"];
+
+const MARKS = /[①②③④⑤⑥⑦⑧⑨]/;
+const LEAD_ICONS = /^[\s\p{Extended_Pictographic}\uFE0F\u200D]+/u;
+const PAREN_MIN = /[（(]\s*(?:約|about\s*)?(\d+)\s*(?:分鐘|分|min)\s*[)）]/i;
+const LABEL_MIN = /^(\S+?)\s+(\d+)\s*(?:分鐘|分|min)(?![A-Za-z])\s*/i;
+
+// minutes put in front of a whole plan ("60 分｜", "60 min · ")
+function planMinutes(text) {
+  const m = /^\s*(\d+)\s*(?:分|min)\s*[｜|·]\s*/i.exec(String(text || ""));
+  return m ? { m: +m[1], rest: String(text).slice(m[0].length) } : { m: null, rest: String(text || "") };
+}
+
+// one step in a few words: no icons, no （…） notes, minutes taken out, and the how-to after 「：」 only
+// kept (up to its first comma) when the part before it is a short name like 新課、聽力、金融新聞
+function shorten(part, keepDetail) {
+  let s = String(part || "").replace(MARKS, "").replace(LEAD_ICONS, "").trim(), m = null;
+  const pm = PAREN_MIN.exec(s); if (pm) { m = +pm[1]; s = s.replace(pm[0], ""); }
+  const lm = LABEL_MIN.exec(s); if (lm && m == null && !/\d/.test(lm[1])) { m = +lm[2]; s = lm[1] + " " + s.slice(lm[0].length); }
+  s = s.replace(/[（(][^）)]*[）)]/g, "").replace(/\s+/g, " ").trim();
+  if (!keepDetail) {
+    const c = s.search(/：|: /);
+    if (c > 0) {
+      const label = s.slice(0, c).trim(), det = s.slice(c).replace(/^：|^: /, "").trim();
+      const short = !/\d/.test(label) && label.length <= 12;
+      s = short && det ? label + "：" + det.split(/[，,；;→]/)[0].trim() : label;
+    }
+  }
+  return { t: s.replace(/^[\s：:，,]+|[\s：:，,。]+$/g, ""), m };
+}
+
+function kindOf(t, plan) {
+  if (plan === "speak") return "speak"; if (plan === "write") return "write"; if (plan === "consult") return "consult";
+  if (plan === "certs") return "certs"; if (plan === "news") return "news"; if (plan === "break") return "other";
+  const s = String(t || "");
+  if (plan === "japan") {
+    if (/單字卡|flashcard|anki/i.test(s)) return "vocab";
+    if (/聽力|listen/i.test(s)) return "listen";
+    if (/小考|quiz|模考|mock/i.test(s)) return "test";
+    return "japan";
+  }
+  if (/錯題|error/i.test(s)) return "review";
+  if (/單字|vocab|words?\b/i.test(s)) return "vocab";
+  if (/聽寫|dictation/i.test(s)) return "listen";
+  if (/模考|測驗|mock|test/i.test(s)) return "test";
+  if (/檢討|review/i.test(s)) return "review";
+  if (/Part\s*[5-7]|閱讀|reading/i.test(s)) return "read";
+  if (/Part\s*[1-4]|聽|listen|dictation/i.test(s)) return "listen";
+  return "other";
+}
+
+// the steps of one plan's text: [{t, m, kind}]; 休息 / break steps are left out
+function split(text, plan) {
+  const { rest } = planMinutes(text);
+  let parts;
+  if (MARKS.test(rest)) parts = rest.split(/(?=[①②③④⑤⑥⑦⑧⑨])/);
+  else if (plan === "toeic" && /[｜|]/.test(rest)) parts = rest.split(/\s*[｜|]\s*/);
+  else if (plan === "toeic") parts = rest.split(/＋(?=下午|review|afternoon)|\s\+\s(?=review|afternoon)/i);
+  else parts = [rest];
+  const keep = plan === "speak" || plan === "write" || plan === "certs";
+  return parts.map(p => p.trim()).filter(p => p && !/^[①②③④⑤⑥⑦⑧⑨]?\s*(休息|break\b)/i.test(p))
+    .map(p => { const x = shorten(p, keep); return { t: x.t, m: x.m, kind: kindOf(x.t, plan) }; })
+    .filter(x => x.t);
+}
+return { KINDS, planMinutes, shorten, kindOf, split };
 })();
 /* ---------- helpers ---------- */
 function ymd(d){ const z=n=>String(n).padStart(2,"0"); return d.getFullYear()+"-"+z(d.getMonth()+1)+"-"+z(d.getDate()); }
@@ -4004,14 +4085,6 @@ function fitNow(ds){ const c=fitCfg(); if (!c.on) return null; const k="now|"+ds
       st[pl] = !kept.length ? {v:"skip"} : kept.every(b=>b.v==="full") && kept.length===bs.length ? {v:"full"} : kept.length===1 && kept[0].v==="min" ? {v:"min", m, t:kept[0].minV.t} : {v:"part", m}; });
     out={r, st}; }
   FIT_MEMO.set(k, out); return out; }
-/* day-card rows of one plan, cut down to what today's fit keeps */
-function fitWrap(ds, plan, html){ if (!html || ds!==today()) return html; const f=fitNow(ds); if (!f || f.r.mode==="full") return html; const st=f.st[plan]; if (!st || st.v==="full") return html;
-  return html.split(/(?=<li[ >])/).map(li=>{ if (!/data-act="(tc|sk|cn|jp|cf|cr|wr)-toggle"/.test(li)) return li;
-    if (plan==="news"||plan==="break"){ const k=(li.match(/data-key="([^"]+)"/)||[])[1]; if ((plan==="news")!==(k==="news") || (plan==="break" && k!=="rev")) return li; }
-    if (st.v==="skip") return "";
-    return li.replace(/(<span class="t">[^<]*)(<\/span>)/, `$1<span class="fit-min">${esc(st.v==="min"?T("fit_only", st.t, st.m):T("fit_part", st.m))}</span>$2`); }).join(""); }
-function fitRows(ds){ return fitBanner(ds)+fitWrap(ds,"toeic",tcVirtualLi(ds))+fitWrap(ds,"speak",spVirtualLi(ds))+fitCatch(ds,"speak")+fitWrap(ds,"consult",cnVirtualLi(ds))+fitWrap(ds,"write",wrVirtualLi(ds))
-  +fitWrap(ds,"japan",jpVirtualLi(ds))+fitCatch(ds,"japan")+fitWrap(ds,"certs",cfVirtualLi(ds))+fitWrap(ds,"news",fitWrap(ds,"break",crVirtualLi(ds))); }
 function fitBanner(ds){ if (ds!==today()) return ""; const f=fitNow(ds); if (!f) return ""; const r=f.r, by=day(ds).fitBy;
   const skip=FIT_PLANS.filter(k=>f.st[k]&&f.st[k].v==="skip").map(fitName).join("、");
   const msg = by==="full" ? T("fit_b_me_full", hrs(r.pm)) : r.mode==="min" ? T("fit_b_min_"+({missed:"miss",low:"low",busy:"busy"}[r.why]||"me"), hrs(r.fm))
@@ -4056,6 +4129,68 @@ function fitCatch(ds, plan){ if (ds!==today() || !FIT_CATCH[plan]) return ""; co
   if (room < FIT_CATCH[plan].min) return "";
   const L=fitMissed(plan, ds); return L.length ? FIT_CATCH[plan].li(L[0], L.length-1) : ""; }
 function fitBud(ds){ const c=fitCfg(), by=day(ds).fitBy; if (by==="full") return Infinity; const b=FIT.budget(fitLog(ds), ds, {free:fitFree(ds), cfg:c, load:(fitBlocks(ds)||[]).reduce((a,x)=>a+x.min,0)}); return b.mode==="min"?0:b.m; }
+/* ---------- 今天的學習, grouped: every plan's row cut into short steps (lib/steps.js = STEPS) and listed by kind
+   (單字, 聽力, 閱讀, 口說, 寫作, 日文…), the same on the 學習 page and on each day card. The long how-to text stays on
+   each plan's own page (and in the row's tooltip).
+   多益 and 日文 have several steps a day, each with its own tick, saved in days/<d>.sgp {tc:[i…], jp:[i…]}. When the last
+   step is ticked the plan's own tick runs (tcSet / jpSet), so the plan pages, 本週, 配合忙碌程度 and the weekly
+   review see the same one-tick-per-day record as before; unticking a step of a finished plan takes that tick back.
+   Other plans are one step and keep their own checkbox (sk-, cn-, wr-, cf-, cr-toggle). */
+const SG_SET={tc:(ds,on)=>tcSet(ds,on), jp:(ds,on)=>jpSet(ds,on)};
+function sgPlans(ds){ const out=[], add=o=>out.push(o);
+  const tk=tcTask(ds); if (tk) add({k:"tc", plan:"toeic", fit:"toeic", tag:T("nav_toeic"), text:tk, it:tcItem(ds), multi:true,
+    tog:`data-act="tc-toggle" data-date="${ds}"`, go:`data-act="tc-go" data-date="${ds}"`, goL:T("tq_go")});
+  const sk=spTask(ds); if (sk) add({k:"sk", plan:"speak", fit:"speak", text:sk, it:spItem(ds), tog:`data-act="sk-toggle" data-date="${ds}"`, go:`data-act="sk-go" data-date="${ds}"`, goL:T("sk_go")});
+  const cn=cnKind(ds); if (cn) add({k:"cn", plan:"consult", fit:"consult", text:cn==="cm"?T("cn_task_cm"):T("cn_task_cs", CN_CASES[cnCaseIdx(ds)].title), done:cnDone(ds),
+    tog:`data-act="cn-toggle" data-date="${ds}"`, go:`data-act="cn-go" data-date="${ds}"`, goL:T("sk_go")});
+  if (wrKind(ds)) add({k:"wr", plan:"write", fit:"write", text:wrTaskText(ds), done:wrDone(ds), tog:`data-act="wr-toggle" data-date="${ds}"`, go:`data-act="wr-go" data-date="${ds}"`, goL:T("sk_go")});
+  const jt=jpTask(ds); if (jt) add({k:"jp", plan:"japan", fit:"japan", tag:T("nav_japan"), text:jt, it:jpItem(ds), multi:true,
+    tog:`data-act="jp-toggle" data-date="${ds}"`, go:`data-act="jp-go"`, goL:T("jp_go")});
+  cfAll().list.forEach(x=>{ const t=cfTask(x,ds); if (t) add({k:"cf:"+x.id, plan:"certs", fit:"certs", tag:cfTx(x,"short"), text:t, it:cfItem(ds,x.id),
+    tog:`data-act="cf-toggle" data-id="${x.id}" data-date="${ds}"`, go:`data-act="cf-go"`, goL:T("cf_go")}); });
+  crTasks(ds).forEach(x=>add({k:"cr:"+x.key, plan:x.key==="news"?"news":"break", fit:x.key==="news"?"news":x.key==="rev"?"break":null, text:x.t, it:crItem(ds,x.key),
+    tog:`data-act="cr-toggle" data-key="${x.key}" data-date="${ds}"`, go:`data-act="cr-go" data-to="${x.key==="news"?"news":x.key==="rev"?"wb-rev":x.key.startsWith("x")?"wb-xs":"wb-more"}"`, goL:T("cr_go")}));
+  out.forEach(p=>{ if (p.done==null) p.done=!!p.it; });
+  return out; }
+/* the plan items these rows stand for, so the day card doesn't list them a second time */
+function sgOwns(ds){ return new Set(sgPlans(ds).map(p=>p.it&&p.it.id).filter(Boolean)); }
+function sgFit(ds, key){ if (!key || ds!==today()) return null; const f=fitNow(ds); if (!f || f.r.mode==="full") return null; const st=f.st[key]; return st && st.v!=="full" ? st : null; }
+function sgPP(ds, k, n){ const a=((day(ds).sgp||{})[k]||[]).filter(i=>i<n); return a.length>=n ? [] : a; }  // all ticked but the plan isn't: the plan was unticked elsewhere
+function sgRow({cls="", box, tag, t, title, note="", m, go, goL, right=""}){
+  return `<li class="item tc-v sg-r ${cls}" ${title?`title="${esc(title)}"`:""}>${box||""}<span class="t">${tag?`<span class="sg-tag">${esc(tag)}</span>`:""}${esc(t)}${note}</span><span class="acts">${m?`<span class="sg-m">${esc(T("sg_min", m))}</span>`:""}${right}${go?`<button class="ghost mini" ${go}>${goL}</button>`:""}</span></li>`; }
+/* one row per step, in groups; extra rows (registration, error review, catch-up) join their plan's group */
+function studyRows(ds){
+  const G={}, put=(kind,h)=>{ (G[kind]=G[kind]||[]).push(h); };
+  const tvOnNow=ds===today() && !!tvLi(ds), jcOnNow=ds===today() && !!jcLi(ds);
+  let tvUsed=false, jcUsed=false;
+  sgPlans(ds).forEach(p=>{
+    const st=sgFit(ds, p.fit), pm=STEPS.planMinutes(p.text).m;
+    if (st && st.v==="skip" && !p.done) return;
+    const box=(on,attrs)=>`<input type="checkbox" ${attrs} ${on?"checked":""} aria-label="${T("done")}">`;
+    if (st && st.v==="min" && !p.done){
+      put(STEPS.kindOf(st.t, p.plan), sgRow({box:box(false,p.tog), tag:p.tag, t:st.t, title:p.text, note:`<span class="fit-min">${esc(T("fit_only", st.t, st.m))}</span>`, go:p.go, goL:p.goL})); return; }
+    const L=STEPS.split(p.text, p.plan); if (!L.length) L.push({t:p.text, m:null, kind:STEPS.kindOf(p.text,p.plan)});
+    const note=st && st.v==="part" && !p.done ? `<span class="fit-min">${esc(T("fit_part", st.m))}</span>` : "";
+    if (!p.multi || L.length<2){
+      const t=L.map(s=>s.t).join("、"), m=L.length===1 ? (L[0].m||pm) : pm;
+      put(L[0].kind, sgRow({cls:p.done?"done":"", box:box(p.done,p.tog), tag:p.tag, t, title:p.text, note, m, go:p.go, goL:p.goL})); return; }
+    const pp=new Set(sgPP(ds, p.k, L.length));
+    L.forEach((s,i)=>{ const on=p.done || pp.has(i), b=box(on, `data-act="sg-tick" data-date="${ds}" data-k="${p.k}" data-i="${i}" data-n="${L.length}"`);
+      let t=s.t, tag=p.plan===s.kind?"":p.tag, go=p.go, goL=p.goL, m=s.m;
+      if (s.kind==="vocab" && p.k==="tc" && tvOnNow && !tvUsed){ tvUsed=true; const k=tvToday(ds); t=T("tv_row", k.due.length, k.fresh.length); tag=""; m=null; go=`data-act="tv-start"`; goL=T("jc_go"); }
+      else if (s.kind==="vocab" && p.k==="jp" && jcOnNow && !jcUsed){ jcUsed=true; const k=jcToday(ds); t=T("jc_row", k.due.length, k.fresh.length, jcMin(k)); tag=""; m=null; go=`data-act="jc-start"`; goL=T("jc_go"); }
+      put(s.kind, sgRow({cls:on?"done":"", box:b, tag, t, title:p.text, note:i===0?note:"", m, go, goL})); }); });
+  if (tvOnNow && !tvUsed) put("vocab", tvLi(ds)); if (jcOnNow && !jcUsed) put("vocab", jcLi(ds));
+  const ex=[["review",erLi(ds)], ["other",tcRegLi(ds)], ["other",jpRegLi(ds)], ["speak",fitCatch(ds,"speak")], ["japan",fitCatch(ds,"japan")],
+    ["other",cfAll().list.map(x=>{ const r=cfRegMsg(x,ds); return r?`<li class="item tc-v"><input type="checkbox" data-act="cf-reg-done" data-id="${x.id}" aria-label="${T("tc_reg_mark")}"><span class="t">📝 ${esc(r)}</span><span class="acts"><button class="ghost mini" data-act="cf-go">${T("cf_go")}</button></span></li>`:""; }).join("")]];
+  ex.forEach(([k,h])=>{ if (h) put(k,h); });
+  const K=T("sg_k");
+  return fitBanner(ds)+STEPS.KINDS.filter(k=>G[k]).map(k=>`<li class="sg-h" aria-hidden="true">${esc(K[k]||k)}</li>${G[k].join("")}`).join(""); }
+function sgTick(el){ const ds=el.dataset.date, k=el.dataset.k, i=+el.dataset.i, n=+el.dataset.n, set=SG_SET[k]; if (!set) return;
+  const p=sgPlans(ds).find(x=>x.k===k), done=!!(p&&p.done), d=dayCopy(ds), pp={...(d.sgp||{})};
+  const a=new Set(done ? Array.from({length:n},(_,j)=>j) : sgPP(ds,k,n)); if (el.checked) a.add(i); else a.delete(i);
+  pp[k]=[...a].sort((x,y)=>x-y); d.sgp=pp; save("days/"+ds, d, 200);
+  if (!done && a.size>=n) set(ds,true); else if (done && a.size<n) set(ds,false); }
 /* ---------- plan a big task backwards ---------- */
 function splitDates(n, start, due){
   let last=addDays(due,-1); if (last<start) last=start;
@@ -4301,7 +4436,7 @@ function viewWeek(){
     const topCar=myCar.filter(c=>!c.proj);
     return `<div class="day ${td?"today":""}" data-day="${date}">
       <div class="day-h"><b>${md(date)}</b><span>${dow(date)}</span>${td?`<span class="badge">${L("today_badge")}</span>`:""}${dayFreeBadge(date)}</div>
-      ${dayClassChips(date)}<div class="day-body" data-keep-y="${date}"><ul class="list">${topCar.map(c=>itemLi(c.it,c.date,-1,true)).join("")}${(d.items||[]).filter(i=>i.tc||i.sp||i.jp||i.cf||i.cr||i.nb).map(it=>itemLi(it,date,-1,false)).join("")}${nbVirtualLi(date)}${jcLi(date)}${tvLi(date)}${fitRows(date)}${(own=>(nn=>own.map((it,i)=>itemLi(it,date,-1,false,nn[i])).join(""))(olNums(own)))((d.items||[]).filter(i=>!i.tc&&!i.sp&&!i.jp&&!i.cf&&!i.cr&&!i.nb))}</ul>${addForm(date)}
+      ${dayClassChips(date)}<div class="day-body" data-keep-y="${date}"><ul class="list">${topCar.map(c=>itemLi(c.it,c.date,-1,true)).join("")}${(own=>(d.items||[]).filter(i=>(i.tc||i.sp||i.jp||i.cf||i.cr||i.nb)&&!own.has(i.id)).map(it=>itemLi(it,date,-1,false)).join(""))(sgOwns(date))}${nbVirtualLi(date)}${studyRows(date)}${(own=>(nn=>own.map((it,i)=>itemLi(it,date,-1,false,nn[i])).join(""))(olNums(own)))((d.items||[]).filter(i=>!i.tc&&!i.sp&&!i.jp&&!i.cf&&!i.cr&&!i.nb))}</ul>${addForm(date)}
       ${projs}</div>
       <div class="day-foot">
         <select data-act="proj-add" data-date="${date}" aria-label="${T("add_proj")}"><option value="">${T("add_proj")}</option>${projOpts.filter(p=>!names.has(p)).map(p=>`<option>${esc(p)}</option>`).join("")}<option value="__new">${T("new_proj")}</option></select>
@@ -5591,6 +5726,7 @@ document.addEventListener("change", e=>{
     nbReadFile(f).then(txt=>{ if (!txt){ toast(T("nb_pdf_fail")); return; } ta.value=(ta.value.trim()?ta.value.trim()+"\n\n":"")+txt; if (ti && !ti.value.trim()) ti.value=f.name.replace(/\.[^.]+$/,""); ta.dispatchEvent(new Event("input",{bubbles:true})); }).catch(()=>toast(T("nb_pdf_fail"))); el.value=""; }
   else if (act==="it-toggle" && !el.checked && (listOf(dayCopy(el.dataset.date),+el.dataset.pi).find(i=>i.id===el.dataset.id)||{}).nb){ nbSet(el.dataset.date, false); render(); }
   else if (act==="cf-toggle"){ cfSet(el.dataset.date, el.dataset.id, el.checked); render(); }
+  else if (act==="sg-tick"){ sgTick(el); render(); }
   else if (act==="cr-toggle"){ crSet(el.dataset.date, el.dataset.key, el.checked); render(); }
   else if (act==="cr-cheat"){ const k=el.dataset.k, v=el.value; crSave(o=>{ o.cheat={...(o.cheat||{}), [k]:v}; }); }
   else if (act==="cf-reg-done"){ const id=el.dataset.id, v=el.checked; cfSave(o=>{ const x=o.list.find(c=>c.id===id); if (x) x.regDone=v; }); }
@@ -6316,7 +6452,7 @@ function busyPanel(){ const t=today(), pl=studyPlans(), rs=bzRanges();
 function studyBar(){ return `<nav class="st-bar" aria-label="${esc(T("nav_study"))}">${["study",...STUDY_TABS].map(k=>`<button class="st-tab" data-act="nav" data-tab="${k}" ${S.tab===k?'aria-current="page"':""}>${k==="study"?T("st_home"):L("nav_"+k)}</button>`).join("")}
     <span class="sp"></span><button class="ghost st-bz ${S.bzOpen?"on":""}" data-act="bz-open" aria-expanded="${!!S.bzOpen}">${T("bz_btn")}</button></nav>${S.bzOpen?busyPanel():""}`; }
 function viewStudy(){ const t=today(), mon=mondayOf(new Date()), wg=wgData(mon), pl=studyPlans();
-  const rows=nbVirtualLi(t)+jcLi(t)+tvLi(t)+fitRows(t);
+  const rows=nbVirtualLi(t)+studyRows(t);
   const fm=freeMin(t);
   const doneT=wg.filter(r=>r.k!=="todo"&&r.k!=="dl"&&r.k!=="gym").filter(r=>{ const c=r.cells.find(c=>c.ds===t); return c && c.k>0; });
   const stTxt=p=>p.st==="wait"?T("st_wait",md(p.from)):p.st==="end"?T("st_end"):p.st==="off"?T("st_off",md(p.off.to)):T("st_on",p.to?md(p.to):"");
