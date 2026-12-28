@@ -348,6 +348,7 @@ details.proj .inner{padding-left:16px}
 .wr-step{margin:14px 0;padding-top:10px;border-top:1px solid var(--line)}.wr-step>p{margin:6px 0}.wr-pre{white-space:pre-wrap;font-size:15.5px;line-height:1.65}
 .wr-keys{margin:8px 0 4px 20px;display:grid;gap:10px}.wr-keys input{width:100%;box-sizing:border-box;font:inherit;font-size:15px;border:1px solid var(--line);border-radius:8px;padding:6px 9px;background:transparent;color:var(--fg);margin-top:4px}
 .wr-ans{font-size:14.5px;color:var(--accent);margin-top:4px}.wr-fix{margin:6px 0 6px 20px;display:grid;gap:6px;font-size:14.5px}.wr-fix s{color:var(--muted)}.wr-fb p{margin:6px 0}
+.jr-q{font-size:16px;margin:8px 0 2px;font-weight:600}.jr-line{font-style:italic;color:var(--muted)}.jr-ta{font-size:16px;line-height:1.75}.jr-list li{margin:4px 0}.jr-list summary{cursor:pointer}
 .wr-done{display:flex;gap:8px;align-items:center;margin-top:12px;min-height:36px;font-weight:600}.wr-stop{flex-direction:row!important;align-items:center;gap:6px}
 @media (pointer:coarse){.wr-keys input,.wr-ta{font-size:16px}.wr-keys input{min-height:44px}.wr-done{min-height:44px}}
 .cn-week{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.cn-week .done{color:var(--accent)}
@@ -1160,8 +1161,12 @@ const I18N = {
     tq_ans:"正解", tq_why:"解析", tq_zh:"中譯", tq_pzh:"全文中譯", er_title:"錯題複習", er_pass:"看原文", er_due:n=>`今天 ${n} 題`, er_none:"今天沒有要複習的錯題。", er_paused:d=>`多益計畫暫停中，錯題複習從 ${d} 開始。`, er_next:(a,b)=>`明天 ${a} 題，7 天內 ${b} 題`, er_master:n=>`已記熟 ${n} 題`, er_total:n=>`錯題本共 ${n} 題`, er_how:"錯題會在你快忘的時候再出現：答對又有把握就隔久一點，用猜的隔短一點，答錯明天重來。今天答錯的會在最下面再考一次，直到答對；選項順序每次都會打亂，不能靠記位置。", er_conf:"答對了，你有把握嗎？", er_sure:"有把握", er_guess:"用猜的", er_mine:"用一句話寫下你錯在哪（選填，下次會顯示）", er_mine_ph:"例如：看到 should 開頭以為是問句", er_mine_was:x=>`你上次寫：${x}`, er_again_tag:"剛剛錯的，再考一次", er_again_ok:"這次對了 ✓", er_again_no:"還是錯，看完解析再試一次", er_again_btn:"再試一次", er_yes:"記得", er_no:"忘了", er_right:"答對了，下次", er_wrong:"答錯了，明天再來一次", er_in:n=>n<=0?"明天":`${n} 天後`, er_done_all:"記熟了，不會再出現", er_li:n=>`錯題複習 ${n} 題`, er_from:(d,p)=>`${d} 的題目 · Part ${p}`, er_lapse:n=>`錯過 ${n} 次`, tq_review:"本週單字複習：選出正確的中文意思", tq_no_voice:"這台裝置沒有英文語音，請到系統設定加一個英文（美國）語音。", tq_listen_hint:"先看題目和選項，再按播放。只能聽一次最接近考試。", tq_part2:"聽完問句和三個回答，選最適合的一個。",
     tq_go:"做題 →", tq_hide_zh:"遮住中文", tq_show_zh:"顯示中文",
     nav_speak:"口說", sk_intro:"每天約 15 分鐘，從對稿唸開始熟悉英語口說，主題輪流是求職和日常對話。稿子由 Claude 每週一寫好，週一到週五各一篇，週六重練本週最弱的一篇，週日休息。", sk_start:"開始練口說",
+    wr_task_jr:m=>`中文記事（${m} 分）`, wr_m:m=>`${m} 分`, jr_h:"📝 中文記事", jr_hint:"不用寫好，也不用寫完。三句也算，想寫別的也可以。寫具體的畫面、聲音、一句話，比寫「很累」「很開心」更像你。",
+    jr_ph:"想到什麼就寫什麼，不必有結論。", jr_chars:n=>`${n} 字`, jr_share:"這則可以給 Claude 看", jr_fb_h:"Claude 的回應", jr_fb_wait:"今晚 22:17 左右 Claude 會讀，只說一句它最有感的地方。", jr_try:"下次可以試：",
+    jr_book:"📝 記事本", jr_n:n=>`${n} 則`, jr_free:d=>`今天（${d}）也想寫`, jr_none:"還沒有記事。", wr_f_jmins:"記事分鐘", wr_f_zh:"二四寫中文記事（關掉就換回英文重寫）",
+    jr_prompts:["今天有哪個畫面讓你多看了一眼？","今天聽到的一句話，誰說的、在哪裡？","今天最累的那一刻，身體是什麼感覺？","今天吃到的一樣東西，味道像什麼？","最近一直想到的一個人，想跟他說什麼？","今天有沒有一件小事，讓你鬆了一口氣？","窗外現在是什麼樣子？聲音、光線、溫度。","今天有哪件事你其實不想做？為什麼還是做了？","最近讓你覺得「這樣就好」的時刻。","寫一個你今天走過的地方，只寫看到的東西。","今天的心情如果是天氣，會是什麼天氣？","想起一個以前的冬天，你在哪裡、在做什麼？","今天有人幫了你什麼忙嗎？大的小的都算。","現在最想把什麼放下？"],
     nav_write:"寫作", wr_task_new:(n,t,m)=>`寫作 S${n}：${t}（${m} 分）`, wr_task_redo:(n,m)=>`寫作重寫：不看筆記把 S${n} 的 3 句中翻英（${m} 分）`,
-    wr_intro:"對準外商行銷實習會用到的寫作：英文 email、行銷文案中翻英、市場／競品分析摘要、英文履歷和求職信。一三五寫新題：先自己寫、再看範文對照、最後改寫；二四花 10 分鐘不看筆記重寫上一份的 3 句。當天晚上 Claude 會批改，只挑最重要的 3 個錯。",
+    wr_intro:"對準外商行銷實習會用到的寫作：英文 email、行銷文案中翻英、市場／競品分析摘要、英文履歷和求職信。一三五寫英文新題：先自己寫、再看範文對照、最後改寫，開頭先不看筆記重寫上一份的 3 句。二四寫 10 分鐘中文記事，寫心情和生活，不打分。英文當天晚上 Claude 會批改，只挑最重要的 3 個錯；記事只有你勾選的那則 Claude 才會讀。",
     wr_g:{mail:"Email",copy:"文案翻譯",ana:"分析摘要",job:"求職",mix:"計時綜合"}, wr_len:(w,m)=>`${w} 字 · ${m} 分`,
     wr_s1:"① 先暖身：不看筆記中翻英", wr_s1_sub:"1 週前、約 1 個月前那份的重點句（5 分）", wr_s2:"② 寫（15 分，不查範文）", wr_s2_first:"① 寫（15–20 分，不查範文）",
     wr_ph:"直接用英文寫。卡住的地方先用中文括號標起來，寫完再補。", wr_words:n=>`${n} 字`, wr_submit:"寫完了，看範文", wr_sent:(w,m)=>`已交：${w} 字、約 ${m} 分鐘`, wr_edit_again:"再改一下", wr_empty:"還沒寫內容",
@@ -1174,7 +1179,7 @@ const I18N = {
     wr_all:"整個計畫（18 份）", wr_after:"開學後（2/22 起）先停。要投履歷前，可以把 S10、S14、S18 再寫一次當定稿。想繼續練就按 ✎ 改結束日期。",
     wr_f_start:"開始", wr_f_end:"結束", wr_f_mins:"新題分鐘", wr_f_rmins:"重寫分鐘", wr_f_stop:"暫停寫作計畫", wr_f_save:"儲存",
     wr_chk:{mail:["主旨一看就知道要幹嘛","第一段就講目的","要對方做的事＋期限寫清楚","語氣客氣但不繞圈","一段只講一件事"],copy:["沒有逐字翻，英文讀起來自然","句子短、多用主動語態","寫具體好處，不只寫形容詞","數字和事實跟中文一致","沒有誇大療效的字"],ana:["第一句就是結論或建議","每個重點都有一個數字","有說「這對我們代表什麼」","最後有具體建議","沒有把所有數字都列出來"],job:["每條／每段都有具體經歷","強動詞開頭，沒有 responsible for","有數字或結果","跟職缺內容對得上","全部是我自己的真實經歷"],mix:["25 分內寫完","延後原因、新時程、要對方做的事都有","替換文案翻得自然","語氣有道歉也有解決方法","沒有看筆記"]},
-    wr_basis:["一三五寫新題、二四不看筆記重寫，每份新題開頭再重寫 1 週前和約 1 個月前的重點句。寫作要大量練、每次都有回饋才會進步（Kellogg & Whiteford 2009，刻意練習）；隔 1 天、1 週、1 個月不看筆記再寫一次，比同一天重複記得久（Cepeda et al. 2006；Roediger & Karpicke 2006）。","先自己寫，再看範文，再改寫：Hanaoka（2007）的四階段寫作研究發現，先寫過才會知道自己卡在哪，看範文時會主動找到要用的說法，改寫時真的用上。所以範文要寫完才打開。","題型照職缺：email、文案中翻英、市場／競品分析、履歷與求職信。依文體練（genre-based）：每種文體有固定的結構和用語，先看清楚結構再寫，比只練文法有用（Hyland 2007）。","Claude 每晚只挑最多 3 個重點錯：集中在少數錯誤類型的書面回饋，比每個錯都改更能減少同類錯誤，效果在 10 個月的追蹤裡還在（Bitchener & Knoch 2010）；統合分析也發現書面糾正回饋對正確度有中到大的效果（Kang & Han 2015）。","中翻英：先比較中英文說法差在哪再翻，比只讀英文更記得住（Laufer & Girsai 2008）。行銷文案是 transcreation，要讓英文讀者買單，不是逐字翻。","時數：寒假平日已經約 5 小時，所以寫作放在 14:20 原本空的時段，一三五 30 分、二四 10 分，一週約 1 小時 50 分，週六日不加。清大管顧競賽（1/6–1/15）、過年和多益前兩天都停。"],
+    wr_basis:["一三五寫新題、二四不看筆記重寫，每份新題開頭再重寫 1 週前和約 1 個月前的重點句。寫作要大量練、每次都有回饋才會進步（Kellogg & Whiteford 2009，刻意練習）；隔 1 天、1 週、1 個月不看筆記再寫一次，比同一天重複記得久（Cepeda et al. 2006；Roediger & Karpicke 2006）。","先自己寫，再看範文，再改寫：Hanaoka（2007）的四階段寫作研究發現，先寫過才會知道自己卡在哪，看範文時會主動找到要用的說法，改寫時真的用上。所以範文要寫完才打開。","題型照職缺：email、文案中翻英、市場／競品分析、履歷與求職信。依文體練（genre-based）：每種文體有固定的結構和用語，先看清楚結構再寫，比只練文法有用（Hyland 2007）。","Claude 每晚只挑最多 3 個重點錯：集中在少數錯誤類型的書面回饋，比每個錯都改更能減少同類錯誤，效果在 10 個月的追蹤裡還在（Bitchener & Knoch 2010）；統合分析也發現書面糾正回饋對正確度有中到大的效果（Kang & Han 2015）。","中翻英：先比較中英文說法差在哪再翻，比只讀英文更記得住（Laufer & Girsai 2008）。行銷文案是 transcreation，要讓英文讀者買單，不是逐字翻。","中文記事（二四）：用幾句話寫下當天的畫面和感受，不打分、不批改。表達性寫作研究發現，每次 15–20 分鐘寫下心情和想法，對壓力和情緒有小到中等的幫助（Pennebaker & Beall 1986；Frattaroli 2006 統合分析）；寫下值得感謝或想留住的小事也有類似效果（Emmons & McCullough 2003）。這段時間原本是英文重寫，3 句重寫移到下一份新題的暖身，總時間不變。","時數：寒假平日已經約 5 小時，所以寫作放在 14:20 原本空的時段，一三五 30 分、二四 10 分，一週約 1 小時 50 分，週六日不加。清大管顧競賽（1/6–1/15）、過年和多益前兩天都停。"],
     wb_wr:"英文寫作（一三五 30 分新題，二四 10 分重寫）",
     nav_news:"財經快報", nw_open:"看今天的快報", nw_intro:"每天早上 7 點前，Claude 整理台股重大訊息、央行和金控新聞，每則附一句授信和理財業務會怎麼看。挑一則用自己的話寫一句，星號收進面試素材。",
     nw_none:"這天沒有快報。", nw_wait:"今天的快報還沒寫好，早上 7 點左右會出現。", nw_made:t=>`${t} 寫好`, nw_today:"今天", nw_prev:"前一天", nw_next:"後一天",
@@ -1447,8 +1452,12 @@ const I18N = {
     tq_ans:"Answer", tq_why:"Why", tq_zh:"Chinese", tq_pzh:"Full translation", er_title:"Error review", er_pass:"Show passage", er_due:n=>`${n} due today`, er_none:"Nothing to review today.", er_paused:d=>`The TOEIC plan is paused; error review resumes on ${d}.`, er_next:(a,b)=>`${a} tomorrow, ${b} within 7 days`, er_master:n=>`${n} mastered`, er_total:n=>`${n} in the log`, er_how:"Missed questions come back just before you would forget them: right and sure waits longer, a guess comes back sooner, wrong is tomorrow. Today's misses are asked again at the bottom until right, and options are reshuffled every time.", er_conf:"Right. Were you sure?", er_sure:"Sure", er_guess:"Guessed", er_mine:"One line on why you missed it (optional, shown next time)", er_mine_ph:"e.g. took Should at the start for a question", er_mine_was:x=>`Last time you wrote: ${x}`, er_again_tag:"Missed just now, again", er_again_ok:"Right this time ✓", er_again_no:"Still wrong; read the explanation and try again", er_again_btn:"Try again", er_yes:"Got it", er_no:"Forgot", er_right:"Right. Next time", er_wrong:"Wrong. Again tomorrow", er_in:n=>n<=0?"tomorrow":`in ${n} days`, er_done_all:"Mastered, it won't come back", er_li:n=>`Review ${n} missed questions`, er_from:(d,p)=>`From ${d} · Part ${p}`, er_lapse:n=>`missed ${n}×`, tq_review:"Week review: pick the right meaning", tq_no_voice:"No English voice on this device. Add an English (US) voice in system settings.", tq_listen_hint:"Read the questions and options first, then press play. Listening once is closest to the real test.", tq_part2:"Listen to the question and three responses, then pick the best one.",
     tq_go:"Questions →", tq_hide_zh:"Hide meanings", tq_show_zh:"Show meanings",
     nav_speak:"Speaking", sk_intro:"About 15 minutes a day, starting with reading a script aloud. Claude writes the scripts every Monday: one for each weekday, Saturday redoes the week's weakest one, Sunday is off.", sk_start:"Start speaking practice",
+    wr_task_jr:m=>`Chinese journal (${m} min)`, wr_m:m=>`${m} min`, jr_h:"📝 Chinese journal", jr_hint:"It doesn't have to be good or finished. Three sentences count, and any topic is fine. A concrete sight, sound or line someone said says more than 'tired' or 'happy'.",
+    jr_ph:"Write whatever comes; no conclusion needed.", jr_chars:n=>`${n} characters`, jr_share:"Claude may read this one", jr_fb_h:"Claude's reply", jr_fb_wait:"Claude reads it around 22:17 tonight and says one thing that stood out.", jr_try:"Next time, try: ",
+    jr_book:"📝 Journal", jr_n:n=>`${n} entries`, jr_free:d=>`Write one today too (${d})`, jr_none:"No entries yet.", wr_f_jmins:"Journal minutes", wr_f_zh:"Tue/Thu Chinese journal (off = English redo)",
+    jr_prompts:["What made you look twice today?","A line you heard today: who said it, and where?","The most tired moment today: how did your body feel?","Something you ate today: what did it taste like?","Someone you keep thinking of: what would you tell them?","A small thing today that let you breathe out?","What's outside the window now? Sound, light, temperature.","Something you didn't want to do today: why did you do it anyway?","A recent moment that felt like 'this is enough'.","A place you walked through today; write only what you saw.","If today's mood were weather, what would it be?","A winter you remember: where were you, what were you doing?","Did someone help you today? Big or small.","What would you most like to put down right now?"],
     nav_write:"Writing", wr_task_new:(n,t,m)=>`Writing S${n}: ${t} (${m} min)`, wr_task_redo:(n,m)=>`Writing redo: S${n}'s 3 sentences, no notes (${m} min)`,
-    wr_intro:"Writing for an international marketing internship: emails, Chinese-to-English marketing copy, market and competitor summaries, résumé and cover letter. Mon/Wed/Fri: write first, then compare with the model, then rewrite. Tue/Thu: 10 minutes redoing the last task's 3 key sentences without notes. Claude marks it the same night and picks only the 3 most important errors.",
+    wr_intro:"Writing for an international marketing internship: emails, Chinese-to-English marketing copy, market and competitor summaries, résumé and cover letter. Mon/Wed/Fri: an English task: write first, compare with the model, rewrite, starting with the last task's 3 key sentences from memory. Tue/Thu: 10 minutes of Chinese journal about your day and feelings, not graded. Claude marks the English the same night (top 3 errors only) and reads a journal entry only when you tick it.",
     wr_g:{mail:"Email",copy:"Copy & translation",ana:"Analysis",job:"Job",mix:"Timed mix"}, wr_len:(w,m)=>`${w} words · ${m} min`,
     wr_s1:"① Warm-up: translate without notes", wr_s1_sub:"key sentences from 1 week and ~1 month ago (5 min)", wr_s2:"② Write (15 min, no model)", wr_s2_first:"① Write (15–20 min, no model)",
     wr_ph:"Write in English. If you get stuck, put the Chinese in brackets and come back to it.", wr_words:n=>`${n} words`, wr_submit:"Done, show the model", wr_sent:(w,m)=>`Sent: ${w} words, about ${m} min`, wr_edit_again:"Edit again", wr_empty:"Nothing written yet",
@@ -1461,7 +1470,7 @@ const I18N = {
     wr_all:"Whole plan (18 tasks)", wr_after:"Paused once classes start (2/22). Before applying, rewrite S10, S14 and S18 as final versions. To keep going, change the end date with ✎.",
     wr_f_start:"Start", wr_f_end:"End", wr_f_mins:"New-task minutes", wr_f_rmins:"Redo minutes", wr_f_stop:"Pause the writing plan", wr_f_save:"Save",
     wr_chk:{mail:["Subject line says what it's about","Purpose in the first paragraph","What you need and by when is clear","Polite but direct","One idea per paragraph"],copy:["Not word for word; reads naturally","Short sentences, active voice","Concrete benefits, not just adjectives","Numbers and facts match the Chinese","No exaggerated claims"],ana:["First sentence is the conclusion","Each point has a number","Says what it means for us","Ends with a concrete recommendation","Doesn't list every number"],job:["Each line has a concrete experience","Strong verbs, no 'responsible for'","Numbers or results","Matches the job ad","All of it is my real experience"],mix:["Finished in 25 minutes","Reason, new timeline and the ask are all there","Replacement line reads naturally","Apologises and offers a fix","No notes used"]},
-    wr_basis:["New task Mon/Wed/Fri, no-notes redo Tue/Thu, and each new task starts by redoing key sentences from 1 week and ~1 month ago. Writing improves with lots of practice and feedback every time (Kellogg & Whiteford 2009, deliberate practice); spaced, no-notes retrieval lasts longer than same-day repetition (Cepeda et al. 2006; Roediger & Karpicke 2006).","Write first, then read the model, then rewrite: Hanaoka (2007) found that writing first shows you where you're stuck, so you notice the phrases you need in the model and use them in the rewrite. That's why the model opens only after you finish.","Task types follow the job ad: email, copy translation, market and competitor analysis, résumé and cover letter. Genre-based practice: each genre has a set structure and phrases, and learning them works better than grammar drills alone (Hyland 2007).","Claude picks at most 3 key errors each night: focused written feedback reduces the same errors more than marking everything, and the effect held over 10 months (Bitchener & Knoch 2010); a meta-analysis found moderate-to-large effects on accuracy (Kang & Han 2015).","Chinese to English: comparing how the two languages say it, then translating, is remembered better than reading English alone (Laufer & Girsai 2008). Marketing copy is transcreation, not word-for-word translation.","Time: winter weekdays already hold about 5 hours, so writing sits in the free 14:20 slot: 30 min Mon/Wed/Fri, 10 min Tue/Thu, about 1 h 50 min a week, nothing at weekends. Paused for the competition (1/6–1/15), New Year and the two days before TOEIC."],
+    wr_basis:["New task Mon/Wed/Fri, no-notes redo Tue/Thu, and each new task starts by redoing key sentences from 1 week and ~1 month ago. Writing improves with lots of practice and feedback every time (Kellogg & Whiteford 2009, deliberate practice); spaced, no-notes retrieval lasts longer than same-day repetition (Cepeda et al. 2006; Roediger & Karpicke 2006).","Write first, then read the model, then rewrite: Hanaoka (2007) found that writing first shows you where you're stuck, so you notice the phrases you need in the model and use them in the rewrite. That's why the model opens only after you finish.","Task types follow the job ad: email, copy translation, market and competitor analysis, résumé and cover letter. Genre-based practice: each genre has a set structure and phrases, and learning them works better than grammar drills alone (Hyland 2007).","Claude picks at most 3 key errors each night: focused written feedback reduces the same errors more than marking everything, and the effect held over 10 months (Bitchener & Knoch 2010); a meta-analysis found moderate-to-large effects on accuracy (Kang & Han 2015).","Chinese to English: comparing how the two languages say it, then translating, is remembered better than reading English alone (Laufer & Girsai 2008). Marketing copy is transcreation, not word-for-word translation.","Chinese journal (Tue/Thu): a few lines about what you saw and felt, not graded. Expressive-writing studies found that writing about feelings for 15–20 minutes has small-to-moderate benefits for stress and mood (Pennebaker & Beall 1986; Frattaroli 2006 meta-analysis); noting things you are grateful for has similar effects (Emmons & McCullough 2003). This slot used to be the English redo; those 3 sentences now open the next English task, so total time stays the same.","Time: winter weekdays already hold about 5 hours, so writing sits in the free 14:20 slot: 30 min Mon/Wed/Fri, 10 min Tue/Thu, about 1 h 50 min a week, nothing at weekends. Paused for the competition (1/6–1/15), New Year and the two days before TOEIC."],
     wb_wr:"English writing (new task 30 min Mon/Wed/Fri, 10-min redo Tue/Thu)",
     nav_news:"Finance brief", nw_open:"Today's brief", nw_intro:"Before 7 am each day Claude sums up Taiwan listed-company announcements, central-bank and financial-holding news, each with one line on how a lending and a wealth-management banker would read it. Pick one, write a line in your own words, star the ones worth keeping for interviews.",
     nw_none:"No brief for this day.", nw_wait:"Today's brief isn't ready yet; it shows up around 7 am.", nw_made:t=>`Written ${t}`, nw_today:"Today", nw_prev:"Previous day", nw_next:"Next day",
@@ -3458,10 +3467,13 @@ const WR_TASKS=[
    Docs live in the speak collection: speak/wr_<date> {type:"wr",date,k,draft,rw,redo,words,sec,sub,checks,done,fb} and speak/wrr_<date> {type:"wrr",date,k,ans,shown,done}.
    fb is written each night by tools/weekly.py write-fb {sum, score:{task,clear,tone,acc}, fix:[{was,now,why}], better, tags:[]}.
    settings.write overrides WR_DEF; settings.write.stop=true hides the rows. ---------- */
-const WR_DEF={start:"2026-12-28", end:"2027-02-19", wd:[1,3,5], rd:[2,4], mins:30, rmins:10,
+const WR_DEF={start:"2026-12-28", end:"2027-02-19", wd:[1,3,5], rd:[2,4], mins:30, rmins:10, zh:true, jmins:10,
   off:[{from:"2027-01-06",to:"2027-01-15",why:"清大管顧競賽"},{from:"2027-02-05",to:"2027-02-06",why:"過年"},{from:"2027-02-20",to:"2027-02-21",why:"多益"}]};
 const WR={t0:{}, memo:new Map()};
 function wrCfg(){ const s=settings().write||{}; return {...WR_DEF, ...s}; }
+/* Tue/Thu = 中文記事 (a short, feeling-first Chinese journal) instead of the English redo; the redo's 3 sentences move into the next new task's warm-up.
+   Entries: speak/jr_<date> {type:"jr",date,text,done,share,fb:{note,line,try}}; Claude only reads an entry when share=true (off by default). */
+function wrJr(){ return wrCfg().zh!==false; }
 function wrStop(){ return !!(settings().write||{}).stop; }
 function wrOff(ds){ return (wrCfg().off||[]).find(o=>o && ds>=o.from && ds<=o.to) || null; }
 function wrSessions(){ const c=wrCfg(), key=JSON.stringify(c); if (WR.memo.has(key)) return WR.memo.get(key); const out=[];
@@ -3469,17 +3481,18 @@ function wrSessions(){ const c=wrCfg(), key=JSON.stringify(c); if (WR.memo.has(k
   WR.memo.set(key,out); return out; }
 /* "new" | "redo" | null; a redo day redoes the latest session before it */
 function wrKind(ds){ if (wrStop()) return null; const c=wrCfg(), L=wrSessions(); if (L.includes(ds)) return "new";
-  if (!L.length || ds<=L[0] || ds>addDays(L[L.length-1],3) || (c.end && ds>c.end) || wrOff(ds) || !(c.rd||[]).includes(parse(ds).getDay())) return null; return "redo"; }
+  if (!L.length || ds<=L[0] || ds>addDays(L[L.length-1],3) || (c.end && ds>c.end) || wrOff(ds) || !(c.rd||[]).includes(parse(ds).getDay())) return null; return wrJr()?"jr":"redo"; }
 function wrIdx(ds){ const L=wrSessions(), i=L.indexOf(ds); if (i>=0) return i; let k=-1; L.forEach((d,j)=>{ if (d<ds) k=j; }); return k; }
 function wrDoc(id){ return pending.get("speak/"+id) || S.speak[id] || null; }
-function wrDone(ds){ const k=wrKind(ds); return !!k && !!(wrDoc((k==="new"?"wr_":"wrr_")+ds)||{}).done; }
+function wrPfx(k){ return k==="new"?"wr_":k==="jr"?"jr_":"wrr_"; }
+function wrDone(ds){ const k=wrKind(ds); return !!k && !!(wrDoc(wrPfx(k)+ds)||{}).done; }
 function wrSave(x){ save("speak/"+x.id, x, 300); }
 function wrNext(ds){ for (let d=ds, i=0; i<120; d=addDays(d,1), i++) if (wrKind(d)) return d; return null; }
-function wrMins(ds){ const c=wrCfg(), k=wrKind(ds); if (!k) return 0; return k==="redo" ? c.rmins : (WR_TASKS[wrIdx(ds)]||{}).mins || c.mins; }
-function wrTaskText(ds){ const k=wrKind(ds), i=wrIdx(ds), x=WR_TASKS[i]; if (!x) return ""; return k==="new" ? T("wr_task_new", i+1, x.title, wrMins(ds)) : T("wr_task_redo", i+1, wrMins(ds)); }
+function wrMins(ds){ const c=wrCfg(), k=wrKind(ds); if (!k) return 0; return k==="jr" ? c.jmins : k==="redo" ? c.rmins : (WR_TASKS[wrIdx(ds)]||{}).mins || c.mins; }
+function wrTaskText(ds){ const k=wrKind(ds), i=wrIdx(ds), x=WR_TASKS[i]; if (k==="jr") return T("wr_task_jr", wrMins(ds)); if (!x) return ""; return k==="new" ? T("wr_task_new", i+1, x.title, wrMins(ds)) : T("wr_task_redo", i+1, wrMins(ds)); }
 function wrVirtualLi(ds){ const k=wrKind(ds); if (!k) return ""; const done=wrDone(ds);
   return `<li class="item tc-v ${done?"done":""}"><input type="checkbox" data-act="wr-toggle" data-date="${ds}" ${done?"checked":""} aria-label="${T("done")}"><span class="t">✍️ ${esc(wrTaskText(ds))}</span><span class="acts"><button class="ghost mini" data-act="wr-go" data-date="${ds}">${T("sk_go")}</button></span></li>`; }
-function wrSetDone(ds, on){ const k=wrKind(ds); if (!k) return; const id=(k==="new"?"wr_":"wrr_")+ds; wrSave({...(wrDoc(id)||{}), id, type:k==="new"?"wr":"wrr", date:ds, k:wrIdx(ds), done:on}); }
+function wrSetDone(ds, on){ const k=wrKind(ds); if (!k) return; const id=wrPfx(k)+ds; wrSave({...(wrDoc(id)||{}), id, type:k==="new"?"wr":k==="jr"?"jr":"wrr", date:ds, k:wrIdx(ds), done:on}); }
 function wrCount(s){ return (String(s||"").match(/[A-Za-z0-9][A-Za-z0-9'’\-]*/g)||[]).length; }
 function wrL(x, f){ return S.lang==="en" && x[f==="zh"?"en":f] ? x[f==="zh"?"en":f] : x[f]; }
 /* the key sentences to redo: [{n, zh, en, mine}] where mine = Claude's improved version when it exists */
@@ -3492,7 +3505,7 @@ function wrFb(fb){ if (!fb) return `<p class="sub">${T("wr_fb_wait")}</p>`; cons
     ${(fb.fix||[]).length?`<ol class="wr-fix">${fb.fix.map(f=>`<li><s>${esc(f.was||"")}</s> → <b>${esc(f.now||"")}</b>${f.why?`<div class="sub">${esc(f.why)}</div>`:""}</li>`).join("")}</ol>`:""}
     ${fb.better?`<details><summary>${T("wr_fb_better")}</summary><div class="sp-text wr-pre">${esc(fb.better)}</div></details>`:""}</div>`; }
 function wrNewView(ds){ const i=wrIdx(ds), x=WR_TASKS[i], id="wr_"+ds, doc=wrDoc(id)||{}, sub=!!doc.sub, ch=doc.checks||{};
-  const back=[i-3,i-12].filter(j=>j>=0).flatMap(j=>wrKeys(j));
+  const back=(wrJr()?[i-1,i-3,i-12]:[i-3,i-12]).filter(j=>j>=0).flatMap(j=>wrKeys(j));
   return `<div class="tq-h"><h4>S${i+1} · ${esc(x.title)}</h4><span class="tc-ph">${T("wr_g")[x.g]}</span><span class="sub">${T("wr_len",x.words,wrMins(ds))}</span></div>
     ${back.length?`<details class="wr-step" ${sub?"":"open"}><summary><b>${T("wr_s1")}</b> <span class="sub">${T("wr_s1_sub")}</span></summary>${wrKeyList(back, ds, "wrb_")}</details>`:""}
     <div class="wr-step"><b>${back.length?T("wr_s2"):T("wr_s2_first")}</b><p>${esc(wrL(x,"zh"))}</p><ul class="sp-tips">${x.src.map(s=>`<li>${esc(s)}</li>`).join("")}</ul>
@@ -3506,9 +3519,26 @@ function wrNewView(ds){ const i=wrIdx(ds), x=WR_TASKS[i], id="wr_"+ds, doc=wrDoc
 function wrRedoView(ds){ const i=wrIdx(ds), x=WR_TASKS[i], f=(wrDoc("wr_"+wrSessions()[i])||{}).fb;
   return `<div class="tq-h"><h4>${T("wr_redo_h", i+1, x.title)}</h4><span class="sub">${T("wr_len","3",wrMins(ds))}</span></div><p class="cn-note">${T("wr_redo_intro")}</p>
     ${wrKeyList(wrKeys(i), ds, "wrr_")}${f&&f.fix&&f.fix.length?`<details><summary>${T("wr_redo_fix")}</summary><ol class="wr-fix">${f.fix.map(z=>`<li><b>${esc(z.now||"")}</b>${z.why?`<div class="sub">${esc(z.why)}</div>`:""}</li>`).join("")}</ol></details>`:""}`; }
+/* a gentle prompt per date (same date = same prompt); writing about anything else is fine */
+function jrPrompt(ds){ const P=T("jr_prompts"); return P[Math.round(parse(ds).getTime()/864e5)%P.length]; }
+function jrFb(fb){ if (!fb) return ""; return `<div class="wr-fb jr-fb">${fb.line?`<p class="jr-line">「${esc(fb.line)}」</p>`:""}${fb.note?`<p>${esc(fb.note)}</p>`:""}${fb.try?`<p class="sub">${T("jr_try")}${esc(fb.try)}</p>`:""}</div>`; }
+function jrBox(ds){ const doc=wrDoc("jr_"+ds)||{};
+  return `<p class="jr-q">${esc(jrPrompt(ds))}</p><p class="sub">${T("jr_hint")}</p>
+    <textarea class="wb-cheat jr-ta" data-d="${ds}" rows="7" spellcheck="false" placeholder="${esc(T("jr_ph"))}">${esc(doc.text||"")}</textarea>
+    <div class="sp-tools"><span class="sub jr-wc" data-for="${ds}">${T("jr_chars",(doc.text||"").replace(/\s/g,"").length)}</span>
+      <label class="sub"><input type="checkbox" data-act="jr-share" data-d="${ds}" ${doc.share?"checked":""}> ${T("jr_share")}</label></div>
+    ${doc.share?(doc.fb?`<div class="wr-step"><b>${T("jr_fb_h")}</b>${jrFb(doc.fb)}</div>`:`<p class="sub">${T("jr_fb_wait")}</p>`):""}`; }
+function wrJrView(ds){ return `<div class="tq-h"><h4>${T("jr_h")}</h4><span class="sub">${T("wr_m",wrMins(ds))}</span></div>${jrBox(ds)}`; }
+/* the 記事本 card: today's free entry on days without a scheduled one, and past entries folded */
+function jrBook(){ const t=today(), L=Object.values(S.speak).filter(r=>r && r.type==="jr" && (r.text||"").trim()).sort((a,b)=>b.date<a.date?-1:1), free=wrKind(t)!=="jr";
+  return `<details class="card tc-plan jr-book" ${S.jrOpen?"open":""}><summary><h3>${T("jr_book")}</h3> <span class="sub">${T("jr_n",L.length)}</span></summary>
+    ${free?`<div class="wr-step"><b>${T("jr_free",md(t))}</b>${jrBox(t)}</div>`:""}
+    ${L.length?`<ol class="wb-xs jr-list">${L.filter(r=>!(free&&r.date===t)).map(r=>`<li><details><summary>${md(r.date)} ${dow(r.date)} · ${esc(r.text.trim().split("\n")[0].slice(0,40))}</summary><div class="sp-text wr-pre">${esc(r.text)}</div>${jrFb(r.share&&r.fb)}</details></li>`).join("")}</ol>`:`<p class="sub">${T("jr_none")}</p>`}</details>`; }
+function jrSave(ds, v){ const id="jr_"+ds, doc=wrDoc(id)||{}; if ((doc.text||"")===v) return; wrSave({...doc, id, type:"jr", date:ds, text:v, upd:Date.now()}); }
 function wrTags(){ const n={}; Object.values(S.speak).forEach(r=>{ if (r && r.type==="wr" && r.fb) (r.fb.tags||[]).forEach(t=>n[t]=(n[t]||0)+1); }); return Object.entries(n).sort((a,b)=>b[1]-a[1]).slice(0,6); }
 function wrForm(){ const c=wrCfg(), f=(k,lab,v,ty="date")=>`<label>${lab}<input type="${ty}" data-k="${k}" value="${esc(String(v??""))}"></label>`;
   return `<form class="tc-form cf-form" data-act="wr-save">${f("start",T("wr_f_start"),c.start)}${f("end",T("wr_f_end"),c.end)}${f("mins",T("wr_f_mins"),c.mins,"number")}${f("rmins",T("wr_f_rmins"),c.rmins,"number")}
+    ${f("jmins",T("wr_f_jmins"),c.jmins,"number")}<label class="wr-stop"><input type="checkbox" data-k="zh" ${wrJr()?"checked":""}> ${T("wr_f_zh")}</label>
     <label class="wr-stop"><input type="checkbox" data-k="stop" ${wrStop()?"checked":""}> ${T("wr_f_stop")}</label><button class="primary" type="submit">${T("wr_f_save")}</button></form>`; }
 function viewWrite(){ const t=today(), c=wrCfg(), L=wrSessions(), sel=S.wrDay||t, ds=wrKind(sel)?sel:wrNext(sel), done=L.filter(d=>(wrDoc("wr_"+d)||{}).done).length, tags=wrTags();
   const mon=mondayOf(parse(ds||t)), week=Array.from({length:7},(_,i)=>addDays(mon,i)).filter(d=>wrKind(d)); let prev=null; for (let d=addDays(mon,-1), i=0; i<60 && !prev; d=addDays(d,-1), i++) if (wrKind(d)) prev=d; const nxt=wrNext(addDays(mon,7));
@@ -3520,10 +3550,11 @@ function viewWrite(){ const t=today(), c=wrCfg(), L=wrSessions(), sel=S.wrDay||t
       <div class="tc-st"><span class="sub">${T("wr_tags")}</span><b>${tags.length?tags.map(([k,n])=>esc(k)+" ×"+n).join("、"):"—"}</b></div></div>
     <div class="card sp-card" id="wrc"><div class="cf-h"><div><h3>${T("nav_write")}</h3><p class="cn-note">${T("wr_intro")}</p></div><button class="icon-btn" data-act="wr-edit" title="${T("cr_edit")}">✎</button></div>
       ${S.wrEdit?wrForm():""}
-      ${wrStop()?`<p class="sub">${T("wr_stopped")}</p>`:!ds?`<p class="sub">${T("wr_over")}</p>`:`${week.length?`<div class="cn-week">${prev?`<button class="ghost mini" data-act="wr-day" data-date="${prev}" aria-label="${T("cn_prev")}">‹</button>`:""}${week.map(d=>`<button class="ghost mini ${wrDone(d)?"done":""}" data-act="wr-day" data-date="${d}" ${d===ds?'aria-pressed="true"':""}>${md(d)} ${wrKind(d)==="new"?"✍️":"🔁"}${wrDone(d)?" ✓":""}</button>`).join("")}${nxt?`<button class="ghost mini" data-act="wr-day" data-date="${nxt}" aria-label="${T("cn_next_w")}">›</button>`:""}</div>`:""}
+      ${wrStop()?`<p class="sub">${T("wr_stopped")}</p>`:!ds?`<p class="sub">${T("wr_over")}</p>`:`${week.length?`<div class="cn-week">${prev?`<button class="ghost mini" data-act="wr-day" data-date="${prev}" aria-label="${T("cn_prev")}">‹</button>`:""}${week.map(d=>`<button class="ghost mini ${wrDone(d)?"done":""}" data-act="wr-day" data-date="${d}" ${d===ds?'aria-pressed="true"':""}>${md(d)} ${wrKind(d)==="new"?"✍️":wrKind(d)==="jr"?"📝":"🔁"}${wrDone(d)?" ✓":""}</button>`).join("")}${nxt?`<button class="ghost mini" data-act="wr-day" data-date="${nxt}" aria-label="${T("cn_next_w")}">›</button>`:""}</div>`:""}
       ${ds!==sel?`<p class="sub">${T("wr_not_today",md(ds)+" "+dow(ds))}</p>`:""}
-      ${wrKind(ds)==="new"?wrNewView(ds):wrRedoView(ds)}
+      ${wrKind(ds)==="new"?wrNewView(ds):wrKind(ds)==="jr"?wrJrView(ds):wrRedoView(ds)}
       <label class="wr-done"><input type="checkbox" data-act="wr-toggle" data-date="${ds}" ${wrDone(ds)?"checked":""}> ${T("wr_mark")}</label>`}</div>
+    ${jrBook()}
     <details class="card tc-plan"><summary><h3>${T("wr_all")}</h3></summary><ol class="wb-xs">${L.map((d,i)=>{ const x=WR_TASKS[i], dn=(wrDoc("wr_"+d)||{}).done;
       return `<li class="${dn?"done":""} ${d===t?"today":""}"><button class="linkish tc-dd" data-act="wr-day" data-date="${d}">S${i+1} · ${md(d)} ${dow(d)}</button> <span class="tc-ph">${T("wr_g")[x.g]}</span> <span>${esc(x.title)}</span>${dn?" ✓":""}</li>`; }).join("")}</ol>
       <p class="sub">${T("wr_after")}</p></details>
@@ -3531,17 +3562,21 @@ function viewWrite(){ const t=today(), c=wrCfg(), L=wrSessions(), sel=S.wrDay||t
   </section>`; }
 document.addEventListener("focusin", e=>{ const el=e.target; if (el && el.classList && el.classList.contains("wr-ta") && el.dataset.f==="draft" && !el.readOnly) WR.t0[el.dataset.d]=WR.t0[el.dataset.d]||Date.now(); });
 document.addEventListener("input", e=>{ const el=e.target; if (!el || !el.classList) return;
+  if (el.classList.contains("jr-ta")){ lsSet("home.jr."+el.dataset.d, el.value); const w=document.querySelector(`.jr-wc[data-for="${el.dataset.d}"]`); if (w) w.textContent=T("jr_chars",el.value.replace(/\s/g,"").length); return; }
   if (el.classList.contains("wr-ta")){ lsSet("home.wr."+el.dataset.f+"."+el.dataset.d, el.value); if (el.dataset.f==="draft"){ const w=document.querySelector(`.wr-wc[data-for="${el.dataset.d}"]`); if (w) w.textContent=T("wr_words",wrCount(el.value)); } } });
 function wrDraftSave(ds, f, v){ const id="wr_"+ds, doc=wrDoc(id)||{}; if ((doc[f]||"")===v) return; wrSave({...doc, id, type:"wr", date:ds, k:wrIdx(ds), [f]:v}); }
 function wrKeySave(ds, f, j, v){ const id=f+ds, doc=wrDoc(id)||{}, ans=(doc.ans||[]).slice(); ans[j]=v; wrSave({...doc, id, type:f==="wrr_"?"wrr":"wrb", date:ds, k:wrIdx(ds), ans}); }
 document.addEventListener("change", e=>{ const el=e.target; if (!el || !el.classList) return;
+  if (el.classList.contains("jr-ta")){ jrSave(el.dataset.d, el.value); return; }
   if (el.classList.contains("wr-ta")) wrDraftSave(el.dataset.d, el.dataset.f, el.value);
   else if (el.classList.contains("wr-key")) wrKeySave(el.dataset.d, el.dataset.f, +el.dataset.j, el.value.trim()); });
 /* the textarea keeps a local copy while typing, so a draft is never lost if the app closes before blur */
-function wrRestore(){ document.querySelectorAll(".wr-ta").forEach(el=>{ const v=lsGet("home.wr."+el.dataset.f+"."+el.dataset.d); if (v!=null && !el.value && !el.readOnly) el.value=v; }); }
+function wrRestore(){ document.querySelectorAll(".wr-ta").forEach(el=>{ const v=lsGet("home.wr."+el.dataset.f+"."+el.dataset.d); if (v!=null && !el.value && !el.readOnly) el.value=v; });
+  document.querySelectorAll(".jr-ta").forEach(el=>{ const v=lsGet("home.jr."+el.dataset.d); if (v!=null && !el.value) el.value=v; }); }
 function wrSubmit(ds){ const el=document.querySelector(`.wr-ta[data-d="${ds}"][data-f="draft"]`), v=(el?el.value:"").trim(); if (!v){ toast(T("wr_empty")); return; }
   const id="wr_"+ds, doc=wrDoc(id)||{}, sec=doc.sec || Math.max(60,Math.round((Date.now()-(WR.t0[ds]||Date.now()))/1000));
   wrSave({...doc, id, type:"wr", date:ds, k:wrIdx(ds), draft:v, words:wrCount(v), sec, sub:true, at:Date.now()}); delete WR.t0[ds]; render(); }
+document.addEventListener("toggle", e=>{ const dt=e.target; if (dt && dt.matches && dt.matches("details.jr-book")) S.jrOpen=dt.open; }, true);
 /* ---------- winter-break plan (寒假課表) + bank-MA job prep: settings.career overrides CR_DEF (shallow per key).
    Day-card rows: résumé days, daily finance news (one-line note), Sunday notes + mixed no-notes redo, SPSS redo, competition retro,
    Excel/SQL project from March (spaced redo next day / 1 week / ~1 month), interview reviews. A ticked row becomes a real item {cr:key, dc:date}. ---------- */
@@ -5243,7 +5278,7 @@ document.addEventListener("submit", e=>{
   } else if (act==="cr-news"){ const v=(document.getElementById("cr-news-in").value||"").trim(); if (!v) return; crSet(f.dataset.date, "news", true, v); render();
   } else if (act==="cr-iv"){ const d=document.getElementById("cr-iv-d").value, n=(document.getElementById("cr-iv-n").value||"").trim(); if (!d) return; crSave(o=>{ o.iv=[...(o.iv||[]), {id:uid(), date:d, name:n}]; }); render();
   } else if (act==="wr-save"){ const g=k=>f.querySelector(`[data-k="${k}"]`), st=clone(settings()), o=st.write||{};
-    st.write={...o, start:g("start").value||WR_DEF.start, end:g("end").value||null, mins:+g("mins").value||WR_DEF.mins, rmins:+g("rmins").value||WR_DEF.rmins, stop:g("stop").checked}; WR.memo.clear(); S.wrEdit=false; save("settings/main",st,50); render();
+    st.write={...o, start:g("start").value||WR_DEF.start, end:g("end").value||null, mins:+g("mins").value||WR_DEF.mins, rmins:+g("rmins").value||WR_DEF.rmins, jmins:+g("jmins").value||WR_DEF.jmins, zh:g("zh").checked, stop:g("stop").checked}; WR.memo.clear(); S.wrEdit=false; save("settings/main",st,50); render();
   } else if (act==="cr-save"){ const g=k=>(f.querySelector(`[data-k="${k}"]`)||{}).value||null, c=crCfg();
     crSave(o=>{ o.cv=c.cv.map(v=>({...v, date:g("cv_"+v.id)||v.date})); o.spss=[g("spss0"),g("spss1")].filter(Boolean); o.news={...c.news, start:g("news_start"), end:g("news_end")}; o.xs={...c.xs, start:g("xs_start")}; }); S.crEdit=false; render();
   } else if (act==="nb-save"){
@@ -5583,6 +5618,7 @@ document.addEventListener("change", e=>{
   else if (act==="sk-toggle"){ spSet(el.dataset.date, el.checked); render(); }
   else if (act==="cn-toggle"){ cnSetDone(el.dataset.date, el.checked); render(); }
   else if (act==="wr-toggle"){ wrSetDone(el.dataset.date, el.checked); render(); }
+  else if (act==="jr-share"){ const ds=el.dataset.d, id="jr_"+ds, ta=document.querySelector(`.jr-ta[data-d="${ds}"]`), d=wrDoc(id)||{}; wrSave({...d, id, type:"jr", date:ds, text:ta?ta.value:(d.text||""), share:el.checked}); render(); }
   else if (act==="wr-check"){ const ds=el.dataset.d, id="wr_"+ds, d=wrDoc(id)||{}; wrSave({...d, id, type:"wr", date:ds, k:wrIdx(ds), checks:{...(d.checks||{}), [el.dataset.i]:el.checked}}); }
   else if (act==="cn-check"){ const x=cnCaseDoc(el.dataset.date); if (!x) return; x.checks={...(x.checks||{}), [el.dataset.i]:el.checked}; spSave(x); render(); }
   else if (act==="jp-toggle"){ jpSet(el.dataset.date, el.checked); render(); }
