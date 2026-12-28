@@ -57,7 +57,7 @@ function wrRedoView(ds){ const i=wrIdx(ds), x=WR_TASKS[i], f=(wrDoc("wr_"+wrSess
     ${wrKeyList(wrKeys(i), ds, "wrr_")}${f&&f.fix&&f.fix.length?`<details><summary>${T("wr_redo_fix")}</summary><ol class="wr-fix">${f.fix.map(z=>`<li><b>${esc(z.now||"")}</b>${z.why?`<div class="sub">${esc(z.why)}</div>`:""}</li>`).join("")}</ol></details>`:""}`; }
 /* a gentle prompt per date (same date = same prompt); writing about anything else is fine */
 function jrPrompt(ds){ const P=T("jr_prompts"); return P[Math.round(parse(ds).getTime()/864e5)%P.length]; }
-function jrFb(fb){ if (!fb) return ""; return `<div class="wr-fb jr-fb">${fb.line?`<p class="jr-line">「${esc(fb.line)}」</p>`:""}${fb.note?`<p>${esc(fb.note)}</p>`:""}${fb.try?`<p class="sub">${T("jr_try")}${esc(fb.try)}</p>`:""}</div>`; }
+function jrFb(fb){ if (!fb) return ""; return `<div class="wr-fb jr-fb">${fb.line?`<p class="jr-line">「${esc(fb.line)}」</p>`:""}${fb.note?`<p>${esc(fb.note)}</p>`:""}${(fb.rh||[]).length?`<b class="sub">${T("jr_rh")}</b><ol class="wr-fix">${fb.rh.map(f=>`<li>${esc(f.was||"")} → <b>${esc(f.now||"")}</b>${f.why?`<div class="sub">${esc(f.why)}</div>`:""}</li>`).join("")}</ol>`:""}${fb.try?`<p class="sub">${T("jr_try")}${esc(fb.try)}</p>`:""}</div>`; }
 function jrBox(ds){ const doc=wrDoc("jr_"+ds)||{};
   return `<p class="jr-q">${esc(jrPrompt(ds))}</p><p class="sub">${T("jr_hint")}</p>
     <textarea class="wb-cheat jr-ta" data-d="${ds}" rows="7" spellcheck="false" placeholder="${esc(T("jr_ph"))}">${esc(doc.text||"")}</textarea>

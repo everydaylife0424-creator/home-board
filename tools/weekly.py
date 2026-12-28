@@ -10,7 +10,7 @@
   python3 tools/weekly.py speak-audio-write audio.json          # save tools/tts.py output to speakaudio/<date>
   python3 tools/weekly.py speak-write scripts.json  # save speak/<date> scripts, or {"date","fb"} feedback on past ones (practice records are kept)
   python3 tools/weekly.py write-dump              # writing page: submitted drafts (speak/wr_<date>) that still need Claude's feedback + past error tags
-  python3 tools/weekly.py write-fb fb.json        # save [{"date","fb":{sum,score,fix,better,tags}}] onto speak/wr_<date>, or {"kind":"jr","date","fb":{line,note,try}} onto a shared speak/jr_<date> (text kept)
+  python3 tools/weekly.py write-fb fb.json        # save [{"date","fb":{sum,score,fix,better,tags}}] onto speak/wr_<date>, or {"kind":"jr","date","fb":{line,note,rh:[{was,now,why}],try}} onto a shared speak/jr_<date> (text kept)
   python3 tools/weekly.py notes-dump              # 筆記庫: notes asking for Claude questions (ask true): text + existing cards
   python3 tools/weekly.py notes-write cards.json  # add [{"id","cards":[{t,q,a,opts,ans,why,src,ctx}],"drop":[card ids]}] to notes/<id> (review history kept)
   python3 tools/weekly.py radar-dump              # opportunity radar: items already found (with Adam's status) + titles of HOME events/tasks, to avoid repeats
@@ -286,7 +286,8 @@ def write_fb(path):
         ref = u.collection("speak").document(("jr_" if jr else "wr_") + d); old = ref.get()
         if not old.exists or not it.get("fb") or (jr and not old.to_dict().get("share")): print(f"skip {d}"); continue
         if jr:
-            fb = {k: it["fb"][k] for k in ("line", "note", "try") if it["fb"].get(k)}; fb["at"] = int(dt.datetime.now().timestamp() * 1000)
+            fb = {k: it["fb"][k] for k in ("line", "note", "rh", "try") if it["fb"].get(k)}
+            if fb.get("rh"): fb["rh"] = fb["rh"][:3]; fb["at"] = int(dt.datetime.now().timestamp() * 1000)
             ref.set({**old.to_dict(), "fb": fb}); n += 1; print(f"feedback jr_{d}"); continue
         fb = {k: it["fb"][k] for k in ("sum", "score", "fix", "better", "tags") if it["fb"].get(k) is not None}
         fb["fix"] = (fb.get("fix") or [])[:3]; fb["at"] = int(dt.datetime.now().timestamp() * 1000)

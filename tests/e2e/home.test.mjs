@@ -250,6 +250,9 @@ test("寫作: Tue/Thu is a Chinese journal (private unless shared), the English 
   await page.evaluate(() => { const c = document.querySelector('#wrc [data-act="jr-share"]'); c.checked = true; c.dispatchEvent(new Event("change", { bubbles: true })); });
   await page.waitForTimeout(500);
   assert.equal((await page.evaluate(() => __T.S.speak["jr_2026-12-29"])).share, true);
+  await page.evaluate(() => { const d = __T.S.speak["jr_2026-12-29"]; __T.S.speak["jr_2026-12-29"] = { ...d, fb: { line: "今天下午的光很好。", note: "光寫得很輕。", rh: [{ was: "很好", now: "斜斜地鋪在桌上", why: "用畫面代替形容詞" }] } }; document.querySelector('[data-act="wr-day"][data-date="2026-12-29"]').click(); });
+  await page.waitForTimeout(200);
+  assert.match(await page.locator("#wrc .jr-fb").textContent(), /修辭建議.*斜斜地鋪在桌上/);
   assert.equal(await overflow(page), 0);
   if (process.env.SHOT) await page.locator("#wrc").screenshot({ path: "/tmp/claude-0/jr.png" });
   assert.deepEqual(errors, []);
