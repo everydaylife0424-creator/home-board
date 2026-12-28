@@ -10,7 +10,7 @@
   python3 tools/weekly.py speak-audio-write audio.json          # save tools/tts.py output to speakaudio/<date>
   python3 tools/weekly.py speak-write scripts.json  # save speak/<date> scripts, or {"date","fb"} feedback on past ones (practice records are kept)
   python3 tools/weekly.py write-dump              # writing page: submitted drafts (speak/wr_<date>) that still need Claude's feedback + past error tags
-  python3 tools/weekly.py write-fb fb.json        # save [{"date","fb":{sum,score,fix,better,tags}}] onto speak/wr_<date> (draft kept)
+  python3 tools/weekly.py write-fb fb.json        # save [{"date","fb":{sum,score,fix,better,tags}}] onto speak/wr_<date>, or {"kind":"jr","date","fb":{line,note,try}} onto a shared speak/jr_<date> (text kept)
   python3 tools/weekly.py notes-dump              # 筆記庫: notes asking for Claude questions (ask true): text + existing cards
   python3 tools/weekly.py notes-write cards.json  # add [{"id","cards":[{t,q,a,opts,ans,why,src,ctx}],"drop":[card ids]}] to notes/<id> (review history kept)
   python3 tools/weekly.py radar-dump              # opportunity radar: items already found (with Adam's status) + titles of HOME events/tasks, to avoid repeats
@@ -274,13 +274,20 @@ def write_dump():
         for t in (x.get("fb") or {}).get("tags") or []: tags[t] = tags.get(t, 0) + 1
         if x.get("sub") and (x.get("draft") or "").strip() and not x.get("fb") and x.get("date", "") >= since:
             todo.append(dict(date=x["date"], session=(x.get("k") or 0) + 1, draft=x.get("draft"), rewrite=x.get("rw"), words=x.get("words"), minutes=round((x.get("sec") or 0) / 60)))
-    print(json.dumps(dict(todo=todo, pastTags=tags, note="session N = WR_TASKS[N-1] in index.html (brief zh/src/model). Keep tags short and reuse pastTags names."), ensure_ascii=False, indent=1))
+    # Chinese journal: only entries Adam ticked "Claude may read this one" (share), never the others
+    jr = [dict(date=x.get("date"), text=x.get("text")) for x in (d.to_dict() for d in u.collection("speak").stream() if d.id.startswith("jr_"))
+          if x.get("share") and (x.get("text") or "").strip() and not x.get("fb") and x.get("date", "") >= since]
+    print(json.dumps(dict(todo=todo, journal=jr, pastTags=tags, note="session N = WR_TASKS[N-1] in index.html (brief zh/src/model). Keep tags short and reuse pastTags names. journal = private Chinese diary entries Adam chose to share: reply gently, never grade."), ensure_ascii=False, indent=1))
 
 def write_fb(path):
     u = connect(); n = 0
     for it in json.load(open(path, encoding="utf-8")):
-        d = dt.date.fromisoformat(it["date"]).isoformat(); ref = u.collection("speak").document("wr_" + d); old = ref.get()
-        if not old.exists or not it.get("fb"): print(f"skip {d}"); continue
+        d = dt.date.fromisoformat(it["date"]).isoformat(); jr = it.get("kind") == "jr"
+        ref = u.collection("speak").document(("jr_" if jr else "wr_") + d); old = ref.get()
+        if not old.exists or not it.get("fb") or (jr and not old.to_dict().get("share")): print(f"skip {d}"); continue
+        if jr:
+            fb = {k: it["fb"][k] for k in ("line", "note", "try") if it["fb"].get(k)}; fb["at"] = int(dt.datetime.now().timestamp() * 1000)
+            ref.set({**old.to_dict(), "fb": fb}); n += 1; print(f"feedback jr_{d}"); continue
         fb = {k: it["fb"][k] for k in ("sum", "score", "fix", "better", "tags") if it["fb"].get(k) is not None}
         fb["fix"] = (fb.get("fix") or [])[:3]; fb["at"] = int(dt.datetime.now().timestamp() * 1000)
         ref.set({**old.to_dict(), "fb": fb}); n += 1; print(f"feedback wr_{d}: {len(fb['fix'])} fixes")
