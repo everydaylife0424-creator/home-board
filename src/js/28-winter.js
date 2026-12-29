@@ -98,7 +98,7 @@ function crRevParts(ds){ const t=T("cr_rv"), out=[]; const fm=cfAll().list.find(
   const fmAt=d0=>{ if (!fm) return null; for (let d=d0, i=0; i<6; d=addDays(d,1), i++){ const k=cfTask(fm,d); if (k) return [d, k.replace(T("cf_mins",+fm.mins||30),"").replace(T("cf_redo"),"")]; } return null; };
   const a=fmAt(addDays(ds,-6)), b=fmAt(addDays(ds,-27)); if (a||b) out.push({ic:"🏦", t:t.cf(a?md(a[0])+" "+a[1]:"", b?md(b[0])+" "+b[1]:"")});
   let cm=null; for (let d=addDays(ds,-6); d<ds; d=addDays(d,1)) if (cnKind(d)==="cm"){ cm=d; break; }
-  if (cm) out.push({ic:"🧮", t:t.cm(md(cm)), qs:cmSet(cm)});
+  if (cm) out.push({ic:"🧮", t:t.cm(md(cm)), qs:cmFor(cm)});
   let sp=null; for (let d=addDays(ds,-6); d<ds; d=addDays(d,1)){ const x=spDoc(d); if (x && x.title && !String(d).startsWith("c")){ sp=[d,x.title]; break; } }
   if (sp) out.push({ic:"🗣", t:t.sk(md(sp[0]), sp[1]), go:sp[0]});
   const r=crCfg().wb.retro; if (r){ if (crSunAfter(addDays(r,7))===ds) out.push({ic:"🏆", t:t.retro1}); if (crSunAfter(addDays(r,28))===ds) out.push({ic:"🏆", t:t.retro2}); }
