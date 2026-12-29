@@ -5,8 +5,13 @@ function qkParse(raw, t0){
   s=s.replace(/[（(]([^）)]*)[）)]/g,(m,x)=>{ x=x.trim(); if (!x || /^(週|周|星期|禮拜)?[一二三四五六日天]$|^(mon|tue|wed|thu|fri|sat|sun)\w*\.?$/i.test(x)) return " "; notes.push(x); return " "; });
   const ok=(y,m,d)=>{ const dt=new Date(y,m-1,d); return dt.getMonth()===m-1 && dt.getDate()===d ? ymd(dt) : null; };
   const take=(re,f)=>{ if (date) return; const m=s.match(re); if (!m) return; const v=f(m); if (v){ date=v; s=s.replace(m[0]," "); } };
+  // a span of days: 1/5~1/7, 1/5-7, 1月5日到7日, 12/30~1/2 (into next year)
+  let until=null; { const R=s.match(/(?<![\d:：])(?:(\d{4})\s*[\/\-.年]\s*)?(\d{1,2})\s*(?:\/|月)\s*(\d{1,2})[日號号]?\s*(?:~|～|〜|-|–|—|到|至)\s*(?:(\d{4})\s*[\/\-.年]\s*)?(?:(\d{1,2})\s*(?:\/|月)\s*)?(\d{1,2})(?![\d:：\/月])[日號号]?/);
+    if (R){ let a=ok(R[1]?+R[1]:b.getFullYear(),+R[2],+R[3]); if (a && !R[1] && a<addDays(base,-7)) a=ok(b.getFullYear()+1,+R[2],+R[3]);
+      if (a){ const ay=+a.slice(0,4); let e=ok(R[4]?+R[4]:ay, R[5]?+R[5]:+R[2], +R[6]); if (e && !R[4] && e<=a) e=ok(ay+1, R[5]?+R[5]:+R[2], +R[6]);
+        if (e && e>a && daysBetween(a,e)<=366){ date=a; until=e; s=s.replace(R[0]," "); } } } }
   take(/(\d{4})\s*[\/\-.年]\s*(\d{1,2})\s*[\/\-.月]\s*(\d{1,2})\s*[日號号]?/, m=>ok(+m[1],+m[2],+m[3]));
-  take(/(?<![\d:：])(\d{1,2})\s*(?:\/|月)\s*(\d{1,2})(?![\d:：])\s*[日號号]?/, m=>{ let v=ok(b.getFullYear(),+m[1],+m[2]); if (v && v<addDays(base,-7)) v=ok(b.getFullYear()+1,+m[1],+m[2]); return v; });
+  take(/(?<![\d:：])(\d{1,2})\s*(?:\/|月)\s*(\d{1,2})(?![\d:：])[日號号]?/, m=>{ let v=ok(b.getFullYear(),+m[1],+m[2]); if (v && v<addDays(base,-7)) v=ok(b.getFullYear()+1,+m[1],+m[2]); return v; });
   take(/(大後天|後天|后天|明天|明日|今天|今日|今晚|tomorrow|today|tonight)/i, m=>{ const w=m[1].toLowerCase(); return addDays(base, /大後/.test(w)?3:/後|后/.test(w)?2:/明|tomorrow/.test(w)?1:0); });
   take(/(下下|下個?|這個?|这个?|本)?\s*(?:週|周|星期|禮拜|礼拜)([一二三四五六日天])/, m=>{ const wd=m[2]==="天"?0:QK_WD.indexOf(m[2]), cur=b.getDay(), mon=(cur+6)%7;
     const off=(wd+6)%7-mon; if (!m[1]) return addDays(base, off>=0?off:off+7); const wk=/下下/.test(m[1])?2:/下/.test(m[1])?1:0; return addDays(base, off+7*wk); });
@@ -19,12 +24,16 @@ function qkParse(raw, t0){
     if (r){ const r2=rest.slice(r[0].length), n=r2.match(new RegExp("^"+T1.source,"i")), nn=n&&hhmm(n[1]||(QK_PM.test(m[1]||"")&&+n[2]<12?m[1]:null),n[2],n[3]||(n[4]==="半"?30:n[5]),n[6]);
       if (nn){ end=nn; s=s.slice(0,at)+" "+r2.slice(n[0].length); } else s=s.slice(0,at)+" "+rest; } else s=s.slice(0,at)+" "+rest; }
   const title=s.replace(/\s+/g," ").replace(/^[\s,，、:：\-–—]+|[\s,，、:：\-–—]+$/g,"").trim();
-  return {title, note:notes.join("；"), date, time, end};
+  return {title, note:notes.join("；"), date, time, end, until};
 }
 // back to one line, for editing in place
-function qkPhrase(x){ return [x.due?md(x.due):"", x.time?(x.time+(x.end?"-"+x.end:"")):"", (x.title||"")+(x.note?"（"+x.note+"）":"")].filter(Boolean).join(" "); }
-// time-only means today
-function qkRead(raw, dateIn){ const r=qkParse(raw); if (dateIn) r.date=dateIn; if (!r.date && r.time) r.date=today(); return r; }
+function qkPhrase(x){ const u=qkU(x); return [x.due?md(x.due)+(u?"~"+md(u):""):"", x.time?(x.time+(x.end?"-"+x.end:"")):"", (x.title||"")+(x.note?"（"+x.note+"）":"")].filter(Boolean).join(" "); }
+// last day of a span (only if after the first day), and the last day a task is still open
+function qkU(x){ return x && x.due && x.until && x.until>x.due ? x.until : null; }
+function tEnd(x){ return qkU(x) || x.due; }
+function qkSpan(ds, u){ return md(ds)+" "+dow(ds)+(u?" – "+md(u)+" "+dow(u):""); }
+// time-only means today; a picked first day wins, a picked last day too
+function qkRead(raw, dateIn, untilIn){ const r=qkParse(raw); if (dateIn) r.date=dateIn; if (untilIn) r.until=untilIn; if (!r.date && r.time) r.date=today(); if (r.until && (!r.date || r.until<=r.date)) r.until=null; return r; }
 function qkWhen(x){ return x.time ? x.time+(x.end?"–"+x.end:"") : ""; }
 /* iOS Reminders can't be written from a web page; a one-time Shortcut named 「HOME 提醒」 takes three lines (title, date time, note) and adds the reminder */
 const QK_SC="HOME 提醒";
@@ -37,21 +46,21 @@ function remMark(id){ const x=task(id); if (x && x.rem!==remKey(x)) save("tasks/
 function remBtn(x, btn){ if (!x || !x.due || x.done || x.k) return ""; if (x.rem===remKey(x)) return `<p class="empty mini">✓ ${T("qk_rem_sent")}</p>`;
   return btn("qk-rem",`⏰ ${T(x.rem?"qk_rem_again":"qk_rem_go")}`,`data-id="${esc(x.id)}"`); }
 function qkRemind(x){ remMark(x.id);  const a=document.createElement("a"); a.href=qkUrl(x); a.rel="noopener"; document.body.appendChild(a); a.click(); a.remove(); }
-function qkPreview(){ const ti=document.getElementById("cd-t"), di=document.getElementById("cd-d"), pv=document.getElementById("cd-pv"); if (!ti || !pv) return;
+function qkPreview(){ const ti=document.getElementById("cd-t"), di=document.getElementById("cd-d"), ui=document.getElementById("cd-u"), pv=document.getElementById("cd-pv"); if (!ti || !pv) return;
   if (!ti.value.trim()){ pv.textContent=T("cd_hint"); pv.classList.remove("qk-on","qk-bad"); return; }
-  const r=qkRead(ti.value, di&&di.value); pv.classList.add("qk-on"); pv.classList.toggle("qk-bad", !r.date||!r.title);
-  pv.textContent = !r.title ? T("qk_need_t") : !r.date ? T("qk_need_d") : "→ "+[md(r.date)+" "+dow(r.date)+(r.time?" "+qkWhen(r):""), r.title, r.note?T("qk_note")+r.note:""].filter(Boolean).join(" · "); }
-document.addEventListener("input", e=>{ if (e.target.id==="cd-t" || e.target.id==="cd-d") qkPreview(); });
-document.addEventListener("change", e=>{ if (e.target.id==="cd-d") qkPreview(); if (e.target.id==="cd-rem") lsSet("home.qkRem", e.target.checked?"1":"0"); });
+  const r=qkRead(ti.value, di&&di.value, ui&&ui.value); pv.classList.add("qk-on"); pv.classList.toggle("qk-bad", !r.date||!r.title);
+  pv.textContent = !r.title ? T("qk_need_t") : !r.date ? T("qk_need_d") : "→ "+[qkSpan(r.date, r.until)+(r.until?" · "+T("qk_days", daysBetween(r.date,r.until)+1):"")+(r.time?(r.until?" · ":" ")+qkWhen(r):""), r.title, r.note?T("qk_note")+r.note:""].filter(Boolean).join(" · "); }
+document.addEventListener("input", e=>{ if (e.target.id==="cd-t" || e.target.id==="cd-d" || e.target.id==="cd-u") qkPreview(); });
+document.addEventListener("change", e=>{ if (e.target.id==="cd-d" || e.target.id==="cd-u") qkPreview(); if (e.target.id==="cd-rem") lsSet("home.qkRem", e.target.checked?"1":"0"); });
 
 /* ---------- deadlines: quick add (→ 如鯁在喉 + calendar), countdown card ---------- */
 // open board tasks with a due date + ⚑ deadline marks; overdue ones first
 function deadlines(){ const t=today(), out=[];
-  allTasks().forEach(x=>{ if (!x.k && !x.done && x.due) out.push({t:x.title, date:x.due, task:x.id}); });
+  allTasks().forEach(x=>{ if (!x.k && !x.done && x.due) out.push({t:x.title, date:x.due, until:qkU(x), task:x.id}); });
   allEvents().forEach(e=>{ if (e.kind==="deadline" && e.date>=t) out.push({t:e.title, date:e.date, ev:e.id}); });
   return out.sort((a,b)=>a.date<b.date?-1:a.date>b.date?1:0); }
 /* weekly sweep of overdue tasks: once a week, a bar offers a one-minute clean-up (new date / move down / done / delete) */
-function overdueTasks(){ const t=today(); return allTasks().filter(x=>!x.k && !x.done && x.due && x.due<t).sort((a,b)=>a.due<b.due?-1:1); }
+function overdueTasks(){ const t=today(); return allTasks().filter(x=>!x.k && !x.done && x.due && tEnd(x)<t).sort((a,b)=>a.due<b.due?-1:1); }
 function sweepBar(){ const n=overdueTasks().length; if (!n || lsGet("home.sweep")===mondayOf(today())) return "";
   return `<div class="sw-bar"><span>${T("sw_bar", n)}</span><span class="sp"></span><button class="primary mini" data-act="sw-open">${T("sw_go")}</button><button class="ghost mini" data-act="sw-skip">${T("sw_skip")}</button></div>`; }
 function laterBucket(){ const bl=bucketList(); return (bl.find(b=>b.id==="later")||bl[bl.length-1]).id; }
@@ -89,22 +98,23 @@ function tSortDate(bk){ allTasks().forEach(t=>{ if (t.bucket===bk && typeof t.or
 /* a date typed in a task's title (12/18, 12月18日, 2026/12/18) becomes its due date, so it shows under 截止倒數 and on the calendars */
 const TDATE=/\d{4}\s*[\/\-.年]\s*\d{1,2}\s*[\/\-.月]\s*\d{1,2}|(?<![\d:：.])\d{1,2}\s*(?:\/|月)\s*\d{1,2}(?![\d:：])/;
 function tAdopt(t){ if (!t || t.k || t.done || t.due || !TDATE.test(t.title||"")) return null; const r=qkParse(t.title, t.createdAt?ymd(new Date(t.createdAt)):undefined); if (!r.date || !r.title) return null;
-  const x={...t, title:r.title.replace(/[\s.。,，、:：\-–—]+$/,"")||r.title, due:r.date, qk:true}; if (r.time) x.time=r.time; if (r.end) x.end=r.end; if (r.note) x.note=r.note; return x; }
+  const x={...t, title:r.title.replace(/[\s.。,，、:：\-–—]+$/,"")||r.title, due:r.date, qk:true}; if (r.until) x.until=r.until; if (r.time) x.time=r.time; if (r.end) x.end=r.end; if (r.note) x.note=r.note; return x; }
 function autoAdopt(){ let n=0; allTasks().forEach(t=>{ const x=tAdopt(t); if (x){ save("tasks/"+t.id,x,300); n++; } }); return n>0; }
 function autoUrgent(){ const nag=nagBucket(), urg=urgBucket(); if (nag===urg) return false; let n=0;
   allTasks().forEach(t=>{ if (t.done || t.k || t.bucket!==nag || !urgSoon(t.due) || t.keepB===t.due) return; const x={...t,bucket:urg}; delete x.keepB; delete x.ord; save("tasks/"+t.id,x,300); n++; });
   return n>0; }
 function nagBucket(){ const bl=bucketList(); return (bl.find(b=>b.id==="nagging")||bl.find(b=>/如鯁/.test(b.name||""))||bl[1]||bl[0]).id; }
 // time left until the end of the due day, in words
-function cdText(ds){ const end=parse(addDays(ds,1)), ms=end-new Date(); if (ms<=0) return T("cd_over", Math.max(1,daysBetween(ds,today()))); const h=Math.floor(ms/36e5);
+function cdText(ds, u){ if (u){ const t=today(); if (u<t) return T("cd_over", daysBetween(u,t)); if (ds<=t) return T("cd_live", daysBetween(t,u)+1); }
+  const end=parse(addDays(ds,1)), ms=end-new Date(); if (ms<=0) return T("cd_over", Math.max(1,daysBetween(ds,today()))); const h=Math.floor(ms/36e5);
   if (ds===today()) return T("cd_today", h); const d=daysBetween(today(),ds); return d<=2 ? T("cd_dh", d, h-d*24) : T("cd_d", d); }
-function viewDeadlineCard(){ const list=deadlines(), t=today(), over=list.filter(x=>x.date<t), up=list.filter(x=>x.date>=t);
+function viewDeadlineCard(){ const list=deadlines(), t=today(), over=list.filter(x=>(x.until||x.date)<t), up=list.filter(x=>(x.until||x.date)>=t);
   const cmr=x=>x.task?` data-cmr="${esc(JSON.stringify({k:"task",id:x.task}))}"`:x.ev?` data-cmr="${esc(JSON.stringify({k:"ev",id:x.ev}))}"`:"";
   const tk=x=>x.task&&task(x.task), sub=x=>{ const k=tk(x); if (!k||!(k.time||k.note)) return ""; const w=qkWhen(k); return k.note ? noteHtml("cd"+k.id,(w?w+" · ":"")+k.note) : `<small class="qk-sub">${esc(w)}</small>`; };
-  const row=x=>`<li class="item"${x.task?` data-insp="${x.task}"`:""}>${x.task?`<input type="checkbox" data-act="task-toggle" data-id="${x.task}" aria-label="${T("done")}">`:""}<span class="cd-dt">${md(x.date)} ${dow(x.date)}</span><span class="t"${cmr(x)}>${esc(x.t)}${sub(x)}</span><span class="cd-n ${x.date<t?"over":""}" data-cd="${x.date}">${cdText(x.date)}</span></li>`;
+  const row=x=>`<li class="item"${x.task?` data-insp="${x.task}"`:""}>${x.task?`<input type="checkbox" data-act="task-toggle" data-id="${x.task}" aria-label="${T("done")}">`:""}<span class="cd-dt">${md(x.date)} ${dow(x.date)}${x.until?`<br>– ${md(x.until)} ${dow(x.until)}`:""}</span><span class="t"${cmr(x)}>${esc(x.t)}${sub(x)}</span><span class="cd-n ${(x.until||x.date)<t?"over":x.until&&x.date<=t?"live":""}" data-cd="${x.date}"${x.until?` data-cu="${x.until}"`:""}>${cdText(x.date, x.until)}</span></li>`;
   return `<div class="card cd-card">
     <div class="sec-h"><h2>${L("cd_title")}</h2><span class="sub">${list.length?T("cd_n",list.length):""}</span></div>
-    <form class="cd-add" data-act="cd-add"><input type="text" id="cd-t" placeholder="${T("cd_ph")}" autocomplete="off" aria-label="${T("cd_ph")}"><input type="date" id="cd-d" aria-label="${T("due_title")}" title="${T("qk_date")}"><button class="primary mini" type="submit">${T("cd_add")}</button>
+    <form class="cd-add" data-act="cd-add"><input type="text" id="cd-t" placeholder="${T("cd_ph")}" autocomplete="off" aria-label="${T("cd_ph")}"><span class="cd-dates"><input type="date" id="cd-d" aria-label="${T("due_title")}" title="${T("qk_date")}"><span class="cd-to" aria-hidden="true">~</span><input type="date" id="cd-u" aria-label="${T("qk_until")}" title="${T("qk_until_tip")}"></span><button class="primary mini" type="submit">${T("cd_add")}</button>
       <label class="cd-rem" title="${esc(T("qk_rem_tip"))}"><input type="checkbox" id="cd-rem" ${lsGet("home.qkRem")==="1"?"checked":""}> ${T("qk_rem")}</label></form>
     <p class="sub cd-hint" id="cd-pv" aria-live="polite">${T("cd_hint")}</p>
     ${S.qkLast&&task(S.qkLast)?`<div class="qk-bar"><span>${T("qk_added", esc(task(S.qkLast).title))}</span><a class="primary mini" href="${esc(qkUrl(task(S.qkLast)))}" data-act="qk-done">⏰ ${T("qk_rem_go")}</a><button class="icon-btn" data-act="qk-done" title="${T("tr_close")}">✕</button></div>`:""}
@@ -137,6 +147,6 @@ function viewTimeline(){ const t=today(), w=dayWin(), S0=Math.floor(toMin(w.s)/6
     ${empty?`<p class="empty mini">${T("tl_empty")}</p>`:""}
   </div>`; }
 // keep the countdowns and the now line moving without re-rendering
-setInterval(()=>{ document.querySelectorAll("[data-cd]").forEach(el=>{ el.textContent=cdText(el.dataset.cd); });
+setInterval(()=>{ document.querySelectorAll("[data-cd]").forEach(el=>{ el.textContent=cdText(el.dataset.cd, el.dataset.cu); });
   const nl=document.getElementById("tlNow"), tl=nl&&nl.closest(".tl"); if (tl){ const n=new Date(), m=n.getHours()*60+n.getMinutes(), s=+tl.dataset.s, e=+tl.dataset.e; nl.style.left=((Math.min(Math.max(m,s),e)-s)/(e-s)*100).toFixed(2)+"%"; nl.firstChild.textContent=hm(m); } }, 30000);
 

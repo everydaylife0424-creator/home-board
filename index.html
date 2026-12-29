@@ -987,6 +987,10 @@ i.wg-c{display:inline-block;width:18px;height:13px;border-radius:4px;vertical-al
 .item.sg-r .sg-m{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
 .item.sg-r .fit-min{display:block}
 @media (pointer:coarse){.item.sg-r{flex-wrap:nowrap}.item.sg-r .t{flex:1 1 auto}}
+/* quick add: optional last day of a span */
+.cd-to{color:var(--muted);font-size:13px;margin:0 -4px}.cd-n.live{color:var(--accent)}
+.cd-dates{display:flex;align-items:center;gap:8px;flex:0 1 auto;min-width:0}.cd-dates input[type=date]{flex:1 1 0;min-width:8.5em;max-width:11.5em}
+@media (max-width:520px){.cd-dates{flex:1 1 100%}}
 /* ===== 2026-12 new look「玻璃工作台」(html.glass): the page's wallpaper, blurred, fills the screen behind
    translucent panels. No backdrop-filter on the big panel (the photo behind is already blurred, and a filter there
    would also trap the page's fixed dialogs); only the small fixed bars blur what scrolls under them. ===== */
@@ -1405,11 +1409,11 @@ const I18N = {
     carry_from:d=>`從 ${d} 延續`,
     todo_ph:"＋ To-do", prog:n=>`${n}進度`, remove_block:"移除此區塊",
     add_proj:"＋ 專案進度", new_proj:"新增專案…", new_proj_ph:"專案名稱，Enter 確認",
-    cd_title:"快速加入 · 截止倒數", cd_n:n=>`${n} 件`, cd_ph:"例：12/7 19:00 EMBA餐聚（老師生日）", cd_add:"加入", cd_hint:"直接打日期、時間和事情，括號裡是備註。十天內的放進「超級逼人」，其他放進「如鯁在喉」，也會加到 HOME 月曆和 Google 日曆（iOS 月曆會跟著出現）。",
-    qk_need_t:"還沒寫事情", qk_need_d:"找不到日期：寫 12/7、明天、下週五，或用右邊選日期", qk_note:"備註：", qk_date:"沒寫日期時用這個；有選就以這個為準", qk_rem:"也加到提醒事項", qk_rem_go:"加到 iOS 提醒事項", qk_rem_sent:"已加到 iOS 提醒事項", qk_rem_again:"日期或名稱改了，再加到 iOS 提醒事項", qk_added:t=>`已加入「${t}」。按右邊加到提醒事項：`, qk_rem_tip:"用 iPhone／Mac 的捷徑「HOME 提醒」加到提醒事項。第一次要先建好這個捷徑。", cd_then:"接著", cd_empty:"目前沒有截止日。在上面輸入事件和日期就能加入。", cd_over:n=>`已逾期 ${n} 天`, cd_today:h=>`今天截止 · 剩 ${h} 小時`, cd_dh:(d,h)=>`還有 ${d} 天 ${h} 小時`, cd_d:d=>`還有 ${d} 天`, cd_need:"請填事件和截止日", cd_ok:(d,b)=>`已加到${b}和月曆（${d}）`, td_found:d=>`抓到日期 ${d}，已加進截止倒數`, cd_src:"截止倒數",
+    cd_title:"快速加入 · 截止倒數", cd_n:n=>`${n} 件`, cd_ph:"例：12/7 19:00 EMBA餐聚（老師生日）", cd_add:"加入", cd_hint:"直接打日期、時間和事情，括號裡是備註；好幾天的事寫 1/5~1/7。十天內的放進「超級逼人」，其他放進「如鯁在喉」，也會加到 HOME 月曆和 Google 日曆（iOS 月曆會跟著出現）。",
+    qk_need_t:"還沒寫事情", qk_need_d:"找不到日期：寫 12/7、明天、下週五，或用右邊選日期", qk_note:"備註：", qk_date:"沒寫日期時用這個；有選就以這個為準", qk_rem:"也加到提醒事項", qk_rem_go:"加到 iOS 提醒事項", qk_rem_sent:"已加到 iOS 提醒事項", qk_rem_again:"日期或名稱改了，再加到 iOS 提醒事項", qk_added:t=>`已加入「${t}」。按右邊加到提醒事項：`, qk_rem_tip:"用 iPhone／Mac 的捷徑「HOME 提醒」加到提醒事項。第一次要先建好這個捷徑。", cd_then:"接著", cd_empty:"目前沒有截止日。在上面輸入事件和日期就能加入。", cd_over:n=>`已逾期 ${n} 天`, cd_today:h=>`今天截止 · 剩 ${h} 小時`, cd_dh:(d,h)=>`還有 ${d} 天 ${h} 小時`, cd_d:d=>`還有 ${d} 天`, cd_live:n=>`進行中 · 還剩 ${n} 天`, qk_days:n=>`共 ${n} 天`, qk_until:"結束日", qk_until_tip:"多天的事才選：最後一天（也可以直接打 1/5~1/7）", cd_need:"請填事件和截止日", cd_ok:(d,b)=>`已加到${b}和月曆（${d}）`, td_found:d=>`抓到日期 ${d}，已加進截止倒數`, cd_src:"截止倒數",
     tl_title:"今天的時間軸", tl_sub:(a,b)=>`${a}–${b} · 課表和 Google 日曆行程，綠框是還空著的時間`, tl_cls:"課", tl_ev:"行程", tl_free:"空檔", tl_empty:"還沒有今天的課或 Google 日曆行程。在「專案設定」加課表，或連接 Google 日曆就會出現。",
     sum_left:n=>`今天還剩 ${n} 件`, sum_cls:s=>`下一堂課 ${s}`, sum_tmr:n=>`${n} 件明天截止`,
-    wx_clear:"晴", wx_partly:"晴時多雲", wx_cloudy:"陰", wx_fog:"霧", wx_rain:p=>`降雨 ${p}%`, wx_snow:"雪", wx_storm:"雷雨", wx_umb:"記得帶傘", wx_src:"台北天氣（Open-Meteo）",
+    wx_clear:"晴", wx_partly:"晴時多雲", wx_cloudy:"陰", wx_fog:"霧", wx_rainy:"雨", wx_rain:p=>`降雨 ${p}%`, wx_snow:"雪", wx_storm:"雷雨", wx_umb:"記得帶傘", wx_src:"台北天氣（Open-Meteo）",
     nf_title:"通知", nf_none:"目前沒有通知", nf_over:n=>`${n} 件已逾期`, nf_today:t=>`今天截止：${t}`, nf_tmr:t=>`明天截止：${t}`, nf_reg:(d,m)=>`多益報名剩 ${d} 天（到 ${m}）`, nf_err:n=>`${n} 題錯題今天要複習`, nf_ai:"這週 Claude 的建議到了",
     sk_btn:"搜尋", sk_ph:"搜尋待辦、文獻、紀錄、頁面…", sk_hint:"輸入關鍵字，↑↓ 選擇，Enter 打開，Esc 關閉", sk_none:"找不到符合的項目", sk_pages:"頁面", sk_tasks:"任務板", sk_days:"日卡", sk_cal:"月曆標記",
     ld_tip:(n,h,d)=>`${n} 件待辦 · 課和行程 ${h} · ${d} 個截止`, nb_tip:n=>`${n} 件逾期或今天截止`, ov_vs_yday:n=>`跟昨天比（昨天完成 ${n} 件）`, ov_vs_lw:n=>`跟上週同一天比（上週到這天完成 ${n} 件）`, pop_old_review:"當天的檢討（舊紀錄）",
@@ -1698,11 +1702,11 @@ const I18N = {
     carry_from:d=>`Carried from ${d}`,
     todo_ph:"+ To-do", prog:n=>`${n} progress`, remove_block:"Remove section",
     add_proj:"+ Project section", new_proj:"New project…", new_proj_ph:"Project name, press Enter",
-    cd_title:"Quick add · Deadlines", cd_n:n=>`${n}`, cd_ph:"e.g. 12/7 7pm EMBA dinner (teacher's birthday)", cd_add:"Add", cd_hint:"Type a date, time and what it is; brackets become a note. Within 10 days it goes to Super urgent, otherwise Nagging; also the HOME calendar and Google Calendar (so iOS Calendar too).",
-    qk_need_t:"Add what it is", qk_need_d:"No date found: write 12/7, tomorrow, next Fri, or pick one on the right", qk_note:"Note: ", qk_date:"Used when the text has no date; if picked, it wins", qk_rem:"Also add to Reminders", qk_rem_go:"Add to iOS Reminders", qk_rem_sent:"Already in iOS Reminders", qk_rem_again:"Changed since; add to iOS Reminders again", qk_added:t=>`Added “${t}”. Send it to Reminders:`, qk_rem_tip:"Uses the Shortcut 「HOME 提醒」 on iPhone/Mac to add a reminder. Create that Shortcut once first.", cd_then:"Then", cd_empty:"No deadlines. Type an event and a date above to add one.", cd_over:n=>`${n}d overdue`, cd_today:h=>`Due today · ${h}h left`, cd_dh:(d,h)=>`${d}d ${h}h left`, cd_d:d=>`${d} days left`, cd_need:"Enter an event and a due date", cd_ok:(d,b)=>`Added to ${b} and the calendar (${d})`, td_found:d=>`Found date ${d}; added to deadlines`, cd_src:"Deadline",
+    cd_title:"Quick add · Deadlines", cd_n:n=>`${n}`, cd_ph:"e.g. 12/7 7pm EMBA dinner (teacher's birthday)", cd_add:"Add", cd_hint:"Type a date, time and what it is; brackets become a note; several days: 1/5~1/7. Within 10 days it goes to Super urgent, otherwise Nagging; also the HOME calendar and Google Calendar (so iOS Calendar too).",
+    qk_need_t:"Add what it is", qk_need_d:"No date found: write 12/7, tomorrow, next Fri, or pick one on the right", qk_note:"Note: ", qk_date:"Used when the text has no date; if picked, it wins", qk_rem:"Also add to Reminders", qk_rem_go:"Add to iOS Reminders", qk_rem_sent:"Already in iOS Reminders", qk_rem_again:"Changed since; add to iOS Reminders again", qk_added:t=>`Added “${t}”. Send it to Reminders:`, qk_rem_tip:"Uses the Shortcut 「HOME 提醒」 on iPhone/Mac to add a reminder. Create that Shortcut once first.", cd_then:"Then", cd_empty:"No deadlines. Type an event and a date above to add one.", cd_over:n=>`${n}d overdue`, cd_today:h=>`Due today · ${h}h left`, cd_dh:(d,h)=>`${d}d ${h}h left`, cd_d:d=>`${d} days left`, cd_live:n=>`On now · ${n}d left`, qk_days:n=>`${n} days`, qk_until:"Last day", qk_until_tip:"Only for multi-day items: the last day (or type 1/5~1/7)", cd_need:"Enter an event and a due date", cd_ok:(d,b)=>`Added to ${b} and the calendar (${d})`, td_found:d=>`Found date ${d}; added to deadlines`, cd_src:"Deadline",
     tl_title:"Today's timeline", tl_sub:(a,b)=>`${a}–${b} · classes and Google Calendar events; green boxes are free time`, tl_cls:"Class", tl_ev:"Events", tl_free:"Free", tl_empty:"No classes or Google events today. Add your timetable in Project settings or connect Google Calendar.",
     sum_left:n=>`${n} left today`, sum_cls:s=>`next class ${s}`, sum_tmr:n=>`${n} due tomorrow`,
-    wx_clear:"Clear", wx_partly:"Partly cloudy", wx_cloudy:"Cloudy", wx_fog:"Fog", wx_rain:p=>`rain ${p}%`, wx_snow:"Snow", wx_storm:"Storms", wx_umb:"bring an umbrella", wx_src:"Taipei weather (Open-Meteo)",
+    wx_clear:"Clear", wx_partly:"Partly cloudy", wx_cloudy:"Cloudy", wx_fog:"Fog", wx_rainy:"Rain", wx_rain:p=>`rain ${p}%`, wx_snow:"Snow", wx_storm:"Storms", wx_umb:"bring an umbrella", wx_src:"Taipei weather (Open-Meteo)",
     nf_title:"Notifications", nf_none:"Nothing new", nf_over:n=>`${n} overdue`, nf_today:t=>`Due today: ${t}`, nf_tmr:t=>`Due tomorrow: ${t}`, nf_reg:(d,m)=>`TOEIC registration closes in ${d} days (${m})`, nf_err:n=>`${n} mistakes to review today`, nf_ai:"Claude's tips for this week are in",
     sk_btn:"Search", sk_ph:"Search to-dos, papers, records, pages…", sk_hint:"Type to search, ↑↓ to pick, Enter to open, Esc to close", sk_none:"No matches", sk_pages:"Pages", sk_tasks:"Task board", sk_days:"Day cards", sk_cal:"Calendar marks",
     ld_tip:(n,h,d)=>`${n} to-dos · classes & events ${h} · ${d} deadlines`, nb_tip:n=>`${n} overdue or due today`, ov_vs_yday:n=>`vs yesterday (${n} done)`, ov_vs_lw:n=>`vs last week by this day (${n} done)`, pop_old_review:"That day's review (old)",
@@ -2416,10 +2420,10 @@ side.addEventListener("click", e=>{ if (!matchMedia("(hover:hover)").matches && 
 document.addEventListener("pointerdown", e=>{ if (side.classList.contains("open") && !side.contains(e.target) && e.target.id!=="menuBtn" && !e.target.closest("#menuBtn")) setSide(false); });
 
 /* ---------- HOME ---------- */
-function dueBadge(due, time){
+function dueBadge(due, time, until){
   if (!due) return "";
-  const diff=(parse(due)-parse(today()))/864e5;
-  return `<span class="due ${diff<=2?"soon":""}" title="${esc(due)}">${diff<0?T("late"):""}${md(due)} ${dow(due)}${time?" "+time:""}</span>`;
+  const diff=(parse(until||due)-parse(today()))/864e5;
+  return `<span class="due ${diff<=2?"soon":""}" title="${esc(due+(until?" ~ "+until:""))}">${diff<0?T("late"):""}${md(due)} ${dow(due)}${until?" – "+md(until)+" "+dow(until):""}${time?" "+time:""}</span>`;
 }
 /* ---------- cards: which ones show, kept in settings/main ---------- */
 /* daily list: settings.dailyList [{id,t}] shows up every day (today onward) in the 其他 section of the day card; ticking it writes a real item {dl:id} */
@@ -2474,7 +2478,7 @@ function viewHome(){
     const nums=olNums(open), moveBtns=t=>bl.filter(b=>b.id!==bk).map(b=>`<button class="icon-btn" data-act="task-move" data-id="${t.id}" data-to="${b.id}" title="${esc(T("move_to",bName(b)))}">${b.name?esc("→"+b.name.slice(0,2)):T("mv_"+b.id)}</button>`).join("");
     const li = (t,i) => t.k ? blkLi(t,{task:t.id},nums[i],`<span class="acts">${moveBtns(t)}<button class="icon-btn" data-act="task-del" data-id="${t.id}" title="${T("del")}">✕</button></span>`,`draggable="true" data-task="${t.id}"`) : `<li class="item ${t.done?"done":""}" draggable="true" data-task="${t.id}">
         <input type="checkbox" ${t.done?"checked":""} data-act="task-toggle" data-id="${t.id}" aria-label="${T("done")}">
-        <span class="t${fmC(t)}">${esc(t.title)}${noteHtml(t.id, t.note)}</span>${dueBadge(t.due, t.time)}
+        <span class="t${fmC(t)}">${esc(t.title)}${noteHtml(t.id, t.note)}</span>${dueBadge(t.due, t.time, qkU(t))}
         <span class="acts">${t.due&&!t.done?`<button class="icon-btn" data-act="split-open" data-id="${t.id}" title="${T("sp_btn")}">✂</button>`:""}
           ${bl.filter(b=>b.id!==bk).map(b=>`<button class="icon-btn" data-act="task-move" data-id="${t.id}" data-to="${b.id}" title="${esc(T("move_to",bName(b)))}">${b.name?esc("→"+b.name.slice(0,2)):T("mv_"+b.id)}</button>`).join("")}
           <button class="icon-btn" data-act="task-del" data-id="${t.id}" title="${T("del")}">✕</button>
@@ -2538,7 +2542,7 @@ function overview(tasks){
   let wn=0, wk_=0; const per={}; pinned().forEach(p=>per[p]={n:0,k:0});
   wk.forEach(ds=>{ if(!hasDay(ds)) return; const d=day(ds), s=dayStats(d); wn+=s.n; wk_+=s.k; (d.projects||[]).forEach(p=>{ if(!per[p.name]) return; per[p.name].n+=p.items.filter(i=>!i.k).length; per[p.name].k+=p.items.filter(i=>i.d).length; }); });
   const open=tasks.filter(x=>!x.done);
-  const overdue=open.filter(x=>x.due && x.due<t).length, soon=open.filter(x=>x.due && x.due>=t && (parse(x.due)-parse(t))/864e5<=3).length;
+  const overdue=open.filter(x=>x.due && tEnd(x)<t).length, soon=open.filter(x=>x.due && x.due>=t && (parse(x.due)-parse(t))/864e5<=3).length;
   const bar=(k,n)=>`<div class="progress"><i style="width:${n?k/n*100:0}%"></i></div>`;
   const tn=ts.n+car.length, tk=ts.k;
   const projStat=name=>{ let n=0,k=0; wk.forEach(ds=>{ if(!hasDay(ds)) return; (day(ds).projects||[]).forEach(p=>{ if(p.name!==name) return; n+=p.items.filter(i=>!i.k).length; k+=p.items.filter(i=>i.d).length; }); }); return {n,k}; };
@@ -4346,7 +4350,7 @@ function viewWeekReview(){
   for (let i=0;i<30;i++){ const ds=addDays(end,-i); if (ds<addDays(mon,-21) || !hasDay(ds)) continue; const d=day(ds);
     (d.items||[]).forEach(it=>{ if(!it.k && !it.d) stuck.push({t:it.t, from:ds, age:daysBetween(ds,end), it:{date:ds,pi:-1,id:it.id}}); });
     (d.projects||[]).forEach((p,pi)=>p.items.forEach(it=>{ if(!it.k && !it.d) stuck.push({t:it.t, it:{date:ds,pi,id:it.id}, src:p.name, from:ds, age:daysBetween(ds,end)}); })); }
-  allTasks().filter(x=>!x.k && !x.done && x.due && x.due<end).forEach(x=>stuck.push({t:x.title, task:x.id, src:T("src_board"), from:x.due, age:daysBetween(x.due,end)}));
+  allTasks().filter(x=>!x.k && !x.done && x.due && tEnd(x)<end).forEach(x=>stuck.push({t:x.title, task:x.id, src:T("src_board"), from:tEnd(x), age:daysBetween(tEnd(x),end)}));
   const top=stuck.filter(x=>x.age>=1).sort((a,b)=>b.age-a.age).slice(0,6);
   const rvs=days7.filter(hasDay).map(d=>({d, r:day(d).review||{}})).filter(o=>o.r.done||o.r.improve);
   const note=(hasDay(mon)?day(mon).weekNote:"")||"";
@@ -4576,7 +4580,10 @@ function doneByDate(tasks){
 function marksByDate(tasks){
   const by={}; const push=(ds,x)=>(by[ds]=by[ds]||[]).push(x);
   allEvents().forEach(e=>push(e.date, {t:e.title, kind:e.kind, id:e.id, gid:e.gcalId, drag:{k:"ev",id:e.id}}));
-  (tasks||[]).forEach(x=>{ if (x.cal && x.due && !x.done) push(x.due, {t:(x.time?x.time+" ":"")+x.title, kind:x.qk?"event":"deadline", task:x.id}); });
+  (tasks||[]).forEach(x=>{ if (!x.cal || !x.due || x.done) return; const u=qkU(x);
+    if (!u) return push(x.due, {t:(x.time?x.time+" ":"")+x.title, kind:x.qk?"event":"deadline", task:x.id});
+    // a span shows on every day: first day with the time, later days numbered
+    const n=daysBetween(x.due,u)+1; for (let i=0;i<n;i++){ const ds=addDays(x.due,i); push(ds, {t:(i===0&&x.time?x.time+" ":"")+x.title+` (${i+1}/${n})`, kind:x.qk?"event":"deadline", task:x.id}); } });
   return by;
 }
 const dragAttr = d => `draggable="true" data-drag="${esc(JSON.stringify(d))}"`;
@@ -4643,7 +4650,7 @@ function gcTodoWant(){
   const t=today(), from=addDays(t,-14), to=addDays(t,60), out={};
   const put=(key,date,title,done,q)=>{ if (!title||!date||date<from||date>to) return; out[key]={date, s:(done?"✓ ":q?"★ ":"☐ ")+title, ...(q?{q}:{})}; };
   // quick-add events go with their time, note and alerts (1 day + 1 hour before; all-day: 9:00 the day before)
-  allTasks().forEach(x=>{ if (!x.k && x.due) put("t:"+x.id, x.due, x.title, !!x.done, x.qk ? {time:x.time||"", end:x.end||"", note:x.note||""} : null); });
+  allTasks().forEach(x=>{ if (!x.k && x.due) put("t:"+x.id, x.due, x.title, !!x.done, x.qk ? {time:x.time||"", end:x.end||"", note:x.note||"", until:qkU(x)||""} : null); });
   allDayKeys().forEach(ds=>{ if (ds<from || ds>to) return; const d=day(ds);
     const one=(it,proj)=>{ if (it.k || !it.id || !(it.t||"").trim()) return; const when = it.d ? (it.dn||ds) : (ds<t ? t : ds); put("d:"+ds+":"+it.id, when, (proj?proj+"：":"")+it.t.trim(), !!it.d); };
     (d.items||[]).forEach(it=>one(it,null)); (d.projects||[]).forEach(p=>(p.items||[]).forEach(it=>one(it,p.name))); });
@@ -4654,10 +4661,12 @@ async function gcTodoSync(m){
   const want=gcTodoWant(), from=addDays(today(),-14); let n=0;
   try{
     for (const [key,w] of Object.entries(want)){
-      const q=w.q, sig=w.date+"|"+w.s+"|q"+(q?"|"+q.time+"|"+q.end+"|"+q.note:""); if (sent[key] && sent[key].sig===sig) continue;
+      const q=w.q, sig=w.date+"|"+w.s+"|q"+(q?"|"+q.time+"|"+q.end+"|"+q.note+(q.until?"|u"+q.until:""):""); if (sent[key] && sent[key].sig===sig) continue;
       const id=gcTodoId(key), input={summary:w.s, allDay:true, startTime:w.date+"T00:00:00", endTime:addDays(w.date,1)+"T00:00:00", description:"HOME 待辦", quiet:true};
       if (q){ input.description=(q.note?q.note+"\n\n":"")+"HOME"; if (!/^✓/.test(w.s)){ delete input.quiet; input.alerts=q.time?[1440,60]:[900]; }
-        if (q.time){ const e=q.end&&q.end>q.time ? q.end : hm(Math.min(toMin(q.time)+60, 1439)); Object.assign(input,{allDay:false, startTime:w.date+"T"+q.time+":00", endTime:w.date+"T"+e+":00"}); } }
+        if (q.until) input.endTime=addDays(q.until,1)+"T00:00:00";
+        // a span with a time: from the first day's start to the last day's end time (or start + 1 hour)
+        if (q.time){ const e=q.end&&(q.until||q.end>q.time) ? q.end : hm(Math.min(toMin(q.time)+60, 1439)); Object.assign(input,{allDay:false, startTime:w.date+"T"+q.time+":00", endTime:(q.until||w.date)+"T"+e+":00"}); } }
       try{ await m.callTool(GC,"update_event",{...input, eventId:id, status:"confirmed"}); }
       catch(x){ if (x.code!=="gone") throw x;
         try{ await m.callTool(GC,"create_event",{...input, id}); }
@@ -4866,7 +4875,7 @@ const itEdit=(a,fn)=>{ const d=dayCopy(a.date), L_=+a.pi<0?d.items:(d.projects[+
 const CMR={
   task:{get:a=>{ const t=task(a.id); return t&&t.qk ? qkPhrase(t) : t?.title; }, set:(a,v)=>{ const t=task(a.id); if (!t) return;
     if (!t.qk) return save("tasks/"+t.id,tAdopt({...t,title:v})||{...t,title:v},50);
-    const r=qkParse(v), n={...t, title:r.title||t.title, due:r.date||t.due}; delete n.time; delete n.end; delete n.note; if (r.time) n.time=r.time; if (r.end) n.end=r.end; if (r.note) n.note=r.note; save("tasks/"+t.id,n,50); }, del:a=>remove("tasks/"+a.id)},
+    const r=qkParse(v), n={...t, title:r.title||t.title, due:r.date||t.due}; delete n.time; delete n.end; delete n.note; delete n.until; if (r.until && r.until>n.due) n.until=r.until; if (r.time) n.time=r.time; if (r.end) n.end=r.end; if (r.note) n.note=r.note; save("tasks/"+t.id,n,50); }, del:a=>remove("tasks/"+a.id)},
   it:{get:a=>itFind(a)?.t, set:(a,v)=>itEdit(a,(L_,i)=>{ L_[i]={...L_[i],t:v}; }), del:a=>itEdit(a,(L_,i)=>{ L_.splice(i,1); })},
   routine:{get:a=>gymPlan().routines.find(r=>r.id===a.id)?.name, set:(a,v)=>{ const pl=clone(gymPlan()), r=pl.routines.find(r=>r.id===a.id); if (r){ r.name=v; savePlan(pl); } }},
   group:{get:a=>gymPlan().routines.find(r=>r.id===S.gymR)?.groups.find(g=>g.id===a.id)?.name, set:(a,v)=>planEdit((pl,r)=>{ const g=r.groups.find(g=>g.id===a.id); if (g) g.name=v; }), del:a=>planEdit((pl,r)=>{ r.groups=r.groups.filter(g=>g.id!==a.id); })},
@@ -5441,10 +5450,10 @@ document.addEventListener("submit", e=>{
   if (act==="dl-add"){ const inp=f.querySelector("input"); if (QK_HR.test(inp.value)){ dlSave([...dlList(), {id:uid(), t:"", k:"hr"}]); inp.value=""; clearSlash(f); render(); setTimeout(()=>document.getElementById(inp.id)?.focus(),0); return; } const sc=[[/^\[\s?\]\s+/,"td"],[/^[-*•]\s+/,"ul"],[/^\d+[.)]\s+/,"ol"]].find(([re])=>re.test(inp.value)); if (sc) inp.value=inp.value.replace(sc[0],"");
     const m=slashMode(f), v=inp.value.trim(); if (!v) return; const k=sc?sc[1]:(m.k||"ul");
     S.dlLast=k; dlSave([...dlList(), {id:uid(), t:v, ...(k!=="ul"?{k}:{})}]); inp.value=""; render(); if (inp.id==="add-dl") setTimeout(()=>{ const i=document.getElementById("add-dl"); if (!i) return; const L={ol:"1. "+T("sl_numbered"),td:"☐ "+T("sl_todo")}; if (L[S.dlLast]) setSlash(i.form,{k:S.dlLast},L[S.dlLast]); i.focus(); },0); else { S.cm=null; renderCm(); } return; }
-  if (act==="cd-add"){ const ti=document.getElementById("cd-t"), di=document.getElementById("cd-d"), r=qkRead(ti.value, di.value);
+  if (act==="cd-add"){ const ti=document.getElementById("cd-t"), di=document.getElementById("cd-d"), ui=document.getElementById("cd-u"), r=qkRead(ti.value, di.value, ui&&ui.value);
     if (!r.title || !r.date){ toast(T(r.title?"qk_need_d":"cd_need")); (r.title?di:ti).focus(); return; }
-    const id=uid(), tk={id,title:r.title,bucket:urgSoon(r.date)?urgBucket():nagBucket(),done:false,due:r.date,cal:true,qk:true,createdAt:Date.now()}; if (r.time) tk.time=r.time; if (r.end) tk.end=r.end; if (r.note) tk.note=r.note;
-    save("tasks/"+id,tk,50); ti.value=""; di.value=""; toast(T("cd_ok",md(r.date)+(r.time?" "+r.time:""),bName(bucketList().find(b=>b.id===tk.bucket)||{id:tk.bucket}))); render();
+    const id=uid(), tk={id,title:r.title,bucket:urgSoon(r.date)?urgBucket():nagBucket(),done:false,due:r.date,cal:true,qk:true,createdAt:Date.now()}; if (r.until) tk.until=r.until; if (r.time) tk.time=r.time; if (r.end) tk.end=r.end; if (r.note) tk.note=r.note;
+    save("tasks/"+id,tk,50); ti.value=""; di.value=""; if (ui) ui.value=""; toast(T("cd_ok",md(r.date)+(r.until?"~"+md(r.until):"")+(r.time?" "+r.time:""),bName(bucketList().find(b=>b.id===tk.bucket)||{id:tk.bucket}))); render();
     clearTimeout(timers.get("tasks/"+id)); flush("tasks/"+id); S.qkLast=document.getElementById("cd-rem")?.checked ? id : null; render(); return; }
   if (act==="task-add"){
     const inp=f.querySelector("input[type=text]"), due=f.querySelector("input[type=date]");
@@ -6198,8 +6207,13 @@ function qkParse(raw, t0){
   s=s.replace(/[（(]([^）)]*)[）)]/g,(m,x)=>{ x=x.trim(); if (!x || /^(週|周|星期|禮拜)?[一二三四五六日天]$|^(mon|tue|wed|thu|fri|sat|sun)\w*\.?$/i.test(x)) return " "; notes.push(x); return " "; });
   const ok=(y,m,d)=>{ const dt=new Date(y,m-1,d); return dt.getMonth()===m-1 && dt.getDate()===d ? ymd(dt) : null; };
   const take=(re,f)=>{ if (date) return; const m=s.match(re); if (!m) return; const v=f(m); if (v){ date=v; s=s.replace(m[0]," "); } };
+  // a span of days: 1/5~1/7, 1/5-7, 1月5日到7日, 12/30~1/2 (into next year)
+  let until=null; { const R=s.match(/(?<![\d:：])(?:(\d{4})\s*[\/\-.年]\s*)?(\d{1,2})\s*(?:\/|月)\s*(\d{1,2})[日號号]?\s*(?:~|～|〜|-|–|—|到|至)\s*(?:(\d{4})\s*[\/\-.年]\s*)?(?:(\d{1,2})\s*(?:\/|月)\s*)?(\d{1,2})(?![\d:：\/月])[日號号]?/);
+    if (R){ let a=ok(R[1]?+R[1]:b.getFullYear(),+R[2],+R[3]); if (a && !R[1] && a<addDays(base,-7)) a=ok(b.getFullYear()+1,+R[2],+R[3]);
+      if (a){ const ay=+a.slice(0,4); let e=ok(R[4]?+R[4]:ay, R[5]?+R[5]:+R[2], +R[6]); if (e && !R[4] && e<=a) e=ok(ay+1, R[5]?+R[5]:+R[2], +R[6]);
+        if (e && e>a && daysBetween(a,e)<=366){ date=a; until=e; s=s.replace(R[0]," "); } } } }
   take(/(\d{4})\s*[\/\-.年]\s*(\d{1,2})\s*[\/\-.月]\s*(\d{1,2})\s*[日號号]?/, m=>ok(+m[1],+m[2],+m[3]));
-  take(/(?<![\d:：])(\d{1,2})\s*(?:\/|月)\s*(\d{1,2})(?![\d:：])\s*[日號号]?/, m=>{ let v=ok(b.getFullYear(),+m[1],+m[2]); if (v && v<addDays(base,-7)) v=ok(b.getFullYear()+1,+m[1],+m[2]); return v; });
+  take(/(?<![\d:：])(\d{1,2})\s*(?:\/|月)\s*(\d{1,2})(?![\d:：])[日號号]?/, m=>{ let v=ok(b.getFullYear(),+m[1],+m[2]); if (v && v<addDays(base,-7)) v=ok(b.getFullYear()+1,+m[1],+m[2]); return v; });
   take(/(大後天|後天|后天|明天|明日|今天|今日|今晚|tomorrow|today|tonight)/i, m=>{ const w=m[1].toLowerCase(); return addDays(base, /大後/.test(w)?3:/後|后/.test(w)?2:/明|tomorrow/.test(w)?1:0); });
   take(/(下下|下個?|這個?|这个?|本)?\s*(?:週|周|星期|禮拜|礼拜)([一二三四五六日天])/, m=>{ const wd=m[2]==="天"?0:QK_WD.indexOf(m[2]), cur=b.getDay(), mon=(cur+6)%7;
     const off=(wd+6)%7-mon; if (!m[1]) return addDays(base, off>=0?off:off+7); const wk=/下下/.test(m[1])?2:/下/.test(m[1])?1:0; return addDays(base, off+7*wk); });
@@ -6212,12 +6226,16 @@ function qkParse(raw, t0){
     if (r){ const r2=rest.slice(r[0].length), n=r2.match(new RegExp("^"+T1.source,"i")), nn=n&&hhmm(n[1]||(QK_PM.test(m[1]||"")&&+n[2]<12?m[1]:null),n[2],n[3]||(n[4]==="半"?30:n[5]),n[6]);
       if (nn){ end=nn; s=s.slice(0,at)+" "+r2.slice(n[0].length); } else s=s.slice(0,at)+" "+rest; } else s=s.slice(0,at)+" "+rest; }
   const title=s.replace(/\s+/g," ").replace(/^[\s,，、:：\-–—]+|[\s,，、:：\-–—]+$/g,"").trim();
-  return {title, note:notes.join("；"), date, time, end};
+  return {title, note:notes.join("；"), date, time, end, until};
 }
 // back to one line, for editing in place
-function qkPhrase(x){ return [x.due?md(x.due):"", x.time?(x.time+(x.end?"-"+x.end:"")):"", (x.title||"")+(x.note?"（"+x.note+"）":"")].filter(Boolean).join(" "); }
-// time-only means today
-function qkRead(raw, dateIn){ const r=qkParse(raw); if (dateIn) r.date=dateIn; if (!r.date && r.time) r.date=today(); return r; }
+function qkPhrase(x){ const u=qkU(x); return [x.due?md(x.due)+(u?"~"+md(u):""):"", x.time?(x.time+(x.end?"-"+x.end:"")):"", (x.title||"")+(x.note?"（"+x.note+"）":"")].filter(Boolean).join(" "); }
+// last day of a span (only if after the first day), and the last day a task is still open
+function qkU(x){ return x && x.due && x.until && x.until>x.due ? x.until : null; }
+function tEnd(x){ return qkU(x) || x.due; }
+function qkSpan(ds, u){ return md(ds)+" "+dow(ds)+(u?" – "+md(u)+" "+dow(u):""); }
+// time-only means today; a picked first day wins, a picked last day too
+function qkRead(raw, dateIn, untilIn){ const r=qkParse(raw); if (dateIn) r.date=dateIn; if (untilIn) r.until=untilIn; if (!r.date && r.time) r.date=today(); if (r.until && (!r.date || r.until<=r.date)) r.until=null; return r; }
 function qkWhen(x){ return x.time ? x.time+(x.end?"–"+x.end:"") : ""; }
 /* iOS Reminders can't be written from a web page; a one-time Shortcut named 「HOME 提醒」 takes three lines (title, date time, note) and adds the reminder */
 const QK_SC="HOME 提醒";
@@ -6230,21 +6248,21 @@ function remMark(id){ const x=task(id); if (x && x.rem!==remKey(x)) save("tasks/
 function remBtn(x, btn){ if (!x || !x.due || x.done || x.k) return ""; if (x.rem===remKey(x)) return `<p class="empty mini">✓ ${T("qk_rem_sent")}</p>`;
   return btn("qk-rem",`⏰ ${T(x.rem?"qk_rem_again":"qk_rem_go")}`,`data-id="${esc(x.id)}"`); }
 function qkRemind(x){ remMark(x.id);  const a=document.createElement("a"); a.href=qkUrl(x); a.rel="noopener"; document.body.appendChild(a); a.click(); a.remove(); }
-function qkPreview(){ const ti=document.getElementById("cd-t"), di=document.getElementById("cd-d"), pv=document.getElementById("cd-pv"); if (!ti || !pv) return;
+function qkPreview(){ const ti=document.getElementById("cd-t"), di=document.getElementById("cd-d"), ui=document.getElementById("cd-u"), pv=document.getElementById("cd-pv"); if (!ti || !pv) return;
   if (!ti.value.trim()){ pv.textContent=T("cd_hint"); pv.classList.remove("qk-on","qk-bad"); return; }
-  const r=qkRead(ti.value, di&&di.value); pv.classList.add("qk-on"); pv.classList.toggle("qk-bad", !r.date||!r.title);
-  pv.textContent = !r.title ? T("qk_need_t") : !r.date ? T("qk_need_d") : "→ "+[md(r.date)+" "+dow(r.date)+(r.time?" "+qkWhen(r):""), r.title, r.note?T("qk_note")+r.note:""].filter(Boolean).join(" · "); }
-document.addEventListener("input", e=>{ if (e.target.id==="cd-t" || e.target.id==="cd-d") qkPreview(); });
-document.addEventListener("change", e=>{ if (e.target.id==="cd-d") qkPreview(); if (e.target.id==="cd-rem") lsSet("home.qkRem", e.target.checked?"1":"0"); });
+  const r=qkRead(ti.value, di&&di.value, ui&&ui.value); pv.classList.add("qk-on"); pv.classList.toggle("qk-bad", !r.date||!r.title);
+  pv.textContent = !r.title ? T("qk_need_t") : !r.date ? T("qk_need_d") : "→ "+[qkSpan(r.date, r.until)+(r.until?" · "+T("qk_days", daysBetween(r.date,r.until)+1):"")+(r.time?(r.until?" · ":" ")+qkWhen(r):""), r.title, r.note?T("qk_note")+r.note:""].filter(Boolean).join(" · "); }
+document.addEventListener("input", e=>{ if (e.target.id==="cd-t" || e.target.id==="cd-d" || e.target.id==="cd-u") qkPreview(); });
+document.addEventListener("change", e=>{ if (e.target.id==="cd-d" || e.target.id==="cd-u") qkPreview(); if (e.target.id==="cd-rem") lsSet("home.qkRem", e.target.checked?"1":"0"); });
 
 /* ---------- deadlines: quick add (→ 如鯁在喉 + calendar), countdown card ---------- */
 // open board tasks with a due date + ⚑ deadline marks; overdue ones first
 function deadlines(){ const t=today(), out=[];
-  allTasks().forEach(x=>{ if (!x.k && !x.done && x.due) out.push({t:x.title, date:x.due, task:x.id}); });
+  allTasks().forEach(x=>{ if (!x.k && !x.done && x.due) out.push({t:x.title, date:x.due, until:qkU(x), task:x.id}); });
   allEvents().forEach(e=>{ if (e.kind==="deadline" && e.date>=t) out.push({t:e.title, date:e.date, ev:e.id}); });
   return out.sort((a,b)=>a.date<b.date?-1:a.date>b.date?1:0); }
 /* weekly sweep of overdue tasks: once a week, a bar offers a one-minute clean-up (new date / move down / done / delete) */
-function overdueTasks(){ const t=today(); return allTasks().filter(x=>!x.k && !x.done && x.due && x.due<t).sort((a,b)=>a.due<b.due?-1:1); }
+function overdueTasks(){ const t=today(); return allTasks().filter(x=>!x.k && !x.done && x.due && tEnd(x)<t).sort((a,b)=>a.due<b.due?-1:1); }
 function sweepBar(){ const n=overdueTasks().length; if (!n || lsGet("home.sweep")===mondayOf(today())) return "";
   return `<div class="sw-bar"><span>${T("sw_bar", n)}</span><span class="sp"></span><button class="primary mini" data-act="sw-open">${T("sw_go")}</button><button class="ghost mini" data-act="sw-skip">${T("sw_skip")}</button></div>`; }
 function laterBucket(){ const bl=bucketList(); return (bl.find(b=>b.id==="later")||bl[bl.length-1]).id; }
@@ -6282,22 +6300,23 @@ function tSortDate(bk){ allTasks().forEach(t=>{ if (t.bucket===bk && typeof t.or
 /* a date typed in a task's title (12/18, 12月18日, 2026/12/18) becomes its due date, so it shows under 截止倒數 and on the calendars */
 const TDATE=/\d{4}\s*[\/\-.年]\s*\d{1,2}\s*[\/\-.月]\s*\d{1,2}|(?<![\d:：.])\d{1,2}\s*(?:\/|月)\s*\d{1,2}(?![\d:：])/;
 function tAdopt(t){ if (!t || t.k || t.done || t.due || !TDATE.test(t.title||"")) return null; const r=qkParse(t.title, t.createdAt?ymd(new Date(t.createdAt)):undefined); if (!r.date || !r.title) return null;
-  const x={...t, title:r.title.replace(/[\s.。,，、:：\-–—]+$/,"")||r.title, due:r.date, qk:true}; if (r.time) x.time=r.time; if (r.end) x.end=r.end; if (r.note) x.note=r.note; return x; }
+  const x={...t, title:r.title.replace(/[\s.。,，、:：\-–—]+$/,"")||r.title, due:r.date, qk:true}; if (r.until) x.until=r.until; if (r.time) x.time=r.time; if (r.end) x.end=r.end; if (r.note) x.note=r.note; return x; }
 function autoAdopt(){ let n=0; allTasks().forEach(t=>{ const x=tAdopt(t); if (x){ save("tasks/"+t.id,x,300); n++; } }); return n>0; }
 function autoUrgent(){ const nag=nagBucket(), urg=urgBucket(); if (nag===urg) return false; let n=0;
   allTasks().forEach(t=>{ if (t.done || t.k || t.bucket!==nag || !urgSoon(t.due) || t.keepB===t.due) return; const x={...t,bucket:urg}; delete x.keepB; delete x.ord; save("tasks/"+t.id,x,300); n++; });
   return n>0; }
 function nagBucket(){ const bl=bucketList(); return (bl.find(b=>b.id==="nagging")||bl.find(b=>/如鯁/.test(b.name||""))||bl[1]||bl[0]).id; }
 // time left until the end of the due day, in words
-function cdText(ds){ const end=parse(addDays(ds,1)), ms=end-new Date(); if (ms<=0) return T("cd_over", Math.max(1,daysBetween(ds,today()))); const h=Math.floor(ms/36e5);
+function cdText(ds, u){ if (u){ const t=today(); if (u<t) return T("cd_over", daysBetween(u,t)); if (ds<=t) return T("cd_live", daysBetween(t,u)+1); }
+  const end=parse(addDays(ds,1)), ms=end-new Date(); if (ms<=0) return T("cd_over", Math.max(1,daysBetween(ds,today()))); const h=Math.floor(ms/36e5);
   if (ds===today()) return T("cd_today", h); const d=daysBetween(today(),ds); return d<=2 ? T("cd_dh", d, h-d*24) : T("cd_d", d); }
-function viewDeadlineCard(){ const list=deadlines(), t=today(), over=list.filter(x=>x.date<t), up=list.filter(x=>x.date>=t);
+function viewDeadlineCard(){ const list=deadlines(), t=today(), over=list.filter(x=>(x.until||x.date)<t), up=list.filter(x=>(x.until||x.date)>=t);
   const cmr=x=>x.task?` data-cmr="${esc(JSON.stringify({k:"task",id:x.task}))}"`:x.ev?` data-cmr="${esc(JSON.stringify({k:"ev",id:x.ev}))}"`:"";
   const tk=x=>x.task&&task(x.task), sub=x=>{ const k=tk(x); if (!k||!(k.time||k.note)) return ""; const w=qkWhen(k); return k.note ? noteHtml("cd"+k.id,(w?w+" · ":"")+k.note) : `<small class="qk-sub">${esc(w)}</small>`; };
-  const row=x=>`<li class="item"${x.task?` data-insp="${x.task}"`:""}>${x.task?`<input type="checkbox" data-act="task-toggle" data-id="${x.task}" aria-label="${T("done")}">`:""}<span class="cd-dt">${md(x.date)} ${dow(x.date)}</span><span class="t"${cmr(x)}>${esc(x.t)}${sub(x)}</span><span class="cd-n ${x.date<t?"over":""}" data-cd="${x.date}">${cdText(x.date)}</span></li>`;
+  const row=x=>`<li class="item"${x.task?` data-insp="${x.task}"`:""}>${x.task?`<input type="checkbox" data-act="task-toggle" data-id="${x.task}" aria-label="${T("done")}">`:""}<span class="cd-dt">${md(x.date)} ${dow(x.date)}${x.until?`<br>– ${md(x.until)} ${dow(x.until)}`:""}</span><span class="t"${cmr(x)}>${esc(x.t)}${sub(x)}</span><span class="cd-n ${(x.until||x.date)<t?"over":x.until&&x.date<=t?"live":""}" data-cd="${x.date}"${x.until?` data-cu="${x.until}"`:""}>${cdText(x.date, x.until)}</span></li>`;
   return `<div class="card cd-card">
     <div class="sec-h"><h2>${L("cd_title")}</h2><span class="sub">${list.length?T("cd_n",list.length):""}</span></div>
-    <form class="cd-add" data-act="cd-add"><input type="text" id="cd-t" placeholder="${T("cd_ph")}" autocomplete="off" aria-label="${T("cd_ph")}"><input type="date" id="cd-d" aria-label="${T("due_title")}" title="${T("qk_date")}"><button class="primary mini" type="submit">${T("cd_add")}</button>
+    <form class="cd-add" data-act="cd-add"><input type="text" id="cd-t" placeholder="${T("cd_ph")}" autocomplete="off" aria-label="${T("cd_ph")}"><span class="cd-dates"><input type="date" id="cd-d" aria-label="${T("due_title")}" title="${T("qk_date")}"><span class="cd-to" aria-hidden="true">~</span><input type="date" id="cd-u" aria-label="${T("qk_until")}" title="${T("qk_until_tip")}"></span><button class="primary mini" type="submit">${T("cd_add")}</button>
       <label class="cd-rem" title="${esc(T("qk_rem_tip"))}"><input type="checkbox" id="cd-rem" ${lsGet("home.qkRem")==="1"?"checked":""}> ${T("qk_rem")}</label></form>
     <p class="sub cd-hint" id="cd-pv" aria-live="polite">${T("cd_hint")}</p>
     ${S.qkLast&&task(S.qkLast)?`<div class="qk-bar"><span>${T("qk_added", esc(task(S.qkLast).title))}</span><a class="primary mini" href="${esc(qkUrl(task(S.qkLast)))}" data-act="qk-done">⏰ ${T("qk_rem_go")}</a><button class="icon-btn" data-act="qk-done" title="${T("tr_close")}">✕</button></div>`:""}
@@ -6330,7 +6349,7 @@ function viewTimeline(){ const t=today(), w=dayWin(), S0=Math.floor(toMin(w.s)/6
     ${empty?`<p class="empty mini">${T("tl_empty")}</p>`:""}
   </div>`; }
 // keep the countdowns and the now line moving without re-rendering
-setInterval(()=>{ document.querySelectorAll("[data-cd]").forEach(el=>{ el.textContent=cdText(el.dataset.cd); });
+setInterval(()=>{ document.querySelectorAll("[data-cd]").forEach(el=>{ el.textContent=cdText(el.dataset.cd, el.dataset.cu); });
   const nl=document.getElementById("tlNow"), tl=nl&&nl.closest(".tl"); if (tl){ const n=new Date(), m=n.getHours()*60+n.getMinutes(), s=+tl.dataset.s, e=+tl.dataset.e; nl.style.left=((Math.min(Math.max(m,s),e)-s)/(e-s)*100).toFixed(2)+"%"; nl.firstChild.textContent=hm(m); } }, 30000);
 
 /* ---------- header: today summary + weather (home), search + bell (every page) ---------- */
@@ -6346,7 +6365,7 @@ function wxData(){ let c=null; try{ c=JSON.parse(localStorage.getItem("home.wx")
       .catch(()=>{ wxData.busy=false; }); }
   return c; }
 function wxChip(){ const c=wxData(); if (!c) return ""; const k=c.c, ic=k===0?"☀":k<=2?"🌤":k===3?"☁":k<=48?"🌫":k<=67||(k>=80&&k<=82)?"🌧":k<=77||k===85||k===86?"🌨":"⛈";
-  const lbl=T("wx_"+(k===0?"clear":k<=2?"partly":k===3?"cloudy":k<=48?"fog":k<=67||(k>=80&&k<=82)?"rain":k<=77||k===85||k===86?"snow":"storm"));
+  const lbl=T("wx_"+(k===0?"clear":k<=2?"partly":k===3?"cloudy":k<=48?"fog":k<=67||(k>=80&&k<=82)?"rainy":k<=77||k===85||k===86?"snow":"storm"));
   return `<span class="hx-wx" title="${T("wx_src")}">${ic} ${c.t}° ${lbl} · ${c.lo}–${c.hi}° · ${T("wx_rain",c.p??0)}${(c.p??0)>=50?" · "+T("wx_umb"):""}</span>`; }
 
 /* notifications: computed from what's already here; a key once opened counts as read */
@@ -6583,11 +6602,11 @@ document.addEventListener("toggle", e=>{ const d=e.target; if (d.classList && d.
    行事曆 page (week cards + done calendar moved off home), task inspector panel. Adam picked it 2026-12-26.
    The look is per device (localStorage home.glass, default on); sidebar「玻璃外觀」turns it off. ---------- */
 Object.assign(I18N.zh, { nav_cal:"行事曆", grp_other:"其他", glass_btn:"玻璃外觀", glass_on:"開", glass_off:"關",
-  cal_sub:"每天的卡片和完成月曆，從首頁移過來", in_title:"標題", in_due:"日期", in_time:"時間", in_note:"備註", in_bucket:"放在哪一欄",
+  cal_sub:"每天的卡片和完成月曆，從首頁移過來", in_title:"標題", in_due:"日期", in_until:"到（多天才填）", in_time:"時間", in_note:"備註", in_bucket:"放在哪一欄",
   in_done:"標成完成", in_undone:"改回未完成", in_close:"關閉", in_del:"刪除", in_hint:"點任一件待辦就會在這裡打開",
   rd_here:"機會雷達", wp_btns:"桌布", hb_hid_n:n=>`收起來的段落 ${n} 個` });
 Object.assign(I18N.en, { nav_cal:"Calendar", grp_other:"OTHER", glass_btn:"Glass look", glass_on:"On", glass_off:"Off",
-  cal_sub:"Day cards and the done calendar, moved here from home", in_title:"Title", in_due:"Date", in_time:"Time", in_note:"Note", in_bucket:"Column",
+  cal_sub:"Day cards and the done calendar, moved here from home", in_title:"Title", in_due:"Date", in_until:"Until (multi-day)", in_time:"Time", in_note:"Note", in_bucket:"Column",
   in_done:"Mark done", in_undone:"Mark not done", in_close:"Close", in_del:"Delete", in_hint:"Click any to-do to open it here",
   rd_here:"Opportunity radar", wp_btns:"Wallpaper", hb_hid_n:n=>`${n} hidden section${n===1?"":"s"}` });
 ICON.cal2='<rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/><path d="M7.5 14h2M11 14h2M14.5 14h2M7.5 17h2M11 17h2"/>';
@@ -6623,6 +6642,7 @@ function inspHtml(){ const t=S.insp && task(S.insp); if (!t) return "";
   return `<div class="insp-h"><span class="sub">${esc(bName(bl.find(b=>b.id===cur)||{id:cur}))}</span><button class="icon-btn insp-x" data-act="insp-close" aria-label="${T("in_close")}">${svg("x")}</button></div>
     <label class="insp-f insp-t"><span>${T("in_title")}</span><textarea id="insp-title" rows="2" data-in="title">${esc(t.title||"")}</textarea></label>
     <div class="insp-2"><label class="insp-f"><span>${T("in_due")}</span><input type="date" id="insp-due" data-in="due" value="${t.due||""}"></label>
+      <label class="insp-f"><span>${T("in_until")}</span><input type="date" id="insp-until" data-in="until" value="${qkU(t)||""}" ${t.due?`min="${addDays(t.due,1)}"`:"disabled"}></label>
       <label class="insp-f"><span>${T("in_time")}</span><input type="time" id="insp-time" data-in="time" value="${t.time||""}"></label></div>
     <div class="insp-f"><span>${T("in_bucket")}</span><div class="insp-seg" role="group">${bl.map(b=>`<button data-act="insp-bucket" data-to="${b.id}" aria-pressed="${b.id===cur}">${esc(bName(b))}</button>`).join("")}</div></div>
     <label class="insp-f"><span>${T("in_note")}</span><textarea id="insp-note" rows="4" data-in="note">${esc(t.note||"")}</textarea></label>

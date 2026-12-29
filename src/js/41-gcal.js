@@ -61,7 +61,7 @@ function gcTodoWant(){
   const t=today(), from=addDays(t,-14), to=addDays(t,60), out={};
   const put=(key,date,title,done,q)=>{ if (!title||!date||date<from||date>to) return; out[key]={date, s:(done?"✓ ":q?"★ ":"☐ ")+title, ...(q?{q}:{})}; };
   // quick-add events go with their time, note and alerts (1 day + 1 hour before; all-day: 9:00 the day before)
-  allTasks().forEach(x=>{ if (!x.k && x.due) put("t:"+x.id, x.due, x.title, !!x.done, x.qk ? {time:x.time||"", end:x.end||"", note:x.note||""} : null); });
+  allTasks().forEach(x=>{ if (!x.k && x.due) put("t:"+x.id, x.due, x.title, !!x.done, x.qk ? {time:x.time||"", end:x.end||"", note:x.note||"", until:qkU(x)||""} : null); });
   allDayKeys().forEach(ds=>{ if (ds<from || ds>to) return; const d=day(ds);
     const one=(it,proj)=>{ if (it.k || !it.id || !(it.t||"").trim()) return; const when = it.d ? (it.dn||ds) : (ds<t ? t : ds); put("d:"+ds+":"+it.id, when, (proj?proj+"：":"")+it.t.trim(), !!it.d); };
     (d.items||[]).forEach(it=>one(it,null)); (d.projects||[]).forEach(p=>(p.items||[]).forEach(it=>one(it,p.name))); });
@@ -72,10 +72,12 @@ async function gcTodoSync(m){
   const want=gcTodoWant(), from=addDays(today(),-14); let n=0;
   try{
     for (const [key,w] of Object.entries(want)){
-      const q=w.q, sig=w.date+"|"+w.s+"|q"+(q?"|"+q.time+"|"+q.end+"|"+q.note:""); if (sent[key] && sent[key].sig===sig) continue;
+      const q=w.q, sig=w.date+"|"+w.s+"|q"+(q?"|"+q.time+"|"+q.end+"|"+q.note+(q.until?"|u"+q.until:""):""); if (sent[key] && sent[key].sig===sig) continue;
       const id=gcTodoId(key), input={summary:w.s, allDay:true, startTime:w.date+"T00:00:00", endTime:addDays(w.date,1)+"T00:00:00", description:"HOME 待辦", quiet:true};
       if (q){ input.description=(q.note?q.note+"\n\n":"")+"HOME"; if (!/^✓/.test(w.s)){ delete input.quiet; input.alerts=q.time?[1440,60]:[900]; }
-        if (q.time){ const e=q.end&&q.end>q.time ? q.end : hm(Math.min(toMin(q.time)+60, 1439)); Object.assign(input,{allDay:false, startTime:w.date+"T"+q.time+":00", endTime:w.date+"T"+e+":00"}); } }
+        if (q.until) input.endTime=addDays(q.until,1)+"T00:00:00";
+        // a span with a time: from the first day's start to the last day's end time (or start + 1 hour)
+        if (q.time){ const e=q.end&&(q.until||q.end>q.time) ? q.end : hm(Math.min(toMin(q.time)+60, 1439)); Object.assign(input,{allDay:false, startTime:w.date+"T"+q.time+":00", endTime:(q.until||w.date)+"T"+e+":00"}); } }
       try{ await m.callTool(GC,"update_event",{...input, eventId:id, status:"confirmed"}); }
       catch(x){ if (x.code!=="gone") throw x;
         try{ await m.callTool(GC,"create_event",{...input, id}); }

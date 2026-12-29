@@ -53,7 +53,7 @@ async function open(device = "mac", ls = {}, now = NOW) {
     // count full redraws
     if (p === "/index.html") body = body.toString().replace("function render(){\n", "function render(){ window.__renders=(window.__renders||0)+1;\n");
     // let tests read the page's internals (everything runs inside one closure)
-    if (p === "/index.html") { const i = body.lastIndexOf("})();\n</script>"); body = body.slice(0, i) + "window.__T={S,today,jcToday,jcLessons,jcCard,jcMode,jcProg,jcProgAll,jcMine,JC,tvToday,tvWord,tvMode,tvProg,tcDocs,erSrs};\n" + body.slice(i); }
+    if (p === "/index.html") { const i = body.lastIndexOf("})();\n</script>"); body = body.slice(0, i) + "window.__T={S,today,jcToday,jcLessons,jcCard,jcMode,jcProg,jcProgAll,jcMine,JC,tvToday,tvWord,tvMode,tvProg,tcDocs,erSrs,qkParse,qkRead,qkPhrase,gcTodoWant,marksByDate,allTasks,task};\n" + body.slice(i); }
     return r.fulfill({ status: 200, contentType: TYPES[extname(f)] || "application/octet-stream", body });
   });
   await ctx.addInitScript(fakeDb(DATA));
@@ -123,6 +123,37 @@ for (const device of Object.keys(DEVICES)) for (const lang of ["zh", "en"]) {
     await ctx.close();
   });
 }
+
+test("快速加入: a span of days (1/5~1/7) goes to the countdown, both calendars and the board as one item", async () => {
+  const { ctx, page, errors } = await open("mac");
+  const p = await page.evaluate(() => { const q = s => { const r = window.__T.qkParse(s); return [r.date, r.until, r.time, r.end, r.title]; };
+    return { a: q("1/5~1/7 日本旅行"), b: q("1/5-7 期末考"), c: q("1月5日到1月7日 研習（帶筆電）"), d: q("12/30~1/2 跨年"), e: q("1/5 9:00-17:00 營隊"),
+      f: q("1/5~1/7 9:00-17:00 營隊"), g: q("2027/1/5~2027/1/7 研討會"), h: q("1/5 3-5pm 會議"), i: q("1/7~1/5 反了"), j: q("12/7 19:00 EMBA餐聚") }; });
+  assert.deepEqual(p.a, ["2027-01-05", "2027-01-07", null, null, "日本旅行"]);
+  assert.deepEqual(p.b, ["2027-01-05", "2027-01-07", null, null, "期末考"]);
+  assert.deepEqual(p.c.slice(0, 2), ["2027-01-05", "2027-01-07"]);
+  assert.deepEqual(p.d.slice(0, 2), ["2026-12-30", "2027-01-02"]);
+  assert.deepEqual(p.e, ["2027-01-05", null, "09:00", "17:00", "營隊"]);
+  assert.deepEqual(p.f, ["2027-01-05", "2027-01-07", "09:00", "17:00", "營隊"]);
+  assert.deepEqual(p.g.slice(0, 2), ["2027-01-05", "2027-01-07"]);
+  assert.equal(p.h[1], null);
+  assert.equal(p.j[1], null); assert.equal(p.j[4], "EMBA餐聚");
+  assert.equal(await page.evaluate(() => window.__T.qkParse("12/7 日本旅行").title), "日本旅行"); // a title starting with 日 keeps it
+  // add one through the card, with the end-date picker
+  await page.fill("#cd-t", "1/5 日本旅行（東京）"); await page.fill("#cd-u", "2027-01-07"); await page.waitForTimeout(100);
+  assert.match(await page.textContent("#cd-pv"), /1\/5.*1\/7.*共 3 天/);
+  await page.click(".cd-add button[type=submit]"); await page.waitForTimeout(400);
+  const r = await page.evaluate(() => { const T = window.__T, t = T.allTasks().find(x => x.title === "日本旅行"); const g = Object.values(T.gcTodoWant()).find(w => /日本旅行/.test(w.s));
+    const mk = T.marksByDate(T.allTasks()); return { t, g, days: ["2027-01-05", "2027-01-06", "2027-01-07", "2027-01-08"].map(d => (mk[d] || []).some(x => x.task === t.id)), phrase: T.qkPhrase(t),
+      row: [...document.querySelectorAll(".cd-list li")].map(li => li.textContent).find(x => /日本旅行/.test(x)) }; });
+  assert.equal(r.t.due, "2027-01-05"); assert.equal(r.t.until, "2027-01-07"); assert.equal(r.t.note, "東京");
+  assert.equal(r.g.q.until, "2027-01-07");
+  assert.deepEqual(r.days, [true, true, true, false]);
+  assert.equal(r.phrase, "1/5~1/7 日本旅行（東京）");
+  assert.match(r.row, /1\/5.*1\/7/);
+  assert.deepEqual(errors, []);
+  await ctx.close();
+});
 
 test("dark theme and every style open the home page cleanly", async () => {
   for (const style of ["default", "atelier", "walnut", "oak", "hinoki", "teak", "charred", "birch"]) {
