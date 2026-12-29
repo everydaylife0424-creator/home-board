@@ -354,7 +354,7 @@ details.proj .inner{padding-left:16px}
 @media (pointer:coarse){.wr-keys input,.wr-ta{font-size:16px}.wr-keys input{min-height:44px}.wr-done{min-height:44px}}
 .cn-week{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.cn-week .done{color:var(--accent)}
 .cm-qs{margin:8px 0;padding-left:22px;display:grid;gap:10px}.cm-q>span{display:block;margin-bottom:4px}.cm-q .cm-in{width:9em;max-width:100%;font:inherit;padding:4px 8px;border:1px solid var(--line);border-radius:6px;background:var(--surface);color:var(--fg)}
-.cm-q.ok .cm-in{border-color:var(--accent)}.cm-q.bad .cm-in{border-color:#c0392b}.cm-q .cn-note{margin-top:4px}.cn-note{color:var(--muted);font-size:13.5px;margin:4px 0 8px}
+.cm-q.ok .cm-in{border-color:var(--accent)}.cm-q.bad .cm-in{border-color:#c0392b}.cm-q .cn-note{margin-top:4px}.cn-note{color:var(--muted);font-size:13.5px;margin:4px 0 8px}.cn-unit{margin:6px 0 2px}.cn-tag{display:block;width:max-content;font-size:12px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:0 8px;margin-bottom:4px}.cn-f{font-size:13.5px;color:var(--muted);margin:2px 0 4px}.cn-f>summary{cursor:pointer;width:max-content}
 .cn-checks{display:grid;gap:4px;margin:10px 0;font-size:14px}.cn-checks label{display:flex;gap:6px;align-items:center;min-height:32px}
 @media (pointer:coarse){.cm-q .cm-in{font-size:16px;min-height:40px}.cn-checks label{min-height:44px}}
 .sp-timer{font-family:var(--f-mono);font-size:22px;font-weight:600}.sp-q{font-size:17px;font-weight:600;margin:8px 0}.sp-tips{font-size:14px;color:var(--muted);margin:4px 0 8px 18px}
@@ -1219,7 +1219,7 @@ const I18N = {
       xm:(a,b)=>`Excel/SQL 每月維持 30 分：不看筆記重做 S${a}（Excel）和 S${b}（SQL），做完再看 cheat sheet`,
       iv3:n=>`面試前 3 天複習 30 分${n?"（"+n+"）":""}：不看筆記混做 Excel、SQL 各 1 題，看 cheat sheet，練一次專案 1 分鐘口述`,
       iv1:n=>`明天面試${n?"（"+n+"）":""}，20 分：只看 cheat sheet、近 2 週新聞紀錄，履歷每條 STAR 說一次`},
-    cr_rv:{cf:(a,b)=>`金常道：不看答案重做${a?" "+a+"（1 週前）":""}${a&&b?"，和":""}${b?" "+b+"（約 1 個月前）":""}，各挑 10 題，錯的寫進筆記`, cm:d=>`管顧速算：重算 ${d} 那天的 5 題（先自己算，再看答案）`, sk:(d,t)=>`口說：不看稿重講 ${d} 那篇「${t}」1 次並錄音`, retro1:"比賽：不看檢討，說出上次寫的 3 個要改的地方，再打開對照", retro2:"比賽（1 個月後）：不看檢討，再說一次 3 個要改的地方和學到的框架",
+    cr_rv:{cf:(a,b)=>`金常道：不看答案重做${a?" "+a+"（1 週前）":""}${a&&b?"，和":""}${b?" "+b+"（約 1 個月前）":""}，各挑 10 題，錯的寫進筆記`, cm:d=>`財管題：重算 ${d} 那天的 5 題（先自己算，再看答案）`, sk:(d,t)=>`口說：不看稿重講 ${d} 那篇「${t}」1 次並錄音`, retro1:"比賽：不看檢討，說出上次寫的 3 個要改的地方，再打開對照", retro2:"比賽（1 個月後）：不看檢討，再說一次 3 個要改的地方和學到的框架",
       tc:"多益：錯題本照 1、3、7、14、30 天自動出題，今天不用另外做", jp:"日文：日文頁每天已排「不看筆記重做前 3 課」，這裡不重複"},
     cr_rev_h:"週日複習：不看筆記混做＋寫本週筆記", cr_rev_sub:d=>`${d}。先照順序不看筆記做完，再對答案，最後把錯的、想不起來的用自己的話寫在下面。`, cr_rev_none:"寒假的週日才有。", cr_ans:"答案", cr_rev_notes:"本週筆記（用自己的話寫）", cr_rev_ph:"例：should 開頭的倒裝＝if 省略；金常道：存款保險上限 300 萬；損益兩平＝固定成本 ÷ 單位邊際貢獻",
     cr_news_h:"每天 15 分金融新聞", cr_news_sub:"挑 1 則，寫一句：發生什麼、對銀行（利差、放款、匯兌、股市）有什麼影響。MA 面試常問最近的利率和匯率，週六先不看紀錄回想。", cr_cbc:"央行新聞稿", cr_news_when:(a,b)=>`${a}–${b}，週日休`,
@@ -1328,16 +1328,18 @@ const I18N = {
     sk_how_talk:["按「▶ 對方說」聽對方的話，稿子可以先遮住。","聽完馬上用英文回應，像真的在聊天，不求完美。","按「🎙 開始錄音」後整段對話一句一句來：聽一句、回一句，講完按停止。"],
     sk_done_talk:"完成：錄完一整段對話就算今天完成。卡住可以看提示再接下去。",
     sk_partner:"▶ 對方說", sk_partner_n:(i,n)=>`第 ${i} / ${n} 句`, sk_partner_again:"再聽一次",
-    cn_title:"管顧基本功", cn_prev:"上一週", cn_next_w:"下一週", cn_next:"下一次", cn_intro:"寒假每天一小份，不跟多益、口說搶時間：平日 5 題 case math（約 5 分鐘），週日用英文講一題個案或市場估算 2 分鐘（約 15 分鐘）。每次開口第一句先講結論。",
-    cn_task_cm:"Case math 5 題（約 5 分鐘）", cn_task_cs:t=>`英文個案 2 分鐘：${t}`, cn_kind_case:"個案", cn_kind_size:"市場估算",
+    cn_title:"財管基本功", cn_prev:"上一週", cn_next_w:"下一週", cn_next:"下一次", cn_intro:"寒假每天一小份，順便預習下學期的財管：平日 5 題財管計算（約 5 分鐘，由淺入深，每 4 天換一個主題，最後幾天綜合複習），週日用英文講一題個案或市場估算 2 分鐘（約 15 分鐘）。累的時候可以跳過。",
+    cn_task_cm:"財管 5 題（約 5 分鐘）", cn_task_cs:t=>`英文個案 2 分鐘：${t}`, cn_kind_case:"個案", cn_kind_size:"市場估算",
     cn_cm_intro:"心算為主，可以寫在紙上，不用計算機。輸入數字就好（% 可省略），按 Enter 跳下一題，最後一題 Enter 直接對答案。從點第一題開始計時。",
+    cn_fin_intro:"可以用計算機或紙筆。只填數字（% 可省略），答案寫到小數 2 位。不會的話先點「看公式」，算完對答案時會附算法。按 Enter 跳下一題，最後一題 Enter 直接對答案。",
+    cn_unit:(n,m,t,d)=>`第 ${n} / ${m} 單元：${t}（第 ${d} / 4 天）`, cn_unit_mix:"綜合複習：各單元混著出", cn_formula:"看公式", cn_tag_base:"商業算數", cn_tag_rev:t=>`複習：${t}`,
     cn_check:"對答案", cn_redo:"重做一次", cn_ans:"答案", cn_empty:"還沒有填答案", cn_cm_res:(a,n,s)=>`答對 ${a} / ${n}｜${s} 秒`, cn_hist:"最近：",
     cn_how_pct:(p,n,t)=>`${p}% × ${n}：先算 10% = ${t}，再湊出 ${p}%。`, cn_how_growth:"成長率 = (新 − 舊) ÷ 舊。", cn_how_margin:"利潤率 = (營收 − 成本) ÷ 營收。",
     cn_how_be:c=>`損益兩平量 = 固定成本 ÷ 每單位貢獻（售價 − 變動成本 = ${c}）。`, cn_how_b:"1 billion = 10 億，所以 billion × 10 = 億。", cn_how_w:"1 million = 100 萬，所以 萬 ÷ 100 = million。", cn_how_y:"10 億 = 1 billion，所以 億 ÷ 10 = billion。",
     cn_how_72:"72 法則：翻倍年數 ≈ 72 ÷ 年成長率。", cn_how_est:"人數 × 比例；先把 % 換成小數再乘。",
     cn_first:"你開頭講的：", cn_self:"講完自己檢查：", cn_checks:["第一句就是結論（建議，或估計的數字）","接著給 2–3 個理由，彼此不重疊（MECE）","用到題目裡的數字，有算出結果","最後補一個風險或檢查"],
     cn_again:"看完參考答案，挑一兩句好用的講法，再錄一次。",
-    cn_why:"結論先行：先講重點、再給理由，是麥肯錫顧問 Minto 整理的金字塔原理（Minto 1987）；先給聽者一個整體架構，後面的細節比較容易聽懂、記住（Ausubel 1960 前導組織）。Case math 每天少量：分散練習比一次猛練記得久（Cepeda 等 2006），自己算再立刻對答案就是提取練習（Roediger & Karpicke 2006）。算數越熟越不佔工作記憶，緊張時比較不會腦袋空白（Ashcraft & Kirk 2001）。市場估算拆成幾個小數字再相乘，估得比直接猜準（MacGregor、Lichtenstein & Slovic 1988）。英文講個案前給 1 分鐘想（不寫稿），講得更流暢（Yuan & Ellis 2003）；同一題講第二次會更好（Bygate 2001），所以看完參考答案再錄一次。",
+    cn_why:"結論先行：先講重點、再給理由，是麥肯錫顧問 Minto 整理的金字塔原理（Minto 1987）；先給聽者一個整體架構，後面的細節比較容易聽懂、記住（Ausubel 1960 前導組織）。財管題由淺入深、每 4 天一個主題：初學者先看公式和算法再自己做，比直接硬解學得快（Sweller & Cooper 1985 範例學習效果）；每天混一題舊單元，比一次只練一種更能分辨該用哪個公式（Rohrer & Taylor 2007 交錯練習）。每天少量：分散練習比一次猛練記得久（Cepeda 等 2006），自己算再立刻對答案就是提取練習（Roediger & Karpicke 2006）。算數越熟越不佔工作記憶，緊張時比較不會腦袋空白（Ashcraft & Kirk 2001）。市場估算拆成幾個小數字再相乘，估得比直接猜準（MacGregor、Lichtenstein & Slovic 1988）。英文講個案前給 1 分鐘想（不寫稿），講得更流暢（Yuan & Ellis 2003）；同一題講第二次會更好（Bygate 2001），所以看完參考答案再錄一次。",
     sk_why_txt:"跟讀（shadowing）能改善發音和流暢度（Kadota 2019；Hamada 2016）。重複講同一段、時間一次比一次短的 4/3/2 練法能提升流暢度（Maurice 1983；Nation 1989）。錄音後比對自己漏掉的字，是讓你注意到差距（Schmidt 1990 注意假說）。順序從對稿、到半開放、再到自由回答，對應 Nation 的流暢練習原則。",
     nav_toeic:"多益", tc_reg:"報名", tc_reg_from:"報名開始", tc_reg_to:"報名截止", tc_reg_soon:n=>`${n} 天後開放`, tc_reg_left:n=>n?`報名中，剩 ${n} 天`:"今天截止", tc_reg_closed:"已截止", tc_reg_done:"已報名 ✓", tc_reg_mark:"已報名", tc_reg_opens:d=>`多益今天開放報名（${d} 截止）`, tc_reg_closing:d=>`多益報名 ${d} 截止，還沒報名`, tc_setup:"建立多益計劃", tc_setup_sub:"填好考試日期和分數，計劃會從今天排到考試前一天，每天的任務自動出現在每日小卡。", tc_date:"考試日期", tc_target:"目標分數", tc_base:"目前分數", tc_make:"建立計劃",
     tc_d:n=>n>0?`還有 ${n} 天`:n===0?"今天考試":"已經考完", tc_exam:d=>`考試 ${d}`, tc_best:"最佳模考", tc_none:"還沒有模考", tc_done:(a,b)=>`已完成 ${a} / ${b} 天`, tc_edit:"調整日期與分數", tc_save:"儲存", tc_cancel:"取消",
@@ -1366,7 +1368,7 @@ const I18N = {
     grp_daily:"每天", grp_study:"學習", grp_look:"回顧", nav_study:"學習", pg_hid_n:n=>`收起來的頁面 ${n} 個`, pg_hide:"收起這個頁面", pg_show:"放回側欄", pg_menu_h:p=>`頁面「${p}」`, pg_hidden:p=>`已收起「${p}」，側欄最下面的「收起來的頁面」可以叫回來`,
     hb_today:"今天", hb_radar:"機會雷達", rd_sub:"每週一 Claude 自動找符合你條件的競賽、獎學金、實習，也看 Gmail 的相關信", rd_empty:"還沒有發現。第一次掃描後會出現在這裡。", rd_k:{comp:"競賽",sch:"獎學金",intern:"實習",other:"其他"}, rd_new:"新", rd_cal:"排進行事曆", rd_task:"加到待辦", rd_skip:"略過", rd_back:"恢復", rd_in:"已排進", rd_tasked:"已加到待辦", rd_tbd:"日期待公告", rd_dl:d=>`截止 ${d}`, rd_mail:"看信", rd_link:"官網", rd_skipped:n=>`略過的 ${n} 筆`, rd_past:n=>`已截止 ${n} 筆`, rd_last:d=>`上次掃描 ${d}`, rd_ev_dl:t=>`截止：${t}`, rd_done_cal:"已排進 HOME 行事曆，開著 HOME 時會同步到 Google 日曆", rd_done_skip:"已略過，行事曆上的標記也拿掉了", hb_grid:"這週進度", hb_tasks:"Tasks", hb_week:"這週日卡", hb_cal:"月曆", hb_ov:"概況列", hb_menu_h:n=>`首頁區塊「${n}」`, hb_up:"往上移", hb_down:"往下移", hb_hide:"先藏起來", hb_mhide:"只在手機藏起來", hb_mshow:"手機上也顯示", hb_off:"已藏", hb_moff:"手機藏", hb_show_tip:"點一下叫回來", hb_hidden:n=>`已藏起「${n}」，側欄「本頁段落」點一下就回來`, hb_top_off:"今天的日卡放回這週日卡", hb_top_on:"今天的日卡放到最上面",
     mb_tasks:"待辦", mb_more:"更多",
-    wg_plan:"計畫", wg_sum:"完成", wg_todo:"待辦", wg_dl:"每日進度", wg_consult:"管顧基本功", wg_prev:"上一週", wg_next:"下一週", wg_this:"本週", wg_none:"這週還沒有排任何東西。", wg_how:"每一格是一天，點格子到那個計畫的頁面（待辦、每日進度會跳到那天的日卡）。完成欄只算到今天、不算暫停日。", wg_s_done:"做完", wg_s_part:"做了一部分", wg_s_miss:"沒做", wg_s_todo:"今天還沒做", wg_s_fut:"還沒到", wg_s_off:"暫停", wg_s_none:"沒排",
+    wg_plan:"計畫", wg_sum:"完成", wg_todo:"待辦", wg_dl:"每日進度", wg_consult:"財管基本功", wg_prev:"上一週", wg_next:"下一週", wg_this:"本週", wg_none:"這週還沒有排任何東西。", wg_how:"每一格是一天，點格子到那個計畫的頁面（待辦、每日進度會跳到那天的日卡）。完成欄只算到今天、不算暫停日。", wg_s_done:"做完", wg_s_part:"做了一部分", wg_s_miss:"沒做", wg_s_todo:"今天還沒做", wg_s_fut:"還沒到", wg_s_off:"暫停", wg_s_none:"沒排",
     st_home:"今天的學習", sg_min:m=>`${m} 分`, sg_k:{vocab:"單字",listen:"聽力",read:"閱讀",speak:"口說",write:"寫作",japan:"日文",test:"測驗",review:"複習",certs:"證照",news:"財經",consult:"管顧",other:"其他"}, st_q:"今天的學習", st_q_none:"今天的學習都做完了，或今天沒有排。", st_q_how:"打勾會記到各自的頁面，和日卡上的同一列一樣。", st_mins:n=>`排了約 ${n} 分`, st_free:h=>`今天空檔 ${h}`, st_done:l=>`今天已完成：${l}`, st_plans:"所有計畫", st_c_plan:"計畫", st_c_state:"狀態", st_c_week:"本週", st_pl_how:"「本週」是這週到今天做完幾天。點計畫名稱到那一頁。", st_wait:d=>`${d} 開始`, st_end:"已結束", st_off:d=>`暫停中，到 ${d}`, st_on:d=>d?`進行中，到 ${d}`:"進行中",
     fit_m:{toeic:"單字 20 個或 Part 5 10 題",japan:"到期的單字卡",certs:"重做昨天錯的題",speak:"跟著音檔把稿子唸一次",news:"看 3 則標題"},
     fit_only:(t,m)=>`今天只做：${t}（${m} 分）`, fit_part:m=>`今天做 ${m} 分就好`, fit_skip:x=>`今天先跳過：${x}`,
@@ -1510,7 +1512,7 @@ const I18N = {
       xm:(a,b)=>`Excel/SQL monthly upkeep 30 min: redo S${a} (Excel) and S${b} (SQL) without notes, then check the cheat sheet`,
       iv3:n=>`Interview in 3 days${n?" ("+n+")":""}, 30 min: one Excel and one SQL task without notes, read the cheat sheet, practise the 1-minute project pitch`,
       iv1:n=>`Interview tomorrow${n?" ("+n+")":""}, 20 min: cheat sheet, last 2 weeks of news notes, one STAR story per résumé line`},
-    cr_rv:{cf:(a,b)=>`Ethics test: redo without answers${a?" "+a+" (1 week ago)":""}${a&&b?" and":""}${b?" "+b+" (~1 month ago)":""}, 10 questions each; misses go in your notes`, cm:d=>`Case math: redo the 5 questions from ${d} (work them out, then check)`, sk:(d,t)=>`Speaking: retell the ${d} script "${t}" without the text, once, recorded`, retro1:"Competition: without your review, name the 3 things to change, then compare", retro2:"Competition (1 month on): again, the 3 things to change and the frameworks learned",
+    cr_rv:{cf:(a,b)=>`Ethics test: redo without answers${a?" "+a+" (1 week ago)":""}${a&&b?" and":""}${b?" "+b+" (~1 month ago)":""}, 10 questions each; misses go in your notes`, cm:d=>`Finance: redo the 5 questions from ${d} (work them out, then check)`, sk:(d,t)=>`Speaking: retell the ${d} script "${t}" without the text, once, recorded`, retro1:"Competition: without your review, name the 3 things to change, then compare", retro2:"Competition (1 month on): again, the 3 things to change and the frameworks learned",
       tc:"TOEIC: the error log already brings misses back on days 1, 3, 7, 14, 30; nothing extra today", jp:"Japanese: the Japanese page already has a daily no-notes redo of the last 3 lessons"},
     cr_rev_h:"Sunday review: mixed redo without notes + the week's notes", cr_rev_sub:d=>`${d}. Do these in order without notes, check the answers, then write what you missed in your own words below.`, cr_rev_none:"Only on break Sundays.", cr_ans:"Answer", cr_rev_notes:"This week's notes (your own words)", cr_rev_ph:"e.g. 'Should' inversion = dropped 'if'; break-even = fixed cost ÷ unit margin",
     cr_news_h:"15 minutes of finance news a day", cr_news_sub:"Pick one story and write one line: what happened and what it means for banks (spreads, lending, FX, stocks). MA interviews ask about recent rates and FX; on Saturdays recall before looking.", cr_cbc:"CBC releases", cr_news_when:(a,b)=>`${a}–${b}, Sundays off`,
@@ -1619,16 +1621,18 @@ const I18N = {
     sk_how_talk:["Press ▶ Partner to hear the other person. You can hide the script.","Reply in English right away, like a real chat.","Press 🎙 Record and go line by line: listen, reply, then stop."],
     sk_done_talk:"Done: one recorded conversation counts for the day.",
     sk_partner:"▶ Partner", sk_partner_n:(i,n)=>`Line ${i} of ${n}`, sk_partner_again:"Again",
-    cn_title:"Consulting basics", cn_prev:"Previous week", cn_next_w:"Next week", cn_next:"next", cn_intro:"A small daily dose for the break that doesn't compete with TOEIC or speaking: 5 case-math questions on weekdays (about 5 min), and one 2-minute English case or market-sizing answer on Sunday (about 15 min). Always say your conclusion first.",
-    cn_task_cm:"Case math, 5 questions (~5 min)", cn_task_cs:t=>`2-minute English case: ${t}`, cn_kind_case:"Case", cn_kind_size:"Market sizing",
+    cn_title:"Finance basics", cn_prev:"Previous week", cn_next_w:"Next week", cn_next:"next", cn_intro:"A small daily dose for the break that also previews next term's corporate finance: 5 finance questions on weekdays (about 5 min, easy to hard, a new topic every 4 days, mixed review at the end), and one 2-minute English case or market-sizing answer on Sunday (about 15 min). Skip it when you're tired.",
+    cn_task_cm:"Finance, 5 questions (~5 min)", cn_task_cs:t=>`2-minute English case: ${t}`, cn_kind_case:"Case", cn_kind_size:"Market sizing",
     cn_cm_intro:"Mental math; paper is fine, no calculator. Type the number only (% optional). Enter moves to the next question; Enter on the last one checks. The timer starts at the first question.",
+    cn_fin_intro:"Calculator or paper is fine. Type the number only (% optional); two decimals are enough. Stuck? Open the formula first; checking shows the working. Enter moves on; Enter on the last one checks.",
+    cn_unit:(n,m,t,d)=>`Unit ${n} / ${m}: ${t} (day ${d} / 4)`, cn_unit_mix:"Mixed review of all units", cn_formula:"Formula", cn_tag_base:"Business math", cn_tag_rev:t=>`Review: ${t}`,
     cn_check:"Check", cn_redo:"Do it again", cn_ans:"Answer", cn_empty:"No answers yet", cn_cm_res:(a,n,s)=>`${a} / ${n} right · ${s}s`, cn_hist:"Recent:",
     cn_how_pct:(p,n,t)=>`${p}% × ${n}: 10% is ${t}, build ${p}% from that.`, cn_how_growth:"Growth = (new − old) ÷ old.", cn_how_margin:"Margin = (revenue − cost) ÷ revenue.",
     cn_how_be:c=>`Break-even = fixed cost ÷ contribution per unit (price − variable cost = ${c}).`, cn_how_b:"1 billion = 10 億.", cn_how_w:"1 million = 100 萬.", cn_how_y:"10 億 = 1 billion.",
     cn_how_72:"Rule of 72: years to double ≈ 72 ÷ growth rate.", cn_how_est:"People × share, with % as a decimal.",
     cn_first:"You opened with: ", cn_self:"Check yourself:", cn_checks:["My first sentence was the answer (a recommendation or a number)","Then 2–3 reasons that don't overlap (MECE)","I used the numbers given and got a result","I ended with one risk or sanity check"],
     cn_again:"After the sample answer, pick a line or two you like and record again.",
-    cn_why:"Answer first, then reasons, is Minto's Pyramid Principle (Minto 1987); a frame up front helps listeners follow and remember the details (Ausubel 1960, advance organizers). Small daily case math: spaced practice lasts longer than cramming (Cepeda et al. 2006), and answering then checking is retrieval practice (Roediger & Karpicke 2006). Fluent arithmetic uses less working memory, so stress is less likely to blank you out (Ashcraft & Kirk 2001). Breaking an estimate into smaller numbers makes it more accurate (MacGregor, Lichtenstein & Slovic 1988). One minute of planning before speaking improves fluency (Yuan & Ellis 2003), and repeating a task improves it (Bygate 2001), so record again after the sample.",
+    cn_why:"Answer first, then reasons, is Minto's Pyramid Principle (Minto 1987); a frame up front helps listeners follow and remember the details (Ausubel 1960, advance organizers). Finance goes easy to hard, one topic per 4 days: beginners learn faster studying a formula and worked solution before solving alone (Sweller & Cooper 1985, worked-example effect), and mixing in one older-topic question helps you pick the right formula (Rohrer & Taylor 2007, interleaving). Small daily doses: spaced practice lasts longer than cramming (Cepeda et al. 2006), and answering then checking is retrieval practice (Roediger & Karpicke 2006). Fluent arithmetic uses less working memory, so stress is less likely to blank you out (Ashcraft & Kirk 2001). Breaking an estimate into smaller numbers makes it more accurate (MacGregor, Lichtenstein & Slovic 1988). One minute of planning before speaking improves fluency (Yuan & Ellis 2003), and repeating a task improves it (Bygate 2001), so record again after the sample.",
     sk_why_txt:"Shadowing improves pronunciation and fluency (Kadota 2019; Hamada 2016). Retelling the same content in less time (4/3/2) builds fluency (Maurice 1983; Nation 1989). Comparing your recording with the script makes you notice gaps (Schmidt 1990). The order from scripted to free speech follows Nation's fluency strand.",
     nav_toeic:"TOEIC", tc_reg:"Registration", tc_reg_from:"Registration opens", tc_reg_to:"Registration closes", tc_reg_soon:n=>`Opens in ${n} days`, tc_reg_left:n=>n?`Open, ${n} days left`:"Closes today", tc_reg_closed:"Closed", tc_reg_done:"Registered ✓", tc_reg_mark:"Registered", tc_reg_opens:d=>`TOEIC registration opens today (closes ${d})`, tc_reg_closing:d=>`TOEIC registration closes ${d}`, tc_setup:"Set up a TOEIC plan", tc_setup_sub:"Enter the test date and scores. The plan runs from today to the day before the test, and each day's task shows on the day cards.", tc_date:"Test date", tc_target:"Target", tc_base:"Current score", tc_make:"Create plan",
     tc_d:n=>n>0?`${n} days to go`:n===0?"Test day":"Test done", tc_exam:d=>`Test ${d}`, tc_best:"Best mock", tc_none:"No mock yet", tc_done:(a,b)=>`${a} of ${b} days done`, tc_edit:"Change date & scores", tc_save:"Save", tc_cancel:"Cancel",
@@ -1657,7 +1661,7 @@ const I18N = {
     grp_daily:"DAILY", grp_study:"STUDY", grp_look:"REVIEW", nav_study:"Study", pg_hid_n:n=>`${n} tucked-away page${n===1?"":"s"}`, pg_hide:"Tuck this page away", pg_show:"Put back in the sidebar", pg_menu_h:p=>`Page "${p}"`, pg_hidden:p=>`"${p}" tucked away. Bring it back from the bottom of the sidebar`,
     hb_today:"Today", hb_radar:"Opportunity radar", rd_sub:"Every Monday Claude looks for competitions, scholarships and internships that fit you, and checks Gmail", rd_empty:"Nothing found yet. Finds show up here after the first scan.", rd_k:{comp:"Competition",sch:"Scholarship",intern:"Internship",other:"Other"}, rd_new:"New", rd_cal:"Add to calendar", rd_task:"Add to tasks", rd_skip:"Skip", rd_back:"Restore", rd_in:"In calendar", rd_tasked:"In tasks", rd_tbd:"Date TBA", rd_dl:d=>`Due ${d}`, rd_mail:"Email", rd_link:"Website", rd_skipped:n=>`${n} skipped`, rd_past:n=>`${n} closed`, rd_last:d=>`Last scan ${d}`, rd_ev_dl:t=>`Due: ${t}`, rd_done_cal:"Added to the HOME calendar; it syncs to Google while HOME is open", rd_done_skip:"Skipped, and its calendar marks are gone", hb_grid:"This week", hb_tasks:"Tasks", hb_week:"Day cards", hb_cal:"Calendar", hb_ov:"Overview strip", hb_menu_h:n=>`Home block "${n}"`, hb_up:"Move up", hb_down:"Move down", hb_hide:"Hide for now", hb_mhide:"Hide on phone only", hb_mshow:"Show on phone too", hb_off:"hidden", hb_moff:"phone", hb_show_tip:"Click to bring it back", hb_hidden:n=>`"${n}" hidden. Click it under "On this page" to bring it back`, hb_top_off:"Put today's card back with the day cards", hb_top_on:"Put today's card at the top",
     mb_tasks:"Tasks", mb_more:"More",
-    wg_plan:"Plan", wg_sum:"Done", wg_todo:"To-dos", wg_dl:"Daily list", wg_consult:"Consulting basics", wg_prev:"Previous week", wg_next:"Next week", wg_this:"This week", wg_none:"Nothing planned this week yet.", wg_how:"Each cell is a day. Click one to open that plan's page (to-dos and the daily list jump to that day's card). Done counts days up to today, without paused days.", wg_s_done:"done", wg_s_part:"partly done", wg_s_miss:"not done", wg_s_todo:"not done yet today", wg_s_fut:"later", wg_s_off:"paused", wg_s_none:"nothing planned",
+    wg_plan:"Plan", wg_sum:"Done", wg_todo:"To-dos", wg_dl:"Daily list", wg_consult:"Finance basics", wg_prev:"Previous week", wg_next:"Next week", wg_this:"This week", wg_none:"Nothing planned this week yet.", wg_how:"Each cell is a day. Click one to open that plan's page (to-dos and the daily list jump to that day's card). Done counts days up to today, without paused days.", wg_s_done:"done", wg_s_part:"partly done", wg_s_miss:"not done", wg_s_todo:"not done yet today", wg_s_fut:"later", wg_s_off:"paused", wg_s_none:"nothing planned",
     st_home:"Today's study", sg_min:m=>`${m} min`, sg_k:{vocab:"Words",listen:"Listening",read:"Reading",speak:"Speaking",write:"Writing",japan:"Japanese",test:"Tests",review:"Review",certs:"Certificates",news:"Finance",consult:"Consulting",other:"Other"}, st_q:"Today's study", st_q_none:"All of today's study is done, or nothing is planned today.", st_q_how:"Ticking here is the same as ticking the row on the day card.", st_mins:n=>`About ${n} min planned`, st_free:h=>`Free today: ${h}`, st_done:l=>`Done today: ${l}`, st_plans:"All plans", st_c_plan:"Plan", st_c_state:"State", st_c_week:"This week", st_pl_how:"This week = days done so far this week. Click a plan to open its page.", st_wait:d=>`Starts ${d}`, st_end:"Finished", st_off:d=>`Paused until ${d}`, st_on:d=>d?`Running until ${d}`:"Running",
     fit_m:{toeic:"20 words or 10 Part 5 questions",japan:"Due flashcards",certs:"Redo yesterday's misses",speak:"Read the script once with the audio",news:"Skim 3 headlines"},
     fit_only:(t,m)=>`Today just: ${t} (${m} min)`, fit_part:m=>`Today ${m} min is enough`, fit_skip:x=>`Skipped today: ${x}`,
@@ -2846,7 +2850,7 @@ function spStop(){ const R=SP.rec; if (!R) return; R.stopping=true; clearInterva
   if (R.sr){ R.sr.onend=()=>setTimeout(finish,100); try{ R.sr.stop(); }catch(e){ finish(); } }
   setTimeout(finish, 1500); }
 
-/* ---------- consulting basics (管顧基本功), shown on the speaking page: weekdays = 5 case-math questions generated from the date (speak/cm_<date> {type:"cm",date,ans,ok,sec,done});
+/* ---------- basics (財管基本功, was 管顧基本功), shown on the speaking page: weekdays = 5 finance questions generated from the date (FIN_UNITS, easy → hard; before 2026-12-29 case math) (speak/cm_<date> {type:"cm",date,ans,ok,sec,done});
    Sundays = one 2-minute English case or market-sizing answer, answer first (speak/cs_<date> {type:"case",date,k,tries,checks,done}; prompts in CN_CASES).
    Dates follow settings.consult {start,end,off} or, when unset, the speaking plan; settings.consult.stop=true hides it. TOEIC make-up days (toeic.moves) and the exam day get no case. ---------- */
 const CN={draft:{}, t0:{}};
@@ -2862,7 +2866,7 @@ function cnNext(ds){ for (let d=ds, i=0; i<120; d=addDays(d,1), i++) if (cnKind(
 function cnVirtualLi(ds){ const k=cnKind(ds); if (!k) return ""; const done=cnDone(ds);
   return `<li class="item tc-v ${done?"done":""}"><input type="checkbox" data-act="cn-toggle" data-date="${ds}" ${done?"checked":""} aria-label="${T("done")}"><span class="t">${k==="cm"?"🧮 "+esc(T("cn_task_cm")):"💼 "+esc(T("cn_task_cs", CN_CASES[cnCaseIdx(ds)].title))}</span><span class="acts"><button class="ghost mini" data-act="cn-go" data-date="${ds}">${T("sk_go")}</button></span></li>`; }
 function cnSetDone(ds, on){ const k=cnKind(ds); if (!k) return; const id=k+"_"+ds, x={...(cnSaved(id)||{}), id, type:k==="cm"?"cm":"case", date:ds, done:on}; save("speak/"+id, x, 200); }
-/* case math: 5 of 7 question types, numbers picked from the date so a day's set never changes */
+/* old case math (kept for days answered before 2026-12-29): 5 of 7 question types, numbers picked from the date so a day's set never changes */
 function cmSet(ds){ let seed=[...("cm"+ds)].reduce((a,c)=>a*31+c.charCodeAt(0)|0,11); const rnd=()=>((seed=Math.imul(seed^seed>>>15,2246822507)+0x6d2b79f5|0)>>>0)/4294967296, pk=a=>a[Math.floor(rnd()*a.length)];
   const f=n=>Number(n.toFixed(2)).toLocaleString("en-US");
   const G=[
@@ -2876,18 +2880,80 @@ function cmSet(ds){ let seed=[...("cm"+ds)].reduce((a,c)=>a*31+c.charCodeAt(0)|0
     ()=>{ const r=pk([3,4,6,8,9,12,18]); return {q:`Growing ${r}% a year, about how many years to double?`, a:72/r, tol:0.1, how:T("cn_how_72")}; },
     ()=>{ const p=pk([23.4,19,13,8.5]), s=pk([12,18,25,38,42,65]); return {q:`${p} million people, ${s}% of them buy it. How many million buyers?`, a:p*s/100, tol:0.02, how:T("cn_how_est")}; } ];
   const order=G.map((g,i)=>[rnd(),i]).sort((a,b)=>a[0]-b[0]).slice(0,5).map(x=>x[1]).sort((a,b)=>a-b); return order.map(i=>G[i]()); }
+/* finance practice (財管): weekdays from 2026-12-29 on. One unit per 4 practice days, easy → hard, then mixed review.
+   Each day: 1 shared business-math question (break-even, margin, growth) + 3 from this unit + 1 from an earlier unit (spaced review).
+   Days answered before the switch keep their old case-math set (saved record without v). */
+const FIN_UNITS=[
+ {zh:"貨幣時間價值：單筆", en:"Time value of money: single sums", G:[
+  r=>{ const p=r.pk([10000,20000,50000,100000]), i=r.pk([2,4,5,10]), n=r.pk([2,3]); const a=p*(1+i/100)**n; return {q:`把 ${r.f(p)} 元存 ${n} 年，年利率 ${i}%、每年複利。${n} 年後的終值（FV）是多少元？`, a, f:"FV = PV ×（1 + r）ⁿ", how:`${r.f(p)} × ${(1+i/100).toFixed(2)}^${n} = ${r.f(a)}`}; },
+  r=>{ const p=r.pk([10000,20000,50000]), i=r.pk([2,5,10]), n=r.pk([2,3,5]); const a=p*i/100*n; return {q:`${r.f(p)} 元、年利率 ${i}%、${n} 年，用「單利」算總共賺多少利息？`, a, f:"單利利息 = 本金 × r × n（利息不再生利息）", how:`${r.f(p)} × ${i}% × ${n} = ${r.f(a)}`}; },
+  r=>{ const fv=r.pk([11000,12100,50000,100000]), i=r.pk([5,10]), n=r.pk([1,2]); const a=fv/(1+i/100)**n; return {q:`${n} 年後會拿到 ${r.f(fv)} 元，折現率 ${i}%。這筆錢的現值（PV）是多少元？`, a, f:"PV = FV ÷（1 + r）ⁿ", how:`${r.f(fv)} ÷ ${(1+i/100).toFixed(2)}^${n} = ${r.f(a)}`}; },
+  r=>{ const i=r.pk([3,4,6,8,9,12]); return {q:`年報酬率 ${i}%，大約幾年錢會翻倍？`, a:72/i, tol:0.1, f:"72 法則：翻倍年數 ≈ 72 ÷ 年報酬率（%）", how:`72 ÷ ${i} = ${r.f(72/i)}`}; } ]},
+ {zh:"年金與永續年金", en:"Annuities and perpetuities", G:[
+  r=>{ const c=r.pk([1000,2000,5000,12000]), i=r.pk([4,5,8,10]); return {q:`每年永遠領 ${r.f(c)} 元（永續年金），折現率 ${i}%。現值是多少元？`, a:c/(i/100), f:"永續年金 PV = C ÷ r", how:`${r.f(c)} ÷ ${i}% = ${r.f(c/(i/100))}`}; },
+  r=>{ const c=r.pk([1000,2000,3000]), i=r.pk([8,10,12]), g=r.pk([2,3,4]); const a=c/((i-g)/100); return {q:`明年起每年領 ${r.f(c)} 元，之後每年成長 ${g}%，永遠持續。折現率 ${i}%，現值是多少元？`, a, f:"成長永續年金 PV = C₁ ÷（r − g）", how:`${r.f(c)} ÷（${i}% − ${g}%）= ${r.f(a)}`}; },
+  r=>{ const c=r.pk([10000,20000,30000]), i=r.pk([5,10]), n=r.pk([3,5]); const fac=(1-(1+i/100)**-n)/(i/100), x=Number(fac.toFixed(3)); return {q:`每年年底領 ${r.f(c)} 元、共 ${n} 年，折現率 ${i}%。年金現值因子（PVIFA）= ${x}。現值是多少元？`, a:c*x, f:"年金 PV = 每期金額 × PVIFA", how:`${r.f(c)} × ${x} = ${r.f(c*x)}`}; },
+  r=>{ const c=r.pk([5000,10000,12000]), i=r.pk([5,10]), n=r.pk([3,5]); const fac=((1+i/100)**n-1)/(i/100), x=Number(fac.toFixed(3)); return {q:`每年年底存 ${r.f(c)} 元、共 ${n} 年，年利率 ${i}%。年金終值因子（FVIFA）= ${x}。最後會有多少元？`, a:c*x, f:"年金 FV = 每期金額 × FVIFA", how:`${r.f(c)} × ${x} = ${r.f(c*x)}`}; },
+  r=>{ const i=r.pk([6,12,24]); const a=((1+i/1200)**12-1)*100; return {q:`年利率 ${i}%、每月複利。有效年利率（EAR）是多少 %？`, a, tol:0.02, f:"EAR =（1 + 年利率 ÷ 12）¹² − 1", how:`（1 + ${i}% ÷ 12）¹² − 1 = ${r.f(a)}%`}; } ]},
+ {zh:"NPV 與回收期", en:"NPV and payback", G:[
+  r=>{ const inv=r.pk([1000,2000,5000]), i=r.pk([5,10]), k=r.pk([1.1,1.2,1.05,1.15]); const cf=inv*k, a=cf/(1+i/100)-inv; return {q:`今天投入 ${r.f(inv)} 萬，1 年後回收 ${r.f(cf)} 萬，資金成本 ${i}%。NPV 是多少萬？`, a, tol:0.02, f:"NPV = 未來現金流的現值 − 期初投入", how:`${r.f(cf)} ÷ ${(1+i/100).toFixed(2)} − ${r.f(inv)} = ${r.f(a)}（大於 0 就值得做）`}; },
+  r=>{ const inv=r.pk([600,900,1200,1500]), cf=r.pk([200,300,400]); return {q:`投入 ${r.f(inv)} 萬，之後每年固定回收 ${cf} 萬。回收期（payback period）是幾年？`, a:inv/cf, f:"回收期 = 期初投入 ÷ 每年現金流（每年一樣時）", how:`${r.f(inv)} ÷ ${cf} = ${r.f(inv/cf)} 年`}; },
+  r=>{ const inv=r.pk([1000,2000]), cf=r.pk([300,500,600]), x=r.pk([3.791,3.170,4.212]); const a=cf*x-inv; return {q:`投入 ${r.f(inv)} 萬，每年回收 ${cf} 萬。用資金成本算出的年金現值因子 = ${x}。NPV 是多少萬？`, a, tol:0.02, f:"NPV = 每年現金流 × PVIFA − 期初投入", how:`${cf} × ${x} − ${r.f(inv)} = ${r.f(a)}`}; },
+  r=>{ const inv=r.pk([1000,2000,4000]), k=r.pk([1.1,1.25,0.9,1.4]); const pv=inv*k; return {q:`投入 ${r.f(inv)} 萬，未來現金流的現值合計 ${r.f(pv)} 萬。獲利指數（PI）是多少？`, a:k, f:"PI = 未來現金流現值 ÷ 期初投入；大於 1 才值得做", how:`${r.f(pv)} ÷ ${r.f(inv)} = ${k}`}; } ]},
+ {zh:"IRR 與報酬率", en:"IRR and returns", G:[
+  r=>{ const inv=r.pk([100,200,500,1000]), g=r.pk([5,8,10,12,20]); return {q:`今天投入 ${r.f(inv)} 萬，1 年後拿回 ${r.f(inv*(1+g/100))} 萬。IRR 是多少 %？`, a:g, f:"一期的 IRR = 拿回 ÷ 投入 − 1", how:`${r.f(inv*(1+g/100))} ÷ ${r.f(inv)} − 1 = ${g}%`}; },
+  r=>{ const inv=r.pk([100,1000,2500]), g=r.pk([5,10,20]); const fv=inv*(1+g/100)**2; return {q:`今天投入 ${r.f(inv)} 萬，2 年後一次拿回 ${r.f(fv)} 萬，中間沒有現金流。IRR 是多少 %？`, a:g, f:"IRR =（拿回 ÷ 投入）^(1/n) − 1", how:`（${r.f(fv)} ÷ ${r.f(inv)}）^½ − 1 = ${g}%`}; },
+  r=>{ const p=r.pk([90,95,96,98]); const a=(100/p-1)*100; return {q:`一張 1 年後還 100 元的零息債券，今天價格 ${p} 元。到期殖利率（YTM）是多少 %？`, a, tol:0.02, f:"零息債 YTM = 面額 ÷ 價格 − 1", how:`100 ÷ ${p} − 1 = ${r.f(a)}%`}; },
+  r=>{ const inv=r.pk([500,800,1000,2000]), c=r.pk([40,50,60,100]); const a=c/inv*100; return {q:`花 ${r.f(inv)} 萬買一個每年永遠收 ${c} 萬租金的店面。報酬率（IRR）是多少 %？`, a, f:"永續現金流的 IRR = 每年現金流 ÷ 投入", how:`${c} ÷ ${r.f(inv)} = ${r.f(a)}%`}; },
+  r=>{ const b=r.pk([50,80,100]), e=r.pk([55,60,90,110,120]), d=r.pk([0,2,3,5]); const a=(e+d-b)/b*100; return {q:`股票 ${b} 元買進，1 年後 ${e} 元賣出，中間領了 ${d} 元股利。持有期間報酬率是多少 %？`, a, f:"持有報酬率 =（賣價 − 買價 + 股利）÷ 買價", how:`（${e} − ${b} + ${d}）÷ ${b} = ${r.f(a)}%`}; } ]},
+ {zh:"資金成本", en:"Cost of capital", G:[
+  r=>{ const k=r.pk([4,5,6,8]), t=r.pk([20,25]); const a=k*(1-t/100); return {q:`借款利率 ${k}%，公司稅率 ${t}%。稅後負債成本是多少 %？`, a, f:"稅後負債成本 = 利率 ×（1 − 稅率）；利息可以抵稅", how:`${k}% ×（1 − ${t}%）= ${r.f(a)}%`}; },
+  r=>{ const rf=r.pk([1,1.5,2]), b=r.pk([0.8,1,1.2,1.5]), mp=r.pk([5,6,8]); const a=rf+b*mp; return {q:`無風險利率 ${rf}%，β = ${b}，市場風險溢酬 ${mp}%。用 CAPM 算股東要求報酬率是多少 %？`, a, f:"CAPM：Re = Rf + β × 市場風險溢酬", how:`${rf}% + ${b} × ${mp}% = ${r.f(a)}%`}; },
+  r=>{ const we=r.pk([40,50,60,70]), re=r.pk([10,12,14]), rd=r.pk([3,4,5]); const a=we/100*re+(100-we)/100*rd; return {q:`股東權益占 ${we}%、要求報酬 ${re}%；負債占 ${100-we}%、稅後成本 ${rd}%。WACC 是多少 %？`, a, f:"WACC = 權益比重 × Re + 負債比重 × 稅後 Rd", how:`${we}% × ${re}% + ${100-we}% × ${rd}% = ${r.f(a)}%`}; },
+  r=>{ const d=r.pk([2,3,4,5]), p=r.pk([50,60,80,100]), g=r.pk([2,3,5]); const a=d/p*100+g; return {q:`明年預期股利 ${d} 元，股價 ${p} 元，股利每年成長 ${g}%。股東要求報酬率是多少 %？`, a, f:"股利成長模型：Re = D₁ ÷ P + g", how:`${d} ÷ ${p} + ${g}% = ${r.f(a)}%`}; } ]},
+ {zh:"財務比率", en:"Financial ratios", G:[
+  r=>{ const ca=r.pk([300,450,600,800]), cl=r.pk([200,250,300,400]); return {q:`流動資產 ${ca} 億，流動負債 ${cl} 億。流動比率是幾倍？`, a:ca/cl, f:"流動比率 = 流動資產 ÷ 流動負債（看短期償債能力）", how:`${ca} ÷ ${cl} = ${r.f(ca/cl)} 倍`}; },
+  r=>{ const ta=r.pk([500,800,1000,1200]), dr=r.pk([30,40,55,60]); const d=ta*dr/100; return {q:`總資產 ${r.f(ta)} 億，總負債 ${r.f(d)} 億。負債比率是多少 %？`, a:dr, f:"負債比率 = 總負債 ÷ 總資產", how:`${r.f(d)} ÷ ${r.f(ta)} = ${dr}%`}; },
+  r=>{ const e=r.pk([200,400,500,800]), ni=r.pk([20,30,40,60,80]); const a=ni/e*100; return {q:`淨利 ${ni} 億，股東權益 ${e} 億。ROE 是多少 %？`, a, f:"ROE = 淨利 ÷ 股東權益", how:`${ni} ÷ ${e} = ${r.f(a)}%`}; },
+  r=>{ const cogs=r.pk([365,730,1095,1460]), inv=r.pk([73,146,182.5,365]); const tv=cogs/inv; return {q:`銷貨成本 ${r.f(cogs)} 億，平均存貨 ${r.f(inv)} 億。存貨週轉天數是幾天？（一年 365 天）`, a:365/tv, f:"存貨週轉率 = 銷貨成本 ÷ 平均存貨；週轉天數 = 365 ÷ 週轉率", how:`週轉率 ${r.f(cogs)} ÷ ${r.f(inv)} = ${r.f(tv)}，365 ÷ ${r.f(tv)} = ${r.f(365/tv)} 天`}; },
+  r=>{ const m=r.pk([5,8,10]), t=r.pk([0.8,1,1.2,1.5]), em=r.pk([1.5,2,2.5]); const a=m*t*em; return {q:`淨利率 ${m}%，總資產週轉率 ${t} 次，權益乘數 ${em}。用杜邦分析算 ROE 是多少 %？`, a, f:"杜邦：ROE = 淨利率 × 總資產週轉率 × 權益乘數", how:`${m}% × ${t} × ${em} = ${r.f(a)}%`}; } ]},
+ {zh:"營運與財務槓桿", en:"Operating and financial leverage", G:[
+  r=>{ const cm=r.pk([400,500,600,900]), k=r.pk([2,2.5,3,4]); const ebit=cm/k; return {q:`邊際貢獻（營收 − 變動成本）${cm} 萬，EBIT ${r.f(ebit)} 萬。營運槓桿度（DOL）是多少？`, a:k, f:"DOL = 邊際貢獻 ÷ EBIT", how:`${cm} ÷ ${r.f(ebit)} = ${k}`}; },
+  r=>{ const ebit=r.pk([200,300,400,500]), k=r.pk([1.25,1.5,2]); const it=ebit-ebit/k; return {q:`EBIT ${ebit} 萬，利息費用 ${r.f(it)} 萬。財務槓桿度（DFL）是多少？`, a:k, f:"DFL = EBIT ÷（EBIT − 利息）", how:`${ebit} ÷（${ebit} − ${r.f(it)}）= ${k}`}; },
+  r=>{ const dol=r.pk([1.5,2,3]), dfl=r.pk([1.2,1.5,2]); return {q:`DOL = ${dol}，DFL = ${dfl}。總槓桿度（DTL）是多少？`, a:dol*dfl, f:"DTL = DOL × DFL", how:`${dol} × ${dfl} = ${r.f(dol*dfl)}`}; },
+  r=>{ const dol=r.pk([2,2.5,3,4]), s=r.pk([5,10,-10,20]); return {q:`DOL = ${dol}。營收成長 ${s}% 時，EBIT 大約變動多少 %？`, a:dol*s, f:"EBIT 變動 % ≈ DOL × 營收變動 %", how:`${dol} × ${s}% = ${r.f(dol*s)}%`}; },
+  r=>{ const dtl=r.pk([2,3,4.5]), s=r.pk([5,10,-10]); return {q:`DTL = ${dtl}。營收掉 / 漲 ${s}% 時，每股盈餘（EPS）大約變動多少 %？`, a:dtl*s, f:"EPS 變動 % ≈ DTL × 營收變動 %", how:`${dtl} × ${s}% = ${r.f(dtl*s)}%`}; } ]} ];
+/* shared with competitions and case interviews: break-even, margin, growth */
+const FIN_BASE=[
+  r=>{ const fx=r.pk([60,90,120,150,240]), p=r.pk([40,50,60,80,100]), c=r.pk([10,15,20,25,30]); return {q:`固定成本 ${fx} 萬，售價 ${p} 元、每單位變動成本 ${p-c} 元。損益兩平要賣幾萬個？`, a:fx/c, f:"損益兩平量 = 固定成本 ÷（售價 − 變動成本）", how:`${fx} 萬 ÷ ${c} = ${r.f(fx/c)} 萬個`}; },
+  r=>{ const rv=r.pk([800,1200,2400,3600,5000]), m=r.pk([10,12.5,15,20,25,30,35]); return {q:`營收 ${r.f(rv)} 萬，銷貨成本 ${r.f(rv*(1-m/100))} 萬。毛利率是多少 %？`, a:m, f:"毛利率 =（營收 − 銷貨成本）÷ 營收", how:`（${r.f(rv)} − ${r.f(rv*(1-m/100))}）÷ ${r.f(rv)} = ${m}%`}; },
+  r=>{ const a0=r.pk([40,60,80,120,250,400]), g=r.pk([5,10,15,20,25,-10,-20]); return {q:`營收從 ${a0} 億變成 ${r.f(a0*(1+g/100))} 億。成長率是多少 %？`, a:g, f:"成長率 =（新 − 舊）÷ 舊", how:`（${r.f(a0*(1+g/100))} − ${a0}）÷ ${a0} = ${g}%`}; } ];
+function finName(U){ return S.lang==="en"?U.en:U.zh; }
+function finDayNo(ds){ const c=cnCfg(); if (!c) return 0; let n=0; for (let d=c.start>FIN_FROM?c.start:FIN_FROM, i=0; d<ds && i<400; d=addDays(d,1), i++) if (cnKind(d)==="cm") n++; return n; }
+const FIN_DAYS=4, FIN_FROM="2026-12-29";
+function finUnit(ds){ return Math.floor(finDayNo(ds)/FIN_DAYS); }
+function finSet(ds){ let seed=[...("fin"+ds)].reduce((a,c)=>a*31+c.charCodeAt(0)|0,7); const rnd=()=>((seed=Math.imul(seed^seed>>>15,2246822507)+0x6d2b79f5|0)>>>0)/4294967296;
+  const r={pk:a=>a[Math.floor(rnd()*a.length)], f:n=>Number(n.toFixed(2)).toLocaleString("en-US")}, shuf=a=>a.map(x=>[rnd(),x]).sort((p,q)=>p[0]-q[0]).map(x=>x[1]);
+  const u=finUnit(ds), out=[r.pk(FIN_BASE)(r)];
+  if (u<FIN_UNITS.length){ const now=shuf(FIN_UNITS[u].G); out.push(...now.slice(0, u?3:4).map(g=>({...g(r), u})));
+    if (u){ const pu=Math.floor(rnd()*u); out.push({...r.pk(FIN_UNITS[pu].G)(r), u:pu, rev:true}); } }
+  else shuf(FIN_UNITS.map((x,i)=>i)).slice(0,4).forEach(i=>out.push({...r.pk(FIN_UNITS[i].G)(r), u:i, rev:true}));
+  return out.map((q,i)=>i===0?{...q, base:true}:q); }
+/* the set a day shows: old case-math set if that day was answered before the switch */
+function cmFor(ds){ const x=cnSaved("cm_"+ds); return x && x.ans && !x.v ? cmSet(ds) : finSet(ds); }
 function cmNum(s){ const v=parseFloat(String(s||"").replace(/[,\s%$]/g,"").replace(/[^\d.\-]/g,"")); return isNaN(v)?null:v; }
 function cmOk(q, s){ const v=cmNum(s); return v!=null && Math.abs(v-q.a)<=Math.max((q.tol||0.01)*Math.abs(q.a),0.05); }
-function cmView(ds){ const qs=cmSet(ds), x=cnSaved("cm_"+ds), graded=!!(x&&x.ans), dr=CN.draft[ds]||[];
+function cmView(ds){ const qs=cmFor(ds), x=cnSaved("cm_"+ds), graded=!!(x&&x.ans), dr=CN.draft[ds]||[], fin=!(graded&&!x.v), u=finUnit(ds), U=FIN_UNITS[u];
   const hist=Object.values(S.speak).filter(r=>r&&r.type==="cm"&&r.ans).sort((a,b)=>b.date<a.date?-1:1).slice(0,7);
-  return `<p class="cn-note">${T("cn_cm_intro")}</p><ol class="cm-qs">${qs.map((q,i)=>{ const a=graded?x.ans[i]:(dr[i]||""), ok=graded&&cmOk(q,a);
-    return `<li class="cm-q ${graded?(ok?"ok":"bad"):""}"><span>${esc(q.q)}</span><input class="cm-in" inputmode="decimal" autocomplete="off" data-d="${ds}" data-i="${i}" value="${esc(a)}" ${graded?"readonly":""} aria-label="${esc(q.q)}">${graded?`<div class="cn-note">${ok?"✓":"✗ "+T("cn_ans")+" "+Number(q.a.toFixed(2))}｜${esc(q.how)}</div>`:""}</li>`; }).join("")}</ol>
+  const tag=q=>q.base?T("cn_tag_base"):q.rev?T("cn_tag_rev", finName(FIN_UNITS[q.u])):"";
+  return `${fin?`<p class="cn-unit"><b>${U?T("cn_unit", u+1, FIN_UNITS.length, finName(U), finDayNo(ds)%FIN_DAYS+1):T("cn_unit_mix")}</b></p>`:""}<p class="cn-note">${T(fin?"cn_fin_intro":"cn_cm_intro")}</p><ol class="cm-qs">${qs.map((q,i)=>{ const a=graded?x.ans[i]:(dr[i]||""), ok=graded&&cmOk(q,a);
+    return `<li class="cm-q ${graded?(ok?"ok":"bad"):""}">${tag(q)?`<span class="cn-tag">${esc(tag(q))}</span>`:""}<span>${esc(q.q)}</span>${q.f&&!graded?`<details class="cn-f"><summary>${T("cn_formula")}</summary>${esc(q.f)}</details>`:""}<input class="cm-in" inputmode="decimal" autocomplete="off" data-d="${ds}" data-i="${i}" value="${esc(a)}" ${graded?"readonly":""} aria-label="${esc(q.q)}">${graded?`<div class="cn-note">${ok?"✓":"✗ "+T("cn_ans")+" "+Number(q.a.toFixed(2))}｜${q.f?esc(q.f)+"：":""}${esc(q.how)}</div>`:""}</li>`; }).join("")}</ol>
     <div class="sp-tools">${graded?`<b>${T("cn_cm_res",x.ok,qs.length,x.sec)}</b><button class="ghost mini" data-act="cm-redo" data-date="${ds}">${T("cn_redo")}</button>`:`<button class="primary" data-act="cm-check" data-date="${ds}">${T("cn_check")}</button>`}</div>
     ${hist.length?`<p class="sub">${T("cn_hist")} ${hist.map(r=>`${md(r.date)} ${r.ok}/5 · ${r.sec}s`).join("｜")}</p>`:""}`; }
-function cmCheck(ds){ const qs=cmSet(ds), dr=[...document.querySelectorAll(`.cm-in[data-d="${ds}"]`)].map(e=>e.value.trim()), ans=qs.map((q,i)=>dr[i]||(CN.draft[ds]||[])[i]||"");
+function cmCheck(ds){ const qs=finSet(ds), dr=[...document.querySelectorAll(`.cm-in[data-d="${ds}"]`)].map(e=>e.value.trim()), ans=qs.map((q,i)=>dr[i]||(CN.draft[ds]||[])[i]||"");
   if (!ans.some(Boolean)){ toast(T("cn_empty")); return; }
   const ok=qs.filter((q,i)=>cmOk(q,ans[i])).length, sec=Math.max(1,Math.round((Date.now()-(CN.t0[ds]||Date.now()))/1000));
-  save("speak/cm_"+ds, {id:"cm_"+ds, type:"cm", date:ds, ans, ok, sec, at:Date.now(), done:true}, 200); delete CN.draft[ds]; delete CN.t0[ds]; render(); }
+  save("speak/cm_"+ds, {id:"cm_"+ds, type:"cm", date:ds, ans, ok, sec, at:Date.now(), done:true, v:2}, 200); delete CN.draft[ds]; delete CN.t0[ds]; render(); }
 function csView(ds){ const x=cnCaseDoc(ds), live=SP.rec&&SP.rec.date===x.id, last=(x.tries||[])[(x.tries||[]).length-1], ch=x.checks||{};
   const sr=!!(window.SpeechRecognition||window.webkitSpeechRecognition);
   const first=last&&last.said?spWords(last.said).slice(0,22).join(" "):"";
@@ -3761,7 +3827,7 @@ function crRevParts(ds){ const t=T("cr_rv"), out=[]; const fm=cfAll().list.find(
   const fmAt=d0=>{ if (!fm) return null; for (let d=d0, i=0; i<6; d=addDays(d,1), i++){ const k=cfTask(fm,d); if (k) return [d, k.replace(T("cf_mins",+fm.mins||30),"").replace(T("cf_redo"),"")]; } return null; };
   const a=fmAt(addDays(ds,-6)), b=fmAt(addDays(ds,-27)); if (a||b) out.push({ic:"🏦", t:t.cf(a?md(a[0])+" "+a[1]:"", b?md(b[0])+" "+b[1]:"")});
   let cm=null; for (let d=addDays(ds,-6); d<ds; d=addDays(d,1)) if (cnKind(d)==="cm"){ cm=d; break; }
-  if (cm) out.push({ic:"🧮", t:t.cm(md(cm)), qs:cmSet(cm)});
+  if (cm) out.push({ic:"🧮", t:t.cm(md(cm)), qs:cmFor(cm)});
   let sp=null; for (let d=addDays(ds,-6); d<ds; d=addDays(d,1)){ const x=spDoc(d); if (x && x.title && !String(d).startsWith("c")){ sp=[d,x.title]; break; } }
   if (sp) out.push({ic:"🗣", t:t.sk(md(sp[0]), sp[1]), go:sp[0]});
   const r=crCfg().wb.retro; if (r){ if (crSunAfter(addDays(r,7))===ds) out.push({ic:"🏆", t:t.retro1}); if (crSunAfter(addDays(r,28))===ds) out.push({ic:"🏆", t:t.retro2}); }
