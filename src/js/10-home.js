@@ -1,8 +1,8 @@
 /* ---------- HOME ---------- */
-function dueBadge(due, time){
+function dueBadge(due, time, until){
   if (!due) return "";
-  const diff=(parse(due)-parse(today()))/864e5;
-  return `<span class="due ${diff<=2?"soon":""}" title="${esc(due)}">${diff<0?T("late"):""}${md(due)} ${dow(due)}${time?" "+time:""}</span>`;
+  const diff=(parse(until||due)-parse(today()))/864e5;
+  return `<span class="due ${diff<=2?"soon":""}" title="${esc(due+(until?" ~ "+until:""))}">${diff<0?T("late"):""}${md(due)} ${dow(due)}${until?" – "+md(until)+" "+dow(until):""}${time?" "+time:""}</span>`;
 }
 /* ---------- cards: which ones show, kept in settings/main ---------- */
 /* daily list: settings.dailyList [{id,t}] shows up every day (today onward) in the 其他 section of the day card; ticking it writes a real item {dl:id} */
@@ -57,7 +57,7 @@ function viewHome(){
     const nums=olNums(open), moveBtns=t=>bl.filter(b=>b.id!==bk).map(b=>`<button class="icon-btn" data-act="task-move" data-id="${t.id}" data-to="${b.id}" title="${esc(T("move_to",bName(b)))}">${b.name?esc("→"+b.name.slice(0,2)):T("mv_"+b.id)}</button>`).join("");
     const li = (t,i) => t.k ? blkLi(t,{task:t.id},nums[i],`<span class="acts">${moveBtns(t)}<button class="icon-btn" data-act="task-del" data-id="${t.id}" title="${T("del")}">✕</button></span>`,`draggable="true" data-task="${t.id}"`) : `<li class="item ${t.done?"done":""}" draggable="true" data-task="${t.id}">
         <input type="checkbox" ${t.done?"checked":""} data-act="task-toggle" data-id="${t.id}" aria-label="${T("done")}">
-        <span class="t${fmC(t)}">${esc(t.title)}${noteHtml(t.id, t.note)}</span>${dueBadge(t.due, t.time)}
+        <span class="t${fmC(t)}">${esc(t.title)}${noteHtml(t.id, t.note)}</span>${dueBadge(t.due, t.time, qkU(t))}
         <span class="acts">${t.due&&!t.done?`<button class="icon-btn" data-act="split-open" data-id="${t.id}" title="${T("sp_btn")}">✂</button>`:""}
           ${bl.filter(b=>b.id!==bk).map(b=>`<button class="icon-btn" data-act="task-move" data-id="${t.id}" data-to="${b.id}" title="${esc(T("move_to",bName(b)))}">${b.name?esc("→"+b.name.slice(0,2)):T("mv_"+b.id)}</button>`).join("")}
           <button class="icon-btn" data-act="task-del" data-id="${t.id}" title="${T("del")}">✕</button>
@@ -121,7 +121,7 @@ function overview(tasks){
   let wn=0, wk_=0; const per={}; pinned().forEach(p=>per[p]={n:0,k:0});
   wk.forEach(ds=>{ if(!hasDay(ds)) return; const d=day(ds), s=dayStats(d); wn+=s.n; wk_+=s.k; (d.projects||[]).forEach(p=>{ if(!per[p.name]) return; per[p.name].n+=p.items.filter(i=>!i.k).length; per[p.name].k+=p.items.filter(i=>i.d).length; }); });
   const open=tasks.filter(x=>!x.done);
-  const overdue=open.filter(x=>x.due && x.due<t).length, soon=open.filter(x=>x.due && x.due>=t && (parse(x.due)-parse(t))/864e5<=3).length;
+  const overdue=open.filter(x=>x.due && tEnd(x)<t).length, soon=open.filter(x=>x.due && x.due>=t && (parse(x.due)-parse(t))/864e5<=3).length;
   const bar=(k,n)=>`<div class="progress"><i style="width:${n?k/n*100:0}%"></i></div>`;
   const tn=ts.n+car.length, tk=ts.k;
   const projStat=name=>{ let n=0,k=0; wk.forEach(ds=>{ if(!hasDay(ds)) return; (day(ds).projects||[]).forEach(p=>{ if(p.name!==name) return; n+=p.items.filter(i=>!i.k).length; k+=p.items.filter(i=>i.d).length; }); }); return {n,k}; };

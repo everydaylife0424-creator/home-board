@@ -18,10 +18,10 @@ document.addEventListener("submit", e=>{
   if (act==="dl-add"){ const inp=f.querySelector("input"); if (QK_HR.test(inp.value)){ dlSave([...dlList(), {id:uid(), t:"", k:"hr"}]); inp.value=""; clearSlash(f); render(); setTimeout(()=>document.getElementById(inp.id)?.focus(),0); return; } const sc=[[/^\[\s?\]\s+/,"td"],[/^[-*•]\s+/,"ul"],[/^\d+[.)]\s+/,"ol"]].find(([re])=>re.test(inp.value)); if (sc) inp.value=inp.value.replace(sc[0],"");
     const m=slashMode(f), v=inp.value.trim(); if (!v) return; const k=sc?sc[1]:(m.k||"ul");
     S.dlLast=k; dlSave([...dlList(), {id:uid(), t:v, ...(k!=="ul"?{k}:{})}]); inp.value=""; render(); if (inp.id==="add-dl") setTimeout(()=>{ const i=document.getElementById("add-dl"); if (!i) return; const L={ol:"1. "+T("sl_numbered"),td:"☐ "+T("sl_todo")}; if (L[S.dlLast]) setSlash(i.form,{k:S.dlLast},L[S.dlLast]); i.focus(); },0); else { S.cm=null; renderCm(); } return; }
-  if (act==="cd-add"){ const ti=document.getElementById("cd-t"), di=document.getElementById("cd-d"), r=qkRead(ti.value, di.value);
+  if (act==="cd-add"){ const ti=document.getElementById("cd-t"), di=document.getElementById("cd-d"), ui=document.getElementById("cd-u"), r=qkRead(ti.value, di.value, ui&&ui.value);
     if (!r.title || !r.date){ toast(T(r.title?"qk_need_d":"cd_need")); (r.title?di:ti).focus(); return; }
-    const id=uid(), tk={id,title:r.title,bucket:urgSoon(r.date)?urgBucket():nagBucket(),done:false,due:r.date,cal:true,qk:true,createdAt:Date.now()}; if (r.time) tk.time=r.time; if (r.end) tk.end=r.end; if (r.note) tk.note=r.note;
-    save("tasks/"+id,tk,50); ti.value=""; di.value=""; toast(T("cd_ok",md(r.date)+(r.time?" "+r.time:""),bName(bucketList().find(b=>b.id===tk.bucket)||{id:tk.bucket}))); render();
+    const id=uid(), tk={id,title:r.title,bucket:urgSoon(r.date)?urgBucket():nagBucket(),done:false,due:r.date,cal:true,qk:true,createdAt:Date.now()}; if (r.until) tk.until=r.until; if (r.time) tk.time=r.time; if (r.end) tk.end=r.end; if (r.note) tk.note=r.note;
+    save("tasks/"+id,tk,50); ti.value=""; di.value=""; if (ui) ui.value=""; toast(T("cd_ok",md(r.date)+(r.until?"~"+md(r.until):"")+(r.time?" "+r.time:""),bName(bucketList().find(b=>b.id===tk.bucket)||{id:tk.bucket}))); render();
     clearTimeout(timers.get("tasks/"+id)); flush("tasks/"+id); S.qkLast=document.getElementById("cd-rem")?.checked ? id : null; render(); return; }
   if (act==="task-add"){
     const inp=f.querySelector("input[type=text]"), due=f.querySelector("input[type=date]");

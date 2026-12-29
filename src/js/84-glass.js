@@ -2,11 +2,11 @@
    行事曆 page (week cards + done calendar moved off home), task inspector panel. Adam picked it 2026-12-26.
    The look is per device (localStorage home.glass, default on); sidebar「玻璃外觀」turns it off. ---------- */
 Object.assign(I18N.zh, { nav_cal:"行事曆", grp_other:"其他", glass_btn:"玻璃外觀", glass_on:"開", glass_off:"關",
-  cal_sub:"每天的卡片和完成月曆，從首頁移過來", in_title:"標題", in_due:"日期", in_time:"時間", in_note:"備註", in_bucket:"放在哪一欄",
+  cal_sub:"每天的卡片和完成月曆，從首頁移過來", in_title:"標題", in_due:"日期", in_until:"到（多天才填）", in_time:"時間", in_note:"備註", in_bucket:"放在哪一欄",
   in_done:"標成完成", in_undone:"改回未完成", in_close:"關閉", in_del:"刪除", in_hint:"點任一件待辦就會在這裡打開",
   rd_here:"機會雷達", wp_btns:"桌布", hb_hid_n:n=>`收起來的段落 ${n} 個` });
 Object.assign(I18N.en, { nav_cal:"Calendar", grp_other:"OTHER", glass_btn:"Glass look", glass_on:"On", glass_off:"Off",
-  cal_sub:"Day cards and the done calendar, moved here from home", in_title:"Title", in_due:"Date", in_time:"Time", in_note:"Note", in_bucket:"Column",
+  cal_sub:"Day cards and the done calendar, moved here from home", in_title:"Title", in_due:"Date", in_until:"Until (multi-day)", in_time:"Time", in_note:"Note", in_bucket:"Column",
   in_done:"Mark done", in_undone:"Mark not done", in_close:"Close", in_del:"Delete", in_hint:"Click any to-do to open it here",
   rd_here:"Opportunity radar", wp_btns:"Wallpaper", hb_hid_n:n=>`${n} hidden section${n===1?"":"s"}` });
 ICON.cal2='<rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/><path d="M7.5 14h2M11 14h2M14.5 14h2M7.5 17h2M11 17h2"/>';
@@ -42,6 +42,7 @@ function inspHtml(){ const t=S.insp && task(S.insp); if (!t) return "";
   return `<div class="insp-h"><span class="sub">${esc(bName(bl.find(b=>b.id===cur)||{id:cur}))}</span><button class="icon-btn insp-x" data-act="insp-close" aria-label="${T("in_close")}">${svg("x")}</button></div>
     <label class="insp-f insp-t"><span>${T("in_title")}</span><textarea id="insp-title" rows="2" data-in="title">${esc(t.title||"")}</textarea></label>
     <div class="insp-2"><label class="insp-f"><span>${T("in_due")}</span><input type="date" id="insp-due" data-in="due" value="${t.due||""}"></label>
+      <label class="insp-f"><span>${T("in_until")}</span><input type="date" id="insp-until" data-in="until" value="${qkU(t)||""}" ${t.due?`min="${addDays(t.due,1)}"`:"disabled"}></label>
       <label class="insp-f"><span>${T("in_time")}</span><input type="time" id="insp-time" data-in="time" value="${t.time||""}"></label></div>
     <div class="insp-f"><span>${T("in_bucket")}</span><div class="insp-seg" role="group">${bl.map(b=>`<button data-act="insp-bucket" data-to="${b.id}" aria-pressed="${b.id===cur}">${esc(bName(b))}</button>`).join("")}</div></div>
     <label class="insp-f"><span>${T("in_note")}</span><textarea id="insp-note" rows="4" data-in="note">${esc(t.note||"")}</textarea></label>

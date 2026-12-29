@@ -11,7 +11,7 @@ function wxData(){ let c=null; try{ c=JSON.parse(localStorage.getItem("home.wx")
       .catch(()=>{ wxData.busy=false; }); }
   return c; }
 function wxChip(){ const c=wxData(); if (!c) return ""; const k=c.c, ic=k===0?"☀":k<=2?"🌤":k===3?"☁":k<=48?"🌫":k<=67||(k>=80&&k<=82)?"🌧":k<=77||k===85||k===86?"🌨":"⛈";
-  const lbl=T("wx_"+(k===0?"clear":k<=2?"partly":k===3?"cloudy":k<=48?"fog":k<=67||(k>=80&&k<=82)?"rain":k<=77||k===85||k===86?"snow":"storm"));
+  const lbl=T("wx_"+(k===0?"clear":k<=2?"partly":k===3?"cloudy":k<=48?"fog":k<=67||(k>=80&&k<=82)?"rainy":k<=77||k===85||k===86?"snow":"storm"));
   return `<span class="hx-wx" title="${T("wx_src")}">${ic} ${c.t}° ${lbl} · ${c.lo}–${c.hi}° · ${T("wx_rain",c.p??0)}${(c.p??0)>=50?" · "+T("wx_umb"):""}</span>`; }
 
 /* notifications: computed from what's already here; a key once opened counts as read */

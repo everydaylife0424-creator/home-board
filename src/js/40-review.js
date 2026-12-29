@@ -46,7 +46,7 @@ function viewWeekReview(){
   for (let i=0;i<30;i++){ const ds=addDays(end,-i); if (ds<addDays(mon,-21) || !hasDay(ds)) continue; const d=day(ds);
     (d.items||[]).forEach(it=>{ if(!it.k && !it.d) stuck.push({t:it.t, from:ds, age:daysBetween(ds,end), it:{date:ds,pi:-1,id:it.id}}); });
     (d.projects||[]).forEach((p,pi)=>p.items.forEach(it=>{ if(!it.k && !it.d) stuck.push({t:it.t, it:{date:ds,pi,id:it.id}, src:p.name, from:ds, age:daysBetween(ds,end)}); })); }
-  allTasks().filter(x=>!x.k && !x.done && x.due && x.due<end).forEach(x=>stuck.push({t:x.title, task:x.id, src:T("src_board"), from:x.due, age:daysBetween(x.due,end)}));
+  allTasks().filter(x=>!x.k && !x.done && x.due && tEnd(x)<end).forEach(x=>stuck.push({t:x.title, task:x.id, src:T("src_board"), from:tEnd(x), age:daysBetween(tEnd(x),end)}));
   const top=stuck.filter(x=>x.age>=1).sort((a,b)=>b.age-a.age).slice(0,6);
   const rvs=days7.filter(hasDay).map(d=>({d, r:day(d).review||{}})).filter(o=>o.r.done||o.r.improve);
   const note=(hasDay(mon)?day(mon).weekNote:"")||"";
@@ -276,7 +276,10 @@ function doneByDate(tasks){
 function marksByDate(tasks){
   const by={}; const push=(ds,x)=>(by[ds]=by[ds]||[]).push(x);
   allEvents().forEach(e=>push(e.date, {t:e.title, kind:e.kind, id:e.id, gid:e.gcalId, drag:{k:"ev",id:e.id}}));
-  (tasks||[]).forEach(x=>{ if (x.cal && x.due && !x.done) push(x.due, {t:(x.time?x.time+" ":"")+x.title, kind:x.qk?"event":"deadline", task:x.id}); });
+  (tasks||[]).forEach(x=>{ if (!x.cal || !x.due || x.done) return; const u=qkU(x);
+    if (!u) return push(x.due, {t:(x.time?x.time+" ":"")+x.title, kind:x.qk?"event":"deadline", task:x.id});
+    // a span shows on every day: first day with the time, later days numbered
+    const n=daysBetween(x.due,u)+1; for (let i=0;i<n;i++){ const ds=addDays(x.due,i); push(ds, {t:(i===0&&x.time?x.time+" ":"")+x.title+` (${i+1}/${n})`, kind:x.qk?"event":"deadline", task:x.id}); } });
   return by;
 }
 const dragAttr = d => `draggable="true" data-drag="${esc(JSON.stringify(d))}"`;

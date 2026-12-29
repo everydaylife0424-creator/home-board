@@ -27,7 +27,7 @@ const itEdit=(a,fn)=>{ const d=dayCopy(a.date), L_=+a.pi<0?d.items:(d.projects[+
 const CMR={
   task:{get:a=>{ const t=task(a.id); return t&&t.qk ? qkPhrase(t) : t?.title; }, set:(a,v)=>{ const t=task(a.id); if (!t) return;
     if (!t.qk) return save("tasks/"+t.id,tAdopt({...t,title:v})||{...t,title:v},50);
-    const r=qkParse(v), n={...t, title:r.title||t.title, due:r.date||t.due}; delete n.time; delete n.end; delete n.note; if (r.time) n.time=r.time; if (r.end) n.end=r.end; if (r.note) n.note=r.note; save("tasks/"+t.id,n,50); }, del:a=>remove("tasks/"+a.id)},
+    const r=qkParse(v), n={...t, title:r.title||t.title, due:r.date||t.due}; delete n.time; delete n.end; delete n.note; delete n.until; if (r.until && r.until>n.due) n.until=r.until; if (r.time) n.time=r.time; if (r.end) n.end=r.end; if (r.note) n.note=r.note; save("tasks/"+t.id,n,50); }, del:a=>remove("tasks/"+a.id)},
   it:{get:a=>itFind(a)?.t, set:(a,v)=>itEdit(a,(L_,i)=>{ L_[i]={...L_[i],t:v}; }), del:a=>itEdit(a,(L_,i)=>{ L_.splice(i,1); })},
   routine:{get:a=>gymPlan().routines.find(r=>r.id===a.id)?.name, set:(a,v)=>{ const pl=clone(gymPlan()), r=pl.routines.find(r=>r.id===a.id); if (r){ r.name=v; savePlan(pl); } }},
   group:{get:a=>gymPlan().routines.find(r=>r.id===S.gymR)?.groups.find(g=>g.id===a.id)?.name, set:(a,v)=>planEdit((pl,r)=>{ const g=r.groups.find(g=>g.id===a.id); if (g) g.name=v; }), del:a=>planEdit((pl,r)=>{ r.groups=r.groups.filter(g=>g.id!==a.id); })},
