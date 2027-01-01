@@ -58,7 +58,7 @@ function renderCm(){ const c=S.cm; if(!c){ cmEl.hidden=true; cmEl.innerHTML=""; 
     if (c.k==="group" && S.exClip){ let a={}; try{ a=JSON.parse(c.key); }catch(_){} h+=btn("exc-paste",`⎘ ${T("exc_paste_grp", esc(S.exClip.name))}`,`data-g="${esc(a.id||"")}"`); }
     if (CMR[c.k].del) h+=btn("cmr-del",S.confirmDel==="cm:"+c.key?`✕ ${T("confirm_del")}${t}`:`✕ ${T("del")}${t}`,`data-key="${esc(c.key)}"`); }
   else if (c.row==="ex"){ const r=gymPlan().routines.find(x=>x.id===S.gymR), x=r&&r.groups.find(g=>g.id===c.g)?.ex.find(x=>x.id===c.xid);
-    if (x){ const d=`data-g="${c.g}" data-x="${c.xid}"`; h+=btn("ex-ren-go",`✎ ${T("ex_ren")}`,d)+btn("exc-copy",`⧉ ${T("exc_copy")}`,d)+btn("exc-cut",`✂ ${T("exc_cut")}`,d);
+    if (x){ const d=`data-g="${c.g}" data-x="${c.xid}"`; h+=btn("ex-ren-go",`✎ ${T("ex_ren")}`,d)+btn("exc-copy",`⧉ ${T("exc_copy")}`,d)+btn("exc-cut",`✂ ${T("exc_cut")}`,d)+btn("ex-assist",`${x.assist?"✓ ":""}${T("as_menu")}`,d);
       if (S.exClip && !(S.exClip.cut && S.exClip.x===c.xid)) h+=btn("exc-paste",`⎘ ${T("exc_paste_below", esc(S.exClip.name))}`,d);
       h+=`<div class="ctx-sep"></div>`+btn("gym-ex-del",`✕ ${T("gym_del_ex")}`,d); } }
   else if (c.row==="pgd"){ const pg=program(), rs=gymPlan().routines, cur=pg&&pg.days[c.d];

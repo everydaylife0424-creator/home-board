@@ -67,7 +67,7 @@ function savePlan(pl){ save("gym/plan", pl, 300); }
 /* per-exercise curve = training volume per day (sets × reps × weight, same maths as the muscle-group volume curves); bodyweight-only moves fall back to total reps */
 function exSeries(h){ const by={}, rp={}, how={}; let unit="kg";
   [...h].sort((a,b)=>a.date<b.date?-1:a.date>b.date?1:(a.ts||0)-(b.ts||0)).forEach(e=>{ const sr=parseSR(e.sets), w=parseW(e.weight); if (!sr) return;
-    rp[e.date]=(rp[e.date]||0)+sr.sets*sr.reps; const v=entryVol(e); if (!v) return; if (w.unit) unit=w.unit;
+    rp[e.date]=(rp[e.date]||0)+sr.sets*sr.reps; const v=entryVol(e); if (!v) return; if (w.unit) unit=assistIds().has(e.exId)?"kg":w.unit;
     by[e.date]=(by[e.date]||0)+v; (how[e.date]=how[e.date]||[]).push(`${sr.sets}×${sr.reps}×${w.raw}`); });
   const lb=unit==="lb", useReps=!Object.keys(by).length, src=useReps?rp:by;
   const pts=Object.keys(src).sort().map(d=>({d, v:useReps?src[d]:Math.round(lb?src[d]/0.4536:src[d]), how:useReps?"":(how[d]||[]).join(" + ")}));
@@ -100,7 +100,7 @@ function viewGym(){
   const chips=rs.map(x=>`<button class="chip" data-act="gym-r" data-id="${x.id}" data-rt="${x.id}" data-cmr="${esc(JSON.stringify({k:"routine",id:x.id}))}" draggable="true" aria-pressed="${x.id===S.gymR}">${esc(x.name)}</button>`).join("");
   const exRow=(g,x)=>{ const h=hist(x.id), last=h[0], open=!!S.gymOpen[x.id], gl=x.goal&&(x.goal.sets||x.goal.weight)?x.goal:null, nxS=gl?.sets||last?.sets||"", nxW=gl?.weight||last?.weight||"";
     return `<li class="ex ${open?"open":""}" data-lpx="${esc(JSON.stringify({g:g.id,x:x.id}))}">
-      ${S.exEdit===x.id?`<form class="ex-sum ex-ren" data-act="ex-ren" data-g="${g.id}" data-x="${x.id}"><input type="text" id="ex-ren-${x.id}" value="${esc(x.name)}" autocomplete="off" aria-label="${T("ex_ren")}"></form>`:`<button class="ex-sum" data-act="gym-open" data-id="${x.id}" aria-expanded="${open}"><span class="tw">▸</span><span class="ex-name">${esc(x.name)}</span>${exSpark(h.filter(real))}<span class="ex-br"></span>
+      ${S.exEdit===x.id?`<form class="ex-sum ex-ren" data-act="ex-ren" data-g="${g.id}" data-x="${x.id}"><input type="text" id="ex-ren-${x.id}" value="${esc(x.name)}" autocomplete="off" aria-label="${T("ex_ren")}"></form>`:`<button class="ex-sum" data-act="gym-open" data-id="${x.id}" aria-expanded="${open}"><span class="tw">▸</span><span class="ex-name">${esc(x.name)}</span>${exSpark(h.filter(real))}<span class="ex-br"></span>${x.assist?`<span class="ex-as" title="${T("as_tip")}">${T("as_tag")}${gymBw()&&last&&parseW(last.weight)&&!parseW(last.weight).bad?" · "+T("as_eff",Math.round(entryKg(last)*10)/10):""}</span>`:""}
         ${gl?`<span class="ex-target goal" title="${T("goal_tip")}">${T("goal_tag")} ${esc([nxS,wBoth(nxW)].filter(Boolean).join(" · "))}</span>`:last?`<span class="ex-target" title="${T("gym_last")} ${md(last.date)}">${esc([last.sets,wBoth(last.weight)].filter(Boolean).join(" · "))}</span>`:""}</button><button class="ex-menu" data-act="ex-menu" data-g="${g.id}" data-x="${x.id}" aria-label="${T("ex_menu")} ${esc(x.name)}">${T("ex_menu")}</button>`}
       ${open?`<div class="ex-body">
         ${exCurve(h.filter(real))}
@@ -142,6 +142,7 @@ function viewGym(){
   return `<div class="gym-top">
       <div class="chips">${chips}<form class="add chip-add" data-act="gym-r-add"><input type="text" id="gym-r-new" placeholder="${T("gym_add_routine")}" autocomplete="off"></form></div>
       <span class="sub">${T("gym_today_count",todayN)}</span>
+      <label class="gym-bw">${T("as_bw")}<input type="text" inputmode="decimal" data-act="gym-bw" value="${gymBw()||""}" placeholder="kg" size="4" autocomplete="off" aria-label="${T("as_bw")} kg"><span class="sub">kg</span></label>
     </div>
     ${issueBox}${clipBar}
     ${r?`<div class="sec-h"><h2 data-cmr="${esc(JSON.stringify({k:"routine",id:r.id}))}">${esc(r.name)}</h2><span class="sub">${L("gym_sub")}</span><span class="sp"></span>
@@ -235,8 +236,15 @@ function wAlt(v){ const w=parseW(v); if (!w || w.bad || w.bw || w.raw==null) ret
   return (named?"":"kg ")+"≈ "+alt+(toLb?" lb":" kg"); }
 /* original weight text plus its conversion, for read-only lists: "120lb ≈ 54.4 kg" */
 function wBoth(v){ const a=wAlt(v); return v ? String(v).trim()+(a?" "+a:"") : ""; }
-function entryVol(e){ const sr=parseSR(e.sets), w=parseW(e.weight); return sr && w && !w.bad ? sr.sets*sr.reps*w.kg : 0; }
-function entryE1rm(e){ const sr=parseSR(e.sets), w=parseW(e.weight); if (!sr || !w || w.bad || !w.kg) return 0; const r=parseRpe(e.rpe), rir=isNaN(r)||r==null?0:Math.max(0,Math.min(5,10-r)); return w.kg*(1+(sr.reps+rir)/30); }
+/* assisted machines (dips, pull-ups): the weight logged is the help, so the load moved is bodyweight − assist (less help = progress).
+   "+10kg" on such a move means weighted: bodyweight + 10. Bodyweight is gym/plan.bw (kg), set on the gym page; without it these rows count 0. */
+let _asP=null, _asS=null;
+function assistIds(){ const pl=gymPlan(); if (pl!==_asP){ _asP=pl; _asS=new Set(); (pl.routines||[]).forEach(r=>(r.groups||[]).forEach(g=>(g.ex||[]).forEach(x=>{ if (x.assist) _asS.add(x.id); }))); } return _asS; }
+function gymBw(){ const v=+gymPlan().bw; return v>0 ? v : 0; }
+function entryKg(e, w){ w=w||parseW(e.weight); if (!w || w.bad) return 0; if (!assistIds().has(e.exId)) return w.kg; const bw=gymBw(); if (!bw) return 0;
+  return /^\s*\+/.test(String(e.weight||"")) ? bw+w.kg : Math.max(0, bw-w.kg); }
+function entryVol(e){ const sr=parseSR(e.sets), w=parseW(e.weight); return sr && w && !w.bad ? sr.sets*sr.reps*entryKg(e,w) : 0; }
+function entryE1rm(e){ const sr=parseSR(e.sets), w=parseW(e.weight); if (!sr || !w || w.bad || !entryKg(e,w)) return 0; const r=parseRpe(e.rpe), rir=isNaN(r)||r==null?0:Math.max(0,Math.min(5,10-r)); return entryKg(e,w)*(1+(sr.reps+rir)/30); }
 function entryIssues(e, prev){
   if (!isStrength(e)) return [];
   const out=[], sr=parseSR(e.sets), w=parseW(e.weight), r=parseRpe(e.rpe), rest=parseRest(e.rest);

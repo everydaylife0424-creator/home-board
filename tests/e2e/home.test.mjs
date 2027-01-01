@@ -332,3 +332,20 @@ test("phone: the 編輯 button opens an exercise's menu; a still long-press neit
   assert.deepEqual(errors, []);
   await ctx.close();
 });
+
+test("assisted machine: volume uses bodyweight − assist", async () => {
+  const { ctx, page, errors } = await open("mac", { "home.lang": "zh" });
+  await go(page, "gym");
+  const bw = page.locator("[data-act=gym-bw]"); await bw.fill("75"); await bw.dispatchEvent("change"); await page.waitForTimeout(400);
+  const sum = page.locator("li[data-lpx] .ex-sum").first(); await sum.click({ button: "right" }); await page.waitForTimeout(150);
+  await page.locator('[data-act="ex-assist"]').click(); await page.waitForTimeout(400);
+  const tag = await page.locator("li[data-lpx] .ex-as").first().textContent();
+  const w = await page.locator("li[data-lpx] .ex-target").first().textContent();
+  const kg = parseFloat((w.match(/([\d.]+)\s*kg/) || w.match(/([\d.]+)/))[1]), isLb = /^\S+\s·\s[\d.]+\s*lb/.test(w);
+  const expect = Math.round((75 - (isLb ? parseFloat(w.match(/([\d.]+)\s*lb/)[1]) * 0.45359237 : kg)) * 10) / 10;
+  assert.match(tag, /輔助 · 實際 [\d.]+ kg/, tag);
+  assert.ok(Math.abs(parseFloat(tag.match(/實際 ([\d.]+)/)[1]) - Math.max(0, expect)) < 0.2, `${tag} vs ${w}`);
+  if (process.env.SHOT) await page.screenshot({ path: `${process.env.SHOT}/gym-assist.png` });
+  assert.deepEqual(errors, []);
+  await ctx.close();
+});

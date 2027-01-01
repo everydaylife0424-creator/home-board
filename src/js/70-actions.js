@@ -188,6 +188,7 @@ document.addEventListener("click", e=>{
   else if (act==="vol-mode"){ S.volWeek=b.dataset.w==="1"; render(); }
   else if (act==="ex-menu"){ const r=b.getBoundingClientRect(); S.cm={row:"ex", g:b.dataset.g, xid:b.dataset.x, x:r.right, y:r.bottom}; renderCm(); }
   else if (act==="ex-ren-go"){ S.exEdit=b.dataset.x; render(); setTimeout(()=>{ const i=document.getElementById("ex-ren-"+b.dataset.x); if (i){ i.focus(); i.select(); } },0); }
+  else if (act==="ex-assist"){ const xid=b.dataset.x; let on=false; planEdit(pl=>{ pl.routines.forEach(r=>r.groups.forEach(g=>g.ex.forEach(x=>{ if (x.id===xid){ on=!x.assist; if (on) x.assist=true; else delete x.assist; } }))); }); S.cm=null; renderCm(); toast(T(on?(gymBw()?"as_on":"as_on_bw"):"as_off")); }
   else if (act==="exc-copy" || act==="exc-cut"){ exClip(b.dataset.g, b.dataset.x, act==="exc-cut"); }
   else if (act==="exc-paste"){ exPaste(b.dataset.g, b.dataset.x||null); }
   else if (act==="gym-ex-del"){ planEdit((pl,r)=>{ const g=r.groups.find(g=>g.id===b.dataset.g); g.ex=g.ex.filter(x=>x.id!==b.dataset.x); }); }
@@ -490,6 +491,7 @@ document.addEventListener("change", e=>{ const el=e.target; if (!el.dataset || e
   planEdit((pl,r)=>{ const x=r.groups.find(g=>g.id===el.dataset.g)?.ex.find(x=>x.id===el.dataset.x); if (x){ if (v) x.rest=v; else delete x.rest; } });
   const lt=document.getElementById("glt-"+el.dataset.x); if (lt && v){ lt.placeholder=v; lt.dataset.last=v; } toast(T("rest_def_ok")); });
 // next-time target for an exercise (sets × reps, weight): set it any day without touching past records; cleared once a new workout is logged
+document.addEventListener("change", e=>{ const el=e.target; if (!el.dataset || el.dataset.act!=="gym-bw") return; const v=parseFloat(String(el.value).replace(",",".")); const pl=clone(gymPlan()); if (v>20 && v<300) pl.bw=Math.round(v*10)/10; else delete pl.bw; savePlan(pl); render(); });
 document.addEventListener("change", e=>{ const el=e.target; if (!el.dataset || el.dataset.act!=="ex-goal") return; const v=el.value.replace(/\s+/g," ").trim(), k=el.dataset.k;
   planEdit((pl,r)=>{ const x=r.groups.find(g=>g.id===el.dataset.g)?.ex.find(x=>x.id===el.dataset.x); if (!x) return; const gl={...(x.goal||{})}; if (v) gl[k]=v; else delete gl[k]; if (gl.sets||gl.weight) x.goal=gl; else delete x.goal; });
   toast(T("goal_ok")); setTimeout(()=>{ if (!isTyping()) render(); },0); });
