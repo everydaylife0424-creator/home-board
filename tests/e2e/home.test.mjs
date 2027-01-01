@@ -289,3 +289,22 @@ test("寫作: Tue/Thu is a Chinese journal (private unless shared), the English 
   assert.deepEqual(errors, []);
   await ctx.close();
 });
+
+test("gym weights show both lb and kg without widening the history table", async () => {
+  for (const dev of ["mac", "iphone"]) {
+    const { ctx, page, errors } = await open(dev, { "home.lang": "zh" });
+    await go(page, "gym");
+    const sum = page.locator("[data-act=gym-open]").first(); await sum.click(); await page.waitForTimeout(200);
+    const chip = await page.locator(".ex-target").first().textContent();
+    assert.match(chip, /≈ [\d.]+ (lb|kg)/, `summary chip has no converted weight: ${chip}`);
+    const alt = await page.locator(".gl-alt").allTextContents();
+    assert.ok(alt.length && alt.every(t => /^(kg )?≈ [\d./\-]+ (lb|kg)$/.test(t)), JSON.stringify(alt));
+    // the converted line stays inside its weight cell (the ✕ column's 44px tap target is a separate, older squeeze on phones)
+    const wide = await page.evaluate(() => [...document.querySelectorAll(".gl-alt")].some(a => a.getBoundingClientRect().right > a.closest("td").getBoundingClientRect().right + 0.5));
+    assert.equal(wide, false, dev + ": converted weight spills out of its cell");
+    assert.ok(await overflow(page) <= 0);
+    if (process.env.SHOT) await page.screenshot({ path: `${process.env.SHOT}/gym-${dev}.png`, fullPage: false });
+    assert.deepEqual(errors, []);
+    await ctx.close();
+  }
+});
