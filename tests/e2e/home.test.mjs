@@ -297,6 +297,9 @@ test("gym weights show both lb and kg without widening the history table", async
     const sum = page.locator("[data-act=gym-open]").first(); await sum.click(); await page.waitForTimeout(200);
     const chip = await page.locator(".ex-target").first().textContent();
     assert.match(chip, /≈ [\d.]+ (lb|kg)/, `summary chip has no converted weight: ${chip}`);
+    // every exercise puts its sets · weight chip on its own line under the name (Adam's ask, 2027-01-01)
+    const below = await page.evaluate(() => [...document.querySelectorAll(".ex-sum")].filter(b => b.querySelector(".ex-target")).every(b => b.querySelector(".ex-target").getBoundingClientRect().top >= b.querySelector(".ex-name").getBoundingClientRect().bottom - 1));
+    assert.ok(below, dev + ": a sets/weight chip sits beside its exercise name");
     const alt = await page.locator(".gl-alt").allTextContents();
     assert.ok(alt.length && alt.every(t => /^(kg )?≈ [\d./\-]+ (lb|kg)$/.test(t)), JSON.stringify(alt));
     // the converted line stays inside its weight cell (the ✕ column's 44px tap target is a separate, older squeeze on phones)
