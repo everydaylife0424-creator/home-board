@@ -100,7 +100,7 @@ function viewGym(){
   const chips=rs.map(x=>`<button class="chip" data-act="gym-r" data-id="${x.id}" data-rt="${x.id}" data-cmr="${esc(JSON.stringify({k:"routine",id:x.id}))}" draggable="true" aria-pressed="${x.id===S.gymR}">${esc(x.name)}</button>`).join("");
   const exRow=(g,x)=>{ const h=hist(x.id), last=h[0], open=!!S.gymOpen[x.id], gl=x.goal&&(x.goal.sets||x.goal.weight)?x.goal:null, nxS=gl?.sets||last?.sets||"", nxW=gl?.weight||last?.weight||"";
     return `<li class="ex ${open?"open":""}" data-lpx="${esc(JSON.stringify({g:g.id,x:x.id}))}">
-      ${S.exEdit===x.id?`<form class="ex-sum ex-ren" data-act="ex-ren" data-g="${g.id}" data-x="${x.id}"><input type="text" id="ex-ren-${x.id}" value="${esc(x.name)}" autocomplete="off" aria-label="${T("ex_ren")}"></form>`:`<button class="ex-sum" data-act="gym-open" data-id="${x.id}" aria-expanded="${open}"><span class="tw">▸</span><span class="ex-name">${esc(x.name)}</span>${exSpark(h.filter(real))}
+      ${S.exEdit===x.id?`<form class="ex-sum ex-ren" data-act="ex-ren" data-g="${g.id}" data-x="${x.id}"><input type="text" id="ex-ren-${x.id}" value="${esc(x.name)}" autocomplete="off" aria-label="${T("ex_ren")}"></form>`:`<button class="ex-sum" data-act="gym-open" data-id="${x.id}" aria-expanded="${open}"><span class="tw">▸</span><span class="ex-name">${esc(x.name)}</span>${exSpark(h.filter(real))}<span class="ex-br"></span>
         ${gl?`<span class="ex-target goal" title="${T("goal_tip")}">${T("goal_tag")} ${esc([nxS,wBoth(nxW)].filter(Boolean).join(" · "))}</span>`:last?`<span class="ex-target" title="${T("gym_last")} ${md(last.date)}">${esc([last.sets,wBoth(last.weight)].filter(Boolean).join(" · "))}</span>`:""}</button>`}
       ${open?`<div class="ex-body">
         ${exCurve(h.filter(real))}
