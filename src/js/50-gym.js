@@ -101,7 +101,7 @@ function viewGym(){
   const exRow=(g,x)=>{ const h=hist(x.id), last=h[0], open=!!S.gymOpen[x.id], gl=x.goal&&(x.goal.sets||x.goal.weight)?x.goal:null, nxS=gl?.sets||last?.sets||"", nxW=gl?.weight||last?.weight||"";
     return `<li class="ex ${open?"open":""}" data-lpx="${esc(JSON.stringify({g:g.id,x:x.id}))}">
       ${S.exEdit===x.id?`<form class="ex-sum ex-ren" data-act="ex-ren" data-g="${g.id}" data-x="${x.id}"><input type="text" id="ex-ren-${x.id}" value="${esc(x.name)}" autocomplete="off" aria-label="${T("ex_ren")}"></form>`:`<button class="ex-sum" data-act="gym-open" data-id="${x.id}" aria-expanded="${open}"><span class="tw">▸</span><span class="ex-name">${esc(x.name)}</span>${exSpark(h.filter(real))}<span class="ex-br"></span>
-        ${gl?`<span class="ex-target goal" title="${T("goal_tip")}">${T("goal_tag")} ${esc([nxS,wBoth(nxW)].filter(Boolean).join(" · "))}</span>`:last?`<span class="ex-target" title="${T("gym_last")} ${md(last.date)}">${esc([last.sets,wBoth(last.weight)].filter(Boolean).join(" · "))}</span>`:""}</button>`}
+        ${gl?`<span class="ex-target goal" title="${T("goal_tip")}">${T("goal_tag")} ${esc([nxS,wBoth(nxW)].filter(Boolean).join(" · "))}</span>`:last?`<span class="ex-target" title="${T("gym_last")} ${md(last.date)}">${esc([last.sets,wBoth(last.weight)].filter(Boolean).join(" · "))}</span>`:""}</button><button class="ex-menu" data-act="ex-menu" data-g="${g.id}" data-x="${x.id}" aria-label="${T("ex_menu")} ${esc(x.name)}">${T("ex_menu")}</button>`}
       ${open?`<div class="ex-body">
         ${exCurve(h.filter(real))}
         <form class="ex-log" id="glf-${x.id}" data-act="gym-log" data-x="${x.id}" data-name="${esc(x.name)}" hidden></form>

@@ -651,7 +651,9 @@ input.mv{border:1px solid var(--line);border-radius:6px;background:var(--bg);fon
 .g-h .sp{flex:1}
 .ghost-card{background:transparent;border-style:dashed}
 .exl{list-style:none;margin:0;padding:0}
-.ex{border-bottom:1px solid var(--line)}
+.ex{border-bottom:1px solid var(--line);position:relative}
+.ex-menu{display:none;position:absolute;right:0;top:2px;min-height:44px;min-width:44px;padding:0 10px;border:0;background:none;color:var(--accent);font:inherit;font-size:14px;cursor:pointer}
+@media (hover:none){.ex-menu{display:block}li[data-lpx] > .ex-sum{padding-right:56px}}
 .ex:last-child{border-bottom:0}
 .ex-sum{display:flex;align-items:center;gap:8px;width:100%;border:0;background:none;padding:8px 2px;cursor:pointer;text-align:left;flex-wrap:wrap}
 .ex-sum .ex-br{flex-basis:100%;height:0}
