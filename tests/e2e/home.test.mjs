@@ -312,7 +312,7 @@ test("gym weights show both lb and kg without widening the history table", async
   }
 });
 
-test("phone: holding an exercise name opens its menu; only moving the finger drags", async () => {
+test("phone: the 編輯 button opens an exercise's menu; a still long-press neither opens it nor reorders", async () => {
   const { ctx, page, errors } = await open("iphone", { "home.lang": "zh" });
   await go(page, "gym");
   const order = () => page.evaluate(() => [...document.querySelectorAll("li[data-lpx] .ex-name")].map(n => n.textContent).join("|"));
@@ -321,8 +321,14 @@ test("phone: holding an exercise name opens its menu; only moving the finger dra
   const name = page.locator("li[data-lpx] .ex-name").first(); await name.scrollIntoViewIfNeeded();
   const b = await name.boundingBox(), x = b.x + 20, y = b.y + b.height / 2;
   await touch("pointerdown", x, y); await page.waitForTimeout(600); await touch("pointerup", x, y); await page.waitForTimeout(150);
-  assert.ok(await page.locator('[data-act="ex-ren-go"]').count(), "long-press did not open the exercise menu");
+  assert.equal(await page.locator('[data-act="ex-ren-go"]').count(), 0, "a still long-press opened the menu");
   assert.equal(await order(), before, "a still long-press reordered the exercises");
+  const btn = page.locator("li[data-lpx] .ex-menu").first(); assert.ok(await btn.isVisible(), "no 編輯 button on the phone");
+  const bb = await btn.boundingBox(), nb = await name.boundingBox(); assert.ok(bb.height >= 44 && bb.x >= nb.x + nb.width - 1, "編輯 button too small or over the name");
+  await page.waitForTimeout(350); await btn.click(); await page.waitForTimeout(150);
+  assert.ok(await page.locator('[data-act="ex-ren-go"]').count(), "編輯 did not open the exercise menu");
+  assert.equal(await overflow(page), 0);
+  if (process.env.SHOT) await page.screenshot({ path: `${process.env.SHOT}/gym-edit.png` });
   assert.deepEqual(errors, []);
   await ctx.close();
 });

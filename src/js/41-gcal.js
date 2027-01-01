@@ -207,7 +207,7 @@ document.addEventListener("pointerdown", e=>{
   if (isEx ? !e.target.closest(".ex-sum") : e.target.closest("input,button,a,select,textarea,[contenteditable=true]")) return;
   let src; try{ src=JSON.parse(isEx?li.dataset.lpx:li.dataset.lp); }catch(_){ return; }
   lp={src, li, kind:isEx?"ex":"todo", x:e.clientX, y:e.clientY, id:e.pointerId, on:false, el:e.target};
-  // phones: holding an exercise still opens its menu (rename, copy…) on release; it only starts dragging once the finger moves
+  // phones: holding an exercise only starts dragging once the finger moves (a still hold does nothing; the 編輯 button opens the menu)
   if (isEx && e.pointerType==="touch"){ lp.timer=setTimeout(()=>{ if (!lp) return; lp.armed=true; navigator.vibrate && navigator.vibrate(10); window.getSelection && window.getSelection().removeAllRanges(); }, 380); return; }
   lp.timer=setTimeout(lpStart, 380);
 });
@@ -228,7 +228,7 @@ document.addEventListener("pointermove", e=>{ if (!lp || e.pointerId!==lp.id) re
   e.preventDefault(); lpMove(e.clientX, e.clientY); }, {passive:false});
 document.addEventListener("touchmove", e=>{ if (lp && (lp.on || lp.armed)) e.preventDefault(); }, {passive:false});
 document.addEventListener("pointerup", e=>{ if (!lp || e.pointerId!==lp.id) return;
-  if (lp.armed && !lp.on){ const L=lp; lpEnd(false); const t=L.el && L.el.isConnected ? L.el : L.li.querySelector(".ex-sum"); t && t.dispatchEvent(new MouseEvent("contextmenu",{bubbles:true,cancelable:true,clientX:L.x,clientY:L.y})); window.__lpBlock=performance.now(); return; }
+  if (lp.armed && !lp.on){ lpEnd(false); window.__lpBlock=performance.now(); return; } // held still: nothing (phones open the menu with the 編輯 button)
   lpEnd(true); });
 document.addEventListener("pointercancel", e=>{ if (lp && e.pointerId===lp.id && !lp.on) lpEnd(false); });
 document.addEventListener("contextmenu", e=>{ if ((lp && lp.on) || performance.now()-(window.__lpBlock||0)<400){ e.preventDefault(); e.stopImmediatePropagation(); } }, true);

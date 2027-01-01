@@ -186,6 +186,7 @@ document.addEventListener("click", e=>{
     if (((a.k==="group" && gymPlan().routines.find(r=>r.id===S.gymR)?.groups.find(g=>g.id===a.id)?.ex.length) || a.k==="vol") && S.confirmDel!=="cm:"+b.dataset.key){ const keep=S.cm; S.confirmDel="cm:"+b.dataset.key; setTimeout(()=>{ S.cm=keep; renderCm(); },10); return; }
     S.confirmDel=null; CMR[a.k]?.del?.(a); render(); toast(T("deleted")); }
   else if (act==="vol-mode"){ S.volWeek=b.dataset.w==="1"; render(); }
+  else if (act==="ex-menu"){ const r=b.getBoundingClientRect(); S.cm={row:"ex", g:b.dataset.g, xid:b.dataset.x, x:r.right, y:r.bottom}; renderCm(); }
   else if (act==="ex-ren-go"){ S.exEdit=b.dataset.x; render(); setTimeout(()=>{ const i=document.getElementById("ex-ren-"+b.dataset.x); if (i){ i.focus(); i.select(); } },0); }
   else if (act==="exc-copy" || act==="exc-cut"){ exClip(b.dataset.g, b.dataset.x, act==="exc-cut"); }
   else if (act==="exc-paste"){ exPaste(b.dataset.g, b.dataset.x||null); }
