@@ -311,3 +311,18 @@ test("gym weights show both lb and kg without widening the history table", async
     await ctx.close();
   }
 });
+
+test("phone: holding an exercise name opens its menu; only moving the finger drags", async () => {
+  const { ctx, page, errors } = await open("iphone", { "home.lang": "zh" });
+  await go(page, "gym");
+  const order = () => page.evaluate(() => [...document.querySelectorAll("li[data-lpx] .ex-name")].map(n => n.textContent).join("|"));
+  const before = await order();
+  const touch = (type, x, y) => page.evaluate(([type, x, y]) => { const el = document.elementFromPoint(x, y); el.dispatchEvent(new PointerEvent(type, { bubbles: true, cancelable: true, pointerType: "touch", pointerId: 7, isPrimary: true, button: 0, clientX: x, clientY: y })); }, [type, x, y]);
+  const name = page.locator("li[data-lpx] .ex-name").first(); await name.scrollIntoViewIfNeeded();
+  const b = await name.boundingBox(), x = b.x + 20, y = b.y + b.height / 2;
+  await touch("pointerdown", x, y); await page.waitForTimeout(600); await touch("pointerup", x, y); await page.waitForTimeout(150);
+  assert.ok(await page.locator('[data-act="ex-ren-go"]').count(), "long-press did not open the exercise menu");
+  assert.equal(await order(), before, "a still long-press reordered the exercises");
+  assert.deepEqual(errors, []);
+  await ctx.close();
+});

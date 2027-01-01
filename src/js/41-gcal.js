@@ -206,12 +206,15 @@ document.addEventListener("pointerdown", e=>{
   const isEx=li.hasAttribute("data-lpx");
   if (isEx ? !e.target.closest(".ex-sum") : e.target.closest("input,button,a,select,textarea,[contenteditable=true]")) return;
   let src; try{ src=JSON.parse(isEx?li.dataset.lpx:li.dataset.lp); }catch(_){ return; }
-  lp={src, li, kind:isEx?"ex":"todo", x:e.clientX, y:e.clientY, id:e.pointerId, on:false};
-  lp.timer=setTimeout(()=>{ if (!lp) return; lp.on=true; navigator.vibrate && navigator.vibrate(15);
+  lp={src, li, kind:isEx?"ex":"todo", x:e.clientX, y:e.clientY, id:e.pointerId, on:false, el:e.target};
+  // phones: holding an exercise still opens its menu (rename, copy…) on release; it only starts dragging once the finger moves
+  if (isEx && e.pointerType==="touch"){ lp.timer=setTimeout(()=>{ if (!lp) return; lp.armed=true; navigator.vibrate && navigator.vibrate(10); window.getSelection && window.getSelection().removeAllRanges(); }, 380); return; }
+  lp.timer=setTimeout(lpStart, 380);
+});
+function lpStart(){ if (!lp) return; const li=lp.li, isEx=lp.kind==="ex"; lp.on=true; navigator.vibrate && navigator.vibrate(15);
     const g=(isEx?li.querySelector(".ex-sum"):li).cloneNode(true); g.className="item lp-ghost"; g.querySelectorAll(".acts").forEach(x=>x.remove()); g.style.width=li.offsetWidth+"px"; document.body.appendChild(g); lp.ghost=g;
     lp.dx=lp.x-li.getBoundingClientRect().left; lp.dy=lp.y-li.getBoundingClientRect().top; li.classList.add("lp-src"); document.documentElement.classList.add("lp-dragging");
-    window.getSelection && window.getSelection().removeAllRanges(); lpMove(lp.x, lp.y); lpScroll(); }, 380);
-});
+    window.getSelection && window.getSelection().removeAllRanges(); lpMove(lp.cx??lp.x, lp.cy??lp.y); lpScroll(); }
 function lpMove(x,y){ if (!lp || !lp.on) return; lp.cx=x; lp.cy=y; lp.ghost.style.transform=`translate(${x-lp.dx}px,${y-lp.dy}px)`;
   const t=lp.kind==="ex"?exTarget(x,y):lpTarget(x,y), cls=t?(t.anchor?(t.after?"lp-after":"lp-before"):"lp-over"):"";
   document.querySelectorAll(".lp-over,.lp-before,.lp-after").forEach(z=>{ if (z!==(t&&t.el)) z.classList.remove("lp-over","lp-before","lp-after"); });
@@ -221,10 +224,12 @@ function lpScroll(){ if (!lp || !lp.on) return; const x=lp.cx, y=lp.cy, strip=do
   if (y<50) scrollBy(0,-14); else if (y>innerHeight-50) scrollBy(0,14);
   lp.raf=requestAnimationFrame(()=>{ lpMove(lp?lp.cx:0, lp?lp.cy:0); lpScroll(); }); }
 document.addEventListener("pointermove", e=>{ if (!lp || e.pointerId!==lp.id) return;
-  if (!lp.on){ if (Math.hypot(e.clientX-lp.x, e.clientY-lp.y)>8) lpEnd(false); return; }
+  if (!lp.on){ if (Math.hypot(e.clientX-lp.x, e.clientY-lp.y)>8){ if (lp.armed){ e.preventDefault(); lp.cx=e.clientX; lp.cy=e.clientY; lpStart(); } else lpEnd(false); } return; }
   e.preventDefault(); lpMove(e.clientX, e.clientY); }, {passive:false});
-document.addEventListener("touchmove", e=>{ if (lp && lp.on) e.preventDefault(); }, {passive:false});
-document.addEventListener("pointerup", e=>{ if (lp && e.pointerId===lp.id) lpEnd(true); });
+document.addEventListener("touchmove", e=>{ if (lp && (lp.on || lp.armed)) e.preventDefault(); }, {passive:false});
+document.addEventListener("pointerup", e=>{ if (!lp || e.pointerId!==lp.id) return;
+  if (lp.armed && !lp.on){ const L=lp; lpEnd(false); const t=L.el && L.el.isConnected ? L.el : L.li.querySelector(".ex-sum"); t && t.dispatchEvent(new MouseEvent("contextmenu",{bubbles:true,cancelable:true,clientX:L.x,clientY:L.y})); window.__lpBlock=performance.now(); return; }
+  lpEnd(true); });
 document.addEventListener("pointercancel", e=>{ if (lp && e.pointerId===lp.id && !lp.on) lpEnd(false); });
 document.addEventListener("contextmenu", e=>{ if ((lp && lp.on) || performance.now()-(window.__lpBlock||0)<400){ e.preventDefault(); e.stopImmediatePropagation(); } }, true);
 document.addEventListener("click", e=>{ if (performance.now()-(window.__lpBlock||0)<300){ e.preventDefault(); e.stopImmediatePropagation(); } }, true);

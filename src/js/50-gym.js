@@ -229,7 +229,7 @@ function fmtRest(sec){ return sec==null||isNaN(sec) ? "" : sec>=60 ? `${Math.flo
 function isStrength(e){ return !!parseSR(e.sets) || !!String(e.weight||"").trim(); }
 /* the same weight in the other unit, for gyms that label plates/stacks differently: "120lb" → "54.4 kg", "17.5kg" → "38.6 lb".
    A bare number counts as kg (as parseW does), so it says so: "42.5" → "kg ≈ 93.7 lb". Ranges like 20/25kg convert every number. */
-function wAlt(v){ const w=parseW(v); if (!w || w.bad || w.bw || w.raw==null) return ""; const isLb=/lb|磅/i.test(v), named=isLb||/kg|公斤/i.test(v), toLb=!isLb, f=n=>String(Math.round(n*10)/10);
+function wAlt(v){ const w=parseW(v); if (!w || w.bad || w.bw || w.raw==null) return ""; const isLb=/lb|磅/i.test(v), named=isLb||/kg|公斤/i.test(v), toLb=!isLb, f=n=>String(n>=100?Math.round(n):Math.round(n*10)/10);
   const nums=String(v).replace(/(kg|公斤|lbs?|磅)/gi," ").match(/\d+(?:\.\d+)?(?:\s*[\/\-~–]\s*\d+(?:\.\d+)?)*/); if (!nums) return "";
   const alt=nums[0].replace(/\d+(?:\.\d+)?/g, n=>f(toLb?n/0.45359237:n*0.45359237)).replace(/\s+/g,"");
   return (named?"":"kg ")+"≈ "+alt+(toLb?" lb":" kg"); }
